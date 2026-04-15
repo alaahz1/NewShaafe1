@@ -1,0 +1,123 @@
+<main class="main-content prescriptionview">
+    <div class="container-fluid"> 
+        <h2 translate="VISIT_NOTE"></h2>
+        <div class="visitNote">
+            <div class="visitNote__top">
+                <div class="row flexRow">
+                        <!--                    <div class="col-sm-6">
+                        <h5>{{user.doctors[0].title}}. {{user.first_name}} {{user.lasst_name}}</h5>
+                        <div class="noteList">
+                            <span>Specialty:</span> General Physician
+                        </div><div class="noteList">
+                            <span>Contact:</span> +91 9689489621
+                        </div>
+                    </div>-->
+                    <div class="col-sm-6">
+                        <h5>{{prescriptionData.patient.clinic.clinic_name}}</h5>
+                        <div class="noteList">
+                            <span>{{'ADDRESS' |translate}}: </span> 
+                            {{(prescriptionData.patient.clinic.street) ? prescriptionData.patient.clinic.street+', ':''}}
+                            {{(prescriptionData.patient.clinic.city) ? prescriptionData.patient.clinic.city+', ':''}}
+                            {{(prescriptionData.patient.clinic.state) ? prescriptionData.patient.clinic.state+' ':''}}
+                            {{(prescriptionData.patient.clinic.county) ? prescriptionData.patient.clinic.country+', ':''}}
+                            {{(prescriptionData.patient.clinic.zipcode) ? prescriptionData.patient.clinic.zipcode+' ':''}}                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="visitNote__list">
+                <ul class="list-unstyled">
+                    <li>
+                        <span>{{'PATIENT_NAME' |translate}} : </span>
+                        <strong>{{prescriptionData.patient.user.first_name}} {{prescriptionData.patient.user.last_name}}</strong>
+                    </li>
+                    <li>
+                        <span>{{'APPOINTMENT_ID' |translate}} :</span> 
+                        <strong>{{prescriptionData.appointment.id}}</strong>
+                    </li>
+                    <li>
+                        <span>{{'APPOINTMENT_TIME' |translate}} :  </span> 
+                        <strong> {{prescriptionData.appointment.start_time| listdatetimefilter}}</strong>
+                    </li>
+                    <li>
+                        <span>{{'PATIENT_DOB' |translate}} :  </span> 
+                        <strong ng-bind="dateFormate(prescriptionData.patient.user.date_of_birth)"></strong>
+                    </li>
+                    <li>
+                        <span>{{'APPOINTMENT_DATE' |translate}} : </span> 
+                        <strong> {{prescriptionData.appointment.start_time| listdatetimefilter}}</strong>
+                    </li>
+                </ul>
+            </div>
+            <div class="disposition">
+                <div class="row">
+                    <div class="col-sm-6" ng-show="prescriptionData.appointment.disposition!=''">
+                        <h4 class="mt-0">{{'DISPOSITION' |translate}} : </h4> 
+                        <p ng-bind-html="prescriptionData.appointment.disposition | htmlSafe">-</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <h4>{{'DIAGNOSIS' |translate}} : </h4> 
+                        <p>{{(prescriptionData.appointment.icd_code) ? prescriptionData.appointment.icd_code + ',' :""}} {{prescriptionData.appointment.other_icd_code}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="visitNote__bottom">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>{{'SR_NO' |translate}}</th>
+                                <th>{{'MEDICINE_NAME' |translate}}</th>
+                                <th>{{'DOSE' |translate}}</th>
+                                <th>{{'FORM' |translate}}</th>
+                                <th>{{'ROUTE' |translate}}</th>
+                                <th>{{'FREQUENCY' |translate}}</th>
+                                <th>{{'DISPENSE' |translate}} </th>
+                                <th>{{'REFILLS' |translate}}</th>
+                                <th>{{'VALIDITY' |translate}} </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="(index,med) in prescriptionData.medicine">
+                                <td>{{index+1}}</td>
+                                <td>{{med.name}}</td>
+                                <td>{{med.dose}}</td>
+                                <td>{{med.form}}</td>
+                                <td>{{med.route}}</td>
+                                <td>{{med.frequency}}</td>
+                                <td>{{med.dispense}}</td>
+                                <td>{{med.refill}}</td>
+                                <td>{{med.validity}}</td>
+                            </tr>
+                            <tr ng-show="noMedicineFound"><td colspan="9"> <div class="alert alert-danger text-center mb-0"> {{'NO_PRESCRIPTION_FOUND' |translate}}</div></td></tr> 
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <h2 class="top-space">{{'ORDERS' |translate}}</h2>
+        <div class="orderList">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h4>{{'LAB_TEST' |translate}}:</h4>
+                    <ul >
+                        <li ng-repeat="(index,labtest) in prescriptionData.labTest">{{(labtest.other) ? labtest.other : labtest.lab_test.name}}</li>
+                        <li ng-show="noLabTestFound"><div class="alert alert-danger text-center mb-0"> {{'NO_LAB_TEST_FOUND' |translate}}</div></li>
+                    </ul>
+                </div>
+                <div class="col-sm-6">
+                    <h4>{{'RADIOLOGY_A' |translate}}:</h4>
+                    <ul>
+                        <li ng-repeat="(index,radiology) in prescriptionData.radiology">{{(radiology.other) ? radiology.other : radiology.radiology.name}}</li>
+                        <li ng-show="noRadiologyFound"><div class="alert alert-danger text-center mb-0"> {{'NO_RADIOLOGY_FOUND' |translate}}</div></li>
+                         
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <h2 class="top-space">{{'SIGNATURE' |translate}}</h2>
+        <div class="signatureImg">
+             <img ng-src="{{prescriptionData.signature}}" alt="signature" class="img-responsive">
+        </div>
+    </div>
+</main>

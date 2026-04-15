@@ -1,0 +1,7 @@
+body{
+    &.language-ru{
+        @import 'ru-language/popup/modal';
+       @import 'ru-language/common-create-profile/_create-profile-page.scss';
+       @import 'ru-language/patient/doctorlisting-page';
+    }
+}

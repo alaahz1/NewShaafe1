@@ -1,0 +1,375 @@
+<main class="main-content doctorprofile_view-page">
+    <div class="text-center m-t-15" ng-show="pageLoader"><em class="fa fa-spinner fa-3x fa-spin"></em></div>
+    <div ng-show="detailDiv">
+        <div class="profileview">
+            <div class="container-fluid">
+                <div class="inner">
+                    <div class="image">
+                        <img check-profile-image ng-src="{{doctorProfile.user.profile_picture}}" class="img-responsive img-circle center-block" alt="profile-image" />
+                    </div>
+                    <h2 class="font-md">{{doctorProfile.title}}. {{doctorProfile.user.first_name| capitalize}} {{doctorProfile.user.last_name| capitalize}}</h2>
+                    <p>{{doctorProfile.degree_value}} ({{getSpecialities(doctorProfile.speciality)}})</p>
+
+                    <div class="rating" ng-show="listisReviewShow" ng-show="{{isDrReviewShow}}" id="isDrReviewId1"> 
+                        <span uib-rating ng-model="doctorProfile.doctorreviews.avg" max="max" read-only="true"   aria-labelledby="default-rating"></span>
+                        {{doctorProfile.doctorreviews.avg}} 
+                    </div>
+                    <div class="review" ng-show="{{isDrReviewShow}}" id="isDrReviewId">
+                        <a data-ui-sref="patient.doctorReviewRatings({id:doctorProfile.id})" class="review">{{doctorProfile.doctorreviews.total_reviews}} {{'REVIEWS' |translate}}</a>        
+                        <!--<a ng-class="(doctorProfile.doctorreviews.total_reviews === 0)?'link-disable':''" data-ui-sref="patient.doctorReviewRatings({id:doctorProfile.id})" class="review">{{doctorProfile.doctorreviews.total_reviews}} review</a>-->        
+                    </div>
+                    <div class="instant-booking text-center" ng-show="instantPaymentBtn && (doctorProfile.clinic[0].clinic_id.booking_type=='both' || doctorProfile.clinic[0].clinic_id.booking_type=='normal')">
+                        <input type="button" ng-click="instantBooking('stepOne')" class="btn btn-success text-uppercase" value="{{'INSTANT_BOOKING'|translate}}"/>           
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="map_section" id="googleMap" google-map></section>
+        <div class="container-fluid">
+            <section class="inner_section">
+                <div class="row">
+                    <div class="left_section" id="wrapper">
+                        <div class="detail-box">                          
+                            <h2 class="heading"><img src="assets/images/bio.png" alt="BIO"/> {{'INTRODUCTION'|translate}}</h2>
+                            <div class="timeline-centered">
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <h5 translate='NAME'> Name  </h5> 
+                                            <div class="timeline-value"><p>{{doctorProfile.user.first_name| capitalize}} {{doctorProfile.user.last_name| capitalize}}</p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <h5 translate='GENDER'> Gender  </h5>
+                                            <div class="timeline-value">
+                                                <p ng-if="doctorProfile.user.gender == 'M'" translate='MALE'>Male</p> 
+                                                <p ng-if="doctorProfile.user.gender == 'F'" translate='FEMALE'>Female</p> 
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <!--                                <article class="timeline-entry">
+                                                                    <div class="timeline-entry-inner">
+                                                                        <div class="timeline-icon bg-success">  </div>
+                                                                        <div class="timeline-label">
+                                                                            <h5> Age  </h5>
+                                                                            <div class="timeline-value"><p>{{(doctorProfile.user.age) ? doctorProfile.user.age :'-'}}</p> </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </article>-->
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner" ng-if="doctorProfile.payment_mode === 'paid' && (((doctorProfile.user.fees) ? doctorProfile.user.fees : ((myProfileDetail.patients[0].clinic_id.user_id.fees) ? myProfileDetail.patients[0].clinic_id.user_id.fees  : 0)) > 0)">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label" >
+                                            <h5 translate='FEE'> Fee  </h5>
+                                            <div class="timeline-value"><p  ng-bind-html="((doctorProfile.user.fees) ? doctorProfile.user.fees : ((myProfileDetail.patients[0].clinic_id.user_id.fees) ? myProfileDetail.patients[0].clinic_id.user_id.fees  : 0)) | ccCurrency:patientsClinicId"></p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>                        
+                        <div class="detail-box">                                                       
+                            <h2 class="heading"><img src="assets/images/icon-education.png" alt="BIO"/> {{'EDUCATION'|translate}}</h2>
+                            <div class="timeline-centered">
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <h5 translate='DEGREE'> Degree  </h5> 
+                                            <div class="timeline-value"><p>{{(doctorProfile.degree_value) ? doctorProfile.degree_value:'-'}}</p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <h5 translate='MEDICAL_SCHOOL'> Medical School  </h5>
+                                            <div class="timeline-value"><p>{{(doctorProfile.medical_school) ? doctorProfile.medical_school :'-'}}</p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <h5 translate='RESIDENCY'> Residency </h5> 
+                                            <div class="timeline-value"><p>{{(doctorProfile.residency) ? doctorProfile.residency : '-'}}</p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <h5 translate='FELLOWSHIP'> Fellowship  </h5>
+                                            <div class="timeline-value"><p>{{(doctorProfile.fellowship) ? doctorProfile.fellowship:'-'}}</p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+
+
+                            </div> 
+                        </div>                        
+                        <div class="detail-box">                           
+                            <h2 class="heading"><img src="assets/images/specafication.png" alt="BIO"/> {{'SPECIALTIES'|translate}}</h2>
+                            <div class="timeline-centered">
+                                <article class="timeline-entry" ng-repeat="speciality in doctorProfile.speciality">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <h5>{{speciality.speciality_id.name}}</h5> 
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>                               
+                        </div>                      
+                        <div class="detail-box">                           
+                            <h2 class="heading"><img src="assets/images/specafication.png" alt="BIO"/> {{'PREFERRED_LANGUAGE'|translate}}</h2>
+                            <div class="timeline-centered">
+                                <article class="timeline-entry" ng-repeat="language in doctorProfile.preferred_language">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <h5>{{language.language_id.name}}</h5> 
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>                               
+                        </div>                      
+                        <div class="detail-box single-detail">                                                       
+                            <h2 class="heading"><img src="assets/images/medicallic-icon.png" alt="medical"/> {{'MEDICAL_LIC'|translate}} / {{'EXPIRY_DATE'|translate}}</h2>
+                            <div class="timeline-centered">
+                                <article class="timeline-entry" ng-repeat="license in doctorProfile.license">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <h5>{{license.country_id.country_name}} {{license.state_id.state_name}} {{license.medical_license_number}} {{license.expiration_date}}</h5> 
+                                        </div>
+                                    </div>
+                                </article>
+                            </div> 
+                        </div>                        
+                        <div class="detail-box single-detail">                                                       
+                            <h2 class="heading"><img src="assets/images/link.png" alt="BIO"/> {{'WEBSITE'|translate}}</h2>
+                            <div class="detail">       
+                                <h5>{{doctorProfile.website ? doctorProfile.website :'-'}}</h5>
+                            </div>
+                        </div>
+                        <!--<div class="detail-box">-->                            
+                        <!-- <div class="detail-box" ng-if="clinicMode">                            
+                            <h2 class="heading"><img src="assets/images/contact.png" alt="BIO"/> CONTACT DETAILS</h2>
+                            <div class="row">
+                                <div class="col-lg-6 col-sm-6 col-xs-12 left">
+                                    <div class="timeline-centered">
+                                        <article class="timeline-entry">
+                                            <div class="timeline-entry-inner">
+                                                <div class="timeline-icon bg-success">  </div>
+                                                <div class="timeline-label">
+                                                    <h5> Phone Number  </h5> 
+                                                    <div class="timeline-value"><p>{{doctorProfile.user.phone_number| phoneformat}}</p> </div>
+                                                </div>
+                                            </div>
+                                        </article>
+                                        <article class="timeline-entry">
+                                            <div class="timeline-entry-inner">
+                                                <div class="timeline-icon bg-success">  </div>
+                                                <div class="timeline-label">
+                                                    <h5> Office Number </h5> 
+                                                    <div class="timeline-value"><p>{{(doctorProfile.user.alternate_number) ? (doctorProfile.user.alternate_number | phoneformat): '-'}}</p> </div>
+                                                </div>
+                                            </div>
+                                        </article>
+
+                                        <article class="timeline-entry">
+                                            <div class="timeline-entry-inner">
+                                                <div class="timeline-icon bg-success">  </div>
+                                                <div class="timeline-label">
+                                                    <h5> Street </h5>
+                                                    <div class="timeline-value"><p>{{(doctorProfile.address[0].street) ? doctorProfile.address[0].street : '-'}}</p> </div>
+                                                </div>
+                                            </div>
+                                        </article>                                    
+                                    </div>                                    
+                                </div>
+                                <div class="col-lg-6 col-sm-6 col-xs-12 right">
+                                    <div class="timeline-centered">
+                                        <article class="timeline-entry">
+                                            <div class="timeline-entry-inner">
+                                                <div class="timeline-icon bg-success">  </div>
+                                                <div class="timeline-label">
+                                                    <h5> Country  </h5> 
+                                                    <div class="timeline-value"><p>{{(doctorProfile.address.length) ? doctorProfile.address[0].country_id.country_name :'-'}}</p> </div>
+                                                </div>
+                                            </div>
+                                        </article>
+                                        <article class="timeline-entry">
+                                            <div class="timeline-entry-inner">
+                                                <div class="timeline-icon bg-success">  </div>
+                                                <div class="timeline-label">
+                                                    <h5> State  </h5> 
+                                                    <div class="timeline-value"><p>{{(doctorProfile.address.length) ? doctorProfile.address[0].state_id.state_name : '-'}}</p> </div>
+                                                </div>
+                                            </div>
+                                        </article>
+                                        <article class="timeline-entry">
+                                            <div class="timeline-entry-inner">
+                                                <div class="timeline-icon bg-success">  </div>
+                                                <div class="timeline-label">
+                                                    <h5> City  </h5> 
+                                                    <div class="timeline-value"><p>{{(doctorProfile.address.length) ? doctorProfile.address[0].city : '-'}}</p> </div>
+                                                </div>
+                                            </div>
+                                        </article>
+                                        <article class="timeline-entry">
+                                            <div class="timeline-entry-inner">
+                                                <div class="timeline-icon bg-success">  </div>
+                                                <div class="timeline-label">
+                                                    <h5> Zipcode </h5> 
+                                                    <div class="timeline-value"><p>{{(doctorProfile.address.length) ? doctorProfile.address[0].zipcode : '-'}}</p> </div>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    </div>
+                                </div>
+                            </div>                            
+                        </div> -->
+                    </div>
+                    <aside class="right_section" ng-if="doctorProfile.clinic[0].clinic_id.booking_type=='both' || doctorProfile.clinic[0].clinic_id.booking_type=='normal'">
+                        <div class="panel panel-info">
+                            <div class="panel-heading">
+                                <h4 class="panel-title" translate='BOOK_APPOINTMENT'>BOOK APPOINTMENT</h4>
+                            </div>
+                            <div class="detail-right" ng-controller="PatientAppointmentController">                                
+                                <div class="slider-box">
+                                    <div class="month-slider">
+                                        <a href="javascript:void(0)" class="{{(monthYearData.isCurrentMonth) ? 'link-disable' : ''}} prev-arrow" ng-click="getCalendar('previous')"><em class="fa fa-angle-left"></em></a>
+                                        <div> {{monthYearData.monthYear}}</div>
+                                        <a href="javascript:void(0)" class="next-arrow" ng-click="getCalendar('next')"><em class="fa fa-angle-right"></em></a>  
+                                    </div>
+                                    <!--                                    current-->
+                                    <div class="day-slider">
+                                        <div id="day-slider" class="owl-carousel owl-theme" day-slider>
+                                            <div class="item" ng-repeat="dayDateData in monthYearData.dates">
+                                                <a href="javascript:void(0)" ng-click="getAppointmentSlotes(dayDateData.date, true)" class="appointment-slot {{(dayDateData.isCurrentDate) ? 'current' : ''}} {{(dayDateData.isDisable) ? 'link-disable' : ''}}" id="date_{{dayDateData.date}}">
+                                                    <span class="month-day">{{dayDateData.day}}</span><span class="month-date">{{dayDateData.date}}</span> 
+                                                </a>
+                                            </div>                                            
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="slot-box">
+                                        <div class="slot-avalibility">
+                                            <div class="clinic-name">                                                
+                                                <h4>{{myProfileDetail.patients[0].clinic_id.clinic_name}}</h4>
+                                                <h2 class="price" ng-if="doctorProfile.payment_mode === 'paid' && (((doctorProfile.user.fees) ? doctorProfile.user.fees : ((myProfileDetail.patients[0].clinic_id.user_id.fees) ? myProfileDetail.patients[0].clinic_id.user_id.fees  : 0)) > 0)"  ng-bind-html="((doctorProfile.user.fees) ? doctorProfile.user.fees : ((myProfileDetail.patients[0].clinic_id.user_id.fees) ? myProfileDetail.patients[0].clinic_id.user_id.fees  : 0)) | ccCurrency:patientsClinicId"></h2>
+                                            </div>                                        
+                                        </div>                               
+                                        <div class="slot-timewrap">
+                                            <!--<div class="alert alert-danger text-center mb-0" ng-show="noScheduleFound" ng-init="noScheduleFound = ((fifteenMinslots.length || thirtyMinSlotes.length || fortFiveMinSlotes.length || sixtyMinSlotes.length) ? false : true)" translate='NO_SCHEDULE_FOUND'> No Schedule Found !</div>-->
+                                            <div class="alert alert-danger text-center mb-0" ng-show="noScheduleFound"  translate='NO_SCHEDULE_FOUND'> No Schedule Found !</div>
+                                            <div class="text-center" ng-show="scheduleLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>    
+                                            <div class="clearfix">     
+                                                <div ng-if="fiveMinSlotes.length">                                                   
+                                                    <h3 class="interval" translate='5_MINUTE_SLOTS'>5 Minute Slots</h3>                                                   
+                                                    <div class="slot-list doctorprofile-slot">
+                                                        <div class="row">
+                                                            <div class="col" ng-repeat="(fiveMinIndex, fiveMinslot) in fiveMinSlotes">
+                                                                <a  href="javascript:void(0);" ng-click="selectTimeSlot(fiveMinslot.slot, 5, fiveMinIndex, fiveMinslot.doctor_schedule_id)" ng-class="currentTimeSlote[fiveMinslot.slot + '-' + fiveMinIndex + '-' + 5]+' '+((!checkAppointmentBooked(fiveMinslot.slot, 5)) ? 'booked' : '')">{{fiveMinslot.slot| timeconvert}} </a>                  
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div> 
+                                                <div ng-if="fifteenMinSlotes.length">                                                   
+                                                    <h3 class="interval" translate='15_MINUTE_SLOTS'>15 Minute Slots</h3>                                                   
+                                                    <div class="slot-list doctorprofile-slot">
+                                                        <div class="row">
+                                                            <div class="col" ng-repeat="(fifteenMinIndex, fifteenMinslot) in fifteenMinSlotes">
+                                                                <a  href="javascript:void(0);" ng-click="selectTimeSlot(fifteenMinslot.slot, 15, fifteenMinIndex, fifteenMinslot.doctor_schedule_id)" ng-class="currentTimeSlote[fifteenMinslot.slot + '-' + fifteenMinIndex + '-' + 15] + ' ' + ((!checkAppointmentBooked(fifteenMinslot.slot, 15)) ? 'booked' : '')">{{fifteenMinslot.slot| timeconvert}} </a>                  
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div> 
+                                                <div ng-if="thirtyMinSlotes.length">
+                                                    <h3 class="interval" translate='30_MINUTE_SLOTS'>30 Minute Slots</h3>
+                                                    <div class="slot-list doctorprofile-slot">
+                                                        <div class="row">
+                                                            <div class="col" ng-repeat="(thirtyMinIndex, thirtyMinslot) in thirtyMinSlotes">
+                                                                <a href="javascript:void(0);" ng-click="selectTimeSlot(thirtyMinslot.slot, 30, thirtyMinIndex, thirtyMinslot.doctor_schedule_id)"  ng-class="currentTimeSlote[thirtyMinslot.slot + '-' + thirtyMinIndex + '-' + 30] + ' ' + ((!checkAppointmentBooked(thirtyMinslot.slot, 30)) ? 'booked' : '')">{{thirtyMinslot.slot| timeconvert}} </a>                  
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div ng-if="fortyfiveMinSlotes.length">
+                                                    <h3 class="interval" translate='45_MINUTE_SLOTS'>45 Minute Slots</h3>
+                                                    <div class="slot-list doctorprofile-slot">
+                                                        <div class="row">
+                                                            <div class="col" ng-repeat="(fortyfiveMinIndex, fortyfiveMinSlot) in fortyfiveMinSlotes">
+                                                                <a href="javascript:void(0);" ng-click="selectTimeSlot(fortyfiveMinSlot.slot, 45, fortyfiveMinIndex, fortyfiveMinSlot.doctor_schedule_id)" ng-class="currentTimeSlote[fortyfiveMinSlot.slot + '-' + fortyfiveMinIndex + '-' + 45] + ' ' + ((!checkAppointmentBooked(fortyfiveMinSlot.slot, 45)) ? 'booked' : '')">{{fortyfiveMinSlot.slot| timeconvert}} </a>                  
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div ng-if="sixtyMinSlotes.length">
+                                                    <h3 class="interval" translate='60_MINUTE_SLOTS'>60 Minute Slots</h3>
+                                                    <div class="slot-list doctorprofile-slot">
+                                                        <div class="row">
+                                                            <div class="col" ng-repeat="(sixtyMinIndex, sixtyMinSlot) in sixtyMinSlotes">
+                                                                <a href="javascript:void(0);" ng-click="selectTimeSlot(sixtyMinSlot.slot, 60, sixtyMinIndex, sixtyMinSlot.doctor_schedule_id)" ng-class="currentTimeSlote[sixtyMinSlot.slot + '-' + sixtyMinIndex + '-' + 60] + ' ' + ((!checkAppointmentBooked(sixtyMinSlot.slot, 60)) ? 'booked' : '')">{{sixtyMinSlot.slot| timeconvert}} </a>                  
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>                                               
+                                            </div>                                                                       
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>   
+                    </aside>
+                </div>
+            </section>
+        </div>    
+    </div>
+</main>
+<patient-support></patient-support>
+<div class="modal fade" id="communMode" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content common-modal communication-mode-modal">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon-cross" /></button>
+                <h4 class="modal-title" translate='COMMUNICATION_MODE'>Communication Mode</h4>
+            </div>
+            <div class="modal-body">
+                <ul class="list-inline">
+                    <li ng-show="telephoneMode">
+                        <a class="phone" href="javascript:void(0);" ng-class="telephoneActive" ng-click="selectModeOfCommunication('phone')"></a>
+                        <span translate='TELEPHONE'>Telephone</span>
+                    </li>
+                    <li ng-show="videoMode">
+                        <a class="video" href="javascript:void(0);" ng-class="videoActive" ng-click="selectModeOfCommunication('video')"></a>
+                        <span translate='VIDEO'>Video</span>
+                    </li>
+                    <li ng-show="clinicMode">
+                        <a class="clinic" href="javascript:void(0);" ng-class="clinicActive" ng-click="selectModeOfCommunication('clinic')"></a>
+                        <span translate='IN_PERSON'>In Person</span>
+                    </li>
+                </ul>
+                <div ng-show="bookAppointmentBtn" class="text-center buttons">
+                    <button type="button" class="btn btn-success btn-lg" ng-click="bookAnAppointment()" translate='BOOK'>Book</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

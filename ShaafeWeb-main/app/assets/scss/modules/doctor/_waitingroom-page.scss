@@ -1,0 +1,122 @@
+.waitingroom_page{   
+    .note{
+        color:$nav-text;font-weight:normal;
+    }
+    .file-upload{
+        border:2px dashed $border-color;background-color:#fff;margin:5px 0 40px;position:relative;
+        .overlay{
+            background:rgba(0, 0, 0, 0.5);color: #fff;height:100%;position:absolute;width:100%;z-index:2;top:0px;
+            .fa {
+                margin-top:-16px;position:absolute;top:50%;left:48%;
+            }
+        }
+        .ordiv{
+            position:absolute;left:50%;z-index:1;margin-left:-20px;top:47px;            
+            span{
+                color:#393939;display:inline-block;width:31px;height:31px;color:#393939;font-size:12px;border:solid 1px $border-color;background:$color-white;border-radius:50%;
+                align-items: center;justify-content: center;display:flex;z-index: 1;position: relative;
+            }
+            @media(min-width:$screen-sm-min){
+                &:before{
+                    background-color: $border-color;content: "";height: 94px;left: 50%;position:absolute;width: 1px;top: -33px;
+                } 
+            }            
+        }
+        .drag-file{
+            height:120px;width:50%;display:inline-block;float:left;
+            #drop_zone{
+                border:0px;height:auto;padding:50px 0 40px;
+                .drag-text{
+                    padding:0px;font-size: 16px;color:#999999;
+                    font-weight:bold;                    
+                }
+                #list{
+                    display:block;text-align:center;
+                }
+            }    
+        }
+        .embedurl{
+            width:50%;display:inline-block;padding:36px 77px 0;
+            .input-group{
+                z-index:0;
+                .btn,.form-control{
+                    height:50px;
+                }
+                .btn{
+                    padding:14px 47px;font-weight:bold;
+                }
+            }            
+        }
+    }    
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){        
+        .file-upload{
+            .embedurl{
+                padding: 36px 34px 0;
+            }
+        }
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){       
+        .file-upload{
+            margin:0px 0 26px;
+            .drag-file{
+                #drop_zone{
+                    padding:51px 40px 28px;
+                    .drag-text{
+                        font-size:15px;
+                    }
+                }    
+            }            
+            .embedurl{
+                padding: 36px 34px 0;
+                .input-group{
+                    .form-control{
+                        font-size:14px;
+                    }
+                    .btn{
+                        padding:14px 25px;font-size:14px;
+                    }
+                }
+            }
+        }        
+    }
+    @media(max-width:$screen-xs-max){       
+        .file-upload{
+            margin:0px 0 15px;
+            .ordiv{
+                top: 77px;
+                &:before,&:after{
+                    background-color: $border-color;content: "";height:1px;left: 50%;position: absolute;width:100px;
+                }
+                &:before{
+                    top:14px;left: -101px;
+                }
+                &:after{
+                    top:14px;left:30px;
+                }
+            }
+            .drag-file{
+                width:100%;
+                #drop_zone{
+                    padding:15px;
+                    .drag-text{
+                        font-size:15px;
+                    }
+                }    
+            }            
+            .embedurl{
+                padding:15px 15px 15px;width:100%;
+                .input-group{
+                    .form-control,.btn{
+                        height:36px;
+                    }
+                    .form-control{
+                        font-size:14px;
+                    }
+                    .btn{
+                        font-size: 12px;padding: 9px 25px;
+                    }
+                }
+            }
+        }        
+    }
+}

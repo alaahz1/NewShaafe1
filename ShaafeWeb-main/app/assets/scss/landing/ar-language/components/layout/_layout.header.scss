@@ -1,0 +1,85 @@
+// header 
+&.mainHeader{
+	.navbar-brand{margin-right: 0;
+	}
+	.navbar{
+		.ml-auto{margin-left: 0 !important; margin-right: auto !important; padding-left: 0;}
+	}
+	.navbar-nav{
+		.nav-item{
+			&.dropdown{
+				.dropdown-toggle{
+					&:after{
+						margin-right: 10px; margin-left: auto; display: inline-block;
+					}
+				}
+				.dropdown-menu{
+					right: 0; left: auto; text-align: right;
+				}
+			}
+			.nav-link{
+				&.linkBTN{margin-left: 10px; margin-right: 0;}
+			}
+		}
+	}
+	.rightMenu{
+		margin-left: 0;
+		li{
+			.dropdown-toggle{
+				&:after{
+					margin-right: 5px; margin-left: auto; display: inline-block;
+				}
+			}
+			&:not(:last-child){
+				margin-right: 0; margin-left: 10px;
+			}
+			.dropdown-menu{
+				right: 0; left: auto; text-align: right;
+			}
+		}
+		.bootstrap-select{
+			margin-right: 8px; margin-left: 0;
+
+		}
+	}
+	@include media-breakpoint-down(md){
+		.navbar-nav{
+			padding-right: 0; width: 100%;
+			.nav-item{
+				.nav-link{
+					&.patientBtn{
+						margin-right: 15px; margin-left: 0;
+					}
+				}
+				&.dropdown{
+					.dropdown-toggle{
+						&:after{
+    						margin-left: 0; margin-right: 5px;
+						}
+					}
+				}
+			}		
+		}
+		.rightMenu{
+		    margin-left:0; margin-right: auto;
+		    .bootstrap-select{
+				margin-right: 2px; margin-left: 0;
+			}
+		}
+	}
+	@include media-breakpoint-down(sm){
+		.navbar-brand{
+			img{margin-left: 0; margin-right: 15px;}
+		}
+		.rightMenu{
+			.bootstrap-select{
+				margin-right:8px; margin-left: 0;
+			}
+		}
+	}
+	@include media-breakpoint-down(xs){
+		.navbar-brand{
+			img{margin-right: 10px;}
+		}
+	}
+}

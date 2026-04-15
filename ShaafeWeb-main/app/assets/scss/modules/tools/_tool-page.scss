@@ -1,0 +1,134 @@
+.tools-page{ 
+    .searching_div{
+        margin-bottom:15px;@include flexbox();@include justify-content(space-between);@include align-items(center);
+        h3{
+            margin-right:auto;color:$nav-text;font-size:20px;
+        }        
+        .rightbox{
+            @include flexbox();@include justify-content(flex-end);
+            .entries{
+                display:inline-block;float:left;margin-right:5px;
+                .col{
+                    @include flexbox();@include align-items(center);
+                }
+                .inner_entries{
+                    .title{
+                        padding:4px 10px;color:#393939;font-size:16px;font-weight:normal;white-space:nowrap;margin-bottom:0px;                       
+                    }
+                }
+                .bootstrap-select{
+                    height:41px;width:232px;
+                    .selectpicker{
+                        height:41px;                        
+                    }               
+                    .dropdown-menu{
+                        .selectpicker{
+                           height:auto;                        
+                        }   
+                    }
+                }
+            }
+            .btn-toolbar{
+                display:inline-block;vertical-align:top;
+                .innerbtns{
+                    .btn-group{                        
+                        margin-left:5px;                       
+                    }
+                }
+                .btn-group{
+                    .btn{
+                        font-size:15px;position:relative;@include flexbox();@include justify-content(center);@include align-items(center);
+                        span{
+                            margin-right:5px;font-size:18px;
+                        }                        
+                    }
+                }                
+            }
+        }        
+    } 
+    .front-table{
+        .table{           
+            tbody{
+                tr{
+                    td{                        
+                        &.link{
+                            a{
+                                color:#444444;
+                                &:hover{
+                                    color:$color-blue;
+                                }
+                            }
+                        }
+                        ul{
+                            margin-bottom:0px;width:100px;                           
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+        .searching_div{
+            h3{
+                font-size:18px;
+            }            
+        }        
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        .searching_div{
+            .rightbox{
+                .btn-toolbar{
+                    .btn-group{
+                        .btn{
+                            font-size:13px;
+                        }  
+                    }   
+                }   
+            }   
+        }         
+    }
+    @media(max-width:$screen-xs-max){       
+       .searching_div{
+             margin-bottom:15px;display:block;
+            h3{
+                font-size:16px;margin-top:0px;float:none;margin-bottom:10px;
+            }
+            .rightbox{
+               display:block;margin-top:15px;               
+                .entries{
+                    display: block;width: 100%;margin-right:0px;
+                    .inner_entries {
+                        display:block;
+                        .title{
+                            font-size:13px;padding:0px;display:block;margin-bottom:4px;
+                        }   
+                    }
+                    .bootstrap-select{
+                        width:100%;  
+                        .selectpicker{
+                            width:100%;   
+                        }
+                    }
+                    .col{
+                        width:100%;display: block;
+                    }                    
+                }
+                .btn-toolbar{
+                    width:100%;margin-top:10px;margin-left:0px;
+                    .innerbtns{
+                        margin:0 -5px; 
+                        .btn-group{
+                            width:100%;padding:0 5px;margin-left:0px;
+                            .btn{
+                                font-size:13px;width:100%;
+                                span{
+                                    font-size:15px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }       
+    }
+}

@@ -1,0 +1,9 @@
+.useradded_list{
+    .addeduser{                
+        .userimg{
+            &:not(:last-child){
+                margin-left: 12px; margin-right: 0;
+            }                                      
+        }
+    }
+}

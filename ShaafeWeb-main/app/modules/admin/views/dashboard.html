@@ -1,0 +1,29 @@
+<main class="main-content superadmin_dashboard_page text-center">
+    <div class="container-fluid">
+        <div class="table-cell">
+            <h3 >{{'WELCOME'|translate}}, <span class="text-capitalize color-green">{{user.username}} </span></h3>
+            <h2 translate='DO_FOLLOWING_THING'> In your Dashboard you can do the following things! </h2>
+            <div class="clearfix"></div>
+            <div class="btn-toolbar">
+                <div class="btn-group">
+                    <a data-ui-sref="admin.createClinic" class="btn font-md btn-warning"> <img src="assets/images/icon-add.png" alt="icon" />{{'ADD_CLINIC'|translate}}</a> 
+                </div>
+                <div class="btn-group">
+                    <a data-ui-sref="admin.createDoctorProfile" class="btn font-md btn-info"> <img src="assets/images/icon-add.png" alt="icon" />{{'ADD_DOCTOR'|translate}}</a>            
+                </div>
+                <div class="btn-group">
+                    <a data-ui-sref="admin.createPatientProfile" class="btn font-md btn-success"> <img src="assets/images/icon-add.png" alt="icon" />{{'ADD_USER'|translate}}</a>  
+                </div>
+                <div class="btn-group">
+                    <a data-ui-sref="admin.createClinicAdmin" class="btn font-md btn-warning"> <img src="assets/images/icon-add.png" alt="icon" /> {{'ADD_CLINIC_ADMIN'|translate}}</a>  
+                </div>
+                <div class="btn-group">
+                    <a data-ui-sref="admin.createCart" class="btn font-md btn-info"> <img src="assets/images/icon-add.png" alt="icon" />ADD CART</a>  
+                </div>
+                <div class="btn-group">
+                    <a data-ui-sref="admin.createNurse" class="btn font-md btn-success"> <img src="assets/images/icon-add.png" alt="icon" />ADD NURSE</a>  
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

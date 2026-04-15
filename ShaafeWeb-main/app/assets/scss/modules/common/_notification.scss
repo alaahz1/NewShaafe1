@@ -1,0 +1,85 @@
+.notification-page{   
+    .searching_div{
+        margin-bottom:25px;
+        h3{
+            float:left;color:$nav-text;font-size:20px;margin:8px 0 0px;
+        } 
+        .btn{
+            float:right;font-size:15px;font-weight:bold;line-height:24px;padding:6px 20px;
+        }    
+    }
+
+    .common_table{
+        margin-bottom:20px;
+        .table{
+            margin-bottom:0px;
+            thead{
+                tr{
+                    th{                        
+                        padding:12px 8px;
+                    }
+                }
+            }
+            tbody{              
+                tr{
+                    td{                       
+                        .images{
+                            position:relative;padding-left:70px;min-height:52px;
+                            img{
+                                position:absolute;left:0px;top:0px;width:50px;height:50px;border:1px solid #dfdfdf;
+                            }
+                            .cnt{
+                                vertical-align:middle;display:table-cell;height:50px;
+                                p{
+                                    margin-bottom:0px;
+                                }
+                            }
+                        }
+                        ul{
+                            width:50px;                                                     
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){       
+        .searching_div{            
+            h3{
+                margin-top: 4px; 
+            }            
+        }
+    }
+    @media(max-width:$screen-xs-max){       
+        .searching_div{
+            margin-bottom:15px;
+            h3{
+                font-size:18px;                
+            }
+            .btn{
+                font-size:13px;line-height:22px;padding:4px 27px;
+            }
+        }
+        .common_table{
+            .table{
+                thead{
+                    tr{
+                        th{
+                           
+                        }  
+                    } 
+                }
+                tbody{
+                    tr{
+                        td{                            
+                            .images{
+                                padding-left:60px;
+                            }
+                        }
+                    }
+                }
+            } 
+        }
+    }
+}

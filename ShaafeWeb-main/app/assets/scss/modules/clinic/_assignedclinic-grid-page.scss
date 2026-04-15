@@ -1,0 +1,31 @@
+.assignedclinic-grid-page{   
+    .searching_div{
+        margin-bottom:15px;@include flexbox();@include justify-content(space-between);@include align-items(center);
+        h3{
+            margin-right:auto;color:$nav-text;font-size:20px;
+        }       
+           
+    }    
+    .common_table{
+        margin-bottom:20px;        
+        
+    }
+
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+        .searching_div{ 
+            h3{
+                font-size:18px;
+            }            
+        }        
+    }
+    
+    @media(max-width:$screen-xs-max){
+        .searching_div{
+            margin-bottom:15px;display:block;
+            h3{
+                font-size:16px;margin-top:0px;float:none;margin-bottom:10px;
+            }
+            
+        }         
+    }
+}

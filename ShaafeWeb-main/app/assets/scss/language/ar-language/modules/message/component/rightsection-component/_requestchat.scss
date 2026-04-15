@@ -1,0 +1,9 @@
+.requestchat{
+    .btndiv{
+        .btn{
+            &+.btn{
+                margin-left: 0; margin-right: 10px;
+            }
+        }
+    }
+}

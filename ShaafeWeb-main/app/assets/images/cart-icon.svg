@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29.241 27.058">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #535353;
+      }
+    </style>
+  </defs>
+  <g id="cart" transform="translate(0 -19.114)">
+    <g id="Group_2453" data-name="Group 2453" transform="translate(9.689 41.029)">
+      <g id="Group_2452" data-name="Group 2452" transform="translate(0 0)">
+        <path id="Path_3405" data-name="Path 3405" class="cls-1" d="M172.228,402.828A2.572,2.572,0,1,0,174.8,405.4,2.575,2.575,0,0,0,172.228,402.828Zm0,3.707a1.136,1.136,0,1,1,1.136-1.136A1.137,1.137,0,0,1,172.228,406.535Z" transform="translate(-169.656 -402.828)"/>
+      </g>
+    </g>
+    <g id="Group_2455" data-name="Group 2455" transform="translate(18.71 41.029)">
+      <g id="Group_2454" data-name="Group 2454" transform="translate(0 0)">
+        <path id="Path_3406" data-name="Path 3406" class="cls-1" d="M330.173,402.828a2.572,2.572,0,1,0,2.572,2.572A2.575,2.575,0,0,0,330.173,402.828Zm0,3.707a1.136,1.136,0,1,1,1.136-1.136A1.137,1.137,0,0,1,330.173,406.535Z" transform="translate(-327.601 -402.828)"/>
+      </g>
+    </g>
+    <g id="Group_2457" data-name="Group 2457" transform="translate(10.908 27.489)">
+      <g id="Group_2456" data-name="Group 2456" transform="translate(0 0)">
+        <path id="Path_3407" data-name="Path 3407" class="cls-1" d="M202,165.755H191.714a.718.718,0,1,0,0,1.436H202a.718.718,0,1,0,0-1.436Z" transform="translate(-190.996 -165.755)"/>
+      </g>
+    </g>
+    <g id="Group_2459" data-name="Group 2459" transform="translate(11.468 31.217)">
+      <g id="Group_2458" data-name="Group 2458">
+        <path id="Path_3408" data-name="Path 3408" class="cls-1" d="M210.689,231.035H201.52a.718.718,0,1,0,0,1.436h9.169a.718.718,0,0,0,0-1.436Z" transform="translate(-200.802 -231.035)"/>
+      </g>
+    </g>
+    <g id="Group_2461" data-name="Group 2461" transform="translate(0 19.114)">
+      <g id="Group_2460" data-name="Group 2460" transform="translate(0 0)">
+        <path id="Path_3409" data-name="Path 3409" class="cls-1" d="M28.918,24.29a1.43,1.43,0,0,0-1.113-.529H5.441l-.452-2.192a1.438,1.438,0,0,0-.835-1.027L1,19.174a.718.718,0,0,0-.572,1.317l3.151,1.368L7.057,38.722a1.441,1.441,0,0,0,1.406,1.146h17.2a.718.718,0,1,0,0-1.436H8.463L8.041,36.38H25.8A1.441,1.441,0,0,0,27.2,35.234l2.008-9.748A1.43,1.43,0,0,0,28.918,24.29ZM25.8,34.945H7.745L5.737,25.2H27.8Z" transform="translate(0 -19.114)"/>
+      </g>
+    </g>
+  </g>
+</svg>

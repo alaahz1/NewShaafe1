@@ -1,0 +1,211 @@
+.doctor-boxes{    
+        .row{
+            margin:0 -5px;
+            .col{
+                padding:0 5px;margin-bottom:10px;
+            }
+        }    
+    .common_loadmore{
+        @media(min-width:1599px){
+            margin-top:0px;
+        }
+    }
+    .col{
+        margin-bottom:30px;
+        .gridbox{
+            border:1px solid $border-color;background-color:#fff;position:relative;                   
+            @include transition(all 0.3s linear 0s);                    
+            .topdiv{
+                padding:15px;
+                .top_infobox{
+                    margin-bottom:15px;min-height:33px;
+                    .price{
+                        float:left;font-size:18px;color:$color-green;min-width:70px;line-height:31px;
+                        padding:0px 5px;border:1px solid $color-green;text-align:center;position:relative;
+                        &.currency-logo{
+                            padding-left:26px;
+                            img{
+                                width:19px !important;height:auto !important;margin-top:2px;position:absolute;left:5px;top:4px;
+                            }
+                        }                        
+                        &.free{
+                            border:0px;
+                        }
+                    }
+                    .fav-icon{
+                        float:right;
+                        a{
+                            font-size:22px;color:darken($light-gray, 5%);line-height: 24px;
+                            &.fav{
+                                color:$color-blue;
+                            }
+                        }
+                    }
+                    .stars{
+                        float:right;text-align: center;
+                        a.review{
+                            color:$color-blue;font-size:13px;border-bottom: 1px solid $color-blue;
+                            &.link-disable{
+                                color:$color-blue !important;
+                            }
+                        }
+                        span{
+                            color: $dark-gray;height:32px;border-radius:20px;font-size:14px;border:1px solid $border-color;padding: 4px 10px; 
+                            width:71px;line-height:22px;display:block;
+                            img{
+                                margin-right:5px;margin-top:-4px;
+                            } 
+                        }
+                    }
+                }
+                .image_box{
+                    position:relative;padding-left:86px;padding-top:10px;height:70px;margin-bottom:20px;
+                    .doctorpic{
+                        position:absolute;left:0px;top:0px;display:inline-block;
+                        img{
+                            height:70px;width:70px;border:1px solid #DEDEDE;
+                        }
+                        .status{
+                            background-color:$color-green;border-radius:4px;display:inline-block;color:#fff;
+                            left:0;bottom:-5px;position:absolute;padding:4px 7px;font-size:12px;text-align:center;width:100%;
+                        } 
+                    }
+                    .name{
+                        margin-top:0px;margin-bottom:5px;
+                        a{
+                            font-size:17px;color:$nav-text; @include text-clamp(2);width: 100%;text-decoration:none;
+                            &:hover{
+                                color:$color-green;
+                            }
+                        }
+                    }
+                    .post{
+                        color:#C1C1C1;font-size:16px;@include text-overflow();
+                    }
+                }
+                .des{
+                    margin-bottom:10px;
+                    ul{                               
+                        li{
+                            padding:5px 0;font-size:15px;@include text-overflow();width: 100%;display: inline-block;text-transform:capatilize;
+                            color:#95989A;
+                            img{
+                                margin-top:-2px;margin-right:5px;width:16px;
+                            }
+                        }
+                    }
+                } 
+                .btn-toolbar{
+                    margin:0 -5px;
+                    .buttons{
+                        padding:0 5px;
+                    }
+                    .btn{
+                        line-height:30px;font-size:16px;
+                    }
+                    &.bottombtn_div{
+                        margin-top:10px;                                
+                    }
+                }
+            }
+
+        }
+    }
+    @media(min-width:1200px)and(max-width:1399px){
+        .col{
+            .gridbox{                        
+                .topdiv{
+                    padding:12px;
+                    .image_box{ 
+                        .name{
+                            a{
+                                font-size:17px;
+                            }
+                        }
+                        .post{
+                            font-size:14px;
+                        }
+                    }
+                    .des{
+                        margin-bottom:15px;
+                    }
+                    .btn-toolbar{                                
+                        .btn{
+                            line-height: 24px;font-size: 15px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+        .col{
+            .gridbox{                        
+                .topdiv{
+                    padding:12px;
+                    .image_box{ 
+                        .name{
+                            a{
+                                font-size:17px;
+                            }
+                        }
+                        .post{
+                            font-size:13px;
+                        }
+                    }
+                    .des{
+                        margin-bottom:12px;
+                    }
+                    .btn-toolbar{                                
+                        .btn{
+                            line-height:24px;font-size:14px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .col{
+            .gridbox{                        
+                .topdiv{
+                    padding:12px;
+                    .top_infobox{
+                        .price{font-size:16px;}
+                    }
+                    .image_box{
+                        .doctorpic{
+                            .status{
+                                height:23px;padding:0px 7px 0;line-height:28px;
+                            }
+                        }
+                        .name{
+                            a{
+                                font-size:17px;
+                            }
+                        }
+                        .post{
+                            font-size:13px;
+                        }
+                    }
+                    .des{
+                        margin-bottom:12px;
+                    }
+                    .btn-toolbar{                                
+                        .btn{
+                            line-height:normal;font-size: 13px;height: 31px;padding-top:0px;padding-bottom:0px;
+                            @include flexbox();
+                            @include justify-content(center);
+                            @include align-items(center);                          
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:479px){
+        .col{
+            width:100%;
+        }
+    }
+} 

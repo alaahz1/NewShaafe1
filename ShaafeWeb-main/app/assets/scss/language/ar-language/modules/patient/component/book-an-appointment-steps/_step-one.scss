@@ -1,0 +1,15 @@
+&.step-one{
+    .leftsection{
+        float: right;
+        .uib-daypicker{direction: ltr;}
+    }
+    .rightsection{
+        float: left;
+    }
+
+    @media(max-width:$screen-xs-max){
+        .leftsection,.rightsection{
+            float: none;
+        }
+    }
+}

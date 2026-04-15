@@ -1,0 +1,202 @@
+.cartprofile-view-page{
+    .profile_name{
+        font-size:20px;color:$nav-text;font-weight:bold;margin-top:0px;margin-bottom:15px;
+    }
+    .cartprofile-view{
+        border:1px solid $border-color;position:relative;background-color:#fff;padding:30px 20px;margin-top:30px;
+        a.edit {
+            background:#E2E9F1;border-radius:20px;color:#333333;display:inline-block;text-decoration:none;
+            position:absolute;right:20px;top:40px;font-size:13px;padding:9px 20px;font-weight:bold;z-index: 5;                  
+        } 
+        .common_section{
+            .timeline-centered{
+                position:relative;margin-bottom:0px;padding-left:43px;
+                &:after{
+                    clear: both;
+                }
+                &:before{
+                    content:''; display: table; position: absolute; display: block; width: 2px; background: #efefef; top: 0px; bottom: 26px;  margin-left: 6px;
+                }
+                .timeline-entry{
+                    position:relative;margin-top:10px;margin-bottom:0px;clear: both;
+                    &:before,&:after{
+                        content: " "; display: table;clear: both;
+                    }
+                    .timeline-entry-inner {
+                        position:relative;
+                        &:after,&:before{
+                            content: " "; display: table;
+                        }
+                        .timeline-time{
+                            position:absolute;left:-100px;text-align:right;padding:10px;
+                            -webkit-box-sizing: border-box;-moz-box-sizing:border-box;box-sizing:border-box;
+                            > span {
+                                display: block;
+                                &:first-child{
+                                    font-size: 15px; font-weight: bold;
+                                }
+                                &:last-child{
+                                    font-size: 12px;
+                                }
+                            }
+                        }
+                        .timeline-icon{
+                            background:#fff;color:#737881;display: block; width: 17px; height: 17px;-webkit-background-clip: padding-box; -moz-background-clip: padding;
+                            background-clip:padding-box;-webkit-border-radius:20px;-moz-border-radius:20px;border-radius:20px;text-align:center;line-height:14px;font-size:15px; float: left;
+                            &.bg-success{
+                                color: #fff; border:solid 1px $border-color;margin-left:-2px;
+                                &::before{
+                                    content: "";display:inline-block;height:7px;left:3px;position:absolute;top:5px;width: 7px; -moz-border-radius: 7px;-webkit-border-radius:7px;
+                                    border-radius:7px;background-color:$border-color;
+                                }
+                            }
+                        }
+                        .timeline-label{
+                            position:relative;padding:0 0 10px;margin-left:30px;margin-top:-2px;font-size:15px;
+                            @media(min-width:767px){
+                                display:table;
+                            }
+                            label{
+                                vertical-align:top;color:#444444;                              
+                                @media(min-width:$screen-md-min)and(max-width:$screen-md-max){
+                                    min-width:200px;max-width:200px;
+                                }
+                            }
+                            .timeline-value {
+                                padding-left:5px;
+                                &.split-text{
+                                    word-wrap: break-word;word-break: break-all;
+                                }
+                                @media(min-width:767px){
+                                    display:table-cell;min-width:200px;
+                                }
+                                p{
+                                    color:#8893A0;
+                                }
+                            }
+                        }
+                    }
+                }               
+            }
+            &.basic-profile{
+                .timeline-centered{
+                    padding-left:20px;
+                    .timeline-entry{
+                        .timeline-entry-inner{
+                            .timeline-label{
+                                label{
+                                    min-width:300px;
+                                    max-width:none;
+                                    @media(max-width:$screen-xs-max){
+                                        min-width:0px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }    
+            }
+            &.assigned{
+                h5{
+                    font-size:15px;margin-bottom:20px;
+                }
+                ul{
+                    li{
+                        font-size:15px;font-weight:bold;color:#8893A0;
+                        &+li{
+                            margin-top:15px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .doctorincart{
+        margin-top:20px;
+        .searching_div{
+            margin-bottom:15px;@include flexbox();@include align-items(center);             
+            .rightbox{
+                @include flexbox();@include justify-content(flex-end);margin-left: auto;
+                .entries{               
+                    .col{
+                        @include flexbox();@include align-items(center);
+                    }
+                    .inner_entries{
+                        .title{
+                            padding:4px 10px;color:#393939;font-size:16px;font-weight:normal;white-space:nowrap;margin-bottom:0px;                       
+                        }
+                    }
+                    .bootstrap-select{
+                        height:40px;width:240px;
+                        .btn-ttc{
+                            height:40px;
+                        }                                       
+                    }
+                }            
+            }        
+        }
+    }
+    @media(max-width:$screen-md-max){
+        .cartprofile-view{
+            padding:16px 15px;
+            a.edit{
+                top: 17px;
+            }
+            .common_section{
+                .timeline-centered{
+                    .timeline-entry{
+                        .timeline-entry-inner{
+                            .timeline-label{
+                                font-size: 14px;
+                            }
+                        } 
+                    } 
+                } 
+            } 
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .profile_name{
+            font-size:17px;
+        }
+        .cartprofile-view{
+            padding:10px;
+            a.edit{
+                top:10px;font-size:12px;padding: 7px 16px
+            }
+            .common_section{
+                .timeline-centered{
+                    .timeline-entry{
+                        .timeline-entry-inner{
+                            .timeline-label{
+                                font-size: 13px;padding-bottom:0px;
+                            }
+                        } 
+                    } 
+                } 
+            } 
+        }
+        .doctorincart{
+            .searching_div{
+                margin-bottom:6px;display:block;                
+                .rightbox{                   
+                    .entries{
+                        display: block;width: 100%;margin-right:0px;
+                        .inner_entries {
+                            display:block;
+                            .title{
+                                font-size:13px;padding:0px;display:block;margin-bottom:4px;
+                            }   
+                        }
+                        .bootstrap-select{
+                            width:100%;
+                        }
+                        .col{
+                            width:100%;display: block;
+                        }                    
+                    }                    
+                }
+            }
+        }
+    }
+}

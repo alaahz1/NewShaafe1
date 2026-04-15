@@ -1,0 +1,120 @@
+.doctorprofile_view-page{
+    .profileview{
+        .inner{
+           padding-right:150px;padding-left: 0;
+            .instant-booking{
+                right:auto; left: 0;
+            }
+            .image{
+               right: 0; left: auto;              
+            }
+        }
+    }
+    .inner_section{       
+        .left_section{
+            float:right;
+            .detail-box{
+                padding:20px 0;
+
+                .heading{
+                    img{
+                       margin-left:10px; margin-right:0;
+                    }
+                }
+                &.single-detail{                    
+                    .heading{
+                        margin-bottom:15px;
+                    }
+                    .detail{padding-left: 0; padding-right:60px;}
+                }
+                .timeline-centered{
+                   padding-right:60px; padding-left: 0;
+                    &:before{margin-right: 7px; margin-left: 0;}
+                    .timeline-entry{
+                        .timeline-entry-inner {
+                            position:relative;margin-left:-23px;
+                            &:after,&:before{
+                                content: " "; display: table;
+                            }
+                            .timeline-time{
+                                position:absolute;left:-100px;text-align:right;
+                            }
+                            .timeline-icon{
+                             float: right;
+                                &.bg-success{
+                                    
+                                    &::before{
+                                       right:5px;left: auto;
+                                    }
+                                }
+                            }
+                            .timeline-label{
+                               margin-right:30px;margin-left: 0;
+                            }
+                        }
+                    }
+                } 
+            } 
+        }
+        .right_section{
+            @include make-sm-column(5);@include make-md-column(4);
+        }
+    }
+    @media(min-width:$screen-md-min)and(max-width:$screen-md-max){
+        .profileview{
+            .inner{ 
+                padding-left:165px;
+            }   
+        } 
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        .profileview{
+            .inner{
+                padding-right:165px;
+            }   
+        } 
+        .inner_section{
+            .left_section{
+                .detail-box{
+                    .heading{
+                        img{
+                            margin-left: 5px;margin-right: 0;
+                        }
+                    }
+                    .timeline-centered{
+                        padding-right:37px; padding-left: 0;
+                    } 
+                    &.single-detail .detail {
+                        padding-right: 37px; padding-left: 0;
+                    }
+                } 
+            } 
+        } 
+    }
+    @media(max-width:$screen-xs-max){
+        .profileview {
+            .inner{padding: 0;}
+        }
+        .inner_section{
+            .left_section{
+                float: none;
+                .detail-box{
+                    .heading{
+                        img{
+                            margin-right: 5px;
+                        }
+                    }
+                    .right{
+                        margin-top:20px;
+                    }
+                    .timeline-centered{
+                        padding-right: 37px; padding-left: 0; 
+                    } 
+                    &.single-detail .detail {
+                        padding-right: 37px; padding-left: 0;
+                    }
+                } 
+            }  
+        } 
+    }
+}

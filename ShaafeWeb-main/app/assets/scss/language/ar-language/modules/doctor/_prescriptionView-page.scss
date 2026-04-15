@@ -1,0 +1,41 @@
+.prescriptionview{
+   padding-right:20px !important;padding-left: 0 !important;text-align: right;
+    .visitNote{
+        &__top{
+            .noteList{@include flexbox();}
+        }
+        &__list{padding-bottom: 15px;
+            ul{padding: 0;
+                li{@include flexbox();}
+            }
+        }
+        &__bottom{
+            table{
+                tr{
+                    td,th{text-align: right;}
+                }
+            }
+        }
+    }
+    .orderList{
+        ul{
+            li{ padding-right: 20px; padding-left: 0;
+                &:before{ right: 0; left: auto;}
+            }
+        }
+    }
+    @media (max-width:1439px){
+        padding-left: 0 !important; padding-right: 0 !important;
+    }
+    @media (max-width:$screen-md-max){
+        .orderList{
+            ul{
+                li{padding-right: 15px; padding-left: 0;}
+            }
+        }
+    }
+    @media (max-width:$screen-sm-max){
+        h2{font-size:19px;}
+        h4{font-size:16px;}
+    }
+}

@@ -1,0 +1,38 @@
+<main class="main-content adminsurvey_grid-page">
+    <div class="container-fluid">
+        <div class="searching_div clearfix">
+            <h3 class="font-md" translate="SURVEY"></h3> 
+            <div class="rightbox">
+                <a data-ui-sref="admin.addSurvey" class="btn btn-success"><img src="assets/images/icon-add.png" alt="icon-add"> {{'ADD_QUESTION' |translate}}</a>                
+            </div>
+        </div>
+        <div class="table-responsive common_table">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                <th><div class="thdiv sortby" ts-criteria="name|lowercase" ts-default translate="QUESTIONS"></div></th>                 
+                <th class="text-center"><div class="thdiv" translate="ACTION"></div></th>
+                </thead>
+                <tr ng-show="listLoader"><td colspan="3"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                <tr ng-repeat="(index,question) in questionsList" id="list_{{index}}" ts-repeat>
+                    <td ng-bind="(question.name) ? question.name : '-'"></td>                            
+                    <td class="text-center">
+                        <ul class="list-inline">
+                            <li><a data-ui-sref="admin.viewSurvey({id:question.id})"> <img src="assets/images/icon-view.png" alt="icon-view" /></a></li>
+                            <li><a data-ui-sref="admin.updateSurvey({id:question.id})"> <img src="assets/images/icon-editsm.png" alt="edit-icon" /></a></li>
+                            <li><a href="javascript:void(0);" ng-click="deleteQuestion(index, question.id)"><img src="assets/images/icon-remove.png" alt="icon-remove" /></a></li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr ng-show="noRecordFound"><td colspan="3"> <div class="alert alert-danger text-center" translate="NO_CLINIC_FOUND" > </div></td></tr> 
+            </table>
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE'|translate}} {{currentPage}} - {{pagination.pageCount}} 
+            </div>
+            <div class="pull-right" >
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getQuestionList(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>
+    </div>
+</main>

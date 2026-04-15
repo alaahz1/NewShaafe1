@@ -1,0 +1,42 @@
+&.step-third{
+    .card-tab{
+        .card-mainbox{
+            .card-box{
+                .top{
+                    padding-left: 144px; padding-right: 0;
+                    .pay_option{
+                       left: 0; right: auto;
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-sm-max){
+        .card-tab{
+            .card-mainbox{
+                .card-box{
+                    .top{
+                        padding-left:0;
+                        .cardno{
+                            padding-left:37px; padding-right: 0;
+                        }
+                    }                          
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .card-tab{
+            .card-mainbox{
+                .card-box{
+                    .top{
+                        padding-left:0;
+                        .cardno{
+                            padding-left:37px; padding-right: 0;
+                        }
+                    }                         
+                }
+            }
+        }
+    }
+}  

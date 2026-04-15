@@ -1,0 +1,218 @@
+.allcartappointment-page{    
+    .head{
+        margin-bottom:20px;
+        h3{
+            color:$nav-text;font-size:20px;margin:0px;display:inline-block;            
+        }
+    }
+    &.clinic_scheduler{
+        .head{
+            @include flexbox();@include justify-content(space-between);@include align-items(center);
+            h3{
+                margin-right:auto;
+            }        
+            .rightbox{
+                @include flexbox();@include justify-content(flex-end);
+                .entries{
+                    margin-right:10px;
+                    .col{
+                        @include flexbox();@include align-items(center);
+                    }
+                    .inner_entries{
+                        .title{
+                            padding:4px 10px;color:#393939;font-size:16px;font-weight:normal;white-space:nowrap;margin-bottom:0px;                       
+                        }
+                    }
+                    .ui-select-bootstrap{ 
+                        &.select-clinic{
+                            width:232px;
+                            .ui-select-search{
+                                height:42px;
+                            }
+                            .ui-select-match{                            
+                                .ui-select-toggle{
+                                    height:42px;border-color:$border-color;
+                                    &:hover{
+                                        border-color:$border-color;background-color:#fff;
+                                    }
+                                    &:focus{
+                                        background-color:#fff;border-color:$color-green;
+                                    }
+                                }
+                            }
+                        }                    
+                    }
+                }           
+            }        
+        }
+        @media(max-width:$screen-xs-max){
+            .head{
+                margin-bottom:15px;display:block;
+                .rightbox{
+                    display:block;margin-top:15px;
+                    .entries{   
+                        margin-right:0px;
+                        .inner_entries {                        
+                            .title{
+                                font-size:13px;padding:0px;display:block;margin-bottom:4px;
+                            }   
+                        }
+                        .ui-select-bootstrap{      
+                            &.select-clinic{
+                                width:100%;   
+                            }
+                        }
+                        .col{
+                            width:100%;display:block;
+                        }                    
+                    }
+                }
+            }
+        }
+    }
+    .listing{
+        .row{
+            margin:0 -5px;@include flexbox();flex-wrap: wrap;            
+            .col{
+                padding:5px 5px;@include flexbox();
+                @media(min-width:1680px){
+                    width:20%;
+                }
+                @media(max-width:1679px){
+                    width:25%;
+                }
+                @media(max-width:$screen-md-max){
+                    width:33.333%;
+                }
+                @media(max-width:$screen-xs-max){
+                    width:50%;
+                }
+                @media(max-width:479px){
+                    width:100%;
+                }
+                .cols{
+                    padding:0px 5px; 
+                }
+            }
+        }   
+        .content{ 
+            padding:15px;border:1px solid $border-color;background-color:#fff;width:100%;
+            .schedule{ 
+                position:relative;padding-left:72px;
+                .image{
+                    position:absolute;left:0px;top:0px;cursor:pointer;
+                    img{
+                        border:1px solid #ccc;width:60px;height:60px;
+                    }                
+                }
+                h2{
+                    @include text-overflow();font-size:16px;color:#333333;margin-top:0px;text-transform:capitalize;cursor:pointer;@include transition(all 0.3s ease 0s);                                
+                    &:hover{
+                        color:$color-green;
+                    }
+                }
+                p{
+                    font-size:12px;color:#666666;position:relative;padding-left:19px;
+                    img{
+                        position:absolute;top:2px;left:0px;
+                    }
+                    &.moc{
+                        display:flex;padding-left:0px;align-items: center;
+                        img{
+                            top:0px;position:initial;margin-right:7px;
+                        }
+                    }
+                }                
+            }
+            .summary{
+                height:92px;@include flexbox();@include flex-direction(column);
+                h4{
+                    margin-top:0px;margin-bottom:6px;font-size:16px;
+                }
+                .reason_div{
+                    margin-bottom:15px;@include flexbox();@include flex-direction(column);
+                    .reason{
+                        position:relative;
+                        p{
+                            font-size:14px;color:#666666;margin-bottom:0px;@include text-overflow();
+                        }
+                        a{
+                            font-size:14px;position:absolute;right:0px;top:0px;
+                        }     
+                    }                    
+                }                
+                .buttons{
+                    @include flexbox();margin-top:auto;
+                    .btn{
+                        @include text-overflow();padding:6px 5px;
+                    }
+                }
+
+            }
+        }  
+    }
+    @media(min-width:1200px) and (max-width:1399px){       
+        .listing{
+            .content{
+                .schedule{
+                    p{
+                        white-space:nowrap;
+                    }
+                }
+            }
+        }
+    }   
+    @media(max-width:$screen-xs-max){ 
+        .head{
+            margin-bottom:10px;
+            h3{
+                font-size:15px;
+            }
+        }
+        .listing{
+            .content{
+                text-align:center;padding:10px;
+                .schedule{
+                    padding:0px;height:auto;margin-bottom:15px;
+                    .image{
+                        position:relative;margin-bottom:15px;
+                        img{
+                            margin:0 auto;
+                        }
+                    }
+                    h2{
+                        font-size:14px;
+                    }
+                    p{
+                        padding-left:0px;
+                        img{
+                            position:relative;top:0px;margin-top: -2px;margin-right: 5px;
+                        }
+                    }
+                }
+                .summary{                    
+                    .reason_div{
+                        .reason{
+                            padding-right:0px;margin-bottom:5px;
+                            p{
+                                margin-bottom:5px;
+                            }
+                            a{
+                                position:relative;
+                            }
+                        }   
+                    }                    
+                    .buttons{
+                        .btn{
+                            font-size:12px;padding:6px 5px;
+                        }
+                    }
+                    @media(max-width:359px){
+                        height:auto;
+                    }
+                }
+            }
+        }
+    }
+
+}

@@ -1,0 +1,33 @@
+<div class="modal fade" id="review-modal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg common-modal rating-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="closeForm()"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon-cross" /></button>
+                <h4 class="modal-title" translate='SUBMIT_RATINGS_&_REVIEWS'>Submit  Ratings & Reviews</h4>
+            </div>
+            <div class="modal-body">
+                <form name="ratingForm" novalidate>
+                    <div class="form-group rating">
+                        <label>{{'YOUR_RATINGS'|translate}}:</label> 
+                        <span class="cursor-pointer no-outline" uib-rating ng-model="reviewForm.rating" max="max" read-only="isReadonly" on-hover="hoveringOver(value)" on-leave="overStar = null" ng-click="ratingField = (!reviewForm.rating) ? '' : reviewForm.rating" aria-labelledby="default-rating"></span>
+                        <input type="hidden" ng-init="ratingField = (!reviewForm.rating) ? '' : reviewForm.rating" ng-model="ratingField"  name="rating" required>
+                        <div ng-show="ratingForm.$submitted || ratingForm.rating.$touched">
+                            <span class="text-danger" ng-show="ratingForm.rating.$error.required" translate='RATING_IS_REQUIRED'>Rating is required.</span> 
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="text-capitalize">{{'REVIEWS'|translate}}:</label> 
+                        <textarea class="form-control" name="review" ng-model="reviewForm.review" rows="5" required></textarea>
+                        <div ng-show="ratingForm.$submitted || ratingForm.review.$touched">
+                            <span class="text-danger" ng-show="ratingForm.review.$error.required" translate='REVIEW_IS_REQUIRED'>Review is required.</span> 
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="btn-box">
+                        <button type="submit" ng-click="submitReview()" class="btn btn-info" ng-disabled="reviewBtn">{{'SUBMIT'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="reviewBtn"></em></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

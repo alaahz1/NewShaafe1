@@ -1,0 +1,80 @@
+@import '../doctor/component/today-schedule/patient-sidebar';
+&.open-left-menu{
+    .scheduler-calender{
+        margin-left:70px;
+    }
+}
+.scheduler-calender{
+    .subheader-nav{
+        padding-left: 0; padding-right: 0;
+    }
+    &.open-patientlist-sidebar{
+        margin-left:300px;
+        + .patientlist-sidebar{
+            @include translate3d(0px,0,0);
+            header{
+                .arrow{            
+                    img{
+                        @include rotate(180deg);
+                    } 
+                }   
+            }            
+        }
+    }    
+    .top-div{
+        .ui-select-bootstrap{
+            margin-right:0; margin-left: auto;
+            .ui-select-match-text{text-align: right; padding-right: 0;}
+        }
+        .btn-toolbar{
+            margin-left: 0; margin-right: auto;
+            .btn-group{
+                .btn{               
+                    span{
+                        margin-left:10px; margin-right: 0;
+                    }
+                } 
+                &+.btn-group{                
+                    margin-right:10px; margin-left: 0;
+                }
+            }
+
+        }
+    }
+    .appointment_section{
+        @import 'component/calender/leftsection';  
+        @import 'component/calender/rightsection';        
+        ul.app-option{
+            li {
+               padding:0px 24px 0px 18px;
+                &:before {
+                    right: 0; left: auto;
+                }                                                       
+            }
+        }         
+    }
+
+    @media(min-width:1500px) and (max-width:1699px){
+        &.open-patientlist-sidebar{
+            margin-left:247px;            
+        }
+    }
+    @media(min-width:1200px)and(max-width:1499px){
+        &.open-patientlist-sidebar{
+            margin-left:247px;            
+        }
+    }    
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+        margin-left:0px;
+        &.open-patientlist-sidebar{
+            margin-left:0px;
+        }
+    }       
+    @media(max-width:$screen-xs-max){
+        margin-left:0px;        
+
+        &.open-patientlist-sidebar{
+            margin-left:0px;
+        }
+    }
+}

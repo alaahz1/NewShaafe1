@@ -1,0 +1,206 @@
+.appointment-report-page {
+    .filter_section {
+        margin-bottom:30px;
+        .panel-default {
+            border:solid 1px #E5E5E5;margin-bottom:20px;border-radius:0px;
+            .panel-body{
+                padding: 25px;                
+                .check-wrap{
+                    width: 100%;
+                    .common-chk {
+                        display: block;width: 33.33%;float: left;margin-left: -1px;
+                        input[type=radio] {
+                            display: none;
+                        }
+                        label {
+                            border: solid 1px $border-color;
+                            cursor: pointer;width: 100%;padding: 14px 12px;background: #FFF;color: #95989A;font-size: 14px;
+                            text-align: center;cursor: pointer;margin-bottom: 0px;font-weight: normal;
+                            &:before {
+                                content: "";display: inline-block;position: absolute;left: 0;background-color: #FFF;
+                            }
+                            @media(max-width:$screen-xs-max) {
+                                padding: 11px 12px 8px;
+                            }
+                        }
+                        input[type=radio]:checked+label {
+                            background: #38B7EA;
+                            border: solid 1px #38B7EA;
+                            color: #fff;
+                        }
+                        input[type=checkbox] {
+                            display: none;
+                        }
+                        input[type=checkbox]:checked+label {
+                            background: #38B7EA;
+                            border: solid 1px #38B7EA;
+                            color: #fff;
+                        }
+                    }
+                }
+                .appintment_select_date {
+                    .input-group{
+                        .input-group-btn{
+                            .btn {
+                                padding: 12px 15px;
+                                height: 50px;
+                            }    
+                        }                           
+                    }
+                }
+                .col {
+                    @media(min-width: 1200px) and (max-width: 1440px) {
+                        width:50%;
+                    }
+                }
+            }
+        }
+        .btn-toolbar{
+            .btn-group {               
+                .btn {
+                    font-size:15px;line-height:38px;padding:6px 55px;
+                }
+                &+.btn-group{
+                    margin-left:10px;
+                }
+            }
+        }
+        @media(max-width: $screen-sm-max) {
+            .panel-default {                
+                .panel-body {
+                    padding: 15px;                   
+                }
+            }
+        }
+        @media(max-width: $screen-xs-max) {
+            margin-bottom:15px;
+            .panel-default {
+                margin-bottom: 15px;
+                .panel-body {                   
+                    .appintment_select_date {
+                        .input-group{
+                            .input-group-btn{
+                                .btn {
+                                    padding:0px 15px;
+                                    height:40px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .btn-toolbar{
+                margin-left:-5px;margin-right: -5px;
+                .btn-group{
+                    width:50%;margin-left:0px;padding:0 5px;
+                    .btn{
+                        font-size:13px;line-height:29px;padding:6px 0px;display:block;width:100%;
+                    }
+                    &+.btn-group{
+                        margin-left:0px;
+                    }
+                }
+            }
+        }
+
+        @media(max-width: 480px){
+            .panel-default {
+                .panel-body {
+                    .check-wrap {
+                        .common-chk {
+                            width: 100%;
+                            label {
+                                border-bottom: none;
+                            }
+                            &:last-child {
+                                label {
+                                    border-bottom: solid 1px #E5E5E5;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .appointment_info_row {
+        margin-top:30px;
+        ul {
+            li {
+                color: #95989A;font-size: 18px;margin-bottom: 15px;margin-right: 15px;
+                span {
+                    color: #515151;
+                }
+            }
+        }
+        @media(max-width: $screen-md-max) {
+            ul {
+                li {
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+    .appointment_report_list {
+        margin-top:0px;
+        .searchdiv {
+            margin-bottom:15px;
+            .searchbox {
+                display: inline-block;width:321px;float: left;margin-right: 15px;
+                .input-group {
+                    position:relative;
+                    .form-control,
+                    .btn {
+                        height:50px;                        
+                    }
+                    .btn{                       
+                        &:hover,&:focus{
+                            background-color:#fff;border-color:#E5E5E5;
+                        }
+                    }                    
+                }
+            }
+            .export_btn {
+                padding:12px 40px;
+            }
+        }
+
+        .common_table {
+            .table {
+                thead{
+                    th{
+                        white-space: nowrap; 
+                    }
+                }
+                tbody {
+                    td {
+                        color: #757575;
+                        white-space: nowrap; 
+                        .time {
+                            color: #95989A;
+                        }
+                    }
+                }
+            }
+        }
+        @media(max-width: $screen-xs-max) {
+            .searchdiv {
+                position:relative;padding-right:89px;
+                .searchbox {
+                    width:100%;
+                    .input-group{
+                        .form-control,.btn{
+                            height:42px;
+                        }
+                        .btn{
+                            padding:8px 10px;
+                        }
+                    }
+                }
+                .export_btn {
+                    font-size:13px;line-height:27px;padding:6px 15px;position:absolute;right:0px;top:0px;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,67 @@
+.com_pagination{
+    background-color:#fff; border:1px solid $border-color;margin-bottom:0px;height:50px;margin-top:20px;
+    .count{
+        padding:15px; font-size:14px;color:#434D63;font-weight:bold;
+    }
+    .pagination{
+        margin:0px; padding:0px; display: block;margin-right:-1px; 
+        li{
+            a{
+                padding:8px 18px;color:#434D63; font-size: 14px;line-height:32px;position:relative;
+                border-width:0px 1px 0 1px;border-color:$border-color;border-style:solid;border-radius:0px;
+                font-weight:bold;
+                &:after{
+                    height:3px;position:absolute;bottom:-1px;background-color: transparent;width:100%;content:"";left:0px;
+                }
+                &:hover{
+                    outline:none !important;background-color:#fff;
+                }
+            }
+            &:last-child{
+                a{
+                    border-radius:0px;
+                }
+                span{
+                    border-radius:0px; 
+                    img{
+                        padding-top: -2;
+                    }
+                } 
+            }
+            &:first-child{
+                a{
+                    border-radius:0px;
+                }
+                span{
+                    border-radius:0px;
+                }
+            }
+            &.active a{
+                background-color:#F8F8FA;outline:none !important;border-left: 1px solid $border-color;border-right: 1px solid $border-color;margin-top:-1px;
+                &:after{
+                    background-color: #3289C8;
+                }
+                &:hover, &:focus, &:active{
+                    color:#434D63;background-color:#F8F8FA;
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        height:auto;
+        .count{
+            float:none !important;text-align:center;padding:8px;font-size:13px;margin-bottom:5px;
+        }
+        .pull-right{
+            float:none !important;text-align:center;
+        }
+        .pagination{
+            li{
+                display:inline-block;
+                a{
+                    padding:0px 11px;border-width:1px;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,168 @@
+.payment-popup{
+    .modal-content {     
+        .modal-header{
+            color:#333333; text-align:center;padding:15px 30px;
+            .modal-title{
+                color:#333333;font-size:20px;font-weight:bold;margin-top:5px;
+            }             
+            .close {
+                margin-top:4px;
+            }
+        }
+        .modal-body{
+            padding:30px;
+            .alert-info{
+                margin-bottom:30px;padding:10px 15px;margin:0 107px 15px;
+            }
+            .new_custom_checkbox{
+                text-align:center;margin-bottom:30px;
+                label{
+                    font-weight:normal;
+                }
+                .select{
+                    font-weight:normal;font-weight:bold;margin-right:20px;
+                }                        
+            }
+            .paymentmode{
+                text-align: center;margin-bottom: 60px;
+                .nav-tabs {
+                    border-bottom:none;
+                    li{
+                        display:inline-block;float:none;
+                        &+li{
+                            margin-left:20px;
+                        }
+                        a{ 
+                            border:solid 2px #FFF;box-shadow:0 0 5px rgba(34, 34, 34, 0.2);
+                            background: #F8F8FA; font-size:24px;color:#6C6C6C;font-weight:bold;
+                            padding:23px 45px;border-radius:5px;height:80px;position:relative;
+                            img{
+                                display:none;position:absolute;top:-9px;right:-9px;
+                            }
+                        } 
+                        &.active{
+                            a{
+                                border:solid 2px $color-blue; background: #F8F8FA; color:#6C6C6C;
+                                img{
+                                    display:block;
+                                }
+                            }  
+                        }
+                    }
+                }
+            }
+            .card-tab{
+                margin-top:25px;
+            }
+            .card-mainbox{
+                width:560px;min-height:395px;margin:0 auto;background:url('#{$imageurl}/card-bg.png') no-repeat bottom right;
+                .card-box{
+                    padding:20px 40px 10px;background-color:#fff;box-shadow: 0 0 20px rgba(34, 34, 34, 0.2);width:517px;border-radius:10px;
+                    .top{
+                        position:relative;padding-right:114px;
+                        .pay_option{
+                            position:absolute;right:0px;top:11px;
+                        }
+                    }
+                    .row{
+                        margin:0 -5px;
+                        .col-xs-6,.col-sm-8,.col-sm-4{
+                            padding:0 5px;
+                        }   
+                    }
+                    .form-group{
+                        margin-bottom:20px;
+                        label{
+                            font-size:14px;color:#858585;font-weight:bold;font-weight:normal;
+                        }
+                        .form-control{
+                            height:45px;
+                            .btn-ttc{
+                                height:45px;
+                            }
+                        }
+                        .text-danger{
+                            font-size:14px;white-space:nowrap;
+                        }
+                    }
+                }
+                .btn-box{
+                    text-align:center;
+                    .btn{
+                        font-weight:bold;font-size:16px;line-height:33px;
+                    }
+                }
+            }
+            .insurance-tab{
+                .insurance-detail{
+                    .col{
+                        @include make-sm-column(6);
+                        .form-group{
+                            label{
+                                font-size: 14px;color:#393939;
+                            }
+                            p{
+                                color:#666666;background-color:#f2f2f2;padding:10px 10px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+            .modal-body{
+                .alert-info{
+                    margin:0 0px 15px;
+                }
+                .card-mainbox{
+                    width: 541px;
+                }  
+            }    
+        }
+        @media(max-width:$screen-xs-max){
+            .modal-header{
+                padding:10px 15px;
+                .modal-title{
+                    font-size:16px;margin-top:3px;
+                }
+            }
+            .modal-body{
+                padding:15px;
+                .alert-info{
+                    margin:0 0px 15px;
+                }
+                .new_custom_checkbox .select{
+                    display:block;margin-right:0px;margin-bottom:10px;
+                }
+                .card-mainbox{
+                    width:100%;background:none;
+                    .card-box{
+                        width:100%;padding:15px 15px 0;overflow:hidden;
+                        .top{
+                            padding-right:0;
+                            .cardno{
+                                padding-right:37px;
+                            }
+                            .pay_option{
+                                width:25px;top:7px;
+                            }
+                        }
+                        .form-group{
+                            .form-control{
+                                height:40px;
+                                .btn-ttc{
+                                    height:40px;
+                                }
+                            } 
+                        }                          
+                    }
+                    .btn-box{
+                        .btn {
+                            font-size:14px;line-height:28px;
+                        }  
+                    } 
+                }  
+            }    
+        }
+    }
+}

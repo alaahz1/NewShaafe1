@@ -1,0 +1,165 @@
+.prescriptionview{
+    background: $color-white; font-family: 'Gotham-Book'; min-height: 100vh;
+    padding-left: 20px !important;
+    h2{font-size:30px; font-family: 'GothamMedium'; margin-bottom: 30px; margin-top: 0; color:#000;
+        &.top-space{margin-top: 30px;}
+    }
+    h4{font-family: 'GothamMedium'; margin-top: 0; margin-bottom: 15px; color:#000;}
+    .disposition{
+        p{color:#737374; line-height:23px; margin-bottom: 0; font-size:16px; word-break: break-all;}
+    }
+    .visitNote{
+        &__top,&__list,.disposition{padding: 25px;  border:1px solid $color-blue; border-bottom: 0;}
+        &__top{
+            h5{margin-top: 0; margin-bottom: 10px; font-size:22px; color:$color-blue; font-family: 'GothamMedium';}
+            .noteList{font-size:16px; color:#717171; 
+                span{font-family: 'GothamMedium';}
+                &:not(:last-child){margin-bottom: 5px;}
+            }
+        }
+        &__list{padding-bottom: 15px;
+            ul{@include flexbox(); @include flex-wrap(wrap); margin: 0 -5px;
+                li{flex:1 1 33.33%; font-size:16px; max-width:33.33%; padding: 0 5px;
+                    span{color:#707070;}
+                    strong{color:#000; font-family: 'GothamMedium'; font-weight: normal;}
+                    &:not(:last-child){margin-bottom: 10px;}
+                }
+            }
+
+        }
+        &__bottom{
+            table{
+                width: 100%;
+                tr{
+                    td,th{border:1px solid $color-blue; padding: 15px 20px; font-size:16px; white-space:nowrap;}
+                    th{color:#000; font-family: 'GothamMedium'; font-weight: normal;}
+                    td{color: #6E6E6E;}
+                }
+            }
+        }
+    }
+    .orderList{
+        ul{list-style:none; padding: 0;
+            li{color: #737374; position: relative; font-size:16px; padding-left: 20px;
+                &:before{
+                    content:""; position: absolute; left: 0; height: 8px; width: 8px; background: #C1C1C1; border-radius:50%;
+                    top: 8px;
+                }
+                &:not(:last-child){margin-bottom: 10px;}
+            }
+        }
+    }
+    .signatureImg{
+        img{max-height: 50px;}
+    }
+    @media (max-width:1439px){padding-left: 0 !important;
+        h2{font-size:25px; margin-bottom: 20px;
+            &.top-space{margin-top: 20px;}
+        }
+        .disposition{
+            p{line-height:21px;}
+        }
+        .visitNote{
+            &__top,&__list,.disposition{padding: 20px;}
+            &__top{
+                h5{font-size:18px;}
+                .noteList{font-size:15px;}
+            }
+            &__list{padding-bottom: 10px;
+                ul{
+                    li{font-size:15px;}
+                }
+            }
+            &__bottom{
+                table{
+                    tr{
+                        td,th{font-size:15px;}
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width:$screen-md-max){
+        h2{font-size:21px; margin-bottom: 15px;
+            &.top-space{margin-top: 15px;}
+        }
+        h4{margin-bottom: 10px;}
+        .disposition{
+            p{line-height:20px; font-size:15px;}
+        }
+        .visitNote{
+            &__bottom{
+                table{
+                    tr{
+                        td,th{padding: 10px 15px;}
+                    }
+                }
+            }
+        }
+        .orderList{
+            ul{
+                li{font-size:15px;padding-left: 15px;
+                    &:before{
+                        height: 6px; width: 6px;
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width:$screen-sm-max){
+        h2{font-size:19px; }
+        h4{font-size:16px;}
+        .visitNote{
+            &__top,&__list,.disposition{padding:15px;}
+            &__bottom{
+                table{
+                    tr{
+                        td,th{font-size:14px;}
+                    }
+                }
+            }
+            &__list{padding-bottom: 10px;
+                ul{@include flexbox(); @include flex-wrap(wrap); margin-bottom: 0;
+                    li{flex:inherit; font-size:15px; max-width:inherit;
+                        &:not(:last-child){margin-bottom:5px; margin-right: 15px;}
+                    }
+                }
+
+            }
+        }
+        .orderList{
+            ul{
+                li{
+                    &:not(:last-child){margin-bottom:7px;}
+                }
+            }
+        }
+    }
+    @media (max-width:$screen-xs-max){
+        h2{font-size:17px; }
+        h4{font-size:15px;}
+        .disposition{
+            h4{margin-top: 10px;}
+            p{font-size:14px;}
+        }
+        .visitNote{
+            &__top,&__list,.disposition{padding:10px;}
+            &__top{
+                h5{font-size:16px; margin-bottom: 6px;}
+                .noteList{font-size:14px; margin-bottom: 8px;}
+            }
+            &__list{
+                ul{
+                    li{font-size:14px;}
+                }
+            }
+        }
+        .orderList{
+            ul{
+                li{
+                    &:not(:last-child){margin-bottom:7px;}
+                }
+            }
+        }
+    }
+}

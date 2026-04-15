@@ -1,0 +1,21 @@
+.customschedule-page{        
+    &.customscheduler-page{
+    }
+    .head{
+        h3{
+            float: right;
+        }
+        .btn{
+            float:left;
+        }
+    }
+    .calender{  
+        .calender-wrap {
+            .fc-toolbar{
+                .fc-left{float: right;}
+                .fc-right{float: left;}         
+            } 
+
+        }
+    }
+} 

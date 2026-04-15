@@ -1,0 +1,157 @@
+.common-profileview-page{
+    @import "component/patient-profileview-page";
+    @import "component/order-tab";
+    .profiletop_view{
+        padding-left: 20px;padding-right:195px;
+        .nav-tabs{padding: 0;
+            li{
+                &:not(:last-child){
+                    a{margin-left: 6px; margin-right: 0;}
+                }
+            }
+        }
+        .user-pic{
+            left: auto; right: 20px;
+        }
+
+        @media(min-width:1200px)and(max-width:1400px){
+            padding:20px 180px 20px 20px;
+        }
+        @media(min-width:$screen-md-min)and(max-width:$screen-md-max){
+            padding:20px 180px 20px 20px;
+        }
+        @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+            padding:53px 180px 20px 20px;
+        }
+        @media(max-width:$screen-xs-max){
+           margin: 0 -15px 30px;padding:25px 0px 0;
+           .user-pic{left: 0; right:0;}
+        }
+    }
+    .profileview{
+        @media(max-width:$screen-sm-max){
+            .row{
+                &.flexRow{display: block;}
+            }
+        }
+        a.edit {
+            left:20px;right: auto;          
+        }        
+        .common_section{
+            @include make-md-column(6);
+            .timeline-centered{
+                padding-right:43px; padding-left: 0;
+                &:before{
+                    margin-right: 6px; margin-left: 0;
+                }
+                .timeline-entry{
+                    .timeline-entry-inner {
+                        .timeline-time{
+                            position:absolute;left:-100px;text-align:right;padding:10px;
+                            -webkit-box-sizing: border-box;-moz-box-sizing:border-box;box-sizing:border-box;
+                            > span {
+                                display: block;
+                                &:first-child{
+                                    font-size: 15px; font-weight: bold;
+                                }
+                                &:last-child{
+                                    font-size: 12px;
+                                }
+                            }
+                        }
+                        .timeline-icon{
+                           float:right;
+                            &.bg-success{
+                                margin-right:-2px; margin-left: 0;
+                                &::before{
+                                    right:3px; left: auto; 
+                                }
+                            }
+                        }
+                        .timeline-label{
+                           margin-right:30px;margin-left: 0;
+                            .timeline-value {
+                                padding-right: 5px; padding-left: 0;
+                            }
+                        }
+                    }
+                }               
+            }
+        }        
+
+        @media(max-width:1599px){
+            .common_section {                
+                .timeline-centered{
+                    padding-right:4px;
+                }                
+            } 
+        }
+        @media(max-width:$screen-xs-max){
+            background-color: transparent;border: 0 none;margin-top:0px;padding: 0;                        
+        }
+    }
+    .tab-content{
+        @import "component/questionnair-tab/questionnair_tab";
+        .survey-tab{
+            .inner_section{
+                ul{padding-right: 0;}
+            }
+        }
+        .patientportal-tab{
+            .patientportal-view{
+                margin-top:30px;                
+            }
+        }
+        .preferredpharmacy-tab{
+            .innerbox{
+                margin-top:30px;
+                .head{
+                    @include flexbox();@include justify-content(flex-end);@include align-items(center);
+                    margin-bottom:20px;
+                    .searchbox{
+                        width:432px;margin-right:10px;
+                        .input-group{
+                            .form-control,.btn{
+                                height:40px;
+                            }
+                        }
+                    }
+                    .btn-toolbar{
+                        .btn-group{
+                            .btn{
+                                height:40px;@include flexbox();@include align-items(center);
+                            }
+                        }
+                    }                    
+                }                
+            }
+        }
+    }   
+    @media(min-width:1200px)and(max-width:1400px){
+        padding:32px 0;
+    }
+    @media(min-width:$screen-md-min)and(max-width:$screen-md-max){
+        padding:30px 0;
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        padding:30px 0;        
+        .tab-content{
+            .fileupload-tab{
+                .file-upload {
+                    margin:25px 0;                    
+                }    
+            }
+        } 
+    }
+    @media(max-width:$screen-xs-max){
+        padding-top:0px !important;
+        .fa-spinner{
+            margin-top:15px;
+        }
+        .profileview{
+            a.edit{
+                left:0px; right: auto;
+            }
+        } 
+    }
+}

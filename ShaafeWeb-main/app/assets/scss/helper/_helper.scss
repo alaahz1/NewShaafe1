@@ -1,0 +1,192 @@
+//preset
+.mt-0{ margin-top: 0 !important}
+.mt-5{ margin-top:5px !important}
+.mt-10{ margin-top:10px !important}
+.mt-15{ margin-top:15px !important}
+.mb-10{ margin-bottom:10px !important}
+.mb-0{ margin-bottom:0px !important;}
+.mb-5{ margin-bottom:5px !important;}
+.mtb-10{margin-bottom:10px !important;margin-top:10px !important}
+.mtb-20{margin-bottom:20px !important;margin-top:20px !important}
+.p-0{padding:0px !important;}
+.pt-0{padding-top:0px !important;}
+.pb-0{padding-bottom:0px !important;}
+.p-l-0{padding-left:0px !important;} 
+.p-lr-0{padding-left:0px !important; padding-right:0px !important;} 
+.m-lr-15{margin-left:15px !important; margin-right:15px !important;} 
+.m-t-15{ margin-top: 15px;}
+.btn{ border-radius:0px;}
+.intl-tel-input{display:block !important;}
+.req,.red{color:#FF0000 !important;}
+.color-blue{color:$color-blue;}
+.color-nav{color:$nav-text !important;}
+.color-darkblue{color:$color-darkblue !important;}
+.color-green{color:$color-green !important;}
+.border-top{border-top:1px solid $border-color;}
+.border-bottom{border-bottom:1px solid $border-color;}
+.link-green{
+    color: #333;
+    text-decoration:none;
+    &:hover{
+        color:$color-green;
+    }
+
+}
+.link-blue{
+    color: #333;
+    text-decoration:none;
+    &:hover{
+        color:$color-blue;
+    }
+}
+.link-darkblue{
+    color: #333;
+    text-decoration:none;
+    &:hover{
+        color:$color-darkblue;
+    }
+}
+.font-md{font-weight:bold;}
+.no-outline{ @include no-outline();}
+.cursor-pointer{cursor:pointer}
+.text-bold{font-weight:bold;}
+.color-fff{color:$color-white !important}
+.no-radius{border-radius:0px !important}
+.d-block{display:block;}
+.p-relative{position:relative;}
+.no-shadow{box-shadow:none !important;}
+.no-txtdecoration{
+    text-decoration:none !important;
+    &:hover,&:focus{
+        text-decoration:none !important;  
+    }
+}
+@media(min-width:$screen-sm-max){
+    .mb-sm-0{
+        margin-bottom:0px !important;
+    }
+}
+@media(max-width:$screen-xs-max){
+    .mb-xs-15{
+        margin-bottom:15px !important;
+    }
+}
+//font import
+@font-face {
+    font-family: 'ITCAvantGardeStd-Md';
+    src: url('#{$fonturl}/ITCAvantGardeStd-Md.eot?#iefix') format('embedded-opentype'),
+        url('#{$fonturl}/ITCAvantGardeStd-Md.otf') format('opentype'),
+        url('#{$fonturl}/ITCAvantGardeStd-Md.woff') format('woff'),
+        url('#{$fonturl}/ITCAvantGardeStd-Md.ttf') format('truetype'), 
+        url('#{$fonturl}/ITCAvantGardeStd-Md.svg#ITCAvantGardeStd-Md') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'ITCAvantGardeStd-Bk';
+    src: url('#{$fonturl}/ITCAvantGardeStd-Bk.eot?#iefix') format('embedded-opentype'),
+        url('#{$fonturl}/ITCAvantGardeStd-Bk.otf')  format('opentype'),
+        url('#{$fonturl}/ITCAvantGardeStd-Bk.woff') format('woff'), 
+        url('#{$fonturl}/ITCAvantGardeStd-Bk.ttf')  format('truetype'),
+        url('#{$fonturl}/ITCAvantGardeStd-Bk.svg#ITCAvantGardeStd-Bk') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'proxima_nova_rgregular';
+    src: url('#{$fonturl}/proximanova-regular_0-webfont.eot');
+    src: url('#{$fonturl}/proximanova-regular_0-webfont.eot?#iefix') format('embedded-opentype'),
+        url('#{$fonturl}/proximanova-regular_0-webfont.woff2') format('woff2'),
+        url('#{$fonturl}/proximanova-regular_0-webfont.woff') format('woff'),
+        url('#{$fonturl}/proximanova-regular_0-webfont.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+//Gotham
+@font-face {
+    font-family: 'Gotham-Book';
+    src: url('#{$fonturl}/Gotham-Book.eot?#iefix') format('embedded-opentype'),
+        url('#{$fonturl}/Gotham-Book.otf')  format('opentype'),
+        url('#{$fonturl}/Gotham-Book.woff') format('woff'),
+        url('#{$fonturl}/Gotham-Book.ttf')  format('truetype'),
+        url('#{$fonturl}/Gotham-Book.svg#Gotham-Book') format('svg');
+        font-weight: normal;font-style: normal;font-display: swap;
+}
+@font-face {
+    font-family: 'GothamMedium';
+    src: url('#{$fonturl}/GothamMedium.eot?#iefix') format('embedded-opentype'),
+        url('#{$fonturl}/GothamMedium.woff') format('woff'),
+        url('#{$fonturl}/GothamMedium.ttf')  format('truetype'),
+        url('#{$fonturl}/GothamMedium.svg#GothamMedium') format('svg');
+        font-weight: normal;font-style: normal;font-display: swap;
+}
+
+.tooltip{    
+    > .tooltip-inner{
+        background-color:$color-blue;font-size:13px;padding:10px;text-align:left;
+        box-shadow:0 0 12px 0px rgba(0,0,0,.2);
+    }
+    &.in{
+        opacity:1;
+    }
+    &.bottom{
+        padding:0 12px;
+        .tooltip-arrow {
+            border-bottom-color:$color-blue;border-bottom-width:6px;
+        }
+    }
+    &.left{
+        padding:0 12px;
+        .tooltip-arrow{
+            border-left-color:$color-blue;
+            margin-top:-12px;
+            border-width:12px 0 12px 12px;
+        }
+    }
+    &.right{
+        padding:0 12px;
+        .tooltip-arrow {
+            border-right-color:$color-blue;
+            margin-top:-12px;
+            border-width:12px 12px 12px 0px;
+        }
+    }
+    &.top{
+        padding:12px 0;
+        .tooltip-arrow {
+            border-top-color:$color-blue;
+            margin-left:-12px;
+            border-width:12px 12px 0;
+        }
+    }
+} 
+
+.infotooltip{
+    font-size:20px;color:$color-blue;display:inline-block;position:absolute;right:0px;top:-4px;
+    &:hover,&:focus{
+        color:$color-blue;
+    }
+}
+.label-success{background:$color-green;}
+.left-menu .toplogo.common img {
+    width: 120px;
+    height: 120px;
+    border: 2px solid $color-green;
+}
+::-webkit-scrollbar {
+    width: 6px;height: 6px;
+    @media(max-width:$screen-md-max){
+        width: 4px;height: 4px;
+    }
+}
+::-webkit-scrollbar-track {
+    -webkit-box-shadow: none; background-color: #e2e5e6;
+}
+
+::-webkit-scrollbar-thumb {
+    -webkit-box-shadow: none; background-color: $color-green;
+}

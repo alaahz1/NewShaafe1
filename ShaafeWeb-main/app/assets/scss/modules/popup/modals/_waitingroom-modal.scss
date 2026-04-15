@@ -1,0 +1,35 @@
+.waitingroom-modal{
+    .modal-header{
+        padding:15px 15px;
+        .close{
+            margin-top:2px;
+        }
+    }
+    .modal-body{
+        padding:0px;
+        &.audio{
+            padding:30px;
+        }
+        iframe{
+            display:block;
+        }
+        video{
+            display:block;
+        }
+        audio{
+            display:block;width:100%;
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .modal-header{
+            .close{
+                margin-top:-2px;
+            }
+        }
+        .modal-body{
+            &.audio{
+                padding:30px 15px;
+            }
+        }
+    }
+}

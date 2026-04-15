@@ -1,0 +1,281 @@
+<main class="main-content customschedule-page" ng-class="(userRole === 'scheduler' || userRole === 'clinic_admin')?'customscheduler-page':''">
+    <div class="container-fluid">
+        <div class="row selectclincs" ng-show="userRole === 'scheduler' || userRole === 'clinic_admin'">
+            <div class="col-sm-6 left">
+                <label translate="SELECT_CLINIC">Select Clinic </label>
+                <!-- <select selectpicker mobile-select class="selectpicker form-control" title="Select clinic"  ng-model="selectedClinic" ng-change="getSchedulerClinicsDoctor()" data-size="5"  data-style="btn-ttc btn-lg">                
+                    <option ng-selected="{{clinic.id == selectedClinic}}" ng-repeat="clinic in schedulerClinics" ng-value="clinic.id">{{clinic.clinic_name| capitalize}}</option>
+                </select> -->
+                
+                <ui-select ng-model="schClinic.selected" theme="bootstrap" class="" on-select="onSchClinicSelect($item, $model)" >
+                    <ui-select-match placeholder="{{'SELECT_CLINIC'|translate}}">{{$select.selected.clinic_name| capitalize}}</ui-select-match>
+                    <ui-select-choices 
+                        refresh="getSchedulerClinics($select,false,$select.open)" 
+                        refresh-delay="300"
+                        repeat="c in schedulerClinics | filter: $select.search ">
+                        <span ng-bind-html="c.clinic_name | highlight: $select.search"></span>
+                        <div ng-if="$index == schedulerClinics.length - 1">             
+                            <button
+                                ng-if="schClinicPage < totalSchClinicPage" 
+                                class="btn btn-xs btn-danger"
+                                ng-mouseover="getSchedulerClinics($select, $event,true);"
+                                ng-click="getSchedulerClinics($select, $event,true);"
+                                ng-disabled="loadingSchClinic" translate='CLICK_OR_HOVER_TO_LOAD_MORE'>Click or hover to load more...
+                            </button>                 
+                        </div>
+                    </ui-select-choices>
+                </ui-select>
+
+
+            </div>
+            <div class="col-sm-6 right">
+                <div class="slc_doc">
+                    <label translate='SELECT_DOCTOR'>Select Doctor</label>
+                    <!-- <select selectpicker mobile-select class="selectpicker form-control" title="Select Doctor"  ng-model="selectedDoctor" ng-change="calendarUpdatebyDoctor()" data-size="5"  data-style="btn-ttc btn-lg">                
+                        <option ng-selected="{{doctor.id == selectedDoctor}}" ng-repeat="doctor in schedulerDoctor" ng-value="doctor.id">{{doctor.user.last_name| capitalize}}</option>
+                    </select> -->
+
+                    <ui-select ng-model="schClinicDoctor.selected" theme="bootstrap" on-select="onDoctorSelect($item, $model)" title="Select Doctor">
+                        <ui-select-match placeholder="{{'SELECT_DOCTOR'|translate}}">{{$select.selected.title | capitalize }}. {{$select.selected.user.first_name | capitalize }} {{$select.selected.user.last_name| capitalize }} </ui-select-match>
+                        <ui-select-choices
+                            refresh="getSchedulerClinicsDoctor($select,false,$select.open)" 
+                            refresh-delay="300" 
+                            repeat="d in schedulerDoctor | filter: $select.search ">
+                            <span ng-bind-html=" d.title + '. ' "></span>
+                            <span ng-bind-html=" d.user.first_name + ' ' | highlight: $select.search"></span>
+                            <span ng-bind-html=" d.user.last_name | highlight: $select.search "></span>
+                            <div ng-if="$index == schedulerDoctor.length-1">             
+                            <button
+                              ng-if="doctorPage < totalDoctorPage" 
+                              class="btn btn-xs btn-danger"                                       
+                              ng-mouseover="getSchedulerClinicsDoctor($select, $event,true);"
+                              ng-click="getSchedulerClinicsDoctor($select, $event,true);"
+                              ng-disabled="loadingDoctor" translate='CLICK_OR_HOVER_TO_LOAD_MORE'>click or hover to load more...
+                            </button>                 
+                        </div>
+                        </ui-select-choices>
+                    </ui-select>
+                    
+                    <em class="fa fa-spinner fa-1 fa-spin" ng-show="doctorLoaders"></em>
+                </div>
+            </div>           
+        </div>
+
+        <div class="text-center mt-10" ng-show="pageLoader"><em class="fa fa-spinner fa-3x fa-spin"></em></div>
+        <div class="head clearfix" ng-if="!(user.doctors[0].scheduler_controlled)" >
+            <h3 class="text-bold text-capatilize" translate='CUSTOM_SCHEDULE'></h3>
+            <a href="javascript:void(0);" class="btn font-md btn-success-secondary text-capatilize" ng-click="resetValidation()" data-toggle="modal" data-target="#schdule-modal"><em class="ti-plus"></em> {{'ADD_SCHEDULE'|translate}}</a>
+        </div>
+        <div class="calender">          
+            <div class="calender-wrap">
+                <div class="loader" ng-show="calendarLoder"> <em class="fa fa-spinner fa-3x fa-spin"></em></div>
+                <div ui-calendar="uiConfig.calendar" ng-model="eventSources" calendar="myCalendar">
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="modal fade" id="schdule-modal" tabindex="-1" data-backdrop="static" data-keyboard="false" role="dialog">
+    <div class="modal-dialog common-modal modal-lg addschedule_popup" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" ng-click="emptyForm()"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title text-capitalize">{{scheduleTitle | translate}}</h4>
+            </div>
+            <div class="modal-body">
+                <form name="form" novalidate>
+                    <div class="date-picker">
+                        <label class="text-center" translate='SELECT_START_DATE_&_END_DATE'>Select Start Date & End Date</label>
+                        <div class="row">
+
+                            <div class="col-xs-6 col-md-4 col-sm-5 col-md-offset-2 col-sm-offset-1">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" ng-readonly="true" placeholder="{{'START_DATE'|translate}}" uib-datepicker-popup="{{format}}" data-ng-model="start_date" name="start_date" is-open="popup2.opened" datepicker-options="fromDateOptions" ng-required="true"  show-button-bar=false;  ng-change="selectDate('start')"/>                                    
+                                        <span class="input-group-btn">
+                                            <button type="button" class="btn btn-default" ng-click="open2()"><img src="assets/images/icon-date.png" alt="icon" /></button>
+                                        </span>
+                                    </div>
+                                    <div ng-show="form.$submitted || form.start_date.$touched">
+                                        <span class="text-danger" ng-show="form.start_date.$error.required" translate='START_DATE_IS_REQUIRED'>Start Date is required.</span>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-4 col-sm-5">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" ng-readonly="true" placeholder="{{'END_DATE'|translate}}" uib-datepicker-popup="{{format}}" data-ng-model="end_date" name="end_date" is-open="popup1.opened" datepicker-options="endDateOptions" ng-required="true"  show-button-bar=false;  ng-change="selectDate('end')"/>
+                                        <span class="input-group-btn">
+                                            <button type="button" class="btn btn-default" ng-click="open1()"><img src="assets/images/icon-date.png" alt="icon" /></button>
+                                        </span>
+                                    </div>
+                                    <div ng-show="form.$submitted || form.end_date.$touched">
+                                        <span class="text-danger" ng-show="form.end_date.$error.required" translate='END_DATE_IS_REQUIRED'>End Date is required.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content">
+                        <div class="disabled-overlay" ng-class=" (start_date && end_date)? 'hidden':'' "></div>
+                        <input type="hidden" data-ng-model="schedule_day" name="schedule_day" required>
+                        <div class="week-days">
+                            <a href="javascript:void(0);" class="schedule-days" ng-class="dayOfDateRange.indexOf(index) == -1 ? 'disabled': '' " ng-repeat="(index,day) in weekDays" id="day_{{index}}" ng-click="selectDay(index)">
+                                {{day.day | translate}}
+                            </a>
+                            <div ng-show="form.$submitted || form.schedule_day.$touched">
+                                <span class="text-danger" ng-show="form.schedule_day.$error.required" translate='DAY_IS_REQUIRED'>Day is required.</span> 
+                            </div> 
+                        </div>
+
+                        <div class="row flexRow">
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label translate='START_TIME'>Start Time</label>                              	
+                                    <!--<select selectpicker data-ng-model="scheduleForm.start_time" mobile-select name="start_time" class="form-control selectpicker select-picker" ng-required="true" data-size="5"  data-style="btn-ttc btn-lg"> 
+                                        <option value="">Select Start Time</option>                                        
+                                        <option  ng-repeat="sTime in startTimes track by sTime.id | limitTo:10" value="{{sTime.id}}">{{sTime.label}}</option>
+                                    </select>-->
+
+                                    <select-start-time starttime="startTimes" my-model="scheduleForm.start_time" my-id="'start_time'" my-required="true" ></select-start-time> 
+
+                                    <div ng-show="form.$submitted || form.start_time.$touched">
+                                        <span class="text-danger" ng-show="form.start_time.$error.required" translate='START_TIME_IS_REQUIRED'>Start time is required.</span> 
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label translate='END_TIME'>End Time</label>
+                                    <!--<select selectpicker data-ng-model="scheduleForm.end_time" mobile-select name="end_time" class="form-control selectpicker select-picker" required data-size="5"  data-style="btn-ttc btn-lg">
+                                        <option value="">Select End Time</option>                                        
+                                        <option ng-repeat="eTime in endTimes track by eTime.id | limitTo:10" value="{{eTime.id}}">{{eTime.label}}</option>
+                                        
+                                    </select>-->
+                                    <select-end-time endtime="endTimes" my-model="scheduleForm.end_time" my-id="'end_time'" my-required="true" ></select-end-time> 
+
+                                    <div ng-show="form.$submitted || form.end_time.$touched">
+                                        <span class="text-danger" ng-show="form.end_time.$error.required" translate='END_TIME_IS_REQUIRED'>End time is required.</span> 
+                                    </div>
+                                </div> 
+                            </div>
+                        </div>
+                        <div class="row flexRow">
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label translate='DURATION_MINUTES'>Duration (minutes)</label> 
+                                    <!--<select selectpicker data-ng-model="scheduleForm.duration" mobile-select name="duration" class="form-control selectpicker select-picker" required data-size="5"  data-style="btn-ttc btn-lg" > ng-change="getStartEndTime()"
+                                        <option value="">Select Duration</option>
+                                        <option ng-repeat="durationData in durations" value="{{durationData.id}}">{{durationData.label}} minutes</option>
+                                    </select>-->
+                                    
+                                    <select-duration duration="durations"  update-fn="getStartEndTime()" my-model="scheduleForm.duration" my-id="'duration'" my-required="true"></select-duration> 
+
+
+
+                                    <div ng-show="form.$submitted || form.duration.$touched">
+                                        <span class="text-danger" ng-show="form.duration.$error.required" translate='DURATION_IS_REQUIRED'>Duration is required.</span> 
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label translate='SELECT_CLINIC'>Select Clinic</label> 
+                                    <select multiple selectpicker title="{{'SELECT_CLINIC'|translate}}"  class="form-control selectpicker" mobile-select data-ng-model="scheduleForm.clinic_id" name="clinic_id" required data-size="5"  data-style="btn-ttc btn-lg" ng-disabled="clinicSelectDisable" >
+                                        <option ng-repeat="clinic in clinicList" value="{{clinic.clinic.id}}">{{clinic.clinic.clinic_name}}</option>
+                                    </select>
+
+                                    <!-- <select-clinic clinic-list="clinicList"  my-model="scheduleForm" my-id="clinic_custom_id" my-required="true"></select-clinic>  -->
+
+                                    <div ng-show="form.$submitted || form.clinic_id.$touched">
+                                        <span class="text-danger" ng-show="form.clinic_id.$error.required" translate='CLINIC_IS_REQUIRED'>Clinic is required.</span> 
+                                    </div>
+                                </div> 
+                            </div>
+
+                        </div>
+
+                        <div class="buttons">
+                            <button ng-if="!scheduleGroupId" type="submit" ng-click="saveSchedule()" class="btn btn-info" ng-disabled="saveScheduleBtn">{{'SUBMIT' |translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="saveScheduleBtn"></em></button>
+
+                            <button ng-if="scheduleGroupId" type="submit" ng-click="updateScheduleGroup(scheduleGroupId)" class="btn btn-info" ng-disabled="saveScheduleBtn">{{'SUBMIT' |translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="saveScheduleBtn"></em></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="schedule-show" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal modal-lg schedule-show-popup">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><img src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title text-capitalize" translate='SCHEDULE'>SCHEDULE</h4>
+            </div>
+            <div class="modal-body">
+                <div ng-show="upcomingListLoader" class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <div class="schedule-listing">
+                    <div class="times_slot" ng-repeat="(stid,scheduleData) in dateScheduleList">
+                        <h3 ng-bind="scheduleData[0].clinic_id.clinic_name"></h3>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead>
+                                <th> {{'START_TIME'|translate}}</th>
+                                <th> {{'END_TIME'|translate}} </th>
+                                <th> {{'DURATION_MINUTES'|translate}}</th>
+                                <th class="text-center action-th" ng-if="!(user.doctors[0].scheduler_controlled)" translate="ACTION"> Action</th>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="(sti,scheduleTimeData) in scheduleData">
+                                        <td>
+                                            <p ng-bind="convert24To12(scheduleTimeData.start_time)" ></p>
+                                        </td>
+                                        <td>
+
+                                            <p ng-bind="convert24To12(scheduleTimeData.end_time)" ></p>
+                                        </td>
+                                        <td >
+                                            <p ng-bind="scheduleTimeData.duration" ></p>
+                                        </td>
+                                        <td class="action" ng-if="userRole === 'scheduler' || userRole === 'clinic_admin'">
+                                            <ul class="list-inline">
+                                                <li class="edit">
+                                                   <a href="javascript:void(0);" class="btn btn-secondary btn-block" ng-click="editScheduleGroup(scheduleTimeData.schedule_group,scheduleTimeData.doctor_id)">
+                                                        <img src="assets/images/icon-edit.png" alt="icon" />   {{'EDIT'|translate}}
+                                                    </a>  
+                                                </li>
+                                                <li>
+                                                    <a href="javascript:void(0);" class="btn btn-secondary btn-block" ng-click="deleteScheduleGroup(scheduleTimeData.schedule_group)" >
+                                                        <img src="assets/images/cross.png" alt="icon" /> {{'DELETE'|translate}} <em style="display:none" class="fa fa-spinner fa-1 fa-spin"></em></a>
+                                                </li>
+                                            </ul>
+                                        </td>
+                                        <td class="action" ng-if="(userRole != 'scheduler' && userRole != 'clinic_admin') && !(user.doctors[0].scheduler_controlled)" >
+                                            <ul class="list-inline">
+                                                <li class="edit">
+                                                    <a href="javascript:void(0);" class="btn btn-secondary btn-block" ng-click="editScheduleGroup(scheduleTimeData.schedule_group)"> 
+                                                        <img src="assets/images/icon-edit.png" alt="icon" />   {{'EDIT'|translate}}
+                                                    </a>   
+                                                </li>
+                                                <li>
+                                                    <a href="javascript:void(0);" class="btn btn-secondary btn-block" ng-click="deleteScheduleGroup(scheduleTimeData.schedule_group)" >
+                                                        <img src="assets/images/cross.png" alt="icon" /> {{'DELETE'|translate}} <em style="display:none" class="fa fa-spinner fa-1 fa-spin"></em></a>
+                                                </li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>                  
+                    </div>      
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

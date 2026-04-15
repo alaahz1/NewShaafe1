@@ -1,0 +1,41 @@
+.allcartappointment-page{    
+    .listing{  
+        .content{ 
+            .schedule{ 
+                padding-right:72px; padding-left: 0;
+                .image{
+                    right: 0; left: auto;               
+                }
+                p{
+                    padding-left:0; padding-right: 21px;
+                    img{
+                        right: 0; left: auto;
+                    }
+                }                
+            }
+        }  
+    }
+   
+    @media(max-width:$screen-xs-max){ 
+        .listing{
+            .content{
+                text-align:center;padding:10px;
+                .schedule{
+                    padding:0px;
+                    .image{
+                        position:relative;margin-bottom:15px;
+                    }
+                    h2{
+                        font-size:14px;
+                    }
+                    p{
+                        padding-left:0px; padding-right: 0;
+                        img{
+                            margin-left: 5px; margin-right: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

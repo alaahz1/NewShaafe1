@@ -1,0 +1,55 @@
+<main class="main-content adminsurvey_add-page">
+    <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div class="container-fluid" ng-show="detailDiv">         
+        <h1 class="font-md" translate="ADD_SURVEY"></h1>
+        <div class="survey-content"> 
+            <form name="form" novalidate>
+                <div class="form-group">
+                    <label translate="QUESTION"></label>
+                    <input type="text" data-ng-model="questionForm.name" name="name" class="form-control input-lg" placeholder="Question" required>
+                    <div ng-show="form.$submitted || form.name.$touched">
+                        <span class="text-danger" ng-show="form.name.$error.required" translate="PLEASE_ENTER_QUESTION"></span>
+                    </div>
+                </div>            
+                <div class="form-group">
+                    <label translate="OPTIONS"></label>
+                    <div class="check-wrap clearfix">
+                        <div class="row">
+                            <div class="col" data-ng-repeat="option in questionForm.options track by $index">
+                                <div class="chk-bg">
+                                    <img src="assets/images/radio-uncheck.png" class="check" alt="radio-uncheck" />
+                                    <ng-form name="urlForm">
+                                        <div class="input-group">
+                                            <input ng-model="questionForm.options[$index].name"   name="option" type="text" class="form-control" placeholder="Option" required translate-attr="{placeholder: 'OPTION'}"> 
+                                            <span class="input-group-btn" ng-if="questionForm.options.length > 2">
+                                                <button class="btn btn-info" ng-click="removeChoice($index)" ><img src="assets/images/icon-remove-white.png" alt="icon-remove" /></button>
+                                            </span>
+                                        </div>
+                                        <div class="block" ng-show="form.$submitted || urlForm.option.$touched">
+                                            <span class="text-danger" ng-show="urlForm.option.$error.required" translate="OPTION_IS_REQUIRED"></span>
+                                        </div>
+                                    </ng-form>
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                    <div class="clearfix"></div>
+                    <button type="button" class="btn addmore" ng-click="addNewChoice()"><img src="assets/images/icon-plusgray.png" translate="ADD_MORE_OPTION" alt="add-more" /> </button>
+                </div>
+                <div class="btn-toolbar">
+                    <div class="innerbtns clearfix">
+                        <div class="btn-group" ng-if="state === 'admin.addSurvey'">
+                            <button  type="submit" ng-click="createQuestion()" class="btn  btn-success btn-lg" ng-disabled="questionBtn">{{'SUBMIT' |translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="questionBtn"></em></button>
+                        </div>
+                        <div class="btn-group" ng-if="state === 'admin.updateSurvey'">
+                            <button  type="submit" ng-click="updateQuestion()" class="btn  btn-success btn-lg" ng-disabled="questionBtn">{{'UPDATE'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="questionBtn"></em></button>
+                        </div>
+                        <div class="btn-group">
+                            <a data-ui-sref="admin.surveyList" class="btn btn-warning btn-lg" ng-disabled="questionCancelBtn"> {{'CANCEL'|translate}} </a> 
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>

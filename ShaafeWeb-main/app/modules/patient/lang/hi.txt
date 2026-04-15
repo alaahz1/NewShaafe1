@@ -1,0 +1,3 @@
+{
+  "PHONE_NUMBER_IS_REQUIRED":"फोन नंबर आवश्यक है"
+}

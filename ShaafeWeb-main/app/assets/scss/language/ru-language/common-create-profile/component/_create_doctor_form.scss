@@ -1,0 +1,10 @@
+&.doctorform-control{
+    .toprow{       
+        @media(min-width:1200px)and(max-width:1399px){   
+           display:inherit;
+           .columns{
+               display:inline-block;
+           }
+        }
+    }
+}

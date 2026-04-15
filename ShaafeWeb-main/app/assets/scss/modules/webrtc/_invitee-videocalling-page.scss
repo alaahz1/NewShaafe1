@@ -1,0 +1,9 @@
+&.invite-videocallingpage{
+    padding-top:50px !important;padding-left: 50px;padding-right: 50px;
+    .webrtc-header{
+        top:0px !important; 
+    }
+    @media(max-width:$screen-xs-max){
+        padding-top:20px !important;padding-left:15px;padding-right:15px;
+    }
+}

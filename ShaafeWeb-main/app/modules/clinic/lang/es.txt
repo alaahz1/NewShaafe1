@@ -1,0 +1,7 @@
+{
+    "FLUTTERWAVE":"Ola de aleteo(Flutterwave)",
+    "FLUTTERWAVE_PUBLIC_KEY_IS_REQUIRED":"Se requiere la clave pública de Flutterwave.",
+    "FLUTTERWAVE_SECRET_KEY_IS_REQUIRED":"Se requiere la clave secreta de Flutterwave.",
+    "FLUTTERWAVE_PUBLIC_KEY":"Clave pública de Flutterwave(Flutterwave)",
+    "FLUTTERWAVE_SECRET_KEY":"Clave secreta de Onda de onda(Flutterwave)"
+}

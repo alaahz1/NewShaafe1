@@ -1,0 +1,19 @@
+.new_custom_checkbox{   
+    .checkbox-inline,.radio-inline{
+        padding-left:0px;
+        ~ .checkbox-inline, ~ .radio-inline{
+            margin-left: 0; margin-right: 10px;
+        }
+    }
+}
+.i-checks {
+    padding-left:0; padding-right: 20px;
+    > i,> em {
+       margin-right: -20px;margin-left: 4px;
+    }
+    > span{
+        margin-left: -20px;
+
+    }
+
+}

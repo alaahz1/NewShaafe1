@@ -1,0 +1,31 @@
+.frontMain{
+	@import 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap';
+	// @import 'https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css';
+	//Tools
+	@import 'tools/tools.mixins';
+	@import 'tools/grid';
+	@import 'tools/grid-framework';
+
+	//Settings
+	@import 'settings/settings.main';
+
+	//Utilities
+	@import 'utilities/utilities.main';
+
+	//Element
+	@import 'elements/elements.html';
+
+	//Object
+	@import 'objects/objects';
+
+	//Component
+	@import 'components/components.main';
+	@import 'pages/home-page';
+	@import 'pages/about-us';
+	@import 'pages/doctor-signup';
+	@import 'pages/business';
+	@import 'pages/patient';
+	@import 'pages/front-clinic';
+}
+
+@import 'ar-language/ar-language';

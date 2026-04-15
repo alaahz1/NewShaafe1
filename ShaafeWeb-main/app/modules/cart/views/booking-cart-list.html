@@ -1,0 +1,44 @@
+<main class="main-content carthome-page">    
+    <section class="cart-listing">
+        <div class="container-fluid">
+            <div class="top clearfix">
+                <h4 class="heading font-md" translate='CARTS'>Carts</h4>
+                <div class="rightbox">
+                    <div class="input-group">
+                        <input type="text" data-ng-model="searchCartName" ng-keypress="($event.which === 13)?cartForPatient(true):0" class="form-control" placeholder="{{'SEARCH_BY_NAME'|translate}}">
+                        <span class="input-group-btn">
+                            <button class="btn btn-info btn-lg" ng-click="cartForPatient(true)" type="button"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                        </span>
+                    </div>
+                </div>
+            </div> 
+            <div class="cart-boxes grid">
+                <div class="text-center mb-10" ng-show="listLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <div class="row">
+                    <div class="col col-md-4 col-lg-3 col-xs-6" ng-repeat="cart in cartList">
+                        <div class="gridbox">
+                            <div class="topdiv">                                
+                                <div class="image_box text-center">                                    
+                                    <h4 class="name"><a href="javascript:void(0);" class="font-md">{{cart.name | capitalize}}</a></h4>
+                                    <div class="numbers font-md"><img alt="icon" class="img-responsive" src="assets/images/doctor-icon.svg" /> {{cart.total_doctors}}</div>
+                                </div>                                
+                                <div class="btn-toolbar row">
+                                    <div class="buttons col-xs-6">
+                                        <a class="btn btn-info btn-block" data-ui-sref="patient.cartDetail({id:cart.id})" translate='VIEW'>View</a>
+                                    </div>
+                                    <div class="buttons col-xs-6">
+                                        <button ng-disabled="(cart.total_doctors > 0) ? false: true "  class="btn btn-success btn-block" href="javascript:void(0);" ng-click="bookNewAppointment(cart.id)" translate='BOOK_NOW'>Book Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                    
+                </div>
+                <div class="common_loadmore" ng-show="showLoadMoreBtn && pagination.totalItems > 9">
+                    <button class="btn btn-default" ng-click="loadMoreCart(page + 1)" ng-disabled="loadMoreBtn">{{'LOAD_MORE'|translate}}<em class="fa fa-spinner fa-spin  fa-fw" ng-show="loadMoreBtn"></em></button>
+                </div>
+                <div ng-show="noRecordFound" class="alert alert-danger text-center" translate='NO_CART_FOUND'> No Cart Found !</div>
+            </div>
+        </div>
+    </section>
+</main>

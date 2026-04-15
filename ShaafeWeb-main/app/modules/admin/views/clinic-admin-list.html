@@ -1,0 +1,109 @@
+<main class="main-content clinicadmin-grid-page">
+    <div class="container-fluid">
+        <div class="searching_div clinic clearfix">
+            <h3 class="font-md mb-0 mt-0" translate = 'CLINIC_ADMIN_LIST'>Clinic Admin List</h3>
+            <div class="rightbox">
+                <div class="entries">
+                    <div class="inner_entries clearfix">
+                        <div class="col" >
+                            <label class="title assign-text font-md" translate='ASSIGNED_TO'>Assigned To</label>
+                            <ui-select ng-model="assignedClinic.selected" theme="bootstrap" name="clinic_name" class="select-clinic" on-select="onSelectCallback($item, $model)" required>
+                                <ui-select-match placeholder="{{'SELECT_CLINIC'|translate}}" allow-clear="true">{{$select.selected.clinic_name| capitalize}}</ui-select-match>
+                                <ui-select-choices 
+                                    refresh="allClinicsList($select)" 
+                                    refresh-delay="300"
+                                    repeat="c in slectedClinics | filter: $select.search ">
+                                    <span ng-bind-html="c.clinic_name | highlight: $select.search"></span>
+                                    <div ng-if="$index == slectedClinics.length - 1">             
+                                        <button
+                                            ng-if="clinicListpage < clinicTotalPage" 
+                                            class="btn btn-xs btn-danger"
+                                            ng-mouseover="allClinicsList($select, $event);"
+                                            ng-click="allClinicsList($select, $event);"
+                                            ng-disabled="loadingClinic">click or hover to load more...
+                                        </button>                 
+                                    </div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>                        
+                    </div>
+                </div>
+                <div class="btn-toolbar">
+                    <div class="innerbtns">
+                        <div class="btn-group">
+                            <a ng-show="state === 'admin.clinicAdminList'" data-ui-sref="admin.createClinicAdmin" class="btn btn-warning font-md btn-lg"><span class="ti-plus"></span> {{'ADD_CLINIC_ADMIN'|translate}}</a> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>        
+        <div class="sortby_alphabet">
+            <ul class="list-inline">
+                <li ng-repeat="(index,alphabet) in alphabets">
+                    <div class="radio">                    
+                        <input type="radio" data-ng-model="alphabetValue" id="alphabet_{{index}}" name="alphabetValue" value="{{alphabet}}" ng-click='searchByAlphabet(alphabet, index)'>
+                        <label for="alphabet_{{index}}" class="alphabet_{{alphabet}}">{{alphabet}}</label>
+                    </div>
+                </li>
+            </ul>
+            <button ng-click="resetAll()" class="btn btn-success" translate='RESET'>Reset</button>
+        </div>
+        <div class="entry-searchdiv clearfix">
+            <div class="inner_entries">
+                <label class="title font-md" translate='SHOW_ENTRIES'>Show Entries</label>
+                <select selectpicker class="form-control select-picker show-number selectpicker" mobile-select data-style="btn-ttc" data-ng-model="selectedPageSize" ng-change="getClinicAdminList(1)">
+                    <option value="{{pageLimit.id}}" ng-repeat="pageLimit in showPagination"> {{pageLimit.label}}</option> 
+                </select>
+            </div>
+            <div class="searchbox">
+                <div class="input-group">
+                    <input type="text" data-ng-model="searchUserName"  class="form-control" ng-keypress="($event.which === 13) ? getClinicAdminList() : 0" placeholder="{{'NAME'| translate}}, {{'USERNAME'| translate}}, {{'EMAIL'| translate}} & {{'PHONE_NUMBER'|translate}}">
+                    <span class="input-group-btn">
+                        <button class="btn btn-info" ng-click="getClinicAdminList()" type="button"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive common_table tabletbody-height">
+            <table class="table table-bordered">  
+                <thead>
+                    <tr>
+                <th class="clinic_name" ng-click="orderByField = 'user.first_name'; reverseSort = !reverseSort"><div class="thdiv tablesort-sortable th_clinicname" translate='CLINIC_ADMIN_NAME'>Clinic Admin Name</div></th>
+                <th class="username" ng-click="orderByField = 'user.username'; reverseSort = !reverseSort"><div class="thdiv tablesort-sortable" translate='USERNAME'>Username</div></th>
+                <th class="clinic_id"><div class="thdiv tablesort-sortable" translate='ASSIGNED_TO'>Assigned To</div></th>
+                <th class="role"><div class="thdiv tablesort-sortable" translate='ROLE'>Role</div></th>
+                <th class="text-center"><div class="thdiv tablesort-sortable" translate='ACTION'>Action</div></th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="5"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="(index, clinicAdmin) in clinicAdminList |orderBy:orderByField:reverseSort" id="list_{{index}}">
+                        <td ng-bind="(clinicAdmin.first_name) ? clinicAdmin.first_name+' '+clinicAdmin.last_name: '- '"></td>
+                        <td ng-bind="(clinicAdmin.username) ? clinicAdmin.username : '- '"></td>
+                        <td><div ng-bind="(clinicAdmin.cliniclist.length > 0) ? clinicListAdmin(clinicAdmin.cliniclist) : '- '"></div> </td> 
+                        <td ng-bind="(clinicAdmin.user_role == 'scheduler') ? 'Scheduler' : 'Clinic Admin'"></td> 
+                        <td class="text-center">
+                            <ul class="list-inline">
+                                <li><a ng-show="state === 'admin.clinicAdminList'" data-ui-sref="admin.clinicAdminUpdatePassword({id:clinicAdmin.id})"> <img src="assets/images/key-icon.png" alt="key-icon" /> </a></li>
+                                <li><a data-ui-sref="admin.clinicAdminProfile({id:{{clinicAdmin.id}}})"> <img src="assets/images/icon-view.png" alt="view-icon" /> </a></li>
+                                <li><a ng-show="state === 'admin.clinicAdminList'" data-ui-sref="admin.updateClinicAdmin({id:clinicAdmin.id})"> <img src="assets/images/icon-editsm.png" alt="edit-icon" /> </a></li>
+                                <li><a ng-show="state === 'admin.clinicAdminList'" href="javascript:void(0);" ng-click="deleteClinicAdmin(index, clinicAdmin.id)"> <img src="assets/images/icon-remove.png" alt="remove-icon" /> </a></li>
+                                <li ng-if="state === 'admin.clinicAdminList'" ><a href="javascript:void(0);" ng-click="remoteLogout(clinicAdmin.id)"><img src="assets/images/icon-logout.png" alt="logout-icon" /></a></li>                                
+
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr ng-show="noRecordFound"><td colspan="5"> <div class="alert alert-danger text-center mb-0" translate='NO_CLINIC_ADMIN_FOUND'> No Clinic Admin Found !</div></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE'|translate}} {{currentPage}} - {{pagination.pageCount}} 
+            </div>
+            <div class="pull-right" >
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getClinicAdminList(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>
+    </div>
+</main>

@@ -1,0 +1,104 @@
+.addschedule_popup{
+    .modal-header{
+        .modal-title{
+            text-transform:capitalize;
+        }
+    }
+    .modal-body{
+        padding:30px 60px;min-height:300px;
+        .content{
+            position:relative;
+            .disabled-overlay{
+                position:absolute;height:100%;width:100%;background-color:rgba(255,255,255,0.5);z-index:8;
+            }
+        }
+        .date-picker{
+            label{
+                display:block;margin-bottom: 17px;
+            }
+            .input-group{
+                .form-control{
+                    height:46px;
+                }
+            }
+        }
+        .week-days{
+            text-align:center;margin-bottom:30px;border-bottom:1px solid $border-color;border-top:1px solid $border-color;padding:30px 0;
+            .schedule-days{
+                border:solid 1px $border-color;background:#FAFAFA;width:74px;height:74px;display: inline-block;border-radius: 50%; line-height: 74px;
+                font-size:16px;color:#999999;margin:0 10px;
+                &.active{
+                    background:#399FD9; border-color: #399FD9; color:$color-white;
+                }
+                &.current{
+                    background:$color-green; border-color:$color-green; color:$color-white;
+                }
+                &.disabled{
+                    pointer-events:none;opacity:0.7;
+                    &.active{
+                        pointer-events:none;background:#FAFAFA;border-color:$border-color;color:#999999;opacity:0.7;
+                    }
+                }
+            }
+        }
+        .form-group{
+            margin-bottom:30px;
+            label{
+                color:#393939;font-size:14px;
+            }
+        }
+        .buttons{
+            text-align:center;border-top:1px solid $border-color;padding-top:24px;
+            .btn{
+                font-size:18px;font-weight:bold;line-height:36px;padding:6px 130px;
+            }
+        }        
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        .modal-body{
+            padding:30px;
+            .week-days{
+                padding-bottom:20px;
+                .schedule-days{
+                    margin:0 5px;height:60px;width:60px;line-height:64px;font-size:15px;
+                }  
+            } 
+        }  
+    }
+    @media(max-width:$screen-xs-max){
+        .modal-body{
+            padding:15px;
+            .date-picker{
+                .row{
+                    margin:0 -5px;
+                }
+                .col-xs-6{
+                    padding:0 5px;
+                    @media(max-width:359px){
+                        width:100%;
+                    }
+                }
+                .input-group{
+                    .form-control{
+                        padding: 10px 6px;
+                    }
+                }
+            }
+            .week-days{
+                padding-bottom:20px;margin-bottom:20px;
+                .schedule-days{
+                    font-size:11px;height:40px;line-height:40px;margin:0 2px;width:40px;
+                }  
+            }
+            .form-group{
+                margin-bottom:15px;
+            }
+            .buttons{
+                padding-top:15px;
+                .btn {
+                    width:100%;padding:6px 12px;font-size: 15px;line-height: 28px;
+                }  
+            } 
+        }  
+    }
+}

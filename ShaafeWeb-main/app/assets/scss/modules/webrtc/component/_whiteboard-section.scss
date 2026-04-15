@@ -1,0 +1,222 @@
+.whiteboard_section{
+    position:relative;overflow:hidden;
+    .canvas-container{
+        background-color:#fff;@include transition(all 0.3s ease 0s);
+    }
+    #whiteboard{
+        color:white;border:4px solid $color-blue;@include transition(all 0.3s ease 0s);
+    }
+    .moreoptions{
+        position:absolute;right:20px;bottom:184px;
+        .plusicon{
+            position:relative;
+            .dropup-menu{
+                position:absolute;bottom:57px;visibility:hidden;opacity:0;@include translate3d(50px,0,0);@include transition(all 0.3s ease 0s);
+                li{
+                    a{
+                        display:inline-block;width:45px;height:45px;background-color:#999999;border-radius:50%;padding:10px;                                            
+                        &.active{
+                            background-color:$color-green;
+                        }
+                    }
+                    &+li{
+                        margin-top:5px;
+                    }
+                }
+            }
+            .plus-icon{
+                display:inline-block;width:45px;height:45px;background-color:$color-blue;border-radius:50%;padding:10px;  
+            }
+            &.active{
+                .dropup-menu{
+                    visibility:visible;opacity:1;@include translate3d(0px,0,0);
+                }
+                .plus-icon{
+                    @include rotate(45deg);
+                }
+            }
+        }
+    }
+    .commonbutton{
+        left:0px;bottom:0px;width:100%;text-align:center;padding:15px 15px;
+        .innerbox{
+            position:relative;
+            ul.list-inline{
+                li{
+                    a{
+                        display:inline-block;width:45px;height:45px;background-color:#999;border-radius:50%;padding:10px;
+                        &.endcall{
+                            background-color:red;
+                        }
+                        &.active{
+                            background-color:$color-green;
+                        }
+                    }
+                }
+            }                        
+        }
+    }
+    .icons-bar{
+        background:$color-blue;border-radius:0px 0px 5px 5px;padding:10px 10px;
+        ul {
+            display:table;width:100%;margin-bottom:0px;
+            li{
+                display: table-cell; text-align: center;
+                .dropdown-menu{
+                    padding:15px;top:-90px;right:-77px;left:auto;min-width:220px;                                
+                    &:after{
+                        top: 100%;left: 50%;border: solid transparent;content: " ";height: 0;width:0;position: absolute;pointer-events: none;border-color: rgba(255, 255, 255, 0);
+                        border-top-color: #fff;border-width: 10px;margin-left: -10px;
+                    }
+                    input[type=range] {                                    
+                        -webkit-appearance: none;
+                        border: 1px solid white;
+                        width:200px;
+                    }
+                    input[type=range]::-webkit-slider-runnable-track {
+                        width:200px;height: 5px;background: #ddd;border: none;border-radius: 3px;
+                    }
+                    input[type=range]::-webkit-slider-thumb {
+                        -webkit-appearance: none;border: none;height: 16px;width: 16px;border-radius: 50%;background:#38B7EA;margin-top: -4px;
+                    }
+                    input[type=range]:focus {
+                        outline: none;
+                    }
+                    input[type=range]:focus::-webkit-slider-runnable-track {
+                        background: #ccc;
+                    }
+
+                    input[type=range]::-moz-range-track {
+                        width:200px;height: 5px;background: #ddd;border: none;border-radius: 3px;
+                    }
+                    input[type=range]::-moz-range-thumb {
+                        border: none;height: 16px;width: 16px;border-radius: 50%;background:#38B7EA;
+                    }                              
+                    input[type=range]:-moz-focusring{
+                        outline: 1px solid white;outline-offset: -1px;
+                    }
+
+                    input[type=range]::-ms-track {
+                        width:200px;height: 5px;background: transparent;
+                        border-color: transparent;
+                        border-width: 6px 0;
+                        color: transparent;
+                    }
+                    input[type=range]::-ms-fill-lower {
+                        background: #777;
+                        border-radius: 10px;
+                    }
+                    input[type=range]::-ms-fill-upper {
+                        background: #ddd;
+                        border-radius: 10px;
+                    }
+                    input[type=range]::-ms-thumb {
+                        border: none;
+                        height: 16px;
+                        width: 16px;
+                        border-radius: 50%;
+                        background:#38B7EA;
+                    }
+                    input[type=range]:focus::-ms-fill-lower {
+                        background: #888;
+                    }
+                    input[type=range]:focus::-ms-fill-upper {
+                        background: #ccc;
+                    }
+                }
+                a{
+                    display:inline-block;width:36px;height:36px;
+                    &.redo-icon{
+                        padding-top:5px;
+                    }
+                    &.line-icon{
+                        @include rotate(145deg);
+                    }
+                }
+            }
+        }
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){       
+        .icons-bar ul li {
+            .dropdown-menu{
+                right:-86px;
+            }   
+        }
+        .moreoptions{                       
+            .plusicon{                            
+                .dropup-menu{
+                    bottom: 39px;
+                    li{
+                        a{
+                            width:38px;height:38px;padding:10px;
+                        }
+                    }
+                }
+                .plus-icon{
+                    width:38px;height:38px;padding:10px;  
+                }                            
+            }
+        }
+        .commonbutton{                        
+            .innerbox{
+                position:relative;
+                ul.list-inline{
+                    li{
+                        a{
+                            width:38px;height:38px;padding:10px;                                        
+                        }
+                    }
+                }                        
+            }
+        }                
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        .icons-bar ul li{
+            .dropdown-menu{
+                right:-97px;
+            }  
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .icons-bar ul li .dropdown-menu{
+            right:-97px;
+        }
+        .moreoptions{
+            right:10px;bottom:150px;   
+            .plusicon{                            
+                .dropup-menu{
+                    bottom:39px;
+                    li{
+                        a{
+                            width:38px;height:38px;padding:10px;
+                        }
+                    }
+                }
+                .plus-icon{
+                    width:38px;height:38px;padding:10px;  
+                }                            
+            }
+        }
+        .commonbutton{
+            padding-bottom:0px;
+            .innerbox{
+                position:relative;
+                ul.list-inline{
+                    li{
+                        a{
+                            width:38px;height:38px;padding:10px;                                        
+                        }
+                    }
+                }                        
+            }
+        }
+        .icons-bar{
+            ul li a{
+                width:21px;height:auto;
+                &.redo-icon {
+                    padding-top:0px;height:17px;
+                }     
+            }
+        }
+    }
+}

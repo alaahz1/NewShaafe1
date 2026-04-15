@@ -1,0 +1,49 @@
+.rating_review-page{   
+    .inner_section{
+
+        .media{
+            .media-left{
+                padding-left:35px; padding-right: 0;
+            }
+            .media-body{
+                .media-top{
+                    .time{float: left;}
+                 }
+                @media(min-width:767px){
+                    &:after {
+                        left:100%;right: auto;border-left:14px solid #fff;  border-right:14px solid transparent;
+                    }
+                    &:before{
+                        left: 100%;border-left:15px solid $border-color;border-right:15px solid transparent; right: auto;
+                    }
+                }
+            }    
+        }
+    }
+
+    @media(max-width:$screen-xs-max){       
+        .inner_section{
+           padding:0px;background-color:transparent;border:0px;
+            .media{
+                display:block;
+                .media-left{
+                    padding-right:0px;padding-left: 0;
+                    .img-responsive{
+                       margin-left: auto; margin-right: 0;
+                    }
+                }
+                .media-body{
+                    &:after, &:before {
+                        left: auto; right:26px;
+                    }
+                    &:after {
+                       margin-right: -15px; margin-left: 0;
+                    }
+                    &:before {
+                       margin-right: -16px; margin-left: 0;
+                    }      
+                } 
+            } 
+        } 
+    }
+}

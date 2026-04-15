@@ -1,0 +1,62 @@
+&.patientPage{
+	.aboutSection{
+		&:before{right: 0; left: auto;}
+      .carousel-indicators{
+        right:415px; left: auto;
+      }
+      .silderItem{
+      	 &__right{
+      	 	margin-right:30px; margin-left: 0; text-align: right;  
+      	 }
+      }
+      @media(max-width:1599px){   
+        .carousel-indicators{right: 365px; left: auto;}
+        .silderItem{
+          &__right{margin-right:30px; margin-left: 0;
+         }
+        }
+      }
+      @media(max-width:1439px){
+        .carousel-indicators{
+          left:auto; right: 370px;
+        }
+        .silderItem{
+          &__right{
+            .bottomCnt{
+              &__img{padding-left: 5px; padding-right: 0;}
+            }
+          }
+        }
+      }
+      @include media-breakpoint-down(lg){   
+        .carousel-indicators{  
+          right: 335px; left: auto;
+        }
+        .silderItem{
+          &__right{
+            margin-right:20px;  margin-left: 0; 
+            .bottomCnt{
+              &__img{padding-left: 0; padding-right: 0;}
+            }
+          }
+        }
+      }
+      @include media-breakpoint-down(md){   
+        .carousel-indicators{left: auto; right: 225px;}
+      }
+      @include media-breakpoint-down(sm){
+         .carousel-indicators{   
+            right: 0; left: auto; padding-right: 0;
+          }
+          .silderItem{
+            &__right{margin-right: 0; margin-left: 0;
+            }
+          }
+      }
+	}
+	 .btnRow{
+    @media (min-width:1200px) and (max-width:1439px) {
+      text-align: left;
+    }
+  }
+}

@@ -1,0 +1,75 @@
+<main class="main-content discharge-summary-page">
+    <div class="container-fluid">        
+        <div class="searching_div clearfix">
+            <h3 class="font-md">{{'DISCHARGE_SUMMARY'| translate}}</h3>
+            <div class="rightbox">
+                <div class="selectclincs clearfix" ng-show="userRole === 'clinic_admin'">
+                    <div class="innerbox">
+                        <label class="lbl">{{'SELECT_CLINIC'| translate}}</label>
+                        <select selectpicker mobile-select class="selectpicker form-control" title="Select clinic" ng-model="selectedClinic" ng-change="getDischargeSummary()" data-size="5" data-style="btn-ttc btn-lg" translate-attr="{title: 'SELECT_CLINIC'}">
+                            <option ng-selected="{{clinic.id == selectedClinic}}" ng-repeat="clinic in schedulerClinics" value="{{clinic.id}}">{{clinic.clinic_name| capitalize}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="searchbox clinic">
+                    <div class="input-group">
+                        <input type="text" placeholder="Search" translate-attr="{placeholder: 'SEARCH'}" ng-model="searchValue" ng-keypress="($event.which === 13) ? getDischargeSummary() : 0" class="form-control">
+                        <span class="input-group-btn">
+                            <button type="button" class="btn btn-info" ng-click="getDischargeSummary()"><span class="glyphicon glyphicon-search" aria-hidden="true" ></span></button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="file-upload-section text-center">
+            <label> {{'UPLOAD_PDF_DOCUMENTS'| translate}}</label>
+            <div id="drop_zone">
+                <div class="overlay" ng-show="loader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <span class="drag-text" translate-compile>{{'DRAG_A_FILE_HERE_OR'| translate}} <strong>{{'BROWSE'| translate}}</strong> {{'TO_UPLOAD'| translate}} <strong> <em class="fa fa-cloud-upload" aria-hidden="true"></em> </strong></span>
+                <input type="file" id="browseFile" onchange="angular.element(this).scope().uploadPdf(this, 'browse')" ng-model="pdfFile" name="Browse" onClick="this.value = null">
+            </div>
+            <output id="list"></output>
+        </section>
+        <div class="table-responsive front-table">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                    <tr>
+                        <th>
+                            <div class="thdiv" ts-criteria="original_name|lowercase">{{'DISCHARGE_FILE'| translate}}</div>
+                        </th>
+                        <th class="text-center">
+                            <div class="thdiv">{{'ACTION'| translate}}</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader">
+                        <td colspan="2">
+                            <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                        </td>
+                    </tr>
+                    <tr ng-repeat="pdfData in dischargeSummaryList" id="sumryList" ts-repeat>
+                        <td class="file">
+                            <div class="image"><a href="javascript:void(0);" ng-click="download(pdfData)"><img src="assets/images/pdf01.png" alt="pdf"> {{(pdfData.original_name) ? pdfData.original_name : pdfData.filename}}</a></div>
+                        </td>
+                        <td class="text-center">
+                            <ul class="list-inline">
+                                <li><a href="javascript:void(0);" ng-click="download(pdfData)"><em class="fa fa-cloud-download"></em></a></li>
+                                <!--<li><a href="javascript:void(0);" class="{{(user.id!==pdfData.created_by)? 'link-disable' : ''}}" ng-click="deleteFile(pdfData.id, pdfData.created_by)"><img src="assets/images/icon-remove.png" /></a></li>-->
+                                <li><a href="javascript:void(0);" ng-click="deleteFile(pdfData.id, pdfData.created_by)"><img src="assets/images/icon-remove.png" alt="icon" /></a></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr ng-show="noRecordFound">
+                        <td colspan="2">
+                            <div class="alert alert-danger text-center mb-0"> {{'NO_DISCHARGE_SUMMARY_FOUND'| translate}}</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="common_loadmore" ng-show="(showLoadMoreBtn && pagination.totalItems > 10)">
+            <a href="javascript:void(0);" class="btn btn-default" ng-click="getDischargeSummary(currentPage + 1)">{{'LOAD_MORE'| translate}} <em class="fa fa-spinner fa-spin  fa-fw" ng-show="loadMoreBtn"></em></a>
+        </div>
+    </div>
+</main>

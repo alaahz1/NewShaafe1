@@ -1,0 +1,194 @@
+.upcominappoinment_section{
+    .latestappointment{
+        .userbox{
+            padding-right:70px; padding-left: 10px;
+            .userpic{
+               left:auto; right: 0;               
+            }
+            p{
+                span{
+                    &.degree{float:right; margin-left: 12px; margin-right: 0;}
+                }
+            }       
+        }
+        .appointment{
+            padding-left:25px;padding-right: 0;float:left; 
+            .dropdown{
+                left: 0; right: auto;
+                .dropdown-menu{
+                    left: -10px;right:auto;
+                    &:before {
+                        left:6px;right: auto;
+                    }
+                    &:after{
+                        left:7px;right: auto;
+                    }
+                    li{
+                        a{text-align:right;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .lastmeasurement{
+        display:inline-block;position:absolute;right:0px;top:0px;width:330px;
+        .outerbox{
+            padding:15px 20px;background-color:#fff;border:1px solid #E5E5E5;
+            .boxhead{
+                margin-bottom:15px;
+                h5{
+                    font-size:17px;margin-bottom:0px;
+                }
+                span{
+                    color:#C1C1C1;display:block;margin-top:4px;font-size:13px;
+                }
+            }
+            .innerbox{
+                height:206px;overflow-y:auto;
+                .mCSB_outside+.mCS-minimal-dark.mCSB_scrollTools_vertical, .mCSB_outside+.mCS-minimal.mCSB_scrollTools_vertical{
+                    right: -16px;
+                }
+                ul{
+                    li{
+                        display:table;width:100%;font-size:16px;
+                        &+li{
+                            margin-top:14px;
+                        }
+                        label,span{
+                            display:table-cell;
+                        }
+                        label{
+                            color:$nav-text;font-weight:normal;width:169px;
+                        }
+                        span{
+                            color:#95989A;
+                        }
+                    }
+                }
+            }
+        }        
+    }
+    @media(min-width:1200px) and (max-width:1399px){
+        .latestappointment{            
+            .userbox{
+                padding-right:60px; padding-left: 10px;               
+            }
+            .appointment{
+               padding-left:20px;
+            }   
+        } 
+        .lastmeasurement{
+            width:230px;
+            .outerbox{
+                .innerbox{
+                    height:212px;
+                    ul{
+                        li{
+                            font-size:15px;
+                            label{
+                                width:129px;
+                            }
+                            &+li{
+                                margin-top:16px;
+                            }
+                        }
+                    }
+                }   
+            }            
+        }
+    }
+    @media(min-width:$screen-sm-min) and (max-width:$screen-md-max){
+        .latestappointment{
+            .userbox{
+                padding-right:50px;
+            }           
+            .appointment{
+                width:100%;padding-left:20px;float:none; 
+            }   
+        } 
+        .lastmeasurement{
+            width:230px;     
+            .outerbox{
+                padding:15px;
+                .boxhead{
+                    h5{
+                        font-size:16px;
+                    }
+                }
+                .innerbox{
+                    height:211px;
+                    ul{
+                        li{
+                            font-size:15px;
+                            label{
+                                width:129px;
+                            }
+                            &+li{
+                                margin-top:16px;
+                            }
+                        }
+                    }
+                }    
+            }            
+        }
+    }
+    @media(min-width:$screen-sm-min) and (max-width:$screen-sm-max){
+        .inner_section{
+            padding-right:0;
+        }
+        .lastmeasurement{
+            width:286px;position:relative;margin-top:30px;            
+            .outerbox{
+                .innerbox{
+                    height:244px;
+                    ul{
+                        li{
+                            font-size:15px;
+                            label{
+                                width:150px;
+                            }                            
+                        }
+                    }
+                }
+            }            
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .latestappointment{
+
+            .userbox{
+                padding-right:50px;
+            }
+            .appointment{
+                width:100%;padding-left:20px;float:none;  
+            }   
+        } 
+        .lastmeasurement{
+            width:100%;position:relative;margin-top:30px;
+            .outerbox{
+                padding:15px;
+                .boxhead{
+                    h5{
+                        font-size:16px;
+                    }
+                }
+                .innerbox{
+                    height:210px;
+                    ul{
+                        li{
+                            font-size:15px;
+                            label{
+                                width:150px;
+                            }
+                            &+li{
+                                margin-top:16px;
+                            }
+                        }
+                    }
+                }   
+            }            
+        }
+    }
+}

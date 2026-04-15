@@ -1,0 +1,105 @@
+.doctor-listing-page{
+    padding-top:0px !important;
+    .searching{
+        .inner{
+            .common{
+                float: right;
+                .bootstrap-select{
+                    &.common-input{
+                        .dropdown-toggle{
+                            padding-right:48px;padding-left: 25px;
+                        }
+                        &.speciality{
+                            .dropdown-toggle{
+                                 background-position: right 8px center;                              
+                            }
+                        }
+                        &.country{
+                            .dropdown-toggle{
+                                background-position: right 8px center;
+                            }
+                        }
+                        &.state{
+                            .dropdown-toggle{
+                               background-position: right 8px center;
+                            }                            
+                        }
+                    }
+                }
+            }    
+        }
+    }
+    .doctor-listing{       
+        .searchbox{
+            .input-group{
+                float: left;
+            }
+        }
+        .heading{
+            float:right;
+        }
+        .rightbox{
+            float:left;           
+            .viewoption{
+                display:inline-block;float:right;border:1px solid $border-color;
+                a{
+                    height: 40px ;width:42px;float:left; background-color: $color-white; background-image: url('#{$imageurl}/views_icon.png');  
+                    background-repeat: no-repeat;
+                }
+                a.gridview{background-position: 10px -30px;}
+                .gridview.active{
+                    background-color: $color-green;background-position: 10px 10px;
+                }
+                a.listview{
+                    background-position: -30px -30px;
+                }
+                .listview.active{
+                    background-color: $color-green;background-position: -30px 9px;
+                }               
+            }
+        }
+        @import 'component/doctor-boxes';    
+    }
+    @media(min-width:1200px)and(max-width:1599px){        
+        .searching{
+            padding: 32px 0px;
+        }
+    }    
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        .searching{
+            .inner{
+                .common{
+                    .bootstrap-select.common-input{
+                        .dropdown-toggle{padding-right:38px; padding-left: 25px;}
+                        &.speciality,&.country,&.state{
+                            .dropdown-toggle{
+                                background-position: right 3px center;
+                            }
+                        }
+                    } 
+                } 
+            } 
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .searching{
+            .inner{
+                .common{ float:none;
+                    .bootstrap-select.common-input{
+                        .dropdown-toggle{
+                            padding-right:38px; padding-left: 25px;
+                        }
+                        &.speciality,&.country,&.state{
+                            .dropdown-toggle{
+                                background-position: right 3px center;
+                            }
+                        }
+                    } 
+                } 
+            } 
+        }
+        .doctor-listing{       
+            .rightbox,.heading{float:none;}
+        }
+    }     
+}

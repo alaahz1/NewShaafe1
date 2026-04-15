@@ -1,0 +1,201 @@
+.container{  
+    @media(min-width:1440px){
+        max-width:1400px;
+    }
+    @include media-breakpoint-up(lg) {
+        width: 100%;
+    }
+    @include media-breakpoint-down(sm) {
+        max-width: 100%;
+    }
+}
+
+// .p-90{
+//     padding: 90px 0;
+//     @media (max-width: 1599px) {
+//         padding:60px 0;
+//     }
+//     @include media-breakpoint-down(lg) {
+//         padding:35px 0;
+//     }
+//     @include media-breakpoint-down(md) {
+//         padding:25px 0;
+//     }
+// }
+
+// .p-50{
+//     padding: 50px 0;
+//     @media (max-width: 1599px) {
+//         padding:30px 0;
+//     }
+//     @include media-breakpoint-down(md) {
+//         padding:15px 0;
+//     }
+// }
+
+.innerBanner{
+    height: 200px;background-repeat: no-repeat; background-size: cover; background-position:center center;
+    .headingWrap{
+        .heading{
+        position: relative;
+        font-size:45px;
+        line-height:49px;
+        color: map-get($colors, 50);
+        font-weight:normal;
+        padding-bottom:25px;
+       font-family: "GothamMedium";
+            &:after{
+            position: absolute;
+            border-radius:30px;
+            height: 4px;
+            background-color: map-get($colors, 500);
+            width: 66px;
+            left: 0;
+            right: 0;
+            margin: auto;
+            content: "";
+            bottom:0px;
+            }
+        } 
+    }
+    @media(max-width:1680px){
+        height: 160px;
+        .headingWrap{
+            .heading{
+                font-size:36px;
+                line-height:40px;
+                &:after{
+                    width:60px;
+                }
+            }
+        }
+    }
+    @include media-breakpoint-down(lg) {
+        .headingWrap{     
+            .heading{
+                font-size: 34px;
+                padding-bottom:18px;
+                &:after{
+                     width:50px;
+                }
+            }
+        }
+    }
+    @include media-breakpoint-down(md) {
+         height: 150px;
+         .headingWrap{
+            .heading{
+                font-size: 32px;
+                padding-bottom:10px;
+                &:after{
+                    width:45px;
+                    height:3px;
+                }
+            }
+         }
+    }
+     @include media-breakpoint-down(sm) {
+        height: 110px;
+         .headingWrap{
+            .heading{
+                font-size: 26px;
+            }
+         }
+    }
+     
+    @include media-breakpoint-down(xs) {
+        .headingWrap{
+            .heading{
+                font-size: 23px;padding-bottom:6px;
+                &:after{
+                        width: 42px;
+                       height: 2px;
+                }
+            }
+        }
+    }
+}
+
+.commonSection{
+    h2{
+        font-size:35px;
+        line-height:49px;
+        color:map-get($colors, 50);
+        font-family: "GothamMedium";
+        letter-spacing: 1px;
+    }
+    p{
+        font-size:20px;
+        line-height:34px;
+         color:map-get($colors, 50);
+    }
+    @media (max-width:1680px){
+        h2{
+            font-size:30px;
+            line-height:40px;
+        }
+        p{
+            font-size: 18px;
+            line-height: 28px;
+        }
+    }
+    @media (max-width:1599px){
+        h2{
+            font-size: 26px;
+            line-height: 33px;
+        }
+        p{
+            font-size: 17px;
+            line-height: 25px;
+        }
+    }
+     @media (max-width:1280px){
+        h2{
+            font-size: 23px; line-height: 30px;
+        }
+        p{
+            font-size: 16px;
+            line-height: 23px;
+        }
+    }
+    @include media-breakpoint-down(md){
+        h2{
+            font-size: 18px; line-height:28px;
+        }
+        p{
+            font-size: 15px;
+            line-height: 20px;
+        }
+    }
+    @include media-breakpoint-down(xs){
+        h2{
+            font-size: 17px;
+        }
+    }
+}
+// Ripple Effect
+.ripple-effect-dark,
+.ripple-effect {
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.ripple-effect span.ripple-overlay,
+.ripple-effect-dark span.ripple-overlay {
+    animation: ripple 0.9s;
+    border-radius: 100%;
+    background: #fff;
+    height: 12px;
+    position: absolute;
+    width: 12px;
+    line-height: 12px;
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ripple-effect-dark span.ripple-overlay {
+    background: #000;
+    opacity: 0.07;
+}

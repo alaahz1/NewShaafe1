@@ -1,0 +1,24 @@
+.rightsection{ 
+    left: 0; right: auto;
+    .panel{
+        .panel-heading{
+            .panel-title{
+               padding-left:71px;padding-right: 0;                    
+            }
+            ul{
+               left:10px;right: auto; padding-left: 0; padding-right: 0;                          
+            }
+        }
+    }
+
+    @media(max-width:$screen-xs-max){       
+        .panel{
+            .panel-heading{
+                .panel-title{
+                    padding-left: 26px; padding-right: 0;
+                }
+            }                 
+        }
+    }
+} 
+

@@ -1,0 +1,17 @@
+body{
+    &.language-ar{
+		direction:rtl;
+		//Component
+		.frontMain{
+			@import '../tools/tools.mixins';
+			@import 'components/components.main';
+			//pages
+			@import 'pages/home-page';
+			@import 'pages/about-us';
+			@import 'pages/business';
+			@import 'pages/doctor-signup';
+			@import 'pages/patient';
+			@import 'pages/front-clinic';
+		}
+	}
+}

@@ -1,0 +1,79 @@
+.faq-page{    
+    .panel-default{
+        box-shadow:none;border-radius:0px;border-color:$border-color;
+        .panel-heading{
+            background-color:transparent;border-radius:0px;border-bottom:solid 1px $border-color; padding:20px 15px;text-align: center;
+            h3{
+                color:#6C6C6C; font-size: 24px;font-weight:bold;margin: 0px;            
+            }
+        }            
+        .panel-body{
+            padding:30px 40px;min-height:300px;font-size:15px;
+            p{
+                line-height: 25px;
+            }
+            .quest{
+                &+.quest{
+                    margin-top:30px;
+                    border-top:1px solid #ddd;padding-top:15px;
+                }
+            }
+            p,address{
+                strong{
+                    font-size:18px;
+                }
+            }
+            address{
+                margin-bottom:0px;
+            }
+            h2{
+                font-size:17px;font-weight:bold;margin-bottom:15px;
+            }
+            ol{
+                padding-left:30px;
+                li{
+                    line-height: 25px;
+                    &+li{
+                        margin-top:10px;
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){       
+        .panel-default{
+            .panel-heading{
+                padding:0px 15px;
+                h3{
+                    font-size:16px;line-height:40px;
+                }
+            }
+            .panel-body{
+                padding:15px;font-size:13px;
+                h2{
+                    font-size:15px;
+                }
+                p{
+                    line-height:21px;
+                }
+                p,address{
+                    strong{
+                        font-size:15px;
+                    }
+                }
+                .ordered-list{
+                    padding-left:15px;
+                    li{
+                        line-height:21px;
+                        p{
+                            font-size:13px;
+                        }
+                        .unordered-list,.alpha-list,.roman-list{
+                            padding-left:15px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

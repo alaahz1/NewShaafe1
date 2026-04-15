@@ -1,0 +1,574 @@
+<aside class="left-menu" id="leftMenu" left-menu>
+    <!--Admin Logo-->
+    <div class="toplogo admin" ng-if="userRole === 'admin'"> <img check-clinic-profile-image
+            class="img-responsive center-block" src="assets/images/front-logo.png" alt="logo"> </div>
+    <!--End-->
+    <!--Clinic-->
+    <div class="toplogo clinic common" ng-if="userRole === 'clinic'">
+        <img check-clinic-profile-image class="img-responsive center-block img-circle"
+            ng-src="{{user.clinics[0].logo}}" alt="user-profile" />
+        <div class="clinicDetail">
+            <h2 ng-bind="(user.clinics[0].clinic_name) ? user.clinics[0].clinic_name : ''"></h2>
+            <p ng-bind="(user.country_code) ? '+' + user.country_code + ' ' + user.phone_number : ''"></p>
+            <p ng-bind="(user.email) ? user.email : ''"></p>
+        </div>
+    </div>
+    <!--End-->
+    <!--clinic_admin and scheduler Logo-->
+    <div class="toplogo scheduler" ng-class="(schedulerClinicsListBase.length>4)?'':'rowone'"
+        ng-if="userRole === 'clinic_admin' || userRole === 'scheduler'">
+        <div class="multiplelogo" doctor-logo>
+            <clinic-logo-ul clinics="schedulerClinicsListBase"> </clinic-logo-ul>
+        </div>
+        <div class="clinicDetail">
+            <h2>{{clinicDetailSidebar['clinic_name']}}</h2>
+            <p
+                ng-bind="(clinicDetailSidebar['clinic_country_code']) ? '+' + clinicDetailSidebar['clinic_country_code'] + ' ' + clinicDetailSidebar['clinic_number'] : ''">
+            </p>
+            <p>{{clinicDetailSidebar['clinicEmail']}}</p>
+        </div>
+    </div>
+    <!--Doctor Logo-->
+    <div class="toplogo doctor" ng-class="(user.doctor_clinics.length>4)?'':'rowone'" ng-if="userRole === 'doctor'">
+        <div class="multiplelogo" doctor-logo>
+            <ul class="logoswrap list-inline">
+                <li class="doctor-logos alllogo" ng-repeat="(index,clinicLogo) in user.doctor_clinics"
+                    id="clinicLogo_{{index}}" index="{{index}}" onclick="showDive(this);"> <img class="img-responsive"
+                        check-clinic-profile-image ng-src="{{clinicLogo['logo']}}" alt="logo"> </li>
+            </ul>
+        </div>
+        <div class="clinicDetail" ng-repeat="(index,clinicDetails) in user.doctor_clinics" id="clinicDetails_{{index}}"
+            style="display: none">
+            <h2>{{clinicDetails['clinic_name']}}</h2>
+            <p
+                ng-bind="(clinicDetails['user_id'].country_code) ? '+' + clinicDetails['user_id'].country_code + ' ' + clinicDetails['user_id'].phone_number : ''">
+            </p>
+            <p>{{clinicDetails['user_id'].email}}</p>
+        </div>
+        <div class="clinicDetail" ng-if="clinicDetailSidebar">
+            <h2>{{clinicDetailSidebar['clinic_name']}}</h2>
+            <p
+                ng-bind="(clinicDetailSidebar['clinic_country_code']) ? '+' + clinicDetailSidebar['clinic_country_code'] + ' ' + clinicDetailSidebar['clinic_number'] : ''">
+            </p>
+            <p>{{clinicDetailSidebar['clinicEmail']}}</p>
+        </div>
+        <div class="statusdiv clearfix" ng-show="{{userRole == 'doctor'}}">
+            <div class="switch">
+                <span translate="SET_ONLINE">Set Online</span>
+                <input name="setOnline" id="status" class="cmn-toggle cmn-toggle-round" data-ng-model="setOnline"
+                    ng-click="setOnlineStatus(setOnline)" type="checkbox">
+                <label for="status"></label>
+            </div>
+        </div>
+    </div>
+    <!--End-->
+    <!--Patient Logo-->
+    <div class="toplogo patient common" ng-if="userRole === 'patient'">
+        <img check-clinic-profile-image class="img-responsive center-block img-circle"
+            ng-src="{{user.patients[0].clinic_id.logo}}" alt="clinic-profile">
+        <div class="clinicDetail">
+            <h2 ng-bind="(user.patients[0].clinic_id.clinic_name) ? user.patients[0].clinic_id.clinic_name : ''"></h2>
+            <p
+                ng-bind="(user.patients[0].clinic_id.clinic_country_code) ? '+' + user.patients[0].clinic_id.clinic_country_code + ' ' + user.patients[0].clinic_id.clinic_number : ''">
+            </p>
+            <p ng-bind="(user.patients[0].clinic_id.clinicEmail) ? user.patients[0].clinic_id.clinicEmail : ''"></p>
+        </div>
+    </div>
+    <!--cart Logo-->
+    <!--nurse Logo-->
+    <div class="toplogo nurse common" ng-if="userRole === 'nurse'">
+        <img check-clinic-profile-image class="img-responsive center-block img-circle"
+            ng-src="{{user.nurse.clinic_logo}}" alt="clinic-profile">
+        <div class="clinicDetail">
+            <h2>{{user.nurse.clinic_name}}</h2>
+            <p>{{user.nurse.clinic_email}}</p>
+        </div>
+    </div>
+    <!--End-->
+    <!--End-->
+    <div class="sidebar-links" id="menuLink">
+        <!--Admin Sidebar-->
+        <ul class="list-unstyled clinicnav-link" ng-if="userRole === 'admin'">
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="admin.dashboard" class="home nav-link"><em class="icon-home icomoon"></em>
+                    {{'HOME'| translate}}
+                </a>
+            </li>
+            <li class="submenu"
+                ng-class="(state === 'admin.clinicList') ? 'active' : '' || (state === 'admin.nurseUpdatePassword') ? 'active' : '' || (state === 'admin.updateNurse') ? 'active' : '' || (state === 'admin.editCart') ? 'active' : '' || (state === 'admin.createClinicAdmin') ? 'active' : '' || (state === 'admin.createPatientProfile') ? 'active' : '' || (state === 'admin.createDoctorProfile') ? 'active' : '' || (state === 'admin.createClinic') ? 'active' : '' || (state === 'admin.doctorList') ? 'active' : '' || (state === 'admin.patientList') ? 'active' : '' || (state === 'admin.clinicAdminList') ? 'active' : '' || (state === 'admin.clinicUpdatePassword') ? 'active' : '' || (state === 'admin.doctorUpdatePassword') ? 'active' : '' || (state === 'admin.patientUpdatePassword') ? 'active' : '' || (state === 'admin.clinicAdminUpdatePassword') ? 'active' : '' || (state === 'admin.clinicProfile') ? 'active' : '' || (state === 'admin.updateClinic') ? 'active' : '' || (state === 'admin.updateDoctorProfile') ? 'active' : '' || (state === 'admin.doctorProfile') ? 'active' : '' || (state === 'admin.updatePatientProfile') ? 'active' : '' || (state === 'admin.patientProfile') ? 'active' : '' || (state === 'admin.updateClinicAdmin') ? 'active' : '' || (state === 'admin.clinicAdminProfile') ? 'active' : '' || (state === 'admin.cartList') ? 'active' : '' || (state === 'admin.nurseList') ? 'active' : '' || (state === 'admin.viewCart') ? 'active' : '' || (state === 'admin.createCart') ? 'active' : '' || (state === 'admin.viewNurse') ? 'active' : '' || (state === 'admin.createNurse') ? 'active' : ''">
+                <a href="javascript:void(0);" class="lists" open-collapse><em class="icon-list icomoon"></em>
+                    {{'LIST'|translate}} </a>
+                <ul class="list-unstyled collapse" id="adminlist"
+                    ng-class="(state === 'admin.clinicList')?'in':'' || (state === 'admin.nurseUpdatePassword')?'in':'' || (state === 'admin.updateNurse')?'in':'' || (state === 'admin.editCart')?'in':'' || (state === 'admin.createClinicAdmin')?'in':'' || (state === 'admin.createPatientProfile')?'in':'' || (state === 'admin.createDoctorProfile')?'in':'' || (state === 'admin.createClinic')?'in':'' || (state === 'admin.doctorList')?'in':'' || (state === 'admin.patientList')?'in':'' || (state === 'admin.clinicAdminList')?'in':'' || (state === 'admin.clinicUpdatePassword')?'in':'' || (state === 'admin.doctorUpdatePassword')?'in':'' || (state === 'admin.patientUpdatePassword')?'in':'' || (state === 'admin.clinicAdminUpdatePassword')?'in':'' || (state === 'admin.clinicProfile')?'in':'' || (state === 'admin.updateClinic')?'in':'' || (state === 'admin.updateDoctorProfile')?'in':'' || (state === 'admin.doctorProfile')?'in':'' || (state === 'admin.updatePatientProfile')?'in':'' || (state === 'admin.patientProfile')?'in':'' || (state === 'admin.updateClinicAdmin')?'in':'' || (state === 'admin.clinicAdminProfile')?'in':'' || (state === 'admin.cartList')?'in':'' || (state === 'admin.createCart')?'in':'' || (state === 'admin.viewcart')?'in':'' || (state === 'admin.nurseList')?'in':'' || (state === 'admin.createNurse')?'in':'' || (state === 'admin.viewNurse')?'in':'' || (state === 'admin.viewCart')?'in':'' || (state === 'admin.createCart')?'in':''">
+                    <li data-ui-sref-active="active"
+                        ng-class="(state === 'admin.clinicUpdatePassword') ? 'active' : '' || (state === 'admin.createClinic') ? 'active' : '' || (state === 'admin.clinicProfile') ? 'active' : '' || (state === 'admin.updateClinic') ? 'active' : ''">
+                        <a data-ui-sref="admin.clinicList" class="nav-link" translate="CLINIC_LIST">Clinic List</a>
+                    </li>
+                    <li data-ui-sref-active="active"
+                        ng-class="(state === 'admin.doctorUpdatePassword') ? 'active' : '' || (state === 'admin.createDoctorProfile') ? 'active' : '' || (state === 'admin.doctorProfile') ? 'active' : '' || (state === 'admin.updateDoctorProfile') ? 'active' : ''">
+                        <a data-ui-sref="admin.doctorList" class="nav-link" translate="DOCTOR_LIST">Doctor List</a>
+                    </li>
+                    <li data-ui-sref-active="active"
+                        ng-class="(state === 'admin.updatePatientProfile') ? 'active' : '' || (state === 'admin.createPatientProfile') ? 'active' : '' || (state === 'admin.patientProfile') ? 'active' : '' || (state === 'admin.patientUpdatePassword') ? 'active' : ''">
+                        <a data-ui-sref="admin.patientList" class="nav-link" translate="PATIENT_LIST">Patient List</a>
+                    </li>
+                    <li data-ui-sref-active="active"
+                        ng-class="(state === 'admin.updateClinicAdmin') ? 'active' : '' || (state === 'admin.createClinicAdmin') ? 'active' : '' || (state === 'admin.clinicAdminProfile') ? 'active' : '' || (state === 'admin.clinicAdminUpdatePassword') ? 'active' : ''">
+                        <a data-ui-sref="admin.clinicAdminList" class="nav-link" translate="CLINIC_ADMIN_LIST">Clinic
+                            Admin List </a>
+                    </li>
+                    <li data-ui-sref-active="active"
+                        ng-class="(state === 'admin.cartList') ? 'active' : '' || (state === 'admin.editCart') ? 'active' : '' || (state === 'admin.createCart') ? 'active' : '' || (state === 'admin.viewCart') ? 'active' : ''">
+                        <a data-ui-sref="admin.cartList" class="nav-link">{{'CART_LIST'| translate}} </a></li>
+                    <li data-ui-sref-active="active"
+                        ng-class="(state === 'admin.createNurse') ? 'active' : '' || (state === 'admin.nurseUpdatePassword') ? 'active' : '' || (state === 'admin.updateNurse') ? 'active' : '' || (state === 'admin.viewNurse') ? 'active' : ''">
+                        <a data-ui-sref="admin.nurseList" class="nav-link">{{'NURSE_LIST'| translate}}</a></li>
+
+                </ul>
+            </li>
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="admin.dischargeSummary" class="discharge-summary nav-link">
+                    <em class="icon-dischage-summary icomoon"></em> {{'DISCHARGE_SUMMARY'| translate}}
+                </a>
+            </li>
+            <li class="submenu"
+                ng-class="(state === 'admin.allUsers')?'active':'' || (state ==='admin.encountersDoctor')?'active':'' || (state === 'admin.encountersPatient')?'active':'' || (state === 'admin.auditReport')?'active':'' || (state === 'admin.appointmentReport')?'active':''">
+                <a href="javascript:void(0);" class="reports" open-collapse><em class="icon-reports icomoon"></em>
+                    {{'REPORTS'| translate}}</a>
+                <ul class="list-unstyled collapse" id="adminreports"
+                    ng-class="(state === 'admin.allUsers')?'in':'' || (state ==='admin.encountersDoctor')?'in':'' || (state === 'admin.encountersPatient')?'in':'' || (state === 'admin.auditReport')?'in':'' || (state === 'admin.appointmentReport')?'in':''">
+                    <li data-ui-sref-active="active"><a data-ui-sref="admin.appointmentReport" class="nav-link"
+                            translate="REPORT">Report</a></li>
+                    <li data-ui-sref-active="active"><a data-ui-sref="admin.auditReport" class="nav-link"
+                            translate="AUDIT_REPORT">Audit Report</a></li>
+                </ul>
+            </li>
+<!--            <li data-ui-sref-active="active">
+                <a data-ui-sref="admin.settings" class="tools nav-link"><em class="icon-tools icomoon"></em>
+                    {{'SETTINGS'| translate}}</a>
+            </li>-->
+            <li data-ui-sref-active="active" ng-class="(state === 'admin.proceedcsv') ? 'active' : ''">
+                <a data-ui-sref="admin.uploadcsv" class="csv nav-link"><em class="icon-upload icomoon"></em>
+                    {{'UPLOAD_CSV'| translate}}</a>
+            </li>
+            <li data-ui-sref-active="active" ng-class="(state === 'admin.cms') ? 'active' : ''">
+                <a data-ui-sref="admin.cms" class="nav-link"><em class="icon-list icomoon"></em>
+                    CMS</a>
+            </li>
+            <li data-ui-sref-active="active" ng-class="(state === 'admin.faq') ? 'active' : ''">
+                <a data-ui-sref="admin.faq" class="nav-link"><em class="icon-tools icomoon"></em>
+                    FAQ</a>
+            </li>
+        </ul>
+        <!--End-->
+        <!--Clinic Sidebar-->
+        <ul class="list-unstyled clinicnav-link"
+            ng-if="userRole === 'clinic' || userRole === 'clinic_admin' || userRole === 'scheduler'">
+            <li data-ui-sref-active="active" ng-if="userRole === 'clinic_admin' || userRole === 'scheduler'">
+                <a data-ui-sref="clinic.todaySchedule" class="dailyappointments nav-link"><em
+                        class="icon-home icomoon"></em> {{'CALENDAR'| translate}}</a>
+            </li>
+            <li data-ui-sref-active="active" ng-if="userRole == 'clinic'">
+                <a data-ui-sref="clinic.dashboard" class="home nav-link"><em class="icon-home icomoon"></em>
+                    {{'HOME'| translate}}</a>
+            </li>
+            <li data-ui-sref-active="active" ng-if="userRole=='clinic' && user.clinics[0].allow_messaging">
+                <a data-ui-sref="clinic.message" class="messages nav-link"><em class="icon-messages icomoon"></em>
+                    {{'MESSAGES'| translate}} <span class="unread-count-span" ng-cloak></span></a>
+            </li>
+            <li data-ui-sref-active="active" ng-if="userRole!=='clinic'">
+                <a data-ui-sref="clinic.message" class="messages nav-link"><em class="icon-messages icomoon"></em>
+                    {{'MESSAGES'| translate}} <span class="unread-count-span" ng-cloak></span></a>
+            </li>
+            <li class="submenu"
+                ng-class="(state === 'clinic.doctorList') ? 'active' : '' || (state === 'clinic.editGroup') ? 'active' : '' || (state === 'clinic.createGroup') ? 'active' : '' || (state === 'clinic.editCart') ? 'active' : '' || (state === 'clinic.patientProfile') ? 'active' : ''|| (state === 'clinic.updatePatientProfile') ? 'active' : '' || (state === 'clinic.createPatientProfile') ? 'active' : '' || (state === 'clinic.doctorProfile') ? 'active' : '' || (state === 'clinic.updateDoctorProfile') ? 'active' : '' || (state === 'clinic.createDoctorProfile') ? 'active' : '' || (state === 'clinic.patientList') ? 'active' : '' || (state === 'clinic.cartList') ? 'active' : '' || (state === 'clinic.createCart') ? 'active' : '' || (state === 'clinic.viewCart') ? 'active' : '' || (state === 'clinic.cartPatientList') ? 'active' : '' || (state === 'clinic.createCartPatient') ? 'active' : '' || (state === 'clinic.viewCartPatient') ? 'active' : '' || (state === 'clinic.groupList') ? 'active' : ''">
+                <a href="javascript:void(0);" class="lists" open-collapse><em class="icon-list icomoon"></em>
+                    {{'LIST'|translate}} </a>
+                <ul class="list-unstyled collapse" id="list"
+                    ng-class="(state === 'clinic.doctorList') ? 'in' : '' || (state === 'clinic.editGroup') ? 'in' : '' || (state === 'clinic.createGroup') ? 'in' : '' || (state === 'clinic.editCart') ? 'in' : '' || (state === 'clinic.patientProfile') ? 'in' : '' || (state === 'clinic.updatePatientProfile') ? 'in' : '' || (state === 'clinic.createPatientProfile') ? 'in' : '' || (state === 'clinic.doctorProfile') ? 'in' : '' || (state === 'clinic.createDoctorProfile') ? 'in' : '' || (state === 'clinic.updateDoctorProfile') ? 'in' : '' || (state === 'clinic.patientList') ? 'in' : '' || (state === 'clinic.cartList') ? 'in' : '' || (state === 'clinic.createCart') ? 'in' : '' || (state === 'clinic.viewCart') ? 'in' : '' || (state === 'clinic.cartPatientList') ? 'in' : '' || (state === 'clinic.createCartPatient') ? 'in' : '' || (state === 'clinic.viewCartPatient') ? 'in' : '' || (state === 'clinic.groupList') ? 'in' : ''">
+                    <li data-ui-sref-active="active"
+                        ng-class="(state === 'clinic.updateDoctorProfile') ? 'active' : '' || (state === 'clinic.doctorProfile') ? 'active' : '' || (state === 'clinic.createDoctorProfile') ? 'active' : ''"
+                        ng-if="userRole != 'scheduler'">
+                        <a data-ui-sref="clinic.doctorList" class="nav-link" translate="DOCTOR_LIST">Doctor List</a>
+                    </li>
+                    <li data-ui-sref-active="active"
+                        ng-class="(state === 'clinic.createPatientProfile') ? 'active' : '' || (state === 'clinic.patientProfile') ? 'active' : '' || (state === 'clinic.updatePatientProfile') ? 'active' : ''">
+                        <a data-ui-sref="clinic.patientList" class="nav-link" translate="PATIENT_LIST">Patient List </a>
+                    </li>
+                    <li data-ui-sref-active="active" ng-if="userRole === 'clinic_admin' || userRole === 'scheduler'"
+                        ng-class="(state === 'clinic.assignedClinics') ? 'active' : ''">
+                        <a data-ui-sref="clinic.assignedClinics" class="nav-link" translate="MY_CLINICS">Clinic List
+                        </a>
+                    </li>
+                    <li data-ui-sref-active="active" ng-if="userRole == 'clinic'"
+                        ng-class="(state === 'clinic.cartList') ? 'active' : '' || (state === 'clinic.editCart') ? 'active' : ''">
+                        <a data-ui-sref="clinic.cartList" class="nav-link" translate='CART_LIST'>Cart List</a></li>
+
+                    <li data-ui-sref-active="active" ng-if="userRole == 'clinic'"
+                        ng-class="(state === 'clinic.createGroup') ? 'active' : '' || (state === 'clinic.editGroup') ? 'active' : ''">
+                        <a data-ui-sref="clinic.groupList" class="nav-link" translate="GROUP_LIST">Group List</a>
+                    </li>
+                </ul>
+            </li>
+            <li data-ui-sref-active="active" ng-if="userRole != 'scheduler'">
+                <a data-ui-sref="clinic.dischargeSummary" class="discharge-summary nav-link"><em
+                        class="icon-dischage-summary icomoon"></em>
+                    {{'DISCHARGE_SUMMARY'| translate}}
+                </a>
+            </li>
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="clinic.dailyAppointment" class="dailyappointments nav-link"><em
+                        class="icon-book_an_appointment icomoon"></em>
+                    {{'DAILY_APPOINTMENTS'| translate}}
+                </a>
+            </li>
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="clinic.appointmentReport" class="reports nav-link"><em class="icon-reports icomoon"></em>
+                    {{'REPORT'| translate}}</a>
+            </li>
+            <li data-ui-sref-active="active" ng-if="userRole === 'clinic_admin' || userRole === 'scheduler'">
+                <a data-ui-sref="clinic.customSchedule" class="myschedule nav-link"><em
+                        class="icon-my_schedule icomoon"></em> {{'DOCTOR_SCHEDULE'| translate}}</a>
+            </li>
+            <li data-ui-sref-active="active" ng-if="userRole != 'scheduler'">
+                <a data-ui-sref="clinic.patientPortal" class="pateint-portal nav-link"><em
+                        class="icon-patient_portal icomoon"></em> {{'PATIENT_PORTAL'| translate}}</a>
+            </li>
+            <li data-ui-sref-active="active" ng-if="userRole == 'clinic'">
+                <a data-ui-sref="clinic.updateSurveyText" class="survey nav-link"><em class="icon-survey icomoon"></em>
+                    {{'SURVEY'| translate}}</a>
+            </li>
+            <li ng-if="userRole == 'clinic'" class="submenu"
+                ng-class="(state === 'clinic.reasonOfVisit') ? 'active' : '' || (state === 'clinic.questionnaireList') ? 'active' : '' || (state === 'clinic.waitingRoom') ? 'active' : ''">
+                <a href="javascript:void(0);" class="tools" open-collapse><em class="icon-urgentcare icomoon"></em>
+                    {{'CART_MANAGEMENT'|translate}}</a>
+                <ul class="list-unstyled collapse" id="tools"
+                    ng-class="(state === 'clinic.reasonOfVisit')?'in':'' || (state ==='clinic.questionnaireList')?'in':'' || (state === 'clinic.waitingRoom')?'in':''">
+                    <li data-ui-sref-active="active">
+                        <a data-ui-sref="clinic.reasonOfVisit"
+                            class="reasonforvisit nav-link">{{'CART_REASON_FOR_VISIT'| translate}}</a>
+                    </li>
+                    <li data-ui-sref-active="active">
+                        <a data-ui-sref="clinic.questionnaireList"
+                            class="reasonforvisit nav-link">{{'CART_QUESTIONNAIRE'| translate}}</a>
+                    </li>
+                    <li data-ui-sref-active="active">
+                        <a data-ui-sref="clinic.waitingRoom" class="reasonforvisit nav-link"
+                            translate='WAITING_ROOM_SETTINGS'>Waiting Room Setting</a>
+                    </li>
+                </ul>
+            </li>
+            <li ng-if="userRole == 'clinic' || userRole === 'clinic_admin'" class="submenu"
+                ng-class="(state === 'clinic.tools') ? 'active' : '' || (state === 'clinic.doctorTools') ? 'active' : ''">
+                <a href="javascript:void(0);" class="tools" open-collapse><em class="icon-tools icomoon"></em>
+                    {{'TOOLS'| translate}}</a>
+                <ul class="list-unstyled collapse" id="tools"
+                    ng-class="(state === 'clinic.tools')?'in':'' || (state==='clinic.doctorTools')?'in':''">
+                    <li data-ui-sref-active="active"><a data-ui-sref="clinic.tools" class="nav-link"
+                            translate="PATIENT_TOOLS">Patient Tools</a></li>
+                    <li data-ui-sref-active="active"><a data-ui-sref="clinic.doctorTools" class="nav-link"
+                            translate="DOCTOR_TOOLS">Doctor Tools</a></li>
+                </ul>
+            </li>
+            <li ng-if="userRole == 'clinic' || userRole === 'clinic_admin'" data-ui-sref-active="active"
+                ng-class="(state === 'clinic.proceedcsv') ? 'active' : ''">
+                <a data-ui-sref="clinic.uploadcsv" class="csv nav-link"><em class="icon-upload icomoon"></em>
+                    {{'UPLOAD_CSV'| translate}}</a>
+            </li>
+
+<!--            <li ng-if="userRole == 'clinic'" data-ui-sref-active="active"
+                ng-class="(state === 'clinic.ssoSetting') ? 'active' : ''">
+                <a data-ui-sref="clinic.ssoSetting" class="csv nav-link"><em class="icon-upload icomoon"></em> SSO</a>
+            </li>-->
+            <!-- <li data-ui-sref-active="active">
+                <a data-ui-sref="clinic.cartAppointment" class="cart-app nav-link"><em class="icon-urgentcare icomoon"></em> 
+                    {{'CART_APPOINTMENTS'| translate}}
+                </a>
+            </li> -->
+        </ul>
+        <!--End-->
+        <!--Doctor Sidebar-->
+        <ul class="list-unstyled doctornav-link" ng-if="userRole === 'doctor'">
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="doctor.todaySchedule" class="todayschedule nav-link"><em
+                        class="icon-calendar icomoon"></em> {{'CALENDAR'| translate}}</a>
+            </li>
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="doctor.customSchedule" class="myschedule nav-link"><em
+                        class="icon-my_schedule icomoon"></em> {{'MY_SCHEDULE'| translate}}</a>
+            </li>
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="doctor.message" class="messages nav-link"><em class="icon-messages icomoon"></em>
+                    {{'MESSAGES'| translate}} <span class=" unread-count-span" ng-cloak></span>
+                </a>
+            </li>
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="doctor.waitingRoom" class="waitingroom nav-link"><em class="icon-waiting icomoon"></em>
+                    {{'WAITING_ROOM_SETTINGS'| translate}}
+                </a>
+            </li>
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="doctor.reasonOfVisit" class="reasonforvisit nav-link"><em
+                        class="icon-reason_for_visit icomoon"></em>
+                    {{'REASON_FOR_VISIT'| translate}}
+                </a>
+            </li>
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="doctor.questionnaireList" class="questionnaire nav-link"><em
+                        class="icon-questionnaire icomoon"></em>
+                    {{'QUESTIONNAIRE'| translate}}
+                </a>
+            </li>
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="doctor.viewUserReviewRating" class="rating nav-link"><em class="icon-stars icomoon"></em>
+                    {{'RATING_&_REVIEWS'| translate}}
+                </a>
+            </li>
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="doctor.inviteemail" class="email nav-link"><em class="icon-email_invite icomoon"></em>
+                    {{'EMAIL_INVITE'| translate}}
+                </a>
+            </li>
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="doctor.cartAppointment" class="cart-app nav-link"><em
+                        class="icon-urgentcare icomoon"></em>
+                    {{'CART_APPOINTMENTS'| translate}}
+                </a>
+            </li>
+        </ul>
+        <!--End-->
+        <!--Patient Sidebar-->
+        <ul class="list-unstyled patientnav-link" ng-if="userRole === 'patient'">
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="patient.home" class="home nav-link"><em class="icon-home icomoon"></em>
+                    {{'HOME'| translate}}
+                </a>
+            </li>
+            <li data-ui-sref-active="active" ng-class="(state === 'patient.waitingRoom') ? 'active' : ''">
+                <a data-ui-sref="patient.appointment" class="myappointment nav-link"><em
+                        class="icon-my_appointments icomoon"></em>
+                    {{'MY_APPOINTMENTS'| translate}}
+                </a>
+            </li>
+            <!--<li data-ui-sref-active="active" ng-class="(state === 'patient.bookAppointment')?'active':''"><a data-ui-sref="patient.doctorListing" class="doctorlist nav-link">Book an Appointment</a></li>-->
+            <li data-ui-sref-active="active" ng-class="(state === 'patient.bookAppointment') ? 'active' : ''">
+                <a id="navBookAppointment" href="javascript:void(0);" ng-click="chkClinicBookingType('patientAppointmentWithModal')"
+                    class="doctorlist nav-link"><em class="icon-book_an_appointment icomoon"></em>
+                    {{'BOOK_AN_APPOINTMENT'| translate}}
+                </a>
+            </li>
+            <li data-ui-sref-active="active" ng-if="user.patients[0].clinic_id.allow_messaging">
+                <a data-ui-sref="patient.message" class="message nav-link"><em class="icon-messages icomoon"></em>
+                    {{'MESSAGES'| translate}} <span class="unread-count-span" ng-cloak></span>
+                </a>
+            </li>
+            <li data-ui-sref-active="active" ng-class="(state === 'patient.updatePatientProfile') ? 'active' : ''">
+                <a data-ui-sref="patient.patientProfile" class="myprofile nav-link"><em class="icon-user icomoon"></em>
+                    {{'MY_PROFILE'| translate}}
+                </a>
+            </li>
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="patient.patientSurvey" class="survey nav-link"><em class="icon-survey icomoon"></em>
+                    {{'SURVEY'| translate}}
+                </a>
+            </li>
+        </ul>
+        <!--End-->
+        <!--cart Sidebar-->
+        <ul class="list-unstyled patientnav-link" ng-if="userRole === 'nurse'">
+            <!--<li data-ui-sref-active="active" ng-class="(state === 'nurse.home')?'active':''"><a data-ui-sref="nurse.home" class="home nav-link"><em class="icon-home icomoon"></em> {{'HOME'|translate}}</a></li>-->
+            <li data-ui-sref-active="active"><a data-ui-sref="nurse.appointment" class="myappointment nav-link"><em
+                        class="icon-my_appointments icomoon"></em> {{'MY_APPOINTMENTS'|translate}}</a></li>
+            <li data-ui-sref-active="active" ng-class="(state === 'cart.allCartList') ? 'active' : ''"><a
+                    href="javascript:void(0);" ng-click="chkClinicBookingType('appointmentWithModal')"
+                    class="doctorlist nav-link" data-toggle="modal"><em class="icon-book_an_appointment icomoon"></em>
+                    {{'BOOK_AN_APPOINTMENT'|translate}}</a></li>
+            <li data-ui-sref-active="active"><a data-ui-sref="nurse.patientList" class="lists nav-link"><em
+                        class="icon-list icomoon"></em> {{'PATIENT_LIST'|translate}}</a></li>
+            <!--<li data-ui-sref-active="active"><a data-ui-sref="cart.message" class="message nav-link"><em class="icon-messages icomoon"></em> {{'MESSAGES'|translate}} <span class="unread-count-span"></span></a></li>-->
+        </ul>
+        <!--cart Sidebar end-->
+    </div>
+    <!--    <div class="side-footer text-center" id="sideFooter">
+        {{'COPYRIGHT' |translate}}-{{CurrentDate| date:'yyyy'}} CareClix
+    </div>-->
+</aside>
+<script type="text/javascript">
+    $(document).ready(function () {
+        setTimeout(function () {
+            $("#clinicDetails_0").show();
+            $("#clinicLogo_0").addClass("active");
+        }, 2000);
+    });
+    function showDive(ths) {
+        $('.alllogo').removeClass('active');
+        $(ths).addClass("active");
+        $(".clinicDetail").hide();
+        $("#clinicDetails_" + $(ths).attr('index')).show();
+    }
+
+    function showDiv(obj) {
+        var clinic_id = $(obj).attr('clinic-id')
+        angular.element('body').scope().showSideClinicDetails(clinic_id);
+        angular.element('body').scope().$apply();
+    }
+</script>
+<div class="modal fade" id="appointmentWithModal" tabindex="-1" role="dialog"
+    ng-controller="NursePatientAppointmentController">
+    <div class="modal-dialog common-modal appointment-modal">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <h4 class="mt-0" translate="BOOK_APPOINTMENT_WITH">Book Appointment</h4>
+                <form>
+                    <div class="form-group">
+                        <div class="new_custom_checkbox">
+                            <div class="radio-inline"
+                                ng-if="clinicBookingPermissionObj.both || clinicBookingPermissionObj.urgentcare">
+                                <label class="i-checks" for="first">
+                                    <input type="radio" id="first" name="nurseBookingModel" value="cartbooking"
+                                        checked="checked" ng-click="changeBookingType('cartbooking')"><em></em>
+                                    {{'URGENT_CARE'|translate}}
+                                </label>
+                            </div>
+                            <div class="radio-inline"
+                                ng-if="clinicBookingPermissionObj.both || clinicBookingPermissionObj.normal">
+                                <label class="i-checks" for="other">
+                                    <input type="radio" id="other" name="nurseBookingModel" value="normalbooking"
+                                        ng-click="changeBookingType('normalbooking')"><em></em>
+                                    {{'SEARCH_DOCTORS'|translate}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row custom-row">
+                        <div class="col-sm-6 cols" id="nursePateintListDiv">
+                            <div class="form-group">
+                                <ui-select ng-model="patient_id.selected" theme="bootstrap" name="patient_name"
+                                    title="{{'SELECT_PATIENT'|translate}}" on-select="onPatientSelect($item, $model)"
+                                    ng-required="(userRole=='clinic') && !doctor_id.selected">
+                                    <ui-select-match placeholder="{{'PLEASE_SELECT_PATIENT' |translate}}">
+                                        {{$select.selected.user.first_name| capitalize}}
+                                        {{$select.selected.user.last_name| capitalize}}</ui-select-match>
+                                    <ui-select-choices refresh="getPatients($select)" refresh-delay="300"
+                                        repeat="p in slectedPatients | filter: $select.search ">
+                                        <span
+                                            ng-bind-html="p.user.first_name+' '+p.user.last_name+'  ('+ p.user.username+')' | highlight: $select.search"></span>
+                                        <div ng-if="$index == slectedPatients.length - 1">
+                                            <button ng-if="patientListpage < patientTotalPage"
+                                                class="btn btn-xs btn-danger btn-block"
+                                                ng-mouseover="getPatients($select, $event);"
+                                                ng-click="getPatients($select, $event);" ng-disabled="loadingPatient"
+                                                translate='CLICK_OR_HOVER_TO_LOAD_MORE'>Click or hover to load more...
+                                            </button>
+                                        </div>
+                                    </ui-select-choices>
+                                </ui-select>
+                                <div ng-show="showPatientError || (patient_id == undefined)">
+                                    <span class="text-danger" tranlate='PATIENT_IS_REQUIRED'>Patient is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 cols" id="nurseCartListDiv"
+                            ng-show="(clinicBookingPermissionObj.both || clinicBookingPermissionObj.urgentcare) ? true : false">
+                            <div class="form-group">
+                                <ui-select ng-model="selectedCart.selected" theme="bootstrap" name="cart_name"
+                                    title="{{'SELECT_PATIENT'|translate}}" on-select="onCartSelect($item, $model)">
+                                    <ui-select-match placeholder="{{'PLEASE_SELECT_CART'|translate}}">
+                                        {{$select.selected.name| capitalize}}</ui-select-match>
+                                    <ui-select-choices refresh="getClinicCarts($select)" refresh-delay="300"
+                                        repeat="c in slectedCart | filter: $select.search ">
+                                        <span ng-bind-html="c.name | highlight: $select.search"></span>
+                                        <div ng-if="$index == slectedCart.length - 1">
+                                            <button ng-if="cartListpage < cartTotalPage"
+                                                class="btn btn-xs btn-danger btn-block"
+                                                ng-mouseover="getClinicCarts($select, $event);"
+                                                ng-click="getClinicCarts($select, $event);" ng-disabled="loadingCart"
+                                                translate='CLICK_OR_HOVER_TO_LOAD_MORE'>Click or hover to load more...
+                                            </button>
+                                        </div>
+                                    </ui-select-choices>
+                                    <ui-select-no-choice translate='NO_CART_FOUND'>
+                                        No Cart Found!
+                                    </ui-select-no-choice>
+
+                                </ui-select>
+                                <div ng-show="showCartError && (selectedCart.selected == undefined)">
+                                    <span class="text-danger">Cart is required.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="btndiv">
+                        <a ng-click="nurseBookingAppModel();" class="btn btn-info btn-lg">{{'BOOK'| translate}}</a>
+                        <button type="button" data-dismiss="modal" class="btn warning-secondary-btn btn-lg"
+                            translate='CANCEL'>Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="patientAppointmentWithModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog common-modal decline-modal">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <h4 class="mt-0" translate="BOOK_APPOINTMENT_WITH">Book Appointment</h4>
+                <form>
+                    <div class="form-group">
+                        <div class="new_custom_checkbox">
+                            <div class="radio-inline" ng-if="clinicBookingPermissionObj.urgentcare">
+                                <label class="i-checks" for="urgentcareApp">
+                                    <input type="radio" id="urgentcareApp" name="bookingType"
+                                        ng-click="changeBookingType('cartbooking')" value="cartbooking"
+                                        ng-checked="((clinicBookingPermissionObj.urgentcare || clinicBookingPermissionObj.both)) ? true : false"><em></em>
+                                    {{'URGENT_CARE'|translate}}
+                                </label>
+                            </div>
+                            <div class="radio-inline" ng-if="clinicBookingPermissionObj.normal">
+                                <label class="i-checks" for="other1">
+                                    <input type="radio" id="other1" name="bookingType" value="normalbooking"
+                                        ng-click="changeBookingType('normalbooking')"
+                                        ng-checked="(clinicBookingPermissionObj.normal && !clinicBookingPermissionObj.urgentcare)  ? true : false"><em></em>
+                                    {{'SEARCH_DOCTORS'|translate}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group" id="cartListDiv"
+                        ng-show="((clinicBookingPermissionObj.urgentcare || clinicBookingPermissionObj.both)) ? true : false ">
+                        <ui-select ng-model="selectedCart.selected" theme="bootstrap" name="cart_name"
+                            title="{{'SELECT_PATIENT'|translate}}" on-select="onCartSelect($item, $model)">
+                            <ui-select-match placeholder="{{'PLEASE_SELECT_CART'|translate}}">
+                                {{$select.selected.name| capitalize}}</ui-select-match>
+                            <ui-select-choices refresh="getClinicCarts($select)" refresh-delay="300"
+                                repeat="c in slectedCart | filter: $select.search ">
+                                <span ng-bind-html="c.name | highlight: $select.search"></span>
+                                <div ng-if="$index == slectedCart.length - 1">
+                                    <button ng-if="cartListpage < cartTotalPage" class="btn btn-xs btn-danger btn-block"
+                                        ng-mouseover="getClinicCarts($select, $event);"
+                                        ng-click="getClinicCarts($select, $event);" ng-disabled="loadingCart"
+                                        translate='CLICK_OR_HOVER_TO_LOAD_MORE'>Click or hover to load more...
+                                    </button>
+                                </div>
+                            </ui-select-choices>
+                            <ui-select-no-choice translate='NO_CART_FOUND'>
+                                No Cart Found!
+                            </ui-select-no-choice>
+
+                        </ui-select>
+                        <div ng-show="showCartError && (selectedCart.selected == undefined)">
+                            <span class="text-danger" translate="CART_IS_REQUIRED"></span>
+                        </div>
+                    </div>
+                    <div class="btndiv">
+                        <a ng-click="bookTypeAppointment();" class="btn btn-info btn-lg">{{'BOOK'| translate}}</a>
+                        <!--<a data-dismiss="modal" data-ui-sref="patient.doctorListing" class="btn btn-info btn-lg" ng-show="layout == 'normalbooking1'">Book</a>-->
+                        <button type="button" data-dismiss="modal"
+                            class="btn warning-secondary-btn btn-lg">{{'CANCEL'| translate}}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

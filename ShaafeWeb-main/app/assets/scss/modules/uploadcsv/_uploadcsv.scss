@@ -1,0 +1,232 @@
+.uploadcsv-page{   
+    .upload_section{
+        background:#FFF;border:solid 1px $border-color;padding:30px;margin-bottom:20px;
+        .form-group{
+            margin-bottom:15px;
+            .control-label{
+                margin-bottom:0;font-weight:normal;font-size:18px;
+            }
+            .new_custom_checkbox{
+                label{
+                    font-weight:normal;color:#95989A;
+                }
+            }
+        }
+        .uploadfileDiv{           
+            label{
+                font-weight:normal;font-size: 18px;
+            }
+            #drop_zone{
+                padding:47px 0px;position:relative;height:120px;border:2px dashed $border-color;background-color:#fff;
+                .drag-text{
+                    font-size:16px;color:#999999;display:block;padding-top:0px;font-weight:bold;
+                    strong{
+                        color:$color-blue;
+                    }
+                }
+                output{
+                    display:block;text-align: center;
+                }
+                .overlay{
+                    background:rgba(0, 0, 0, 0.5);color: #fff;height:100%;position:absolute;width:100%;z-index:1;top:0px;
+                    .fa {
+                        margin-top:-16px;position:absolute;top:50%;left:49%;
+                    }
+                }  
+            }
+        }
+    }
+    .top_section{
+        background:#FFF;border:solid 1px $border-color;padding:30px;margin-bottom:20px;
+        .filename{
+            font-weight:bold;            
+        }
+        .form-group{
+            .note{
+                margin-top:4px;font-size:13px;line-height: 21px;
+            }
+        }
+    }
+    .filter_section{
+        margin-bottom:30px;
+        .panel-default {
+            border:solid 1px #E5E5E5;margin-bottom:20px;border-radius:0px;
+            .panel-body{
+                padding:25px 25px 10px;                
+                .check-wrap{
+                    width: 100%;
+                    .common-chk {
+                        display: block;width: 33.33%;float: left;margin-left: -1px;
+                        input[type=radio] {
+                            display: none;
+                        }
+                        label {
+                            border: solid 1px $border-color;
+                            cursor: pointer;width: 100%;padding: 14px 12px;background: #FFF;color: #95989A;font-size: 14px;
+                            text-align: center;cursor: pointer;margin-bottom: 0px;font-weight: normal;
+                            &:before {
+                                content: "";display: inline-block;position: absolute;left: 0;background-color: #FFF;
+                            }
+                            @media(max-width:$screen-xs-max) {
+                                padding: 11px 12px 8px;
+                            }
+                        }
+                        input[type=radio]:checked+label {
+                            background: #38B7EA;
+                            border: solid 1px #38B7EA;
+                            color: #fff;
+                        }
+                        input[type=checkbox] {
+                            display: none;
+                        }
+                        input[type=checkbox]:checked+label {
+                            background: #38B7EA;
+                            border: solid 1px #38B7EA;
+                            color: #fff;
+                        }
+                    }
+                }
+                .appintment_select_date {
+                    .input-group{
+                        .input-group-btn{
+                            .btn {
+                                padding: 12px 15px;
+                                height: 50px;
+                            }    
+                        }                           
+                    }
+                }                
+            }
+        }
+        .btn-toolbar{
+            .btn-group {               
+                .btn {
+                    font-size:15px;line-height:38px;padding:6px 55px;
+                }
+                &+.btn-group{
+                    margin-left:10px;
+                }
+            }
+        }
+        @media(min-width:1200px) and (max-width:1599px){
+            .col-filename,.col-status{
+                width: 33.33333333%;
+            }
+            .col-dateselect{
+                width:50%;
+            }
+            .panel-default .panel-body .check-wrap .common-chk label{
+                padding: 14px 5px;
+            }
+        }
+        @media(max-width: $screen-md-max) {
+            .panel-default .panel-body{
+                .check-wrap{
+                    .common-chk label{
+                        padding: 12px 6px;height: 45px;
+                    }  
+                }
+                .appintment_select_date .input-group .input-group-btn .btn{
+                    padding: 8px 13px;height: 45px;
+                } 
+            }
+            .btn-toolbar .btn-group .btn{
+                line-height: 32px;padding: 6px 55px;
+            }
+        }
+        @media(max-width: $screen-sm-max) {
+            .panel-default {                
+                .panel-body {
+                    padding: 15px 15px 5px;                   
+                }
+            }
+        }
+        @media(max-width: $screen-xs-max) {
+            margin-bottom:15px;
+            .panel-default {
+                margin-bottom: 15px;
+                .panel-body { 
+                    .check-wrap{
+                        .common-chk label{
+                            padding:10px 6px;height:40px;font-size:12px;
+                        }  
+                    }
+                    .appintment_select_date {
+                        .input-group{
+                            .input-group-btn{
+                                .btn {
+                                    padding:0px 15px;height:40px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .btn-toolbar{
+                margin-left:-5px;margin-right: -5px;
+                .btn-group{
+                    width:50%;margin-left:0px;padding:0 5px;
+                    .btn{
+                        font-size:13px;line-height:29px;padding:6px 0px;display:block;width:100%;
+                    }
+                    &+.btn-group{
+                        margin-left:0px;
+                    }
+                }
+            }
+        }        
+    }
+    .common_table{
+        margin-bottom:20px;
+        table{
+            thead{
+                th{
+                    &.srno{
+                        width: 66px;
+                    }
+                }
+            }
+            tbody{
+                td{
+                    .column_name{
+                        max-width:250px;
+                        .bootstrap-select, .bootstrap-select .btn{
+                            height: 38px;
+                        } 
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-md-max){
+        .upload_section{
+            padding:20px;           
+        }
+        .top_section{
+            padding:20px;
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .upload_section{
+            padding:15px;
+
+            .uploadfileDiv{
+                label{
+                    font-size:14px;
+                }
+                #drop_zone{
+                    padding:24px 0px;height:70px;
+                    .drag-text{
+                        font-size:12px;
+                    }
+                }
+            }
+        }
+        .top_section{
+            padding:15px;
+            .filename{
+                font-size: 15px;
+            }
+        }
+    }
+}

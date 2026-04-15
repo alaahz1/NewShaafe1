@@ -1,0 +1,119 @@
+.doctorslider_new{
+    border:1px solid #E5E5E5;margin-bottom:30px;position:relative;height:114px;padding:0 22px;
+    .ui-carousel{
+        margin-bottom:0px;height:100%;
+    }
+    .loader{
+        display: flex;
+        align-items: center;justify-content:center;height: 100%;
+        position:absolute;width:100%;background-color:rgba(255,255,255,0.9);z-index:1;
+        left:0px;top:0px;
+    }
+    .alert{
+        margin-bottom:0px;margin-top:40px;
+    }
+    .carousel-wrapper{ 
+        position:initial;height:100%;
+        .carousel-prev{            
+            left:0px;border-right:1px solid #E5E5E5;
+        }
+        .carousel-next{
+            right:0px;border-left:1px solid #E5E5E5;
+        }        
+        .carousel-next,.carousel-prev{
+            position:absolute;height:100%;width:23px;background-color:#F6F6F6;z-index:1;top:0px;display: flex !important;
+            align-items:center;justify-content: center;
+            &.carousel-disable{
+                .btn{
+                    cursor:not-allowed;
+                }
+            }
+            .btn{
+                font-size:27px;color:$color-blue;height:100%;padding:6px 6px;
+            }
+        }
+    }
+    .track-wrapper{
+        text-align:center;height:100%;
+        .track{
+           height:100%; 
+        }
+        .carousel-item{
+            height:100%;
+        }
+        &:focus{
+            @include no-outline();
+        }
+        .staff-info{
+            text-align: center;
+            border-right: 1px solid $border-color;                                      
+            padding:15px 0;height:100%;
+            .owner-pic {
+                position:relative;height:50px;width:50px;margin:0 auto;                
+                img {
+                    height:50px;width:50px;margin:0 auto;border:1px solid #d7d7d7;
+                }
+                &.online{
+                    &:after{
+                        background-color: $color-green;bottom:3px;width:14px;z-index: 1;height:14px;position:absolute;right:-2px;
+                        content:"";border-radius:100%;border:1px solid #fff;                        
+                    }
+
+                }
+            }
+            .owner-name {
+                font-size:13px;white-space: nowrap;color:#515151;margin:10px 0 0;
+                text-overflow: ellipsis;overflow: hidden;padding: 0 10px;
+            }
+            &.active{
+                background-color:$color-blue;
+                .owner-name{
+                    color:#fff;
+                }
+            }
+        }        
+
+    }
+    @media(max-width:1399px){
+        height:102px;
+        .alert{
+            margin-top:34px;
+        }   
+        .track-wrapper{
+            .staff-info{
+                padding:10px 0;
+                .owner-name{
+                    font-size:14px;
+                }
+            } 
+        }       
+    }
+    @media(max-width:$screen-md-max){           
+        .track-wrapper{
+            .staff-info{               
+                .owner-name{
+                    font-size:13px;
+                }
+            } 
+        }       
+    }
+    @media(max-width:$screen-sm-max){
+        margin-bottom:10px;height:91px; 
+        .track-wrapper{
+            .staff-info{               
+                .owner-pic{
+                    height:40px;width:40px;
+                    img {
+                        height:40px;width:40px;
+                    }
+                    &.online{
+                        &:before{
+                            right:-5px;
+                        }
+                    }
+                }
+            }
+        }        
+    }
+}
+

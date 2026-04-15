@@ -1,0 +1,128 @@
+@import 'mixin/mixin';
+@import 'keyframes/keyframe';
+@import 'variables/variables';
+@import 'helper/helper';
+
+//common
+@import 'modules/common/common';
+@import 'modules/common/header';
+@import 'modules/common/notification';
+
+@import 'components/leftbar';
+@import 'components/footer';
+
+//cart
+@import 'modules/cart/carthome-page';
+@import 'modules/cart/cart_bookappointment-page';
+@import 'modules/cart/add-doctor-in-cart_list';
+@import 'modules/cart/cartprofile-view-page';
+
+//nurse
+@import 'modules/nurse/nursepatient-list-page';
+
+
+//popups
+@import 'modules/popup/modal';
+
+//signup
+@import 'modules/signup/signup';
+@import 'modules/signup/different-login';
+
+//emr
+@import 'modules/emr/emr';
+
+//reports
+@import 'modules/reports/alluser';
+@import 'modules/reports/appointment-reports';
+
+//webrtc
+@import 'modules/webrtc/videocalling-page';
+
+//staticpages
+@import 'modules/staticpages/privacy-policy';
+@import 'modules/staticpages/terms-condition';
+@import 'modules/staticpages/faq';
+
+//clinic
+@import 'modules/clinic/dashboardhome-page';
+@import 'modules/clinic/daily-appointment';
+@import 'modules/clinic/clinicdoctor_grid';
+@import 'modules/clinic/clinicpatient_grid';
+@import 'modules/clinic/assignedclinic-grid-page';
+
+//tools
+@import 'modules/tools/tool-page';
+
+
+//doctor
+@import 'modules/doctor/todayshedule-page';
+@import 'modules/doctor/allcartappointment-page';
+@import 'modules/doctor/customshedule-page';
+@import 'modules/doctor/waitingroom-page';
+@import 'modules/doctor/email-invite';
+@import 'modules/doctor/add-reason';
+@import 'modules/doctor/reasonforvisit';
+@import 'modules/doctor/questionnairelist';
+@import 'modules/doctor/rating-review';
+@import 'modules/doctor/prescriptionView-page';
+//patient
+@import 'modules/patient/home-page'; 
+@import 'modules/patient/doctorlisting-page'; 
+@import 'modules/patient/patientsurvey_view';
+@import 'modules/patient/patient-waiting';
+@import 'modules/patient/book-appointments';
+@import 'modules/patient/appointments';
+@import 'modules/patient/doctorprofile_view-page'; 
+@import 'modules/patient/doctorprofile_rating-page';
+
+//message
+@import 'modules/message/message-page'; 
+
+//daily-appointment
+@import 'modules/daily-appointment/daily-appointment'; 
+
+//scheduler
+@import 'modules/scheduler/scheduler-calender'; 
+
+//admin
+@import 'modules/admin/superadminhome';
+@import 'modules/admin/admindoctor_grid';
+@import 'modules/admin/adminclinic_grid';
+@import 'modules/admin/clicnicadminlist_grid';
+@import 'modules/admin/adminpatient_grid';
+
+@import 'modules/admin/adminsurvey_grid';
+@import 'modules/admin/adminsurvey_view';
+@import 'modules/admin/adminsurvey_add';
+@import 'modules/admin/adminauditreport_grid';
+@import 'modules/admin/setting-page';
+@import 'modules/uploadcsv/uploadcsv';
+@import 'modules/admin/cms-page';
+@import 'modules/admin/faq-page';
+
+//discharge summary
+@import 'modules/discharge-summary/discharge-summary';
+
+
+//support
+@import 'modules/support/support-component';
+
+//goldenpay
+@import 'modules/goldenpay/goldenpay-page';
+@import 'modules/goldenpay/goldenpay-success-page';
+
+//common-grid-listing
+@import 'modules/common-grid-listing/common-grid-listing';
+
+//common-profile-view
+@import 'modules/common-profile-views/common-profileview-page';
+
+//common-create-profile
+@import 'modules/common-create-profile/create-profile-page';
+
+//language-file
+@import 'language/az-language';
+@import 'language/ru-language';
+@import 'language/es-language';
+@import 'language/en-language';
+@import 'language/ar-language';

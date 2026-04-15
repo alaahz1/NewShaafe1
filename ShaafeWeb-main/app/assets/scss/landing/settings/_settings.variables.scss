@@ -1,0 +1,109 @@
+// color variables
+$colors:(
+    50:  #fff,  
+    100: #F2F8FA,
+    400: #83909E,
+    500: #1FBDE4,
+    600: #102840,       
+    900: #000000,
+);
+
+@function color($color-name, $color-variant:null) {
+   @if ($color-variant != null) {
+    // map inception
+    @return map-get(map-get($colors, $color-name), $color-variant);
+  } @else {
+    @return map-get($colors, $color-name);
+  }
+}
+
+// fonts
+$fonts : (
+    rg :'ProximaNova-Regular',
+    li :'ProximaNova-Light',   
+    sm :'proximanovasemibold',
+    bd :'ProximaNova-Bold',
+    pd : 'Playfair Display',
+);
+
+@function font($font-name, $font-variant:null) {
+   @if ($font-variant != null) {
+    // map inception
+    @return map-get(map-get($fonts, $font-name), $font-variant);
+  } @else {
+    @return map-get($fonts, $font-name);
+  }
+}
+
+
+$imageurl       :    "../images";
+$fonturl        :    "../fonts";
+
+// Navbar
+// Spacing
+//
+// Control the default styling of most Bootstrap elements by modifying these
+// variables. Mostly focused on spacing.
+// You can add more entries to the $spacers map, should you need more variation.
+
+$spacer: 1rem !default;
+$spacers: (
+  0: 0,
+  1: $spacer / 4,
+  2: $spacer / 2,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3,
+) !default;
+
+$navbar-padding-y:                  $spacer / 2 !default;
+$navbar-padding-x:                  null !default;
+
+$navbar-nav-link-padding-x:         .5rem !default;
+// Grid containers
+//
+// Define the maximum width of `.container` for different screen sizes.
+
+// scss-docs-start container-max-widths
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px
+) !default;
+// scss-docs-end container-max-widths
+
+// @include _assert-ascending($grid-breakpoints, "$grid-breakpoints");
+@include _assert-ascending($container-max-widths, "$container-max-widths");
+
+// Options
+//
+// Quickly modify global styling by enabling or disabling optional features.
+
+$enable-caret:              true !default;
+$enable-rounded:            true !default;
+$enable-shadows:            false !default;
+$enable-gradients:          false !default;
+$enable-transitions:        true !default;
+$enable-hover-media-query:  false !default; // Deprecated, no longer affects any compiled CSS
+$enable-grid-classes:       true !default;
+$enable-print-styles:       true !default;
+
+
+// Grid columns
+//
+// Set the number of columns and specify the width of the gutters.
+
+// Z-index master list
+$grid-columns:                12 !default;
+$grid-gutter-width:           30px !default;
+
+
+$zindex-dropdown:                   1000 !default;
+$zindex-sticky:                     1020 !default;
+$zindex-fixed:                      1030 !default;
+$zindex-modal-backdrop:             1040 !default;
+$zindex-modal:                      1050 !default;
+$zindex-popover:                    1060 !default;
+$zindex-tooltip:                    1070 !default;

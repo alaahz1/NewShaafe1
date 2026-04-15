@@ -1,0 +1,130 @@
+<main class="main-content common-profileview-page">
+    <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div class="container-fluid" ng-show="detailDiv"> 
+        <h1 class="profile_name" translate='Clinic_Admin_Profile'>Clinic Admin Profile</h1>        
+        <div class="profiletop_view doctor">
+            <div class="user-pic">
+                <div class="image">
+                 <img check-profile-image ng-src="xyz" class="img-responsive img-circle center-block" alt="profile-image">  
+                </div>
+            </div>
+            <h2 ng-bind="detail.first_name+' '+detail.last_name"></h2>
+            <!-- <a id='unblock_user' ng-if="detail.is_blocked" ng-click="unblockUser(detail.id)" >{{'UNBLOCK_USER'| translate}}</a> -->
+        </div>
+        <div class="profileview admin_clinicprofileview"> 
+            <a href='javascript:void(0)' data-ui-sref="admin.updateClinicAdmin({id:detail.id})" class="edit"> <em class="fa fa-pencil"></em> {{'EDIT'|translate}}</a>
+            <div class="row flexRow">
+                <div class="common_section basic-profile">
+                    <h2 class="heading"><img alt="profile" src="assets/images/profile-icon.png"> {{'PROFILE'|translate}}</h2>
+                    <div class="timeline-centered">
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label translate='USERNAME'>Username:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind="(detail.username) ? detail.username : '- '"></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label translate='FIRST_NAME'>First Name:</label> 
+                                    <div class="timeline-value text-capitalize"><p ng-bind="(detail.first_name) ? detail.first_name : '- ' "></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label translate='LAST_NAME'>Last Name:</label> 
+                                    <div class="timeline-value text-capitalize"><p ng-bind="(detail.last_name) ? detail.last_name : '- ' "></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label translate='EMAIL'>Email:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind="(detail.email) ? detail.email : '- ' "></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label translate='ASSIGNED_TO'>Assigned to:</label> 
+                                    <div class="timeline-value text-capitalize"><p ng-bind="(detail.cliniclist.length > 0) ? clinicListAdmin(detail.cliniclist) : '- '"> </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label translate='PHONE_NO'>Phone No.:</label>                                
+                                    <div class="timeline-value"><p>+{{(detail.phone_number) ? (detail.country_code + detail.phone_number): '- '}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label translate='STREET'>Street:</label> 
+                                    <div class="timeline-value text-capitalize"><p ng-bind="(detail.address[0].street) ? detail.address[0].street : '- '"></p> </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label translate='CITY'>City:</label> 
+                                    <div class="timeline-value text-capitalize"><p ng-bind="(detail.address[0].city) ? detail.address[0].city : '- '"> </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label translate='STATE'>State:</label> 
+                                    <div class="timeline-value text-capitalize"><p ng-bind="(detail.address[0]['state_id']['state_name']) ? detail.address[0]['state_id']['state_name'] : '- '"> </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label translate='COUNTRY'>Country:</label> 
+                                    <div class="timeline-value"><p ng-bind="(detail.address[0]['country_id']['country_name']) ? detail.address[0]['country_id']['country_name'] : '- '">   </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label translate='ZIP_CODE'>Zip Code:</label> 
+                                    <div class="timeline-value"><p ng-bind="(detail.address[0]['zipcode']) ? detail.address[0]['zipcode'] : '- '"> </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+<!--                <div class="common_section contact-detail">
+                    <h2 class="heading"><img alt="contact" src="assets/images/outher-detail.png"> OTHER DETAILS</h2>
+                    <div class="timeline-centered">
+                    </div>
+                </div>-->
+            </div>
+        </div>
+    </div>   
+</main>

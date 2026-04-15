@@ -1,0 +1,15 @@
+.subnew-header{
+    @include flexbox();@include justify-content(space-between);@include align-items(center);
+    margin-bottom:20px;
+    .btn{
+        margin-right:auto;
+    }
+    .ui-select-bootstrap{
+        width:300px;margin-left:auto;
+    }
+    @media(max-width:$screen-xs-max){        
+        .btn{
+            padding:10px 18px;font-size: 14px;margin-right:20px;
+        }        
+    }
+}

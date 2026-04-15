@@ -1,0 +1,176 @@
+.patientlist-sidebar{
+    height:100%;position:fixed;z-index:3;right:0px;padding-top:70px;top:0px;width:300px;background-color:#fff;box-shadow:0 9px 20px 0 rgba(135, 161, 211, 0.2);
+    @include translate3d(240px,0,0);@include transition(all 0.3s ease 0s);    
+    header{
+        background-color:#E2E9F1;font-weight:bold;position:relative;font-size:17px;height:50px;padding:12px 20px;text-align:center;
+        position:relative;
+        .arrow{
+            position:absolute;left:10px;top:10px;
+            &.active{
+                img{
+                    @include rotate(180deg);
+                }                 
+            }
+        }        
+    }
+    .panel-body{
+        overflow-y:auto;padding:10px;
+        ul{           
+            li{
+                padding:10px 0;
+                &+li+li{
+                    border-top: 1px solid #D8E3F6;
+                }
+                .block{
+                    .top{
+                        position:relative;padding-left:67px;padding-right:40px;
+                        .image{
+                            display:inline-block;position:absolute;left:0px;
+                            img{
+                                border:2px solid #44BBEB;width:50px;height:50px;
+                            }
+                        }
+                        .m-div{
+                            display: inline-block; width: 100%;
+                            h4{
+                                margin-top:5px;margin-bottom:5px;font-size:16px;font-family:'itcavantgardestd-md';text-transform: capitalize;
+                            }
+                            p{
+                                font-size:14px;color:#666666;
+                                &.time{
+                                    i{
+                                        color:$color-blue;
+                                    }
+                                }
+                            }
+                        }
+                        .r-div{
+                            position: absolute;right:10px;top:0px;
+                            .fa{
+                                color: #98999A;
+                            }                            
+                            .video-camera {
+                                background:url('#{$imageurl}/video-camera.png') no-repeat;width:16px;height:9px;display:inline-block;
+                            }
+                            a{
+                                display: block; text-decoration: none;color:#444444;font-size:22px;width:12px;height:6px;margin-top:10px;transition:none;
+                                background-image:url('#{$imageurl}/arrow-up-down.png');background-position:top center;
+                                &.collapsed{                                   
+                                    background-position:bottom center;
+                                }
+                            }
+                        }                        
+                    }
+                    .expand,.collapse{
+                        padding:5px;
+                        .btn-group {
+                            width: 100%;
+                            a{
+                                border:1px solid #fff;color:#fff;border-radius:0px;width:50%;margin-left: -1px;
+                                font-weight:bold;background-color:$color-blue;
+                                &.link-disable{
+                                    color:#fff !important;opacity:0.7;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(min-width:1200px)and(max-width:1699px){
+        width:246px;@include translate3d(175px,0,0);        
+        header{
+            font-size:16px;padding:15px 20px;
+        }
+        .panel-body{
+            ul{
+                li{
+                    .block{
+                        .top{
+                            padding-left: 60px;padding-right: 22px;
+                            .m-div{
+                                h4{
+                                    font-size: 16px;margin-bottom: 5px;margin-top: 5px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;width: 116px;
+                                }
+                            }
+                        }        
+                    } 
+                } 
+            } 
+        } 
+    }    
+    @media(max-width:$screen-md-max){
+        width:246px;@include translate3d(246px,0,0);padding-top:0;top:60px;z-index:1040;
+        header{
+            .arrow{
+                img{
+                    @include rotate(180deg);
+                }
+            }
+        }        
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){       
+        header{
+            font-size:16px;padding:15px 20px;
+        }
+        .panel-body{
+            ul{
+                li{
+                    .block{
+                        .top{
+                            padding-left: 60px;padding-right: 22px;
+                            .m-div{
+                                h4{
+                                    font-size: 16px;margin-bottom: 5px;margin-top: 5px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;width: 116px;
+                                }
+                            }
+                        }
+                        .collapse{
+                            .btn-group{
+                                a{
+                                    font-size:13px;
+                                }
+                            } 
+                        } 
+                    } 
+                } 
+            } 
+        } 
+    }
+    @media(max-width:$screen-xs-max){
+        top:56px;
+        header{
+            font-size:14px;padding:15px 20px;
+            .arrow{
+                top:14px;
+                img{
+                    height:20px;
+                }
+            }
+        }
+        .panel-body{
+            ul{
+                li{
+                    .block{
+                        .top{
+                            padding-left:60px;padding-right:22px;
+                            .m-div{
+                                h4{
+                                    font-size:14px;margin-bottom: 5px;margin-top: 5px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;width: 116px;
+                                }
+                            }
+                        }
+                        .collapse,.expand{
+                            .btn-group{
+                                a{
+                                    font-size:12px;
+                                }
+                            } 
+                        } 
+                    } 
+                } 
+            } 
+        }         
+    }
+}

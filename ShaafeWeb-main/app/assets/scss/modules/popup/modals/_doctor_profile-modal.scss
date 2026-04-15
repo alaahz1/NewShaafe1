@@ -1,0 +1,84 @@
+.communication-mode-modal{
+    .modal-body{
+        ul{
+            text-align:center;margin-bottom:0px;
+            li{
+                padding:0 10px;
+                span{
+                    color:#333333; font-size: 18px;font-weight:bold;display:block;margin-top:10px;
+                }
+                a{
+                    background-color:#E2E9F1;border-radius:50%;display:block;height:80px;padding-top:23px;width:80px;
+                    background-image: url('#{$imageurl}/booking-icon.png');background-repeat: no-repeat;@include transition(none);                                         
+                    &.phone{
+                        background-position:center 26px;
+                    }
+                    &.video{
+                        background-position:25px -130px;
+                    }
+                    &.clinic{
+                        background-position:center -279px;
+                    }
+                    &.active{
+                        background-color: $color-green;
+                        &.phone{
+                            background-position:center -55px;
+                        }
+                        &.video{
+                            background-position:25px -202px;
+                        }
+                        &.clinic{
+                            background-position:center -360px;
+                        }
+                    }                                    
+                }
+            }
+        }
+        .buttons{
+            margin-top:20px;
+            .btn{
+                padding:8px 64px;font-weight:bold;
+            }
+        }
+        @media(max-width:$screen-xs-max){           
+            padding:30px 15px;            
+            ul{
+                display:table;
+                li{
+                    padding:0 5px;display:table-cell;width:1%;
+                    span{
+                        font-size:15px;
+                    }
+                    a{
+                        width:60px;height:60px;margin:0 auto;
+                        &.phone{
+                            background-position:center 17px;
+                        }
+                        &.video{
+                            background-position: 15px -139px;
+                        }
+                        &.clinic{
+                            background-position: center -289px;
+                        }
+                        &.active{                            
+                            &.phone{
+                                background-position:center -64px;
+                            }
+                            &.video{
+                                background-position:15px -210px;
+                            }
+                            &.clinic{
+                                background-position:center -371px;
+                            }
+                        } 
+                    }
+                }
+            }
+            .buttons{            
+                .btn{
+                    padding:8px 64px;font-size: 14px;
+                }
+            }
+        }
+    }
+}

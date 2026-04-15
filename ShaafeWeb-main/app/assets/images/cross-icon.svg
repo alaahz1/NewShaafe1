@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="223 276 15.813 15.813">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-2 {
+        clip-path: url(#clip-path);
+      }
+
+      .cls-3 {
+        fill: #ee6a60;
+      }
+
+      .cls-4 {
+        fill: #fff;
+        stroke: rgba(0,0,0,0);
+      }
+    </style>
+    <clipPath id="clip-path">
+      <rect class="cls-1" width="15.813" height="15.813"/>
+    </clipPath>
+  </defs>
+  <g id="Repeat_Grid_1" data-name="Repeat Grid 1" class="cls-2" transform="translate(223 276)">
+    <g transform="translate(-223 -276)">
+      <ellipse id="Ellipse_1" data-name="Ellipse 1" class="cls-3" cx="7.906" cy="7.906" rx="7.906" ry="7.906" transform="translate(223 276)"/>
+    </g>
+  </g>
+  <path id="Path_1" data-name="Path 1" class="cls-4" d="M4.45,0H3.333V3.349H0V4.465H3.333V7.8H4.45V4.465H7.783V3.349H4.45Z" transform="translate(231.098 278.584) rotate(45)"/>
+</svg>

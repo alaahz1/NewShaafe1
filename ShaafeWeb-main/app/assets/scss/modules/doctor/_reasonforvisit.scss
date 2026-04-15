@@ -1,0 +1,58 @@
+.reasonofvisit-page{    
+    .searching_div{
+        margin-bottom:15px;
+        h3{
+            float:left;color:$nav-text;margin:13px 0 0px;font-size:20px;
+        }        
+        .rightbox{
+            float:right;            
+        }        
+    }
+    .common_table{        
+        .table{            
+            thead{
+                tr{
+                    th{                        
+                        &.action{
+                            width:110px;
+                            div{
+                                width:70px;margin:0 auto;
+                            }
+                        }                        
+                    }
+                }
+            }
+            tbody{              
+                tr{
+                    td{                       
+                        ul{
+                           width:37px;                                                     
+                        }
+                    }
+                }
+            }
+        }
+    }   
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        .searching_div{
+            h3{
+                font-size:22px;margin-top:12px;
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){       
+        .searching_div{
+            h3{
+                font-size:18px;margin-top:10px;
+            }
+            .rightbox{
+                .btn{
+                    font-size:13px;line-height:24px;position:relative;padding:6px 15px;
+                    img{
+                         margin-right: 5px;margin-top: -3px;width: 13px;
+                    }
+                }
+            } 
+        }
+    }
+}

@@ -1,0 +1,70 @@
+.patientsurveyview-page{   
+    .btn-toolbar{
+        margin-left:-10px;margin-top:20px;
+        .btn-group{
+            margin-left:10px;          
+        }
+        .btn{
+            border-radius:0;font-weight:bold;font-size:15px;line-height:38px;padding:6px 55px;            
+        }
+    }    
+    h1 {
+        color:$nav-text;font-size:20px;margin:0px;
+    }
+    .survey-content{
+        border:1px solid $border-color;position:relative;background-color:#fff;padding:30px 20px;margin-top:20px;  
+            h4{
+                color: #333333; font-size:18px;font-weight:bold;margin-top:0px;margin-bottom:10px;line-height:27px;                
+            }
+            ul{
+                margin-bottom:25px;
+                li {
+                    position: relative;color:#666666; font-size: 14px;font-weight:bold;
+                    &+li{
+                        margin-top:12px;
+                    }
+                    img{
+                        margin-right:5px;margin-top:-3px;
+                    }
+                    .new_custom_checkbox{
+                        .radio{
+                            margin:0px;
+                        }
+                    }
+                }                
+            }        
+    }
+    @media(min-width:$screen-md-min)and(max-width:$screen-md-max){       
+        .survey-content{
+            margin-top:15px;   
+        }
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){      
+        .survey-content{
+            margin-top:15px;           
+                h4{
+                    font-size: 16px;margin-bottom: 14px;
+                }            
+        }
+    }
+    @media(max-width:$screen-xs-max){       
+        h1{
+            font-size:18px;
+        }
+        .survey-content{
+            margin-top:15px;padding:15px;           
+                h4{
+                    font-size:14px;margin-bottom: 14px;line-height:23px;
+                }           
+        }
+        .btn-toolbar{
+            margin-left:0px;
+            .btn-group{
+                margin-left:0px;display:block;float:none;
+                .btn{
+                    width: 100%;line-height:28px;
+                }
+            }
+        }
+    }
+}

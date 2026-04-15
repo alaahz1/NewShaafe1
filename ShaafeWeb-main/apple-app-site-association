@@ -1,0 +1,35 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+    {
+      "appID": "UTZ5KNY8PD.com.careclix.CareClix",
+      "paths": ["*"]
+    },
+    {
+      "appID": "72PR629AW9.com.ImmediateDoctorAccess.IDA",
+      "paths": ["*"]
+    },
+    {
+      "appID": "3SL46662TR.com.careadvocates.OnCallMED",
+      "paths": ["*"]
+    },
+    {
+      "appID": "35F5PG5GYP.com.txveinexperts.TexasVein",
+      "paths": ["*"]
+    },
+    {
+      "appID": "KFQJK6RELL.com.umi.EZaccessMD",
+      "paths": ["*"]
+    },
+    {
+      "appID": "T7662MNY43.com.plessen.Plessen",
+      "paths": ["*"]
+    }
+
+
+
+
+    ]
+  }
+}

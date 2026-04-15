@@ -1,0 +1,34 @@
+.create_profile_page{    
+    .panel-default{
+        @import "component/adddoctor_in-cart_section";
+        .panel-body{
+            .form-group{
+                &.prescriptionForm{
+                    float: right;
+                }
+                .morebtn-box{
+                    padding-right: 0; padding-left: 60px;
+                    .btn-more{left: 0; right: auto;}
+                }
+            }
+        }
+    }
+    .tags{
+        padding:10px 10px 8px 40px;margin-left:10px;margin-right: 0;
+        a{left:10px;right: auto;}        
+    }
+}
+&.addclinic_admin-page{
+    .new_custom_checkbox{
+        .radio-inline{
+            margin-left: 0; margin-right: 10px;
+            .i-checks{
+                &+.i-checks{
+                    margin-right: 15px; margin-left: 0;
+                }
+            }
+        }
+    }
+}
+
+@import "component/adddoctor_in-cart_section";

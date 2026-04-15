@@ -1,0 +1,25 @@
+.home-page{
+    @import 'component/home/latestupcomingappointment';    
+    .doctor-listing{
+        .top{
+            .heading{
+                float:right;
+            }
+            .rightbox{
+                float:left;
+            }   
+        }                
+        @import 'component/doctor-boxes';
+        @media(max-width:$screen-xs-max) {
+            .top{
+                .heading{
+                  float:none;
+                }
+                .rightbox{
+                    float:none;
+
+                }
+            }
+        }
+    }    
+}

@@ -1,0 +1,236 @@
+<main class="main-content questionnairelist-page">    
+    <div class="container-fluid">
+        <div class="listing">            
+            <h1 class="font-md" translate="QUESTIONNAIRE">Questionnaire</h1>
+            <div class="clearfix"></div>
+            <h5 class="font-md" translate="PLEASE_SELECT_QUESTIONS">Please Select Questions</h5>
+            <div class="clearfix"></div>
+            <div ng-show="listLoader">
+                <div class="text-center mb-10">
+                    <em class="fa fa-spinner fa-2x fa-spin"></em>
+                </div>
+            </div>
+            <div class="check-wrap-new" ng-class="(selection.indexOf(questionnaire.id) > -1) ? 'active':''" ng-repeat="questionnaire in questionnaireList track by $index">
+               <div class="common-chk">
+                    <input type="checkbox" ng-disabled="disableQuestionnaire" id="checkBox_{{$index}}"  name="questionnaire[]" value="{{questionnaire.id}}" class="hidden"> 
+                    <label for="checkBox_{{$index}}">{{questionnaire.name}} 
+                        <span>
+                            <div class="btn-toolbar">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-info text-uppercase" data-toggle="collapse" data-target="#questionnair_{{$index}}">View</button>
+                                </div>
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-success text-uppercase" id="selectQuestionBtn_{{$index}}" ng-click="toggleSelection(questionnaire.id, $index)">{{(selection.indexOf(questionnaire.id) > -1) ? 'Unselect' : 'select'}}</button>
+                                </div>
+                            </div>
+                        </span>
+                    </label>
+                </div>
+                <div class="collapse" id="questionnair_0" ng-if="$index==0">
+                    <div class="innerdiv">
+                        <ol type="1">
+                            <li>{{'MARRIED' | translate}} ?</li>                                                                               
+                            <li>{{'UNMARRIED' |translate}} ?</li>                                                                               
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_1" ng-if="$index==1">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li>{{'TEXT' | translate}}</li>                                                                         
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_2" ng-if="$index==2">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li>{{'DATE' | translate}}</li>                                                                         
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_3" ng-if="$index==3">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li>{{'MEASLES'|translate}}</li>                                                                         
+                            <li>{{'MUMPS'|translate}}</li>                                                                         
+                            <li>{{'RUBELLA'|translate}}</li>                                                                         
+                            <li>{{'CHICKENPOX'|translate}}</li>                                                                         
+                            <li>{{'RHEUMATIC_FEVER'|translate}}</li>                                                                         
+                            <li>{{'POLIO'|translate}}</li>                                                                         
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_4" ng-if="$index==4">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li>{{'TETANUS'|translate}}</li>                                                                         
+                            <li>{{'PNEUMONIA'|translate}}</li>                                                                         
+                            <li>{{'HEPATITIS'|translate}}</li>                                                                         
+                            <li>{{'INFLUENZA'|translate}}</li>                                                                         
+                            <li>{{'CHICKENPOX'|translate}}</li>                                                                         
+                            <li>{{'MMR'|translate}}</li>                                                                         
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_5" ng-if="$index==5">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li>{{'TEXT' | translate}}</li>                                                                                                     
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_6"  ng-if="$index==6">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li>{{'YEAR'|translate}}</li>                                                                                                     
+                            <li>{{'REASON'|translate}}</li>                                                                                                     
+                            <li>{{'HOSPITAL'|translate}}</li>                                                                                                     
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_7"  ng-if="$index==7">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li>{{'YEAR'|translate}}</li>                                                                                                     
+                            <li>{{'REASON'|translate}}</li>                                                                                                     
+                            <li>{{'HOSPITAL'|translate}}</li>                                                                                                     
+                            <li>{{'HAVE_YOU_EVER_HAD_A_BLOOD_TRANSFUSION'|translate}}</li>                                                                                                     
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_8"  ng-if="$index==8">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li>{{'NAME_THE_DRUG'|translate}}</li>                                                                                                     
+                            <li>{{'STRENGTH'|translate}}</li>                                                                                                     
+                            <li>{{'FREQUENCY_TAKEN'|translate}}</li>                                                                                                     
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_9"  ng-if="$index==9">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li>{{'NAME_THE_DRUG'|translate}}</li>                                                                                                     
+                            <li>{{'REACTION_YOU_HAD'|translate}}</li>                                                                           
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_10"  ng-if="$index==10">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li translate='EXERCISE'>Exercise </li> 
+                            <li translate='CAFFEINE'>Caffeine </li> 
+                            <li translate='ALCOHOL'>Alcohol </li> 
+                            <li translate='DRUGS'>Drugs </li> 
+                            <li translate='FATHER'>Father </li> 
+                            <li translate='MOTHER'>Mother </li> 
+                            <li translate='SIBLING'>Sibling </li> 
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_11"  ng-if="$index==11">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li> {{'SKIN'|translate}} </li> 
+                            <li> {{'CHEST/HEART'|translate}} </li> 
+                            <li> {{'RECENT_CHANGES_IN'|translate}} </li> 
+                            <li> {{'HEAD/NECK'|translate}} </li> 
+                            <li> {{'BACK'|translate}} </li> 
+                            <li> {{'WEIGHT'|translate}} </li> 
+                            <li> {{'EARS'|translate}} </li> 
+                            <li>{{'INTESTINAL'|translate}} </li> 
+                            <li>{{'ENERGY_LEVEL'|translate}}</li> 
+                            <li>{{'NOSE'|translate}}</li> 
+                            <li> {{'BLADDER'|translate}}</li> 
+                            <li> {{'ABILITY_TO_SLEEP'|translate}}</li> 
+                            <li>{{'THROAT'|translate}}</li> 
+                            <li>{{'BOWEL'|translate}}</li> 
+                            <li>{{'OTHER_PAIN_DISCOMFORT'|translate}}</li> 
+                            <li>{{'LUNGS'|translate}}</li> 
+                            <li>{{'CIRCULATION'|translate}}</li> 
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_12"  ng-if="$index==12">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li> {{'DO_YOU_HAVE_IN_DECREASE_IN_LIBIDO(SEX DRIVE)' |translate}}</li> 
+                            <li>{{'DO_YOU_HAVE_A_LACK_OF_ANERGY?(ALL YOU WANT TO DO IS SIT ON THE SOFA,WATCH TV)' |translate}}</li> 
+                            <li> {{'DO_YOU_HAVE_LOST_MUSCLE_MASS_LOST_STRENGTH_AND_ENDURANCE' |translate}} </li> 
+                            <li> {{'DO_YOU_HAVE_LOST_HIGHT' |translate}}</li> 
+                            <li>{{'HAVE_YOU_NOTICED_A_DECREASE_IN_ENJOYMENT_OF_LIFE' |translate}}</li> 
+                            <li> {{'HAVE_YOU_SAD_AND_GRUMPY' |translate}}</li> 
+                            <li> {{'ARE_YOUR_ERECTIONS_LESS_STRONG' |translate}} </li> 
+                            <li>{{'HAVE_YOU_NOTICED_A_RECENT_DETERIORATION_IN_YOUR_ABILITY_TO_PLAY_SPORTS' |translate}}</li> 
+                            <li>{{'DO_YOU_ALWAYS_FEEL_LIKE_YOU_NEED_TO_TAKE_A_NAP' |translate}}</li> 
+                            <li>{{'IT_IS_HARD_TO_CONCENTRATE_AT_WORK_DO_THINK_YOUR_THINKING_IS_CLOUDY' |translate}}</li>                            
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_13"  ng-if="$index==13">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li>{{'ACHING_PAIN' |translate}}</li> 
+                            <li>{{'HEAVINESS' |translate}}</li> 
+                            <li>{{'TIREDNESS_FATIGUE' |translate}}</li> 
+                            <li>{{'ITCHING_BURNING' |translate}}</li> 
+                            <li>{{'SWOLLEN_ANKLES' |translate}}</li> 
+                            <li>{{'LEG_CRAMPS' |translate}}</li> 
+                            <li>{{'RESTLESS_LEGS' |translate}}</li> 
+                            <li>{{'THROBBING' |translate}}</li> 
+                            <li>{{'OTHERS' |translate}}</li> 
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_14"  ng-if="$index==14">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li>{{'VEIN_STRIPPING' |translate}}</li> 
+                            <li>{{'VEIN_INJECTIONS' |translate}}</li> 
+                            <li>{{'LEG_ULCERATIONS' |translate}}</li> 
+                            <li>{{'BLOOD_CLOTS' |translate}}</li> 
+                            <li>{{'PHLEBITIS' |translate}}</li>  
+                        </ol>
+                    </div> 
+                </div>
+                <div class="collapse" id="questionnair_15"  ng-if="$index==15">
+                    <div class="innerdiv">
+                        <ol type="1">                           
+                            <li>{{'DO_YOU_HAVE_A_FAMILY_HISTORY_OF_VARICOSE_VEIN' |translate}}</li> 
+                            <li>{{'HAVE_YOUR_SYMPTOMS_WORSENED_IN_RECENT_MONTHS' |translate}}</li> 
+                            <li>{{'DO_YOU_TAKE_ANY_MEDICATION_FOR_PAIN_IN_YOUR_LEGS' |translate}}</li> 
+                            <li>{{'DO_YOU_ELEVATE_YOUR_LEGS_FOR_DISCOMFORT' |translate}}</li>  
+                            <li>{{'DO_YOU_EXERCISE' |translate}}</li>  
+                            <li>{{'DO_YOU_WEAR_HAVE_YOU_WORM_COMPRESSION_STOCKINGS' |translate}}</li>  
+                            <li>{{'DO_YOU_HAVE_DIFFICULTY_WALKING' |translate}}</li>  
+                            <li>{{'DOES_YOUR_OCCUPATION_REQUIRE_PROLONGED_STANDING' |translate}}</li>  
+                            <li>{{'DOES_YOUR_OCCUPATION_REQUIRE_PROLONGED_SITTING' |translate}}</li>  
+                        </ol>
+                    </div> 
+                </div>  
+                 <div class="collapse" id="questionnair_16"  ng-if="$index == 16">
+                    <div class="innerdiv">
+                        <ul type="1">                           
+                            <li>0 - {{'NO_PAIN' |translate}}</li> 
+                            <li>1</li> 
+                            <li>2</li> 
+                            <li>3</li> 
+                            <li>4</li> 
+                            <li>5 - {{'MODERATE_PAIN' |translate}}</li> 
+                            <li>6</li> 
+                            <li>7</li> 
+                            <li>8</li> 
+                            <li>9</li> 
+                            <li>10 - {{'WORST_PAIN' |translate}}</li>  
+                        </ul>
+                    </div> 
+                </div> 
+            </div>
+            <span class="text-danger" ng-show="selectQuestionnaire">Select at least one question</span>
+            <div class="action-button">
+                <button href="javascript:void(0);" class="btn btn-info btn-lg" ng-click="createQuestionnaire()" ng-disabled="confirmBtn">{{'CONFIRM' |translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="confirmBtn"></em></button>
+            </div>
+        </div>            
+    </div>
+</main>
+

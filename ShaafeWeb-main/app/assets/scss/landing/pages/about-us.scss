@@ -1,0 +1,178 @@
+&.aboutUs{
+	.videoSection{
+		text-align:center; padding: 50px 0;
+		.content{
+			video{
+				width:90%;
+				&:hover{
+					~ .playpause{display: block !important;}
+				}
+			}
+			position:relative;
+				&:before{
+			    position: absolute;
+				content: "";
+			    width: 274px;
+			    height:274px;
+			    font-size:50px;
+			    background-image: url("#{$imageurl}/bg-before-dot.png");
+			    bottom: 30px;
+			    right: 0px;
+			    display: inline-block;
+			    z-index: -1;
+			}
+			&:after{
+			    position: absolute;
+				content: "";
+			    width: 139px;
+			    height:139px;
+			    font-size:50px;
+			    background-image: url("#{$imageurl}/bg-before-yellow.png");
+			    bottom: 60px;
+			    left: 20px;
+			    display: inline-block;
+			    z-index: -1;
+			}
+			.playpause {
+			    background-image:url("#{$imageurl}/play-btn.png");
+			    background-repeat:no-repeat;
+			    position:absolute;
+			    width:136px;
+			    height:136px;
+			    left:0%;
+			    right:0%;
+			    top:0%;
+			    bottom:0%;
+			    margin:auto;
+			    background-size:contain;
+			    background-position: center; cursor: pointer;
+			    &:hover{display: block !important;}
+			    &[style="display: none;"]{
+			    	 background-image:url("#{$imageurl}/pause-btn.png");
+			    }
+			}
+		}
+	}
+	.detailSection{
+		padding-bottom: 90px;
+		&__box{
+			background-color:map-get($colors, 500);
+			padding:55px 70px; color:color(50);
+		}
+	}
+	@media (max-width:1680px) {
+		.videoSection{
+			.content{
+				&:after{
+					width:120px;
+					height:120px;
+				}
+				&:before{
+					height:250px;
+				}
+				.playpause{
+					height:100px;
+				}
+			}
+		}
+		.detailSection{
+			&__box{
+				padding:35px 50px;
+			}
+		}
+	}
+	@media(max-width:1599px){
+	    .videoSection{
+	    	padding: 35px 0;
+			.content{
+				&:after{
+					width:100px;
+					height:100px;
+				}
+				&:before{
+					height:200px;
+				}
+				.playpause{
+					height:90px;
+				}
+			}
+		}
+		.detailSection{
+			padding-bottom: 60px;
+			&__box{
+				padding:25px 35px;
+			}
+		}
+	}
+	@media (max-width:1366px){
+		.videoSection{
+			.content{
+				&:after{
+					height:70px;
+				}
+				&:before{
+					height:150px;
+				}
+				.playpause{
+					height:80px;
+				}
+			}
+		}
+		.detailSection{
+			&__box{
+				padding:25px;
+			}
+		}
+	}
+	@include media-breakpoint-down(lg){
+		.videoSection{
+			.content{
+				video{
+					width:100%;
+				}
+				&:after{
+					display:none;
+				}
+				&:before{
+					display:none;
+				}
+				.playpause{
+					height:70px;
+				}
+			}
+		}
+		.detailSection{
+			padding-bottom: 35px;
+			&__box{
+				padding:20px;
+			}
+		}
+	}
+	@include media-breakpoint-down(md){
+		.videoSection{
+			padding: 25px 0;
+			.content{
+				.playpause{
+					height:60px;
+				}
+			}
+		}
+		.detailSection{
+			padding-bottom: 25px;
+		}
+	}
+	@include media-breakpoint-down(xs){
+		.videoSection{
+			.content{
+				.playpause{
+					height:45px;
+				}
+			}
+		}
+		.detailSection{
+			&__box{
+				padding:15px;
+			}
+		}
+	}
+}

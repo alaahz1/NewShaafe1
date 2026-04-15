@@ -1,0 +1,446 @@
+<main class="main-content videocalling-page">
+<!--    <div class="navigation">
+        <div class="nav-inner">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                        <span class="sr-only">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>          
+                </div>
+                <div id="navbar" class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav" >
+                        <li ng-repeat="options in navbarOptions" ng-class="options.name=='CC Exam'?'dropdown':''">
+                            <a 
+                                ng-click="(options.name == 'CC Exam') ? refreshDevices() : (options.name == 'Discharge' ? dischargeSummary() : (options.name == 'CC Home' ? showPrivilegeDetail('CC_Home') : (options.name == 'EMR' ? showPrivilegeDetail('EMR', clinicId) : '')))" 
+                                ng-class="(options.name=='CC Exam')?'dropdown-toggle':''" 
+                                data-target="{{options.name == 'Discharge'?'#discharge-modal':((options.name == 'Invite')?'#conference-modal':'')}}"
+                                data-toggle="{{(options.name == 'Discharge'|| options.name == 'Invite')?'modal':'dropdown'}}" 
+                                aria-expanded="false" 
+                                ng-show="options.name != 'Questionnaire'"
+                                href="javascript:void(0);">{{options.name}}
+                                <span  ng-show="options.name == 'CC Exam' && user.user_role == 'patient'" class="caret"></span>
+                            </a>  
+                            <ul class="dropdown-menu" ng-show="options.name == 'CC Exam' && user.user_role == 'patient'">
+                                <li ng-repeat="device in deviceList" ><a ng-class="device.text=='stop'?'req':''" ng-click='addSecondCamera(device.value);' href="javascript:void(0);">{{device.text}}</a></li>
+                            </ul>
+                            <ul class="dropdown-menu" ng-show="options.name == 'Devices' && user.user_role == 'doctor'">
+                                <li ><a ng-click='addSecondCamera(device.value);' href="#stethoscope-modal" data-toggle="modal">Stethoscope</a></li>
+                            </ul>
+                        </li>
+                                                <li><a href="javascript:void(0);" data-toggle="modal" ng-click="dischargeSummary()" data-target="#discharge-modal">Discharge</a></li>
+                        <li><a href="javascript:void(0);" data-target="#conference-modal" data-toggle="modal">Invite</a></li> 
+                                                <li><a href="javascript:void(0);">CC Home</a></li>
+                                                <li class="dropdown"><a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown"  aria-expanded="false">CC Exam<span class="caret"></span></a>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a href="javascript:void(0);">link</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="dropdown"><a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false"> Devices<span class="caret"></span></a>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a href="javascript:void(0);" data-toggle="modal" data-target="#stethoscope-modal">Stethoscope </a></li>
+                                                    </ul>
+                                                </li>
+                                                <li><a href="javascript:void(0);">Medical Images</a></li>                        
+                                                <li><a href="javascript:void(0);">EMR</a></li>
+                                                <li><a href="javascript:void(0);" data-toggle="modal" data-target="#discharge-modal">Discharge</a></li>
+                                                <li><a href="javascript:void(0);" data-target="#conference-modal" data-toggle="modal">Invite</a></li>                        
+                    </ul>
+                     patient menu 
+                                        <ul class="nav navbar-nav " ng-show="user.user_role === 'patient'">
+                                            <li><a href="javascript:void(0);">CC Home</a></li>                    
+                                            <li><a href="javascript:void(0);">CC Exam</a></li>                    
+                                            <li><a href="javascript:void(0);">Stethoscope</a></li>
+                                        </ul>
+                </div>
+            </div>
+            <div class="chat-icon">
+                <ul class="list-inline">
+                    <li><a href="javascript:void(0);" open-chat><em class="fa fa-comments-o"></em></a>
+                        <span ng-show="mainCount" class="badge">{{mainCount}}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <section class="videocalling_section">
+            <div class="row">
+                <div id="leftSection" class="leftsection">
+                    <div ng-hide="WhiteBoardVisible" class="mainvideo_section">
+                        <video id="remote_video" autoplay style="width:100%;" poster="assets/images/video.jpg"></video>
+                        <div class="secondary_video" >
+                            <video id="local_video" volume="0" autoplay poster="assets/images/video.jpg" muted></video>                            
+                        </div>
+                        <div class="12 call-time" ng-show='user.user_role == "doctor"'>                    
+                            <timer autostart="false" interval="1000">{{hhours}}:{{mminutes}}:{{sseconds}} </timer>
+                        </div>
+                    </div>
+
+                    <div ng-if="user.user_role == 'doctor'" class="alert alert-info" ng-show="!isConnected" >
+                        <strong>Info!</strong> Patient is not available at the moment.
+                    </div>
+
+                    <div ng-if="user.user_role == 'patient'" class="alert alert-info" ng-show="!isConnected" >
+                        <strong>Info!</strong> doctor is not available at the moment.
+                    </div>                    
+                    <div ng-show="WhiteBoardVisible"  class="whiteboard_section">
+                        <canvas id="whiteboard" width =getWidth() height="485"></canvas>
+                        <input type="file" name="image" id="whiteboarImage" style="display:none" ng-model="whiteBoardImage"  accept="image/*" >
+                        <div class="icons-bar" ng-show="isApproval || user.user_role == 'doctor'">
+                            <ul class="list-inline">
+                                <li><a href="javascript:void(0);" ng-click="undo()" class="undo-icon"></a></li>
+                                <li><a href="javascript:void(0);" ng-click="redo()" class="redo-icon"></a> </li>
+                                <li class="dropdown">
+                                    <a data-toggle="dropdown" href="javascript:void(0);" ng-click="drawing()" class="drawing-icon"></a>
+                                    <div class="dropdown-menu">
+                                        <div id="sliderDiv">
+                                            <input type="range" min="2" max="150" id="rangeSlider" ng-model="fontSize" ng-change="changeDrawingWidth()" step="1" value="0" data-orientation="vertical" >
+                                        </div>
+                                    </div>                     
+                                </li>
+                                <li><a href="javascript:void(0);" ng-click="line()" class="line-icon"></a></li>
+                                <li><a href="javascript:void(0);" ng-click="rectengle()" class="rectangle-icon"></a></li>
+                                <li><a href="javascript:void(0);" ng-click="circle();" class="circle-icon"></a></li>
+                                <li><a href="javascript:void(0);" onClick="triggerFile()" class="trigger-icon"></a></li>
+                                <li><a href="javascript:void(0);" ng-click="text()" class="text-icon"></a></li>
+                                <li><a href="javascript:void(0);" ng-click="clear()" class="clear-icon"></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="bottom_section">
+                            <ul class="video-menu list-inline">
+                                <li><a href="javascript:void(0);" uib-tooltip='Mute Video' ng-click="muteVideo();" ng-class="(checkVideoMute) ? '' : 'active'" class="video-call"></a></li>
+                                <li><a href="javascript:void(0);" uib-tooltip='Mute Audio' ng-click="muteAudio();" ng-class="(checkAudioMute) ? '' : 'active'" class="mute-call    "></a></li>
+                                <li ng-show="user.user_role === 'doctor' || isApproval == true"><a href="javascript:void(0);" data-uib-tooltip='Share Screen' ng-click=""  ng-class="(isScreenSharing)?'active':''" class="share-video"></a></li>
+                                <li><a href="javascript:void(0);" uib-tooltip='Full Screen' ng-click="fullScreen()" class="fullscreen-icon"></a></li>
+                                                                <li ng-if="user.user_role == 'doctor' && showSecondCamera"><a href="javascript:void(0);" uib-tooltip='Secondary Camera Full Screen' ng-click="SecondFullScreen()" class="fullscreen-icon"></a></li>
+                                <li ng-show="user.user_role === 'doctor' || isApproval"><a href="javascript:void(0);" uib-tooltip='Whiteboard' ng-click="showWhiteBoard()"  class="whiteboard-icon" ng-class="(WhiteBoardVisible) ? 'active' : ''"></a></li>
+                                <li ng-if="user.user_role == 'doctor'"><a href="javascript:void(0);" data-uib-tooltip='Record' class="record-icon"></a></li>
+                                                                <li ng-if="user.user_role == 'doctor' && showSecondCamera"><a href="javascript:void(0);" data-uib-tooltip='Switch Camera' ng-class="(isSwitchCamera) ? 'active' : ''" ng-click="switchCamera()" class="second-camera"></a></li>
+                                                        <li ng-if="user.user_role === 'doctor'" ><a href="javascript:void(0);" data-uib-tooltip='Approve' ng-if="user.user_role === 'doctor'" ng-class="(isApproval) ? 'active' : ''" ng-click="approval()" class="approve"></a></li>
+                            </ul>
+                            <div class="callbtn">
+                                <a href="javascript:void(0);" uib-tooltip='End Call' ng-click="endCall();" class="endcall"></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rightsection">
+                    <div class="panel panel-default invitee" >
+                        <div class="panel-heading">                           
+                            <ul class="list-inline">
+                                <li  ng-if="user.user_role == 'doctor'" ><a ng-click="approval()" ng-class="(isApproval)?'color-green':''"  href="javascript:void(0);" uib-tooltip='Approve'><em class="fa fa-check-circle"></em></a></li>
+                                <li ><a ng-click="switchRemoteCamera()" href="javascript:void(0);" uib-tooltip='Switch Camera '><em class="fa fa-exchange"></em></a></li>
+                            </ul>
+                            <h4 class="panel-title">Doctor
+                                <span class="email">{{toUserEmail}}</span>
+                            </h4>
+                        </div>
+                        <div class="panel-body">
+                            <video id="remote_video1" autoplay ></video>
+                        </div>
+                        
+                    </div>
+                    <div class="panel panel-default invitee" >
+                        <div class="panel-heading">                           
+                            <ul class="list-inline">
+                                <li  ng-if="user.user_role == 'doctor'" ><a ng-click="approval()" ng-class="(isApproval)?'color-green':''"  href="javascript:void(0);" uib-tooltip='Approve'><em class="fa fa-check-circle"></em></a></li>
+                                <li ><a ng-click="switchRemoteCamera()" href="javascript:void(0);" uib-tooltip='Switch Camera '><em class="fa fa-exchange"></em></a></li>
+                            </ul>
+                            <h4 class="panel-title">Patient
+                                <span class="email">{{toUserEmail}}</span>
+                            </h4>
+                        </div>
+                        <div class="panel-body">
+                           <video id="patient_video" autoplay ></video>
+                        </div>
+                        
+                    </div>
+                    <div class="panel panel-default invitee" >
+                        <div class="panel-heading">                           
+                            <ul class="list-inline">
+                                <li  ng-if="user.user_role == 'doctor'" ><a ng-click="approval()" ng-class="(isApproval)?'color-green':''"  href="javascript:void(0);" uib-tooltip='Approve'><em class="fa fa-check-circle"></em></a></li>
+                                <li ><a ng-click="switchRemoteCamera()" href="javascript:void(0);" uib-tooltip='Switch Camera '><em class="fa fa-exchange"></em></a></li>
+                            </ul>
+                            <h4 class="panel-title">Guest
+                                <span class="email">{{toUserEmail}}</span>
+                            </h4>
+                        </div>
+                        <div class="panel-body">
+                            <video id="secondInvite_video" autoplay ></video>
+                        </div>
+                        
+                    </div>
+                                        <div class="panel panel-default secondary-cam" ng-show="WhiteBoardVisible">
+                                            <div class="panel-heading">
+                                                <h4 class="panel-title">Main Camera</h4>
+                                            </div>
+                                            <div class="panel-body">
+                                                <video ng-show="WhiteBoardVisible" id="remote_video1" autoplay poster="assets/images/video.jpg"></video>
+                                            </div>
+                                        </div>
+                    <div class="panel panel-default secondary-cam" ng-show="showSecondCamera">
+                        <div class="panel-heading">                            
+                            <ul class="list-inline">
+                                <li><a ng-click="switchSecondCamera()" href="javascript:void(0);" uib-tooltip='Switch Camera'><em class="fa fa-exchange"></em></a></li>
+                            </ul>
+                            <h4 class="panel-title">Secondary Camera</h4>
+                        </div>
+                        <div class="panel-body">
+                            <video id="other_video" autoplay ></video>
+                        </div>
+                    </div>
+                    <div class="panel panel-default invitee" style="display:none" >
+                        <div class="panel-heading">                           
+                            <ul class="list-inline">
+                                <li ng-if="user.user_role == 'doctor'" ><a href="javascript:void(0);" uib-tooltip='Approve'><em class="fa fa-check-circle"></em></a></li>
+                                <li ><a href="javascript:void(0);" uib-tooltip='Switch Camera '><em class="fa fa-exchange"></em></a></li>
+                            </ul>
+                            <h4 class="panel-title">Invitee - I
+                                <span class="email">anne@gmail.com</span>
+                            </h4>
+                        </div>
+                        <div class="panel-body">
+                            <video id="other_video" autoplay ></video>
+                        </div>
+                    </div>
+                    <div class="panel panel-default invitee" style="display:none" >
+                        <div class="panel-heading">                            
+                            <ul class="list-inline">
+                                <li ng-if="user.user_role == 'doctor'" ><a href="javascript:void(0);" uib-tooltip='Approve'><em class="fa fa-check-circle"></em></a></li>
+                                <li ><a href="javascript:void(0);" uib-tooltip='Switch Camera '><em class="fa fa-exchange"></em></a></li>
+                            </ul>
+                            <h4 class="panel-title">
+                                Invitee - II
+                                <span class="email">anne@gmail.com</span>
+                            </h4>
+                        </div>
+                        <div class="panel-body">
+                            <video id="other_video" autoplay ></video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <aside class="chatsidebarlist active">
+        <div class="inner-panel">
+            <div class="heading">{{(user.user_role == 'doctor')?'Patient':'Doctor'}}</div>
+            <ul class="list-unstyled">
+                <li class="tile" ng-repeat="member in roomMembers">
+                    <a ng-if="member.user.id != user.id" href="javascript:void(0);" ng-click="openChating(member.user, meetingCode)">     
+                        <div class="tile-icon waiting">
+                            <img class="img-circle img-responsive" src="{{member.user.profile_picture}}" />
+                        </div>
+                        <div class="tile-text">
+                            <span ng-show="unreadCount" class="badge">{{(unreadCount)}}</span>
+                            <p class="name">{{member.user.username}} </p>
+                            <p class="age">{{(member.user.user_role==='patient')?member.user.gender:''}} {{(member.user.user_role==='patient')?member.user.age:''}}</p>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+            <div ng-show="user.user_role == 'doctor' && waitingRooms.length"  class="heading">Waiting Room Patient</div>
+            <ul class="list-unstyled" ng-show="user.user_role == 'doctor'">
+                <li  class="tile" ng-repeat="waitingMember in waitingRooms">
+                    <a href="javascript:void(0);" ng-click="openWaitingRoomChating(waitingMember.patient, waitingMember.appointmentId)">                    
+                        <div class="tile-icon waiting">
+                            <img class="img-circle img-responsive" src="{{waitingMember.patient.profile_picture}}" />
+                        </div>
+                        <div class="tile-text">
+                            <span ng-show="waitingMember.count" class="badge">{{(waitingMember.count)}}</span>
+                            <p class="name">{{waitingMember.patient.username}}</p>
+                            <p class="age">{{waitingMember.patient.gender}} {{waitingMember.patient.age}}</p>   
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>        
+    </aside>
+
+    <aside class="chatsidebar">
+        <div class="head01">
+            <div class="name">
+                <a ng-if="patientId != ''" target="_blank" data-ui-sref="doctor.patientProfile({id:patientId})" >
+                    {{currentChatUser.username}}</a>
+                <a ng-if="doctorId != ''" target="_blank" data-ui-sref="patient.doctor({id:doctorId})" >
+                    {{currentChatUser.username}}</a>
+
+                <ul class="list-inline">
+                    <li>
+                        <a href="javascript:void(0);" ng-click="closeChating();" id="back"><img class="img-responsive center-block" src="assets/images/arrow-icon.png" /></a>
+                    </li>                    
+                </ul>
+            </div>
+        </div>
+        <div class="chatingmain_box">
+            <div ng-show="chatLoader" class="loader text-center mt-10"><em class="fa fa-spin fa-2x fa-spinner"></em></div>
+            <div ng-show="loadMoreShow" class="loadmore mt-10">
+                <a   ng-click="openChating(roomMembers[0].user, roomMembers[0].details.room, currentChatPage)" href="javascript:void(0);">Load Message</a>
+            </div>
+            <div class="message-listing" style="overflow-y:auto;overflow-x:hidden">
+                <div id="chat" ng-repeat="chat in currentChat.slice().reverse()">
+                    <div ng-if="chat.messageType == 'recieve'" class="media recieve_msg">
+                        <div class="media-left">
+                            <img class="media-object img-circle img-responsive" src="{{currentChatUser.profile_picture}}"  />
+                        </div>
+                        <div class="media-body">
+                            <p>{{chat.message}}</p> 
+                        </div>
+                        <p class="text-right time"><em class="fa fa-clock-o"></em> {{chat.time}} </p>
+                    </div>
+                    <div ng-if="chat.messageType == 'send'" class="media sent_msg">
+                        <div class="media-body">
+                            <p>{{chat.message}}</p>
+                        </div>
+                        <div class="media-right">
+                            <img class="media-object img-circle img-responsive" src="{{user.profile_picture}}" />
+                        </div>
+                        <p class="text-left time"><em class="fa fa-clock-o"></em> {{chat.time}} </p>
+                    </div>
+                </div>
+            </div>
+            <div class="sendmsg">
+                <div class="input-group">
+                    <span class="input-group-btn"><button class="btn btn-default" type="submit"><em class="fa fa-paperclip"></em></button></span>
+                    <input my-enter="sendMessage()" type="text" ng-model="message" placeholder="Type Something.." class="form-control" >
+                    <span class="input-group-btn">
+                        <button class="btn btn-info" ng-click="sendMessage()" type="button">SEND</button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </aside>-->
+</main>
+
+<!--<div class="modal fade" id="conference-modal" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal conference-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" ng-click="closeForm();" aria-label="Close"><img src="assets/images/icon-cross.png" /></button>
+                <h4 class="modal-title">Invite Others to Conference</h4>
+            </div>             
+            <div class="modal-body">
+                <form novalidate name="form" id="formName">
+                    <div class="form-group">
+                        <label>Enter Name</label>
+                        <input type="text" data-ng-model="inviteeForm.username" name="username" class="form-control">
+                    </div> 
+                    <div class="form-group">
+                        <label>Enter Email-id</label>
+                        <input type="text" data-ng-model="inviteeForm.email" name="email" ng-blur="checkEmailExist()" class="form-control" ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/" ng-required="!(inviteeForm.invitee_id.length || inviteeForm.email)">                        
+                        <div ng-show="form.email.$touched">
+                            <span class="text-danger" ng-show="form.email.$error.email || form.email.$error.pattern">Enter valid email ID.</span>
+                        </div>
+                        <span class="text-danger" id="emailExist" style="display:none">This invitee already exists select from drop down below.</span>
+                    </div>  
+                    <div class="or-box">
+                        <span class="ortext"> Or</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Invitee</label>
+                        <select selectpicker multiple title="Select Invitee" data-ng-model="inviteeForm.invitee_id" class="form-control selectpicker" name="invitee" mobile-select data-style="btn-ttc" data-size="5" data-max-options="2" ng-required="!(inviteeForm.invitee_id.length || inviteeForm.email)">
+                            <option ng-repeat="(index,invitee) in inviteEmailList" value="{{invitee.id}}">{{invitee.email}}</option>
+                        </select>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div ng-show="form.$submitted">
+                        <span class="text-danger" ng-show="!form.$valid">Enter email of invitee or select at least one from drop down</span> 
+                    </div>
+                    <button type="submit" ng-click="inviteEmailInvitee();"  ng-disabled="inviteeBtn" class="btn btn-info btn-lg btn-block mt-10" >INVITE<em class="fa fa-spinner fa-1 fa-spin" ng-show="inviteeBtn"></em></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="stethoscope-modal" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal conference-modal stethoscope-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" ng-click="closeForm();" aria-label="Close"><img src="assets/images/icon-cross.png" /></button>
+                <h4 class="modal-title">Stethoscope</h4>
+            </div>             
+            <div class="modal-body stethoscope-modal-body">
+                <h3>Please open up the Stethoscope Application that is on the desktop. </h3>
+                <ul class="list-unstyled">
+                    <li>Double click the Stethoscope Icon.</li>
+                    <li>Type in your credentials.</li>
+                    <li>Select the patient you want to call from the drop down list and select connect.</li>
+                    <li>A call will be placed and the patient will accept the call.</li>
+                    <li>Don’t forget to put your headphones ON.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="discharge-modal" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal modal-lg conference-modal discharge-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" ng-click="closeForm();" aria-label="Close"><img src="assets/images/icon-cross.png" /></button>
+                <h4 class="modal-title">Discharge</h4>
+            </div>             
+            <div class="modal-body discharge-modal-body" discharge-height>
+                <div class="input-group input-group-lg">
+                    <input type="text" data-ng-model="searchByFileName" ng-keypress="($event.which === 13) ? searchDischargeSummery() : 0" class="form-control ng-pristine ng-valid ng-touched" placeholder="Search by name">
+                    <span class="input-group-btn">
+                        <button class="btn btn-info" ng-click="searchDischargeSummery()" type="button">Search</button>
+                    </span>
+                </div>
+                <div class="clearfix"></div>
+                <div id="CntHeight">
+                    <div class="table-responsive front-table">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th class="file"><div class="thdiv">Discharge File</div></th>
+                            <th class="text-center"><div class="thdiv">Action</div></th>
+                            </tr>
+                            </thead>
+                            <tbody>                            
+                                <tr ng-repeat="summary in dischargeSummaryDetail">
+                                    <td class="file"><div class="image"><a href="{{summary.file_path}}"><img src="assets/images/pdf01.png">  {{summary.original_name}}</a></div></td>
+                                    <td class="text-center">
+                                        <a class="btn btn-sm" ng-class="(summary.status == 'send')?'btn-success disabled':'btn - info'" status="{{summary.status}}" id="send_{{summary.id}}" ng-click="sendDischargeSummery(summary.id)">{{(summary.status == 'send')?'SENT':'SEND';}}</a>
+                                                                            <a class="btn btn-success btn-sm disabled send_sent" id="sent_{{summary.id}}" ng-if="summary.status=='send'">SENT</a>
+                                    </td>
+                                </tr>   
+                                <tr ng-show="noRecordFound"><td colspan="2"> <div class="alert alert-danger text-center mb-0" > No Discharge Summary Found !</div></td></tr> 
+                            </tbody>
+                        </table>            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="iframModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal modal-lg iframe-popup">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" ng-click="closeForm();" aria-label="Close"><img src="assets/images/icon-cross.png" /></button>
+                <h4 class="modal-title" id="title">CC Home</h4>                
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger text-center" ng-show="errorEmr">EMR Link not found!</div>
+                <iframe id="frambox" title="video"  height="800" width="100%" frameborder="0" ng-src="{{privilegeUrl}}"></iframe>       
+            </div>
+
+        </div>
+    </div>        
+</div>-->
+
+
+
+
+<script>
+    function triggerFile() {
+        $("#whiteboarImage").click();
+    }
+</script>

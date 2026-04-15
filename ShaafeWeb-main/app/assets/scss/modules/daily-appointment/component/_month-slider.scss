@@ -1,0 +1,29 @@
+.monthslider{
+    border:1px solid #E5E5E5;padding:20px 0;position:relative;
+    h1{
+        text-align:center;font-size:22px;font-weight:bold;margin:0px;text-transform:capitalize;
+    }
+    .arrow{
+        position:absolute;height:100%;width:23px;background-color:#F6F6F6;z-index:1;top:0px;display: flex;
+        align-items: center;
+        justify-content: center;
+        color:$color-blue;font-size:27px;
+        &.next{
+            right:0px;border-left:1px solid #E5E5E5;
+        }
+        &.prev{
+            left:0px;border-right:1px solid #E5E5E5;
+        }
+    }
+    @media(max-width:1399px){
+        h1{
+            font-size:18px;
+        }
+    }
+    @media(max-width:$screen-sm-max){
+        padding: 14px 0;
+        h1{
+            font-size:16px;
+        }
+    }
+}

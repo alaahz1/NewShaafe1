@@ -1,0 +1,74 @@
+@media(min-width:$screen-lg-min){
+    .modal-lg{
+        width:800px;
+    }
+}
+
+.common-modal{
+    .modal-header{
+        background:#F9F9F9; border-bottom:solid 1px $border-color; color:#333333; text-align:center; padding:30px;
+        .modal-title {
+            color:#333;font-size:20px;font-weight:bold;
+        }
+        .close{
+            margin-top:0px;
+        }
+        &.modal-header-sm{
+            padding:15px 15px;
+            .close{
+                margin-top:2px;                
+            }
+        }        
+    }
+    .modal-body{
+        padding:30px;        
+    }
+    @media(max-width:$screen-xs-max){
+        .modal-header{
+            padding:15px;
+            .modal-title{
+                font-size:15px;
+            }
+            .close{
+                img{
+                    width:14px;
+                }
+
+            }
+            &.modal-header-sm{
+                .close{
+                    margin-top:-2px;
+                }
+            }
+        }
+        .modal-body{
+            padding:15px;        
+        }
+    }
+}
+
+//modal-center
+.modal{
+    text-align:center;padding: 0!important;
+    .modal-dialog{
+        display: inline-block;  text-align: left;  vertical-align: middle;
+    }
+    @media(min-width:767px){
+        &:before{
+            content: '';  display: inline-block; height: 100%; vertical-align: middle; margin-right: -4px;
+        }
+    }
+    .modal-content{
+        border-radius:0px !important;
+        .modal-header{
+            .close{
+                opacity:1;text-shadow:none;
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .modal-dialog{
+            display:block;
+        }
+    }
+}

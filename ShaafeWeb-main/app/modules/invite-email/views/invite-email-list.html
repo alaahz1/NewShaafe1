@@ -1,0 +1,59 @@
+<main class="main-content email_invitation-page">    
+    <div class="container-fluid">
+        <h3 class="mt-0 font-md text-center text-uppercase" translate='EMAIL_INVITES'>Email Invites</h3>
+        <div class="content">
+            <form name="form" id="formName" novalidate>
+                <div class="form-group">
+                    <label>{{'ENTER_NAME' |translate}}<span class="red">* </span></label>
+                    <input type="text" data-ng-model="emailInviteForm.username" placeholder="{{'NAME' |translate}}" class="form-control" name="username" required>
+                    <div ng-show="form.$submitted || form.username.$touched">
+                        <span class="text-danger" ng-show="form.username.$error.required" translate='ENTER_NAME'>Please enter name </span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>{{'ENTER_EMAIL_ID' |translate}}<span class="red">* </span></label>
+                    <input type="text" data-ng-model="emailInviteForm.email" class="form-control" placeholder="{{'EMAIL' |translate}}" name="email" ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/" required>
+                    <div ng-show="form.$submitted || form.email.$touched">
+                        <span class="text-danger" ng-show="form.email.$error.required" translate='ENTER_EMAIL_ID'>Please enter email ID </span>
+                        <span class="text-danger" ng-show="form.email.$error.email || form.email.$error.pattern" translate='ENTER_VALID_EMAIL_ID'>Enter valid email ID.</span>
+                    </div>
+                </div>                
+                <button type="submit" class="btn btn-block btn-info btn-lg" ng-click="createEmailInvite();" ng-disabled="inviteBtn">{{'ADD'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="inviteBtn"></em></button>                
+            </form>
+        </div>
+        <div class="table-responsive front-table">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                    <tr>
+                        <th><div class="thdiv" ts-criteria="name|lowercase" ts-default translate='NAME'>Name</div></th>
+                <th><div class="thdiv" ts-criteria="email|lowercase" translate='EMAIL'> Email</div></th>                       
+                <th class="text-center"><div class="thdiv" translate='ACTION'>Action</div></th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="4"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="(index,emailInvite) in inviteEmailList" id="list_{{index}}" ts-repeat>
+                        <td >
+                            <div class="name" ng-bind="(emailInvite.first_name) ? emailInvite.first_name: (emailInvite.username) ? emailInvite.username :'-'"></div>
+                        </td>
+                        <td ng-bind="(emailInvite.email) ? emailInvite.email : '- '"></td>
+                        <td class="text-center">
+                            <ul class="list-inline">
+                                <li>
+                                    <a href="javascript:void(0);" ng-click="deleteEmailInvite(index, emailInvite.id)"><img src="assets/images/icon-remove.png" alt="icon" /> </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr ng-show="noRecordFound"><td colspan="4"> <div class="alert alert-danger text-center mb-0" translate='NO_RECIPIENT_FOUND'> No Recipient Found !</div></td></tr> 
+                </tbody>
+            </table>
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE'|translate}} {{currentPage}} - {{pagination.totalItems}}
+            </div>
+            <ul class="pagination pull-right" uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getInviteEmailList(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage"  boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+        </nav>
+    </div>
+</main>

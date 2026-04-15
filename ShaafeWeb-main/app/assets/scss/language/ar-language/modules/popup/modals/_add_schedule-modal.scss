@@ -1,0 +1,10 @@
+.addschedule_popup{
+    .modal-body{
+        .date-picker{
+            .row{
+                @include flexbox(); @include justify-content(center);
+                .col-md-offset-2.col-sm-offset-1{margin-left: 0;}
+            }
+        }       
+    }
+}

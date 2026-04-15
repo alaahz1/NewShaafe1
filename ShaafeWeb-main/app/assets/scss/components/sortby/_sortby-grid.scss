@@ -1,0 +1,47 @@
+.sortby_alphabet{
+    margin-bottom:15px;text-align:right;@include flexbox();
+    .btn{
+        padding:6px 10px;font-weight:bold;text-transform:capitalize;
+    }
+    ul{
+        margin-left:-4px;margin-bottom:0;width:100%;
+        li{
+            padding:0 4px;display:table-cell;width:1%;
+        }    
+    }        
+    .radio{
+        margin:0px;
+        input[type=radio]{
+            display:none;
+        }
+        label{                
+            background-color:#fff;border:1px solid $border-color;height:35px;text-align:center;width:100%;line-height:35px;padding:0px;
+            &.active{
+                background-color:$color-green;color:#fff;border-color:$color-green;
+            }
+        }            
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){           
+        ul{
+            li {
+                padding: 0 1px;                
+            }  
+        }
+    }    
+    @media(max-width:$screen-xs-max){                      
+        padding-right:0px;text-align:center;display:block;
+        ul{
+            li {
+                padding:4px 3px;width:auto;display:inline-block;
+                .radio{
+                    label{
+                        width:25px;height:28px;font-size:14px;line-height:28px;
+                    }
+                }
+            }  
+        }
+        .btn{
+            margin-top:7px;
+        }
+    }
+}

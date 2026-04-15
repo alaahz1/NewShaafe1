@@ -1,0 +1,195 @@
+<main class="main-content alluser-page encounter-list" ng-hide="showAdminTab || showClinicTab">
+    <div class="container-fluid">
+        <div class="searching_div clearfix">
+            <h3 class="font-md mb-0 mt-0">{{'PATIENTS' | translate}}</h3>
+            <div class="rightbox" ng-show="state === 'admin.encountersPatient'">                
+                <div class="entries clinic">
+                    <div class="inner_entries">
+                        <div class="col">                            
+                            <label class="title assign-text font-md">{{'ASSIGNED_TO' | translate}}</label>
+                            <ui-select ng-model="assignedClinic.selected" theme="bootstrap" name="clinic_name" class="select-clinic" on-select="onSelectCallback($item, $model)" required>
+                                <ui-select-match placeholder="{{'Select Clinic' | translate}}">{{$select.selected.clinic_name| capitalize}}</ui-select-match>
+                                <ui-select-choices 
+                                    refresh="getAllClinics($select)" 
+                                    refresh-delay="300"
+                                    repeat="c in slectedClinics | filter: $select.search ">
+                                    <span ng-bind-html="c.clinic_name | highlight: $select.search"></span>
+                                    <div ng-if="$index == slectedClinics.length - 1">             
+                                        <button
+                                            ng-if="clinicListpage < clinicTotalPage" 
+                                            class="btn btn-xs btn-danger"
+                                            ng-mouseover="getAllClinics($select, $event);"
+                                            ng-click="getAllClinics($select, $event);"
+                                            ng-disabled="loadingClinic">{{'CLICK_OR_HOVER_TO_LOAD_MORE' | translate}}
+                                        </button>                 
+                                    </div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>                        
+                    </div>
+                </div>                
+            </div>
+        </div>
+        <div class="entry-searchdiv clearfix">
+            <div class="inner_entries">
+                <label class="title font-md">{{'SHOW_ENTRIES' | translate}}</label>
+                <select selectpicker class="form-control show-number" data-style="btn-ttc" data-ng-model="selectedPageSize" ng-change="getPatientsList()">
+                    <option value="{{pageLimit.id}}" ng-repeat="pageLimit in showPagination"> {{pageLimit.label}}</option> 
+                </select>
+            </div>
+            <div class="searchbox">
+                <div class="input-group">
+                    <input type="text" data-ng-model="searchUserName" ng-keypress="($event.which === 13)?getPatientsList():0" class="form-control" placeholder="Search">
+                    <span class="input-group-btn">
+                        <button class="btn btn-info" type="button" ng-click="getPatientsList()"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive common_table tabletbody-height">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                    <tr>
+                        <th class="firstname"><div class="thdiv sortby" ts-criteria="user.first_name|lowercase" ts-default>{{'FIRST_NAME' | translate}}</div></th>
+                <th class="lastname"><div class="thdiv sortby" ts-criteria="user.last_name|lowercase">{{'LAST_NAME' | translate}}</div></th>
+                <th class="username"><div class="thdiv sortby" ts-criteria="user.username|lowercase">{{'USERNAME' | translate}}</div></th>
+                <th class="clinicname"><div class="thdiv sortby" ts-criteria="clinic.clinic_name|lowercase">{{'CLINIC_NAME' | translate}}</div></th>
+                <th class="phoneno"><div class="thdiv sortby" ts-criteria="user.phone_number">{{'PHONE_NUMBER' | translate}}</div></th>
+                <th class="email"><div class="thdiv sortby" ts-criteria="user.email|lowercase">{{'EMAIL_ADDRESS' | translate}}</div></th>
+                <th class="gender"><div class="thdiv sortby" ts-criteria="user.gender|lowercase">{{'GENDER' | translate}}</div></th>
+                <th class="text-center"><div class="thdiv">{{"ACTION" | translate}}</div></th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="8"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="patient in patientList" ts-repeat>
+                        <td>{{patient.user.first_name}}</td>
+                        <td>{{patient.user.last_name}}</td>
+                        <td>{{patient.user.username}}</td>
+                        <td>{{patient.clinic.clinic_name}}</td>
+                        <td>{{patient.user.phone_number}}</td>
+                        <td>{{patient.user.email}}</td>
+                        <td>{{(patient.user.gender == 'F')?'Female':((patient.user.gender == 'M')?'Male':'-')}}</td>
+                        <td>
+                            <ul class="list-inline">
+                                <li ng-if="state === 'admin.encountersPatient'">
+                                    <a data-ui-sref="admin.patientProfile({id:patient.id})"><img src="assets/images/icon-view.png" alt="icon-view" /></a>
+                                </li>
+                                <li ng-if="state === 'clinic.encountersPatient'">
+                                    <a data-ui-sref="clinic.patientProfile({id:patient.id})"><img src="assets/images/icon-view.png" alt="icon-view" /></a>
+                                </li>
+                            </ul>
+
+                        </td>
+                    </tr>
+                    <tr ng-show="noRecordFound"><td colspan="8"> <div class="alert alert-danger text-center" > {{'NO_PATIENT_FOUND' | translate}}</div></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE' | translate}} {{currentPage}} - {{pagination.pageCount}} 
+            </div>
+            <div class="pull-right" >
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getPatientsList(currentPage)" max-size="pagination.maxSize"  items-per-page="pagination.numPerPage"  boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>           
+    </div>
+</main>
+
+<div ng-show="showAdminTab || showClinicTab">
+    <div class="searching_div clearfix">
+        <h3 class="font-md mt-0 mb-0">{{'PATIENTS' | translate}}</h3>
+        <div class="rightbox">           
+            <div class="entries">
+                <div class="inner_entries">
+                    <div ng-show="state === 'admin.allUsers'" class="col">                        
+                        <label class="title assign-text font-md">{{'ASSIGNED_TO' | translate}}</label>
+                        <ui-select ng-model="assignedClinic.selected" theme="bootstrap" name="clinic_name" class="select-clinic" on-select="onSelectCallback($item, $model)" required>
+                            <ui-select-match placeholder="{{'SELECT_CLINIC' | translate}}">{{$select.selected.clinic_name| capitalize}}</ui-select-match>
+                            <ui-select-choices 
+                                refresh="getAllClinics($select)" 
+                                refresh-delay="300"
+                                repeat="c in slectedClinics | filter: $select.search ">
+                                <span ng-bind-html="c.clinic_name | highlight: $select.search"></span>
+                                <div ng-if="$index == slectedClinics.length - 1">             
+                                    <button
+                                        ng-if="clinicListpage < clinicTotalPage" 
+                                        class="btn btn-xs btn-danger" 
+                                        style="width: 100%; margin-top: 5px;" 
+                                        ng-mouseover="getAllClinics($select, $event);"
+                                        ng-click="getAllClinics($select, $event);"
+                                        ng-disabled="loadingClinic">{{'CLICK_OR_HOVER_TO_LOAD_MORE' | translate}}
+                                    </button>                 
+                                </div>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+            </div>                
+        </div>
+    </div>
+    <div class="entry-searchdiv clearfix">
+        <div class="inner_entries">
+            <label class="title font-md">{{'SHOW_ENTRIES' | translate}}</label>
+            <select selectpicker class="form-control show-number" data-style="btn-ttc" data-ng-model="selectedPageSize" ng-change="getPatientsList()">
+                <option value="{{pageLimit.id}}" ng-repeat="pageLimit in showPagination"> {{pageLimit.label}}</option> 
+            </select>
+        </div>
+        <div class="searchbox">
+            <div class="input-group">
+                <input type="text" data-ng-model="searchUserName" ng-keypress="($event.which === 13)?getPatientsList():0" class="form-control" placeholder="Search">
+                <span class="input-group-btn">
+                    <button class="btn btn-info" type="button" ng-click="getPatientsList()"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="table-responsive common_table tabletbody-height">
+        <table class="table table-bordered" ts-wrapper>
+            <thead>
+                <tr>
+                    <th class="firstname"><div class="thdiv sortby" ts-criteria="user.first_name|lowercase" ts-default>{{'FIRST_NAME' | translate}}</div></th>
+                    <th class="lastname"><div class="thdiv sortby" ts-criteria="user.last_name|lowercase">{{'LAST_NAME' | translate}}</div></th>
+                    <th class="username"><div class="thdiv sortby" ts-criteria="user.username|lowercase">{{'USERNAME' | translate}}</div></th>
+                    <th class="clinicname"><div class="thdiv sortby" ts-criteria="clinic.clinic_name|lowercase">{{'CLINIC_NAME' | translate}}</div></th>
+                    <th class="phonenumber"><div class="thdiv sortby" ts-criteria="user.phone_number">{{'PHONE_NUMBER' | translate}}</div></th>
+                    <th class="email"><div class="thdiv sortby" ts-criteria="user.email|lowercase">{{'EMAIL_ADDRESS' | translate}}</div></th>
+                    <th class="gender"><div class="thdiv sortby" ts-criteria="user.gender|lowercase">{{'GENDER' | translate}}</div></th>
+                    <th class="text-center"><div class="thdiv">{{'ACTION' | translate}}</div></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-show="listLoader"><td colspan="8"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                <tr ng-repeat="patient in patientList" ts-repeat>
+                    <td>{{patient.user.first_name}}</td>
+                    <td>{{patient.user.last_name}}</td>
+                    <td>{{patient.user.username}}</td>
+                    <td>{{patient.clinic.clinic_name}}</td>
+                    <td>{{patient.user.phone_number}}</td>
+                    <td>{{patient.user.email}}</td>
+                    <td>{{(patient.user.gender == 'F')?'Female':((patient.user.gender == 'M')?'Male':'-')}}</td>
+                    <td>
+                        <ul class="list-inline">
+                            <li ng-if="state == 'admin.allUsers'">
+                                <a data-ui-sref="admin.patientProfile({id:patient.id})"><img src="assets/images/icon-view.png" alt="icon-view" /></a>
+                            </li>
+                            <li ng-if="state == 'clinic.allUsers'">
+                                <a data-ui-sref="clinic.patientProfile({id:patient.id})"><img src="assets/images/icon-view.png" alt="icon-view" /></a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr ng-show="noRecordFound"><td colspan="8"> <div class="alert alert-danger text-center mb-0" >{{'NO_PATIENT_FOUND' | translate}}</div></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+        <div class="pull-left count">
+            {{'PAGE' | translate}} {{currentPage}} - {{pagination.totalItems}} 
+        </div>
+        <div class="pull-right" >
+            <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getPatientsList(currentPage)" max-size="pagination.maxSize"  boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;" items-per-page="pagination.numPerPage"></ul>
+        </div>
+    </nav> 
+</div>

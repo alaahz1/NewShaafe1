@@ -1,0 +1,1096 @@
+<main class="main-content common-profileview-page patient-profileview-page">
+    <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div class="container-fluid" ng-show="detailDiv">
+        <div class="profiletop_view">
+            <div class="user-pic">
+                <div class="image"> <img class="img-responsive img-circle center-block" check-profile-image ng-src="{{detail.user.profile_picture}}" alt="profile-image">
+                    <span class="age">{{detail.user.gender + ' ' + age}} </span>
+                </div>
+            </div>
+            <h2 ng-bind="detail.user.first_name + ' ' + detail.user.last_name"></h2>
+            <p ng-bind="detail.user.email"></p>
+            
+            <!--            <div class="add-depdents">
+                            <a href="javascript:void(0)" class="btn btn-success btn-lg font-md" ng-click="showDependentsModal()" translate="ADD_DEPENDENT">Add Dependent</a>
+                        </div>-->
+            <div class="clearfix"></div>
+            <ul class="nav nav-tabs" role="tablist">
+                <li data-ui-sref-active="active" class="active"><a href="javascript:void(0);" data-target="#profile" aria-controls="home" role="tab" data-toggle="tab" translate="PROFILE">PROFILE</a></li>
+                <li data-ui-sref-active="active"><a href="javascript:void(0);" data-target="#patientportal" aria-controls="profile" role="tab" data-toggle="tab" ng-click="getPatientPortal()" translate="PATIENT_PORTAL">PATIENT PORTAL</a></li>
+                <li data-ui-sref-active="active"><a href="javascript:void(0);" data-target="#fileupload" aria-controls="messages" role="tab" data-toggle="tab" ng-click="getFiles()" translate="UPLOAD_MEDICAL_RECORDS">Upload Medical Records</a></li>
+                <!--<li data-ui-sref-active="active"><a href="javascript:void(0);" data-target="#radiology" aria-controls="radiology" role="tab" data-toggle="tab" ng-click="getRadiology()" translate="UPLOAD_MEDICAL_IMAGES">Upload Medical Images</a></li>-->
+                <!--<li data-ui-sref-active="active" ng-if="isExistEasyScript > 0"><a href="javascript:void(0);" data-target="#preferredpharmacy" aria-controls="pharmacy" role="tab" data-toggle="tab" ng-click="getPreferredPharmacy()">{{'PREFERRED_PHARMACY'| translate}}</a></li>-->
+                <!--                ng-if="isExistEasyScript > 0"-->
+                <li data-ui-sref-active="active"><a href="javascript:void(0);" data-target="#priscription" aria-controls="priscription" role="tab" ng-click="getPatientPrescription()" data-toggle="tab" translate="PRESCRIPTION">PRESCRIPTION</a></li>
+
+                <li data-ui-sref-active="active"><a href="javascript:void(0);" data-target="#order" aria-controls="order" role="tab" data-toggle="tab" ng-click="getPatientLabTest(1)" translate="LAB_TEST_A">LAB TEST</a></li>
+                <li data-ui-sref-active="active"><a href="javascript:void(0);" data-target="#radiology" aria-controls="order" role="tab" data-toggle="tab" ng-click="getPatientRadiology(1)" translate="RADIOLOGY">RADIOLOGY</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <div role="tabpanel" class="tab-pane active" id="profile">
+                <div class="profileview">
+                    <a class="edit" data-ui-sref="patient.updatePatientProfile({id:userDetail.patients[0]['id']})"> <em class="fa fa-pencil"></em> {{'EDIT'|translate}}</a>
+                    <div class="row">
+                        <div class="common_section basic-profile">
+                            <h2 class="heading"><img alt="profile-icon" src="assets/images/profile-icon.png" alt="profile-icon"> {{'PROFILE'|translate}} </h2>
+                            <div class="timeline-centered">
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'USERNAME'| translate}}:</label>
+                                            <div class="timeline-value split-text">
+                                                <p ng-bind="detail.user.username"> </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'EMAIL'| translate}}:</label>
+                                            <div class="timeline-value split-text">
+                                                <p ng-bind="(detail.user.email) ? detail.user.email : '- '"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'FIRST_NAME'| translate}}:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="detail.user.first_name"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'LAST_NAME'| translate}}:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="detail.user.last_name"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'GENDER'| translate}}:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="(detail.user.gender === 'M') ? 'Male' : ((detail.user.gender === 'F') ? 'Female' : '-')"> </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'DATE_OF_BIRTH'| translate}}:</label>
+                                            <div class="timeline-value">
+                                                <p ng-bind="dateFormate(detail.user.date_of_birth)"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'ASSIGNED_TO'| translate}}:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="(detail.clinic.clinic_name) ? detail.clinic.clinic_name : '- '"> </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label translate='GROUP_TO'>Group to:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p>{{detail.group?detail.group.group_name:'-'}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry" ng-if="detail.mrno">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>Mrno:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="(detail.mrno) ? detail.mrno : '- '"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                        <div class="common_section contact-detail">
+                            <h2 class="heading"><img alt="contact-icon" src="assets/images/contact-icon.png" alt="contact-icon"> {{'CONTACT_DETAILS'|translate}} </h2>
+                            <div class="timeline-centered">
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'PHONE_NUMBER'| translate}}:</label>
+                                            <div class="timeline-value">
+                                                <p class="phoneNumber">{{(detail.user.phone_number) ? ("+" + detail.user.country_code + detail.user.phone_number) : '- '}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'ALTERNATE_NUMBER'|translate}}:</label>
+                                            <div class="timeline-value">
+                                                <p class="phoneNumber">{{(detail.user.alternate_number) ? ("+" + detail.user.alt_country_code + detail.user.alternate_number) : '- '}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'FAX_NUMBER'|translate}}:</label>
+                                            <div class="timeline-value">
+                                                <p class="phoneNumber">{{(detail.user.fax_number) ? ("+" + detail.user.fax_country_code + detail.user.fax_number) : '- '}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'LANGUAGE'|translate}}:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="(detail.user.language) ? detail.user.language : '- '"> </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'STREET'|translate}}:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="(detail.address[0]['street']) ? detail.address[0]['street'] : '- '"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'COUNTRY'|translate}}:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="(detail.address.length) ? detail.address[0]['country_id']['country_name'] : '- '"> </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'STATE'|translate}}:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="(detail.address.length) ? detail.address[0]['state_id']['state_name'] : '- '"> </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'CITY'|translate}}:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="(detail.address[0]['city']) ? detail.address[0]['city'] : '- '"> </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"></div>
+                                        <div class="timeline-label">
+                                            <label>{{'ZIP_CODE'|translate}}:</label>
+                                            <div class="timeline-value">
+                                                <p ng-bind="(detail.address[0]['zipcode']) ? detail.address[0]['zipcode'] : '- '"> </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry" ng-show="detail.insurance.length">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'INSURANCE_COMPANY_NAME'|translate}}:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="(detail.insurance.length) ? detail.insurance[0].company_name : '- '"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry" ng-show="detail.insurance.length">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'INSURANCE_POLICY_SUBSCRIBER_ID'|translate}}:</label>
+                                            <div class="timeline-value split-text">
+                                                <p ng-bind="(detail.insurance.length) ? detail.insurance[0].subscriber_id : '- '"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry" ng-show="detail.insurance.length">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'SUBSCRIBER_RELATIONSHIP'|translate}}:</label>
+                                            <div class="timeline-value split-text">
+                                                <p ng-bind="(detail.insurance.length) ? detail.insurance[0].subscriber_relationship : '- '"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <!-- <article class="timeline-entry" ng-show="detail.insurance.length">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label>{{'SOCIAL_SECURITY_NUMBER'|translate}}:</label>
+                                            <div class="timeline-value split-text">
+                                                <p ng-bind="(detail.insurance.length) ? detail.insurance[0].social_security_number : '- '"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--                <div class="dependent-view">
+                                    <h2 class="text-bold" translate="DEPENDENTS_LIST">Dependents List</h2>
+                                    <div class="table-responsive front-table">
+                                        <table class="table table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>
+                                                        <div class="thdiv" translate="NAME">Name</div>
+                                                    </th>
+                                                    <th>
+                                                        <div class="thdiv" translate="DATE_OF_BIRTH">Birth date</div>
+                                                    </th>
+                                                    <th>
+                                                        <div class="thdiv" translate="RELATIONSHIP">Relationship</div>
+                                                    </th>
+                                                    <th>
+                                                        <div class="thdiv" translate="GENDER">Gender</div>
+                                                    </th>
+                                                    <th class="text-center">
+                                                        <div class="thdiv" translate="ACTION">Action</div>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-show="listLoaderPD">
+                                                    <td colspan="5">
+                                                        <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                                                    </td>
+                                                </tr>
+                                                <tr ng-repeat="(index, patientDependent) in patientDependentList" id="listPD_{{index}}">
+                                                    <td>{{patientDependent.dependent_name| titleCaseFilter}}</td>
+                                                    <td>{{dateFormate(patientDependent.dob)}}</td>
+                                                    <td>{{patientDependent.relation == 'Other' ? (patientDependent.other || 'Other') : patientDependent.relation}}</td>
+                                                    <td>{{patientDependent.gender| titleCaseFilter}}</td>
+                                                    <td class="text-center">
+                                                        <ul class="list-inline">
+                                                            <li><a href="javascript:void(0);" ng-click="editPatientDependent(patientDependent.id)"><img src="assets/images/icon-edit.png" alt="icon-edit" /></a></li>
+                                                            <li><a href="javascript:void(0);" ng-click="deletePatientDependent(patientDependent.id)"><img src="assets/images/icon-remove.png" alt="icon-remove" /></a></li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr ng-show="noRecordFoundPD">
+                                                    <td colspan="5">
+                                                        <div class="alert alert-danger text-center mb-0" translate="NO_DEPENDENT_FOUND"> No Dependent Found !</div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <nav class="com_pagination clearfix" ng-if="paginationPD.pageCount > 1">
+                                        <div class="pull-left count">
+                                            PAGE {{currentPagePD}} - {{paginationPD.pageCount}}
+                                        </div>
+                                        <div class="pull-right">
+                                            <ul uib-pagination total-items="paginationPD.totalItems" ng-model="currentPagePD" ng-click="getPatientDependentList(currentPagePD)" max-size="paginationPD.maxSize" items-per-page="paginationPD.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                                        </div>
+                                    </nav>
+                                </div>-->
+            </div>
+            <div role="tabpanel" class="tab-pane patientportal-tab" id="patientportal">
+                <div class="patientportal-view">
+                    <div class="table-responsive front-table">
+                        <table class="table table-bordered mb-0" ts-wrapper>
+                            <thead>
+                                <tr>
+                                    <th class="text-left">
+                            <div class="thdiv" ts-criteria="original_name|lowercase" translate="PATIENT_PORTAL_FILE">Patient Portal File</div>
+                            </th>
+                            <th class="text-center">
+                            <div class="thdiv" translate="ACTION">Action</div>
+                            </th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-show="listLoader">
+                                    <td colspan="2">
+                                        <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                                    </td>
+                                </tr>
+                                <tr ng-repeat="pdfData in patientPortalList" id="sumryList" ts-repeat>
+                                    <td class="file">
+                                        <div class="image text-left"><a href="javascript:void(0);">
+                                                <img src="assets/images/pdf01.png" ng-if="pdfData.fileExtention == 'pdf'" alt="pdf-icon"> 
+                                                <img src="assets/images/doc.png" ng-if="pdfData.fileExtention == 'doc' || pdfData.fileExtention == 'docx'" alt="doc-icon"> 
+                                                <img src="assets/images/txt.png" ng-if="pdfData.fileExtention == 'txt'" alt="txt-icon"> 
+                                                {{(pdfData.original_name) ? pdfData.original_name : pdfData.filename}}
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <ul class="list-inline">
+                                            <li><a href="javascript:void(0);" ng-click="downloadFile(pdfData)"><em class="fa fa-cloud-download"></em></a></li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr ng-show="noRecordFound">
+                                    <td colspan="2">
+                                        <div class="alert alert-danger text-center mb-0" translate="NO_PATIENT_PORTAL_FOUND"> No Patient Portal Found !</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="common_loadmore" ng-show="(showLoadMoreBtn && pagination.totalItems > 10)">
+                        <a href="javascript:void(0);" class="btn btn-default" ng-click="getPatientPortal(currentPage + 1)">Load More <em class="fa fa-spinner fa-spin  fa-fw" ng-show="loadMoreBtn"></em></a>
+                    </div>
+                </div>
+            </div>
+            <div role="tabpanel" class="tab-pane fileupload-tab" id="fileupload">
+                <div class="file-upload file-upload-section text-center">
+                    <label translate="UPLOAD_VALID_DOCUMENT"> Upload only image, doc, text, pdf documents</label>
+                    <div id="drop_zone">
+                        <div class="overlay text-center" ng-show="uploadFileLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                        <span class="drag-text">{{ 'DRAG_FILE_HERE'| translate}} <strong>{{'BROWSE'|translate}}</strong> {{ 'FOR_A_FILE_TO_UPLOAD'| translate}} <em class="fa fa-cloud-upload color-blue"></em></span>
+                        <input type="file" id="browseFile" onchange="angular.element(this).scope().uploadFile(this, 'browse')" ng-model="patientFile" name="Browse" onClick="this.value = null">
+                        <output id="list"></output>
+                    </div>
+                </div>
+                <div class="table-responsive front-table">
+                    <table class="table table-bordered" ts-wrapper>
+                        <thead>
+                            <tr>
+                                <th class="text-left">
+                        <div class="thdiv" ts-criteria="original_name|lowercase" ts-default translate='UPLOADED_FILE'> Uploaded File</div>
+                        </th>
+                        <th>
+                        <div class="thdiv" ts-criteria="filetype|lowercase" translate="FILE_TYPE"> File Type</div>
+                        </th>
+                        <th>
+                        <div class="thdiv" ts-criteria="created_at" translate="DATE"> Date</div>
+                        </th>
+                        <th>
+                        <div class="thdiv" translate="ACTION">Action</div>
+                        </th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-show="listLoader">
+                                <td colspan="5">
+                                    <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                                </td>
+                            </tr>
+                            <tr ng-repeat="(index, fileData) in patientFiles" ts-repeat>
+                                <td ng-if="fileData.filetype === 'IMAGE'">
+                                    <div class="image"><img class="image-file" src="{{fileData.file_path}}" alt="file-icon" />{{(fileData.original_name) ? fileData.original_name : fileData.filename}}</div>
+                                </td>
+                                <td ng-if="fileData.filetype === 'TEXT'">
+                                    <div class="image"><img src="assets/images/txt.png" alt="txt-icon" />{{(fileData.original_name) ? fileData.original_name : fileData.filename}}</div>
+                                </td>
+                                <td ng-if="fileData.filetype === 'DOC'">
+                                    <div class="image"><img src="assets/images/doc.png" alt="doc-icon" />{{(fileData.original_name) ? fileData.original_name : fileData.filename}}</div>
+                                </td>
+                                <td ng-if="fileData.filetype === 'PDF'">
+                                    <div class="image"><img src="assets/images/pdf01.png" alt="pdf-icon" />{{(fileData.original_name) ? fileData.original_name : fileData.filename}}</div>
+                                </td>
+                                <td>{{fileData.filetype}} </td>
+                                <td> {{fileData.created_at| listdatetimefilter}}</td>
+                                <td>
+                                    <ul class="list-inline">
+                                        <li><a href="javascript:void(0);" ng-click="downloadFile(fileData)"> <em class="fa fa-cloud-download"></em> </a></li>
+                                        <li><a href="javascript:void(0);" ng-click="deleteFile(fileData.id)"> <img src="assets/images/icon-remove.png" alt="icon-remove" /></a></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr ng-show="noRecordFound">
+                                <td colspan="5">
+                                    <div class="alert alert-danger text-center mb-0" translate='NO_FILE_FOUND'>No File Found !</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+                    <div class="pull-left count">
+                        {{'PAGE'|translate}} {{currentPage}} - {{pagination.pageCount}}
+                    </div>
+                    <div class="pull-right">
+                        <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getFiles(currentPage)" max-size="pagination.maxSize" boundary-links="true" num-pages="pagination.numPerPage"></ul>
+                    </div>
+                </nav>
+            </div>
+            <div role="tabpanel" class="tab-pane priscription-tab" id="priscription">
+                <div class="profileOrder">
+                    <h3 translate="PRESCRIPTION_A"></h3>
+                    <div ng-show="presListLoader">
+                        <td colspan="5">
+                            <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                        </td>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6 col-lg-4" ng-repeat="prescription in patientPrescriptionList">
+                            <div class="orderList">
+                                <div class="orderList__top">
+                                    <div class="doctorDetal">
+                                        
+                                        <img check-profile-image ng-src="{{prescription.doctor.user.profile_picture}}" alt="signature" class="img-responsive">
+                                             <div class="detail text-capitalize">
+                                                 <h4><a data-ui-sref="patient.doctor({id:prescription.doctor.id})">{{prescription.doctor.title}} {{prescription.doctor.user.first_name}} {{prescription.doctor.user.last_name}}</a></h4>
+                                            <span><p ng-bind="(prescription.doctor.speciality.length) ? getSpecialityName(prescription.doctor.speciality) : '- '"> </p></span>
+                                        </div>
+                                        <a class="videoCall" href="javascript:void(0);">                                            
+
+                                            <span class="communication" ng-if="prescription.appointment.mode === 'video'">
+                                                <img src="assets/images/video-icon.svg" class="img-responsive center-block" alt="video-icon" />                                           
+                                            </span>
+                                            <span class="communication" ng-if="prescription.appointment.mode === 'phone'">
+                                                <img src="assets/images/telephone-icon.svg" class="img-responsive center-block" alt="telephone-icon" />
+                                            </span>
+                                            <span class="communication" ng-if="prescription.appointment.mode === 'clinic'">                                            
+                                                <img src="assets/images/inperson-icon.svg" class="img-responsive center-block" alt="inperson-icon" />
+                                            </span>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="orderList__body">
+                                    <h4 translate="MEDICATION">Medication:</h4>
+                                    <ul class="priscriptionList">
+                                        <li class="text-capitalize">
+                                            <span>{{prescription.medicine[0].name}}</span>- {{prescription.medicine[0].dose}} , {{prescription.medicine[0].form}},{{prescription.medicine[0].dispense}}, {{prescription.medicine[0].route}},{{prescription.medicine[0].rifill}} <br>
+                                            <span class="directionLtr" ng-if="prescription.medicine[0].validity=='1 Week'">{{'1_WEEK' |translate}}</span>
+                                            <span class="directionLtr" ng-if="prescription.medicine[0].validity=='1 Month'">{{'1_MONTH' |translate}}</span>
+                                            <span class="directionLtr" ng-if="prescription.medicine[0].validity=='3 Months'">{{'3_MONTH' |translate}}</span>
+                                            <span class="directionLtr" ng-if="prescription.medicine[0].validity=='6 Months'">{{'6_MONTH' |translate}}</span>
+                                            <span class="directionLtr" ng-if="prescription.medicine[0].validity=='A Year'">{{'A_YEAR' |translate}}</span>
+                                            
+                                            {{prescription.medicine[0].frequency}}
+                                        </li>
+                                        <li class="text-capitalize" ng-if="prescription.medicine[1]">
+                                            <span>{{prescription.medicine[1].name}}</span>- {{prescription.medicine[1].dose}} , {{prescription.medicine[1].form}},{{prescription.medicine[1].dispense}}, {{prescription.medicine[1].route}},{{prescription.medicine[0].rifill}} <br>
+                                            <span class="directionLtr">{{prescription.medicine[1].validity}}</span>{{prescription.medicine[1].frequency}}
+                                        </li>
+                                    </ul>
+                                    <a class="btn btn-success" href="javascript:void(0);" data-toggle="modal" data-target="#prescritptionModal" ng-click="getPrescriptionDetail(prescription.appointment.id)">{{'VIEW_DETAIL' | translate}}</a>
+                                </div>
+                            </div>
+                        </div> 
+
+
+                    </div>
+                    <div ng-show="noPrescriptionFound">
+                        <div class="alert alert-danger text-center mb-0" translate="NO_PRESCRIPTION_FOUND">No Prescription Found !</div>
+                    </div>
+                </div>
+            </div>
+            <div role="tabpanel" class="tab-pane order-tab" id="order">
+                <div class="profileOrder">
+                    <h3 translate="LAB_TEST_A">LAB TEST</h3>
+                    <div ng-show="labTestListLoader">
+                        <td colspan="5">
+                            <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                        </td>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6 col-lg-4" ng-repeat="labTest in labTestList">
+                            <div class="orderList">
+                                <div class="orderList__top">
+                                    <div class="doctorDetal"> 
+                                        <img check-profile-image ng-src="{{labTest.doctor.user.profile_picture}}" alt="signature" class="img-responsive">
+                                        <div class="detail detail--full text-capitalize" >
+                                            <h4><a data-ui-sref="patient.doctor({id:labTest.doctor.id})">{{labTest.doctor.title}} {{labTest.doctor.user.first_name}} {{labTest.doctor.user.last_name}}</a></h4>
+                                            <span><p ng-bind="(labTest.doctor.speciality.length) ? getSpecialityName(labTest.doctor.speciality) : '- '"> </p></span>
+                                        </div>
+                                        <a class="btn btn-success" href="javascript:void(0);" ng-click="getLabTestDetail(labTest.appointment.id)" >{{'VIEW_DETAIL' | translate}}</a>
+                                        <!--data-target="#orderPrescritption"-->
+                                    </div>
+                                </div>
+                                <div class="orderList__body">
+                                    <!--<h4>LabTest</h4>-->
+                                    <ul>
+                                        <li>
+                                            <span translate="LAB_TEST">Lab Test:</span>
+                                            <p> {{(labTest.lab_test[0].lab_test.name) ? labTest.lab_test[0].lab_test.name : (labTest.lab_test[0].other) ? labTest.lab_test[0].other :''}} {{  (labTest.lab_test[1]) ? (labTest.lab_test[1].lab_test.name) ? labTest.lab_test[1].lab_test.name : (labTest.lab_test[1].other) ? +', '+labTest.lab_test[1].other :'' :''   }}</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="orderList__bottom">
+                                    <div class="dateTime"><span translate="APPOINTMENT_ID"> Appointment ID:</span> {{labTest.appointment.id}}</div>
+                                    <div class="dateTime"><span translate="DATE"> Date:</span> {{labTest.appointment.start_time| listdatetimefilter}}</div>
+                                </div>
+                            </div>
+                        </div>  
+                    </div>
+                    <div class="common_loadmore" ng-show="showLoadMoreLabBtn && labTestpagination.totalItems > 9">
+                        <button  class="btn btn-default" ng-click="loadMoreLabTest(labTestpage + 1)" ng-disabled="labTestLoadMoreBtn" translate="LOAD_MORE">Load More <em class="fa fa-spinner fa-spin  fa-fw" ng-show="labTestLoadMoreBtn"></em></button>
+                    </div>
+                    <div ng-show="noLabRecordFound" class="alert alert-danger text-center" translate="NO_LAB_TEST_FOUND"> No Lab Test Found !</div>
+
+                </div>
+            </div>
+            <div role="tabpanel" class="tab-pane order-tab" id="radiology">
+                <div class="profileOrder">
+                    <h3 translate="RADIOLOGY">RADIOLOGY</h3>
+                    <div ng-show="radiologyListLoader">
+                        <td colspan="5">
+                            <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                        </td>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6 col-lg-4" ng-repeat="radiology in radiologyList">
+                            <div class="orderList">
+                                <div class="orderList__top">
+                                    <div class="doctorDetal">
+                                        <img check-profile-image ng-src="{{radiology.doctor.user.profile_picture}}" alt="signature" class="img-responsive">
+                                        <div class="detail detail--full">
+                                            <h4><a data-ui-sref="patient.doctor({id:radiology.doctor.id})">{{radiology.doctor.title}} {{radiology.doctor.user.first_name}} {{radiology.doctor.user.last_name}}</a></h4>
+                                            <span><p ng-bind="(radiology.doctor.speciality.length) ? getSpecialityName(radiology.doctor.speciality) : '- '"> </p></span>
+                                        </div>
+                                        <a class="btn btn-success" href="javascript:void(0);"  ng-click="getRadioLogyDetail(radiology.appointment.id)">{{'VIEW_DETAIL' |translate}}</a>
+                                    </div>
+                                </div>
+                                <div class="orderList__body">
+                                    <!--<h4>LabTest</h4>-->
+                                    <ul>
+                                        <li>
+                                            <span translate="RADIOLOGY_A">Radiology</span>
+                                            
+                                            <p> {{(radiology.radiology[0].radiology.name!=null) ? radiology.radiology[0].radiology.name : (radiology.radiology[0].other) ? radiology.radiology[0].other :''}} {{  (radiology.radiology[1]) ? (radiology.radiology[1].radiology.name) ? radiology.radiology[1].radiology.name : (radiology.radiology[1].other) ? +', '+radiology.radiology[1].other :'':'' }}</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="orderList__bottom">
+                                    <div class="dateTime"><span translate="APPOINTMENT_ID"> Appointment ID:</span> {{radiology.appointment.id}}</div>
+                                    <div class="dateTime"><span translate="DATE"> Date:</span> {{radiology.appointment.start_time| listdatetimefilter}}</div>
+                                </div>
+                            </div>
+                        </div>  
+                    </div>
+                    <div class="common_loadmore" ng-show="showLoadMoreRadioBtn && radiologyPagination.totalItems > 9">
+                        <button  class="btn btn-default" ng-click="loadRadiologyLabTest(radiologyPage + 1)" ng-disabled="radiologyLoadMoreBtn" translate="LOAD_MORE">Load More <em class="fa fa-spinner fa-spin  fa-fw" ng-show="radiologyLoadMoreBtn"></em></button>
+                    </div>
+                    <div ng-show="noRadioRecordFound" class="alert alert-danger text-center" translate="NO_RADIOLOGY_FOUND"> No Radiology Found !</div>
+                </div>
+            </div>
+            <div role="tabpanel" class="tab-pane radiology-tab" id="radiology" style="height: 700px;">
+                <div class="radiology-view" style="height: 100%;">
+                    <div class="text-center mb-10" ng-show="listLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                    <iframe style="width: 100%;height: 100%;border: none;" title="video" ng-src="{{frameUrl}}"></iframe>
+                </div>
+            </div>
+            <div role="tabpanel" class="tab-pane preferredpharmacy-tab" id="preferredpharmacy" ng-controller="PreferredPharmacyController">
+                <div class="innerbox">
+                    <div class="head">                        
+                        <div class="searchbox">
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="{{'TYPE_ADDRESS_OR_ZIPCODE'| translate}}" data-ng-model="searchPKey" ng-keypress="($event.which === 13) ? getPreferredPharmacy() : 0">
+                                <span class="input-group-btn">
+                                    <button class="btn btn-info" type="button" ng-click="getPreferredPharmacy()"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="btn-toolbar">
+                            <div class="btn-group">
+                                <button type="submit" ng-disabled="listPLoader" class="btn btn-success text-capitalize" ng-click="openAddPharmacyForm()">{{'ADD_PHARMACY'| translate}} </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive front-table">
+                        <table class="table table-bordered mb-0" ts-wrapper>
+                            <thead>
+                                <tr>
+                                    <th class="text-left">
+                            <div class="thdiv text-capitalize">{{'PHARMACY_NAME'| translate}}</div>
+                            </th>
+                            <th class="text-left">
+                            <div class="thdiv text-capitalize">{{'ADDRESS'| translate}}</div>
+                            </th>
+                            <th class="text-left">
+                            <div class="thdiv text-capitalize" >{{'PHONE_NO'| translate}}</div>
+                            </th>                                    
+                            <th class="text-center">
+                            <div class="thdiv text-capitalize" >{{'ACTION'| translate}}</div>
+                            </th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-show="listPLoader">
+                                    <td colspan="4">
+                                        <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                                    </td>
+                                </tr>
+                                <tr ng-repeat="pharmacy in patientPharmacyList">
+                                    <td>
+                                        {{pharmacy.pharmacy_details.name}}
+                                    </td>
+                                    <td>
+                                        {{pharmacy.pharmacy_details.address.address1}} {{pharmacy.pharmacy_details.address.city}}, {{pharmacy.pharmacy_details.address.state}}, {{pharmacy.pharmacy_details.address.country}} ({{pharmacy.pharmacy_details.address.zip}})
+                                    </td>
+                                    <td>
+                                        {{pharmacy.pharmacy_details.phoneNumber}}
+                                    </td>                                    
+                                    <td class="text-center">
+                                        <ul class="list-inline">
+                                            <li><a href="javascript:void(0);" ng-click="removePharmacy(pharmacy.pharmacy_id)"><img src="assets/images/icon-remove.png" alt="icon-remove" /></a></li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+
+                                <tr ng-show="noPRecordFound">
+                                    <td colspan="4">
+                                        <div class="alert alert-danger text-center mb-0"> {{'NO_PHARMACY_FOUND'| translate}}</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <nav class="com_pagination clearfix" ng-if="pPagination.pageCount > 1">
+                        <div class="pull-left count">
+                            {{'PAGE'|translate}} {{currentPage}} - {{pPagination.pageCount}}
+                        </div>
+                        <div class="pull-right">
+                            <ul uib-pagination total-items="pPagination.totalItems" ng-model="currentPPage" ng-click="getPreferredPharmacy(currentPPage)" max-size="pPagination.maxSize" boundary-links="true" num-pages="pPagination.numPerPage" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                        </div>
+                    </nav>
+                </div>
+
+                <div class="modal fade" id="addPharmacyModal" data-backdrop="static" data-keyboard="false">
+                    <div class="modal-dialog common-modal modal-lg add-pharmacy-modal">
+                        <div class="modal-content">
+                            <div class="modal-header modal-header-sm">
+                                <button type="button" class="close" ng-click="closeAddPmodal()" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon-cross" /></button>
+                                <h4 class="modal-title text-capitalize">{{'ADD_PHARMACY'| translate}}</h4>               
+                            </div>
+                            <div class="modal-body"> 
+                                <!-- <div class="form-group">
+                                    <div class="radio m-0">
+                                        <div class="radio-inline">
+                                            <label class="i-checks mb-0">
+                                                <input type="radio" name="pharmacy" value="nearby" id="role01" checked><em></em> <span>Nearby Pharmacies</span> 
+                                            </label>
+                                        </div>
+                                        <div class="radio-inline">
+                                            <label class="i-checks mb-0">
+                                                <input type="radio" name="pharmacy" value="all" id="role02"><em></em> <span> All Pharmacies</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div> -->
+                                <div class="form-group clearfix">
+                                    <div class="input-group input-group-lg">
+                                        <input type="text" class="form-control no-radius" placeholder="{{'TYPE_ADDRESS_OR_ZIPCODE'| translate}}" data-ng-model="searchPpKey" ng-keypress="($event.which === 13) ? getPharmacy() : 0">
+                                        <span class="input-group-btn">
+                                            <button class="btn no-radius" type="button" ng-click="getPharmacy()"><em class="fa fa-map-marker"></em></button>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div id="CntHeight">
+                                    <div class="innerdiv">
+                                        <div class="transparent_loader color-fff" ng-if="addPpLoader || removePpLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                                        <div class="table-responsive front-table">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="file name"><div class="thdiv text-capitalize">{{'PHARMACY_NAME'| translate}} </div></th>
+                                                <th class="file address"><div class="thdiv text-capitalize">{{'ADDRESS'| translate}}</div></th>
+                                                <th class="text-center"><div class="thdiv text-capitalize">{{'ACTION'| translate}}</div></th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr ng-show="listPpLoader">
+                                                        <td colspan="3">
+                                                            <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                                                        </td>
+                                                    </tr>                            
+                                                    <tr ng-repeat="pharmacy in pharmacyList" id="add-phr-tr-{{pharmacy.id}}">
+                                                        <td>{{pharmacy.name}}</td>
+                                                        <td>
+                                                            {{pharmacy.address.address1}} {{pharmacy.address.city}}, {{pharmacy.address.state}}, {{pharmacy.address.country}} ({{pharmacy.address.zip}})
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <button ng-if="!pharmacy.is_added" class="btn btn-success btn-sm add-phr-btn" id="add-phr-btn-{{pharmacy.id}}" ng-click="addPharmacy(pharmacy.id, this)" ng-disabled="addPpLoader"><span class="ti-plus"></span> </button>
+
+                                                            <button ng-if="pharmacy.is_added" class="btn btn-info btn-sm add-phr-btn" id="add-phr-btn-{{pharmacy.id}}" ng-click="removePharmacy(pharmacy.id)" ng-disabled="addPpLoader"><span class="ti-minus"></span> </button>
+
+                                                        </td>
+                                                    </tr>   
+
+                                                    <tr ng-show="noPpRecordFound"><td colspan="3"> <div class="alert alert-danger text-center mb-0" > {{'NO_PHARMACY_FOUND'| translate}}</div></td></tr> 
+                                                </tbody>
+                                            </table>         
+                                        </div>
+                                    </div>
+                                    <nav class="com_pagination clearfix" ng-if="pPpagination.pageCount > 1">
+                                        <div class="pull-left count">
+                                            {{'PAGE'|translate}} {{currentPpPage}} - {{pPpagination.pageCount}}
+                                        </div>
+                                        <div class="pull-right">
+                                            <ul uib-pagination total-items="pPpagination.totalItems" ng-model="currentPpPage" ng-click="getPharmacy(currentPpPage)" max-size="pPpagination.maxSize" boundary-links="true" num-pages="pPpagination.numPerPage" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                                        </div>
+                                    </nav>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+
+
+
+
+
+<div class="modal fade" id="addDependentsModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal add-dependent-modal">
+        <div class="modal-content">
+            <div class="modal-header modal-header-sm">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon-cross" /></button>
+                <h4 class="modal-title" ng-if="patientDependentNew" translate="ADD_DEPENDENT">Add Dependent</h4>
+                <h4 class="modal-title" ng-if="!patientDependentNew" translate="EDIT_DEPENDENT">Edit Dependent</h4>
+            </div>
+            <div class="modal-body">
+                <form name="form" novalidate>
+                    <div class="row">
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'NAME'|translate}} <span class="red">*</span></label>
+                                <input type="text" class="form-control" ng-model="patientDependentForm.dependent_name" name="dependent_name" ng-pattern="/^[a-zA-Z\s]*$/" placeholder="{{'NAME'|translate}}" required/>
+                                <div ng-show="form.$submitted || form.dependent_name.$touched">
+                                    <span class="text-danger" ng-show="form.dependent_name.$error.required" translate="NAME_IS_REQUIRED">Name is required.</span>
+                                    <span class="text-danger" ng-show="form.dependent_name.$error.pattern" translate="ENTER_ONLY_ALPHABETS">Enter only alphabets.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'BIRTHDATE'|translate}} <span class="red">*</span></label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" ng-readonly="true" uib-datepicker-popup="{{format}}" data-ng-model="dependent_dob" name="dependent_dob" is-open="popup1.opened" datepicker-options="dobDateOptions" ng-required="true" show-button-bar=false; placeholder="MM/DD/YYYY" />
+                                    <span class="input-group-btn">
+                                        <button type="button" class="btn btn-default" ng-click="open1()"><img src="assets/images/icon-date.png" alt="icon-date" /></button>
+                                    </span>
+                                </div>
+                                <div ng-show="form.$submitted || form.dependent_dob.$touched">
+                                    <span class="text-danger" ng-show="form.dependent_dob.$error.required" translate="DATE_OF_BIRTH_IS_REQUIRED">Date of birth is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'GENDER'|translate}} <span class="red">* </span></label>
+                                <input type="hidden" data-ng-model="user_gender" name="user_gender" required>
+                                <div class="check-wrap clearfix">
+                                    <div class="common-chk">
+                                        <input type="radio" data-ng-model="patientDependentForm.gender" value="male" ng-click="user_gender = patientDependentForm.gender" name="gender" id="fr1">
+                                        <label for="fr1">{{'MALE'| translate}}</label>
+                                    </div>
+                                    <div class="common-chk">
+                                        <input type="radio" data-ng-model="patientDependentForm.gender" value="female" ng-click="user_gender = patientDependentForm.gender" name="gender" id="fr2">
+                                        <label for="fr2">{{'FEMALE'| translate}}</label>
+                                    </div>
+                                </div>
+                                <div ng-show="form.$submitted || form.user_gender.$touched">
+                                    <span class="text-danger" ng-show="form.user_gender.$error.required" translate="GENDER_IS_REQUIRED">Gender is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'RELATIONSHIP'|translate}} <span class="red">*</span></label>
+                                <select selectpicker mobile-select class="form-control selectpicker select-picker" data-size="5" data-style="btn-ttc btn-lg" ng-model="patientDependentForm.relation" name="relation" required>
+                                    <option value="" translate="SELECT_RELATIONSHIP">Select Relationship</option>
+                                    <option ng-repeat="(key, value) in relations" ng-value="value">{{value}}</option>
+                                </select>
+                                <div ng-show="form.$submitted || form.relation.$touched">
+                                    <span class="text-danger" ng-show="form.relation.$error.required" translate="RELATIONSHIP_IS_REQUIRED">Relationship is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" ng-show="patientDependentForm.relation == 'Other'">
+                        <div class="col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label translate="OTHER">Other </label>
+                                <textarea class="form-control" data-ng-model="patientDependentForm.other" name="other"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button type="submit" ng-if="patientDependentNew" class="btn btn-success" ng-click="validatePatientDependent('create')">{{'SAVE'| translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="patientDependentSave"></em></button>
+                        <button type="submit" ng-if="!patientDependentNew" class="btn btn-success" ng-click="validatePatientDependent('update')">{{'SAVE'| translate}}  <em class="fa fa-spinner fa-1 fa-spin" ng-show="patientDependentSave"></em></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!--prescritptionView -->
+<div class="modal fade" id="prescritptionModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal prescritption-modal">
+        <div class="modal-content">
+            <div class="modal-header modal-header-sm">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon-cross" /></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-border">
+                    <div class="hospitalImg">
+                        <img check-clinic-profile-image  ng-src="{{user.patients[0].clinic_id.logo}}" class="img-responsive center-block img-circle" alt="hospital-img" />
+                    </div>
+                    <div class="doctorDetail">
+                        <div class="hospitalName">
+                            <h3>{{prescriptionDetail.clinic.clinic_name}}</h3>
+                            <!--<p>Apollo Hospitals, Chennai</p>-->
+                        </div>
+                        <div class="drlName">
+                            <h3>{{prescriptionDetail.doctor.title}} {{prescriptionDetail.doctor.user.first_name}} {{prescriptionDetail.doctor.user.last_name}}</h3>
+                            <p ng-bind="(prescriptionDetail.doctor.speciality.length) ? getSpecialityName(prescriptionDetail.doctor.speciality) : '- '"> </p>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+<!--                    <div class="commonList">
+                        Licenese No.: <span>1234567898</span> 
+                    </div>-->
+                    <div class="commonList">
+                        {{'PHONE_NUMBER' |translate}}: <span class="phoneNumber">{{(prescriptionDetail.doctor.user.country_code) ? '+'+prescriptionDetail.doctor.user.country_code:''}} {{prescriptionDetail.doctor.user.phone_number}}</span> 
+                    </div>
+                    <div class="divider"></div>
+                    <h4>{{'PRESCRIPTION_FOR' |translate}}:</h4>
+                    <div class="commonList">
+                        {{'NAME' |translate}} <span>{{user.first_name}} {{user.last_name}}</span> 
+                    </div>
+                    <div class="commonList">
+                        {{'PATIENT_DOB' |translate}}: <span ng-bind="dateFormate(user.date_of_birth)"></span> 
+                    </div>
+                    <div class="commonList">
+                       {{'APPOINTMENT_ID' |translate}}: <span>{{prescriptionDetail.appointment.id}}</span> 
+                    </div>
+                    <div class="commonList">
+                       {{'APPOINTMENT_DATE' |translate}}: <span ng-bind="dateFormate(prescriptionDetail.appointment.start_time)"></span> 
+                    </div>
+                    <div class="commonList">
+                        {{'APPOINTMENT_TIME' |translate}}: <span ng-bind="timeFormate(prescriptionDetail.appointment.start_time)"></span> 
+                    </div>
+                    <div class="divider"></div>
+                    <div class="medicineList">
+                        <ul ng-repeat="pres in prescriptionDetail.medicine">
+                            <li>
+                                <label >{{'MEDICINE_NAME' |translate}}</label> <span class="text-capitalize">{{pres.name}}</span>
+                            </li>
+                            <li>
+                                <label>{{'DOSE' |translate}}</label> <span class="text-capitalize">{{pres.dose}}</span>
+                            </li>
+                            <li>
+                                <label>{{'FORM' |translate}}</label> <span class="text-capitalize">{{pres.form}}</span>
+                            </li>
+                            <li>
+                                <label>{{'ROUTE' |translate}}</label> <span class="text-capitalize"> <span>{{pres.route}}</span>
+                            </li>
+                            <li>
+                                <label>{{'FREQUENCY' |translate}}</label> <span class="text-capitalize">{{pres.frequency}}</span>
+                            </li>
+                            <li>
+                                <label>{{'DISPENSE' |translate}}</label> <span class="text-capitalize">{{pres.dispense}}</span>
+                            </li>
+                            <li>
+                                <label>{{'REFILLS' |translate}}</label> <span class="text-capitalize">{{pres.refill}}</span>
+                            </li>
+                            <li>
+                                <label>{{'VALIDITY' |translate}} </label> 
+                                <span class="text-capitalize directionLtr">{{pres.validity}}</span>                                            
+                            </li>
+                        </ul>                        
+                    </div>
+                </div>
+                <div class="doctorSignature">
+                    <h5>{{'DOCTOR_SIGNATURE' |translate}}:</h5>
+                    <img ng-src="{{prescriptionDetail.doctor.signature}}" alt="signature">
+                </div>
+            </div>
+            <div class="modal-footer">
+                {{'COPYRIGHT' | translate}} {{year}} {{'SHAAFE_GLOBAL_HEALTH' |translate}}<br> {{'ALL_RIGHTS_RESERVED' |translate}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--order prescritptionView -->
+<div class="modal fade" id="labTestDetail" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal prescritption-modal">
+        <div class="modal-content">
+            <div class="modal-header modal-header-sm">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon-cross" /></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-border">
+                    <div class="hospitalImg"> 
+                        <img check-clinic-profile-image  ng-src="{{user.patients[0].clinic_id.logo}}" class="img-responsive center-block img-circle" alt="hospital-img" />
+                    </div>
+                    <div class="doctorDetail">
+                        <div class="hospitalName">
+                            <h3>{{labTestDetail.clinic.clinic_name}}</h3>                            
+                        </div>
+                        <div class="drlName">
+                            <h3>{{labTestDetail.doctor.title}} {{labTestDetail.doctor.user.first_name}} {{labTestDetail.doctor.user.last_name}}</h3>
+                            <p ng-bind="(labTestDetail.doctor.speciality.length) ? getSpecialityName(labTestDetail.doctor.speciality) : '- '"> </p>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <!--                    <div class="commonList">
+                                            Licenese No.: <span>1234567898</span> 
+                                        </div>-->
+                    <div class="commonList">
+                        {{'PHONE_NUMBER' |translate}}: <span class="phoneNumber">{{(labTestDetail.doctor.user.country_code) ? '+'+labTestDetail.doctor.user.country_code:''}} {{labTestDetail.doctor.user.phone_number}}</span> 
+                    </div>
+                    <div class="divider"></div>
+                    <h4>{{'LAB_TEST_ORDER_FOR' |translate}}:</h4>
+                    <div class="commonList">
+                        {{'NAME' |translate}} <span>{{user.first_name}} {{user.last_name}}</span> 
+                    </div>
+                    <div class="commonList">
+                        {{'PATIENT_DOB' |translate}}: <span ng-bind="dateFormate(user.date_of_birth)"></span> 
+                    </div>
+                    <div class="commonList">
+                         {{'APPOINTMENT_ID' |translate}}: <span>{{labTestDetail.appointment.id}}</span> 
+                    </div>
+                    <div class="commonList">
+                       {{'APPOINTMENT_DATE' |translate}}: <span ng-bind="dateFormate(labTestDetail.appointment.start_time)"></span> 
+                    </div>
+                    <div class="commonList">
+                        {{'APPOINTMENT_TIME' |translate}}: <span ng-bind="timeFormate(labTestDetail.appointment.start_time)"></span> 
+                    </div>
+                    <div class="divider"></div>                     
+                    <h4 class="mt-10">{{'LAB_TEST' |translate}}:</h4>
+                    <div class="commonList" ng-repeat="labTest in labTestDetail.lab_test">
+                        {{(labTest.other) ? labTest.other : labTest.lab_test.name}}
+                    </div>
+
+                </div>
+                <div class="doctorSignature">
+                    <h5>{{'DOCTOR_SIGNATURE' |translate}}:</h5>
+                    <img ng-src="{{labTestDetail.doctor.signature}}" alt="signature">
+                </div>
+            </div>
+            <div class="modal-footer">
+                {{'COPYRIGHT' |translate}} {{year}} {{'SHAAFE_GLOBAL_HEALTH' |translate}}<br> {{'ALL_RIGHTS_RESERVED' |translate}}
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="radiologyDetail" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal prescritption-modal">
+        <div class="modal-content">
+            <div class="modal-header modal-header-sm">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon-cross" /></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-border">
+                    <div class="hospitalImg">
+                        <img check-clinic-profile-image  ng-src="{{user.patients[0].clinic_id.logo}}" class="img-responsive center-block img-circle" alt="hospital-img" />
+                    </div>
+                    <div class="doctorDetail">
+                        <div class="hospitalName">
+                            <h3>{{radiologyDetail.clinic.clinic_name}}</h3>                            
+                        </div>
+                        <div class="drlName">
+                            <h3>{{radiologyDetail.doctor.title}} {{radiologyDetail.doctor.user.first_name}} {{radiologyDetail.doctor.user.last_name}}</h3>
+                            <p ng-bind="(radiologyDetail.doctor.speciality.length) ? getSpecialityName(radiologyDetail.doctor.speciality) : '- '"> </p>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <!--                    <div class="commonList">
+                                            Licenese No.: <span>1234567898</span> 
+                                        </div>-->
+                    <div class="commonList">
+                        {{'PHONE_NUMBER' |translate}}: <span class="phoneNumber">{{(radiologyDetail.doctor.user.country_code) ? '+'+radiologyDetail.doctor.user.country_code:''}} {{radiologyDetail.doctor.user.phone_number}}</span> 
+                    </div>
+                    <div class="divider"></div>
+                    <h4>{{'RADIOLOGY_ORDER_FOR' |translate}}:</h4>
+                    <div class="commonList">
+                        {{'NAME' |translate}}: <span>{{user.first_name}} {{user.last_name}}</span> 
+                    </div>
+                    <div class="commonList">
+                        {{'PATIENT_DOB' |translate}}: <span ng-bind="dateFormate(user.date_of_birth)"></span> 
+                    </div>
+                    <div class="commonList">
+                        {{'APPOINTMENT_ID' |translate}}: <span>{{radiologyDetail.appointment.id}}</span> 
+                    </div>
+                    <div class="commonList">
+                        {{'APPOINTMENT_DATE' |translate}}: <span ng-bind="dateFormate(radiologyDetail.appointment.start_time)"></span> 
+                    </div>
+                    <div class="commonList">
+                        {{'APPOINTMENT_TIME' |translate}}: <span ng-bind="timeFormate(radiologyDetail.appointment.start_time)"></span> 
+                    </div>
+                    <div class="divider"></div>                     
+                    <h4 class="mt-10">{{'RADIOLOGY_A' |translate}}:</h4>
+                    <div class="commonList" ng-repeat="radiology in radiologyDetail.radiology">
+                        {{(radiology.other!=null) ? radiology.other : radiology.radiology.name}}
+                    </div>
+
+                </div>
+                <div class="doctorSignature">
+                    <h5>{{'DOCTOR_SIGNATURE' |translate}}:</h5>
+                    <img ng-src="{{radiologyDetail.doctor.signature}}" alt="signature">
+                </div>
+            </div>
+            <div class="modal-footer">
+                {{'COPYRIGHT' |translate}} {{year}} {{'SHAAFE_GLOBAL_HEALTH' |translate }}<br> {{'ALL_RIGHTS_RESERVED' |translate}}
+            </div>
+        </div>
+    </div>
+</div>
+<patient-support></patient-support>

@@ -1,0 +1,175 @@
+.upcominappoinment-popup{
+    .modal-content {
+        background: #F4F4F4;
+        .modal-header{
+            background: #F4F4F4; border-bottom:0px;
+            .modal-title{
+                margin-bottom: 5px;
+            } 
+            p{
+                color:#666666;font-size:16px;margin-bottom:0px;
+            }
+            .close{
+                position:absolute;right:20px;top:20px;
+            }            
+        }
+        .modal-body{
+            padding:0 30px 0px;margin-bottom:20px;
+            .mCSB_outside + .mCS-minimal-dark.mCSB_scrollTools_vertical, .mCSB_outside + .mCS-minimal.mCSB_scrollTools_vertical {
+                margin:0 0 8px;opacity:1;right:6px;
+            }           
+            ul{
+                li{
+                    padding:10px;background-color:#fff;
+                    &+li{
+                        margin-top:10px;
+                    }
+                    .innerbox{
+                        position:relative;padding-left:100px;height:81px;
+                        .img-box{ 
+                            position:absolute;left:0px;top:0px;cursor:pointer;
+                            img{
+                                width:80px;height:80px;border:1px solid #dfdfdf;
+                            }
+                        }
+                        .content{
+                            @include flexbox();align-items: center;
+                            justify-content: space-between;min-height: 100%;                            
+                            p{
+                                margin-bottom:0px;padding-right:20px;color:#2A303E;font-size:14px;min-width: 0;
+                                span{
+                                    &.name{
+                                        font-weight:normal;cursor:pointer;@include transition(all 0.3s ease 0s);font-weight:bold;text-transform:capitalize;
+                                        &:hover{
+                                            color:$color-green;
+                                        }   
+                                    }                                    
+                                    &.reason{
+                                        display:block;margin-top:5px;
+                                    }
+                                }
+                                .addlink{
+                                    width:100%;display:inline-block;margin-top: 5px; 
+                                }
+                            }
+                            .commoncheck-wrap {
+                                width:180px;margin-left:0px;
+                                .common-chk{
+                                    display:block;width:50%;float:left; margin-left: -1px; 
+                                    &.accepted{
+                                        width:100%;
+                                        label{
+                                            pointer-events:none;
+                                        }
+                                    }
+                                    input[type=radio] {
+                                        display: none;
+                                    }
+                                    label{
+                                        border:solid 1px $border-color;margin-bottom: 0;width:100%; padding:8px 12px; background:#FFF; color:#666666;font-size:12px;text-align: center; cursor:pointer;
+                                        &:before {
+                                            content:"";display: inline-block; position:  absolute;left: 0; background-color:#FFF;
+                                        }                 
+                                    }
+                                    input[type=radio]:checked + label{ background:$color-green;  border: solid 1px $border-color; color:#fff;}                
+                                    input[type=checkbox] {display: none;}                
+                                    input[type=checkbox]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666;} 
+                                    &.reject{
+                                        input[type=radio]:checked + label{ background:#888;  border: solid 1px $border-color; color:#fff;}     
+                                    }
+                                }
+                                .btngrp{
+                                    vertical-align:top;
+                                    .editappointment-btn{
+                                        font-weight:bold;font-size:13px;width:50%;float:left; 
+                                        &+.btn-block{
+                                            margin-top:0px;position:relative;
+                                            &:before{
+                                                content:"";position:absolute;top:0px;height:100%;width:1px;background-color:#fff;left:0px;
+                                            }
+
+                                        }
+                                    }
+                                }
+
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        @media(min-width:$screen-md-min)and(max-width:$screen-md-max){
+            .modal-body{
+                ul{
+                    li{
+                        .innerbox{
+                            .content{
+                                p{
+                                    font-size:15px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+            .modal-body{
+                ul{
+                    li{
+                        .innerbox{
+                            .content{
+                                p{
+                                    font-size:14px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        @media(max-width:$screen-xs-max){
+            .modal-header{
+                .modal-title{
+                    font-size:14px;
+                }
+                p{
+                    font-size:13px;margin-bottom:0px; 
+                }
+                .close{
+                    margin-top:0px;
+                    img{
+                        width:14px;
+                    }
+                }
+            }
+            .modal-body{
+                margin-bottom:7px;padding:0 10px;
+                ul{
+                    li{
+                        .innerbox{
+                            padding-left:67px;height:auto;min-height:55px;
+                            .img-box{
+                                img{
+                                    height:55px;width:55px;
+                                }
+                            }                             
+                            .content{
+                                display:block;padding-top:10px;
+                                p,.commoncheck-wrap{
+                                    display:block;
+                                }
+                                p{
+                                    font-size:13px;padding-right:0px;
+                                }
+                                .commoncheck-wrap{
+                                    width:100%;overflow:hidden;margin-top:10px;padding-left:1px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

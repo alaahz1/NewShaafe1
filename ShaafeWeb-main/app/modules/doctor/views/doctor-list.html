@@ -1,0 +1,128 @@
+<main class="main-content" ng-class="(state === 'admin.doctorList')?'admindoctor-grid-page':'' || (state === 'clinic.doctorList')?'clinicdoctor_grid_page':''">
+    <div class="container-fluid">        
+        <div class="searching_div clearfix">
+            <h3 class="font-md mt-0 mb-0" translate='DOCTOR_LIST'></h3>
+            <div class="rightbox doctor">                
+                <div class="entries" ng-show="userRole === 'scheduler' || userRole === 'clinic_admin' || userRole === 'admin'">
+                    <div class="inner_entries clearfix">
+                        <div class="col" >
+                            <label class="title assign-text font-md" translate='ASSIGNED_TO'></label> 
+                            <ui-select ng-model="assignedClinic.selected" theme="bootstrap" name="clinic_name" class="select-clinic" on-select="onSelectCallback($item, $model)">
+                                <ui-select-match placeholder="{{'SELECT_CLINIC'|translate}}" allow-clear="{{userRole === 'admin'?true:false}}">{{$select.selected.clinic_name| capitalize}}</ui-select-match>
+                                <ui-select-choices 
+                                    refresh="allClinicsList($select,false,$select.open)" 
+                                    refresh-delay="300"
+                                    repeat="c in slectedClinics | filter: $select.search ">
+                                    <span ng-bind-html="c.clinic_name | highlight: $select.search"></span>
+                                    <div ng-if="$index == slectedClinics.length - 1">             
+                                        <button
+                                            ng-if="clinicListpage < clinicTotalPage" 
+                                            class="btn btn-xs btn-danger"                                       
+                                            ng-mouseover="allClinicsList($select, $event,true);"
+                                            ng-click="allClinicsList($select, $event,true);"
+                                            ng-disabled="loadingClinic" translate='CLICK_OR_HOVER_TO_LOAD_MORE'>Click or hover to load more...
+                                        </button>                 
+                                    </div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>                        
+                    </div>
+                </div>
+                <div class="btn-toolbar">
+                    <div class="innerbtns clearfix">
+                        <div ng-if="state === 'admin.doctorList'" class="btn-group">
+                            <a  data-ui-sref="admin.createDoctorProfile" class="btn btn-info font-md btn-lg"><span class="ti-plus"></span> {{'ADD_DOCTOR'|translate}}</a>
+                        </div>
+                        <div ng-if="state === 'clinic.doctorList'" class="btn-group">
+                            <a href="javascript:void(0);" ng-click="checkDoctorLimit()" class="btn btn-info font-md btn-lg"><span class="ti-plus"></span>{{'ADD_DOCTOR'|translate}}</a>
+                        </div>
+                        <div class="btn-group">
+                            <a href="javascript:void(0);" class="btn btn-warning font-md btn-lg text-uppercase" ng-disabled="doctorSaveBtn">
+                                <span class="ti-plus"></span> {{'UPLOAD_CSV'|translate}} 
+                                <input type = "file" id="fl" import-file = "file" ng-disabled="doctorSaveBtn" onClick="this.value = null;" />
+                                <em class="fa fa-spinner fa-1 fa-spin" ng-show="doctorSaveBtn"></em></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sortby_alphabet">
+            <ul class="list-inline">
+                <li ng-repeat="(index,alphabet) in alphabets">
+                    <div class="radio">                    
+                        <input type="radio" data-ng-model="alphabetValue" id="alphabet_{{index}}" name="alphabetValue" value="{{alphabet}}" ng-click='searchByAlphabet(alphabet, index)'>
+                        <label for="alphabet_{{index}}" class="alphabet_{{alphabet}}">{{alphabet}}</label>
+                    </div>
+                </li>
+            </ul>
+            <button ng-click="resetAll()" class="btn btn-success" translate='RESET'></button>
+        </div>
+        <div class="entry-searchdiv clearfix">
+            <div class="inner_entries">
+                <label class="title font-md" translate ='SHOW_ENTRIES'>Show Entries</label>
+                <select selectpicker class="form-control select-picker show-number selectpicker" mobile-select data-style="btn-ttc" data-ng-model="selectedPageSize" ng-change="getDoctors()">
+                    <option value="{{pageLimit.id}}" ng-repeat="pageLimit in showPagination"> {{pageLimit.label}}</option> 
+                </select>
+            </div>
+            <div class="searchbox">
+                <div class="input-group">
+                    <input type="text" data-ng-model="searchUserName" ng-keypress="($event.which === 13)?getDoctors():0" class="form-control" placeholder="{{'NAME'| translate}}, {{'USERNAME'| translate}}, {{'EMAIL'| translate}} & {{'PHONE_NUMBER'|translate}}">
+                    <span class="input-group-btn">
+                        <button class="btn btn-info" type="button" ng-click="getDoctors()"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive common_table tabletbody-height">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                    <tr>
+                <th class="th_doc_name"><div class="thdiv th_doc_name sortby" ts-criteria="user.first_name|lowercase" ts-default translate='DOCTOR_NAME'></div></th>
+                <th class="th_username"><div class="sortby thdiv th_username" ts-criteria="user.username|lowercase" translate = 'USERNAME'></div></th>
+                <th ng-if="state === 'clinic.doctorList'" class="th_gender"><div class="sortby thdiv" ts-criteria="user.gender" translate = 'GENDER'></div></th>
+                <th ng-if="state === 'clinic.doctorList'" class="th_doc_spec"><div class="thdiv th_doc_spec" translate ='SPECIALITY'>Speciality</div></th>
+                <th ng-if="state === 'clinic.doctorList'"><div class="sortby thdiv" ts-criteria="user.phone_number" translate='PHONE_NO'>Phone No.</div></th>                                   
+                <th ng-if="state === 'admin.doctorList'" class="th_assigned"><div class="thdiv th_assigned" translate='ASSIGNED_TO'>Assigned to</div></th>
+                <th><div class="thdiv" translate='RESOURCE_ID'>Resource Id</div></th>
+                <th ng-if="state === 'admin.doctorList'" width="5%"><div class="thdiv sortby th_created" ts-criteria="user.created_at" translate='DATE_CREATED'>Date Created</div></th>
+                <th class="text-center" width="15%"><div class="thdiv" translate='ACTION'>Action</div></th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="7"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="(index,doctor) in doctorList" ts-repeat>
+                        <td class="text-capitalize">{{doctor.title + '. ' + doctor.user.first_name + ' ' + doctor.user.last_name}}</td>
+                        <td>{{doctor.user.username}}</td>
+                        <td ng-if="state === 'clinic.doctorList'">{{(doctor.user.gender == 'M')?'Male':'Female'}}</td>
+                        <td ng-if="state === 'clinic.doctorList'" ng-bind="getSpecialities(doctor.speciality)"></td>
+                        <td ng-if="state === 'clinic.doctorList'">{{doctor.user.phone_number}}</td>
+                        <td ng-if="state === 'admin.doctorList'"><div class="assignedto" ng-bind="(getClinicName(doctor.clinic)) ? getClinicName(doctor.clinic) : '- '"></div></td>
+                        <td>{{doctor.resource_id?doctor.resource_id:''}}</td>   
+                        <td ng-if="state === 'admin.doctorList'" ng-bind="doctor.user.created_at | listdatefilter"></td>   
+                        <td class="text-center">
+                            <ul class="list-inline">
+                                <li ng-if="state === 'admin.doctorList'"><a  data-ui-sref="admin.doctorUpdatePassword({id:doctor.id})"> <img src="assets/images/key-icon.png" alt="key-icon" /> </a></li>
+                                <li ng-if="state === 'clinic.doctorList'"><a  data-ui-sref="clinic.doctorUpdatePassword({id:doctor.id})"> <img src="assets/images/key-icon.png" alt="key-icon" /> </a></li>
+                                <li ng-if="state === 'admin.doctorList'"><a  data-ui-sref="admin.doctorProfile({id:doctor.id})"><img src="assets/images/icon-view.png" alt="view-icon" /></a></li>
+                                <li ng-if="state === 'clinic.doctorList'"><a  data-ui-sref="clinic.doctorProfile({id:doctor.id})"><img src="assets/images/icon-view.png" alt="view-icon" /> </a></li>
+                                <li ng-if="state === 'admin.doctorList'"><a  data-ui-sref="admin.updateDoctorProfile({id:doctor.id})"><img src="assets/images/icon-editsm.png" alt="edit-icon" /></a></li>
+                                <li ng-if="state === 'clinic.doctorList'"><a  data-ui-sref="clinic.updateDoctorProfile({id:doctor.id})"><img src="assets/images/icon-editsm.png" alt="edit-icon" /></a></li>
+                                <li><a href="javascript:void(0);" ng-click="deleteDoctor(index, doctor.id)"><img src="assets/images/icon-remove.png" alt="remove-icon" /></a></li>
+                                <li ng-if="state === 'admin.doctorList'" ><a href="javascript:void(0);" ng-click="remoteLogout(doctor.user_id)"><img src="assets/images/icon-logout.png" alt="logout-icon" /></a></li>                                
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr ng-show="noRecordFound"><td colspan="7"> <div class="alert alert-danger text-center mb-0" translate = 'NO_DOCTOR_FOUND'> No Doctor Found !</div></td></tr> 
+                </tbody>
+            </table>
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE'|translate}} {{currentPage}} - {{pagination.pageCount}}
+            </div>
+            <div class="pull-right" >
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getDoctors(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>
+    </div>
+</main>

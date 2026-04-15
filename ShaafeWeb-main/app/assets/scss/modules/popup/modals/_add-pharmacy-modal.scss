@@ -1,0 +1,57 @@
+.add-pharmacy-modal{    
+    .modal-body{
+        .form-group{
+            .radio{
+                .radio-inline{
+                    label{
+                        font-weight: 600;color:#C1C1C1;
+                        span{
+                            margin-left:0px;
+                        }
+                        &.i-checks input:checked + i + span{
+                            color:$color-blue;
+                        }
+                        &.i-checks input:checked + i:before{
+                            background-color:$color-blue;
+                        }
+                    }
+                    &:first-child{
+                        padding-left:0px;
+                    }
+                }
+            }
+            .input-group{
+                display:block;
+                .form-control,input-group-btn{
+                    display:block;
+                }
+                .input-group-btn{
+                    position:absolute;right:0px;top:0px;height:100%;width: auto;z-index:100;
+                    .btn{
+                        background-color:transparent;color:#C1C1C1;
+                    }
+                }
+            }
+        }
+        .innerdiv{
+            position:relative;
+            .transparent_loader{
+                position:absolute;top:0;left:0;right:0;bottom:0;height:100%;z-index:1;width:100%;background-color:rgba(0,0,0,0.5);
+                @include flexbox();@include justify-content(center);
+                @include align-items(center);
+            }
+        }
+        .com_pagination{
+            height: 41px;
+            .count{
+                padding:10px 10px;
+            }
+            .pagination li a{
+                padding: 6px 11px;line-height:27px;
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){        
+
+    }
+}

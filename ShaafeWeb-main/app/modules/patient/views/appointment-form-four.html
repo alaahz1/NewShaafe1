@@ -1,0 +1,443 @@
+<form name="form['stepFour']" novalidate>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3><img src="assets/images/paymrnt-heading.png" alt="payment"> {{'PAYMENT'|translate}} </h3>
+        </div>
+        <div class="panel-body fourthstep_new">
+            <div ng-if="groupInfo.copay != '' && groupInfo.copay > 0">
+                <div class="fees">
+                    <h3>{{'AMOUNT_TO_BE_PAID'|translate}}<span ng-bind-html="(groupInfo.copay) | ccCurrency:patientsClinicId"></span> </h3>
+                </div>
+            </div>
+            <div ng-if="!groupInfo || groupInfo.copay == '' || groupInfo.copay == 0">
+                <div class="fees" ng-if="!copayAmountShow">
+                    <h3 ng-if="doctorDetail.payment_mode === 'free' || rescheduleBooking || !((doctorDetail.user.fees) ? doctorDetail.user.fees : ((clinicAppointmentFees) ? clinicAppointmentFees  : 0) > 0)"> {{'NO_FEES_REQUIRED'|translate}} </h3>
+                    <!--Amount to be Paid <span>  Free</span> -->
+                    <h3 ng-if="doctorDetail.payment_mode === 'paid' && !rescheduleBooking && ((doctorDetail.user.fees) ? doctorDetail.user.fees : ((clinicAppointmentFees) ? clinicAppointmentFees  : 0) > 0)"> {{'AMOUNT_TO_BE_PAID'|translate}}<span ng-bind-html="((doctorDetail.user.fees) ? doctorDetail.user.fees : ((clinicAppointmentFees) ? clinicAppointmentFees  : 0)) | ccCurrency:patientsClinicId"></span> </h3>
+                </div>
+
+                <div class="fees" ng-if="copayAmountShow">
+                    <h3> {{'COPAY_AMOUNT_TO_BE_PAID'|translate}} <span ng-bind-html="copay.amount | ccCurrency:patientsClinicId"> </span></h3>
+                </div>
+
+<!--                <div ng-show="isDoctorAcceptInsurance && !rescheduleBooking">
+                    <div class="new_custom_checkbox" ng-if="doctorDetail.payment_mode === 'paid' && ((doctorDetail.user.fees) ? doctorDetail.user.fees : ((clinicAppointmentFees) ? clinicAppointmentFees  : 0) > 0)">
+                        <label class="select" translate="DO_YOU_WANT_TO_PAY_BY_INSURANCE">Do you want to pay by insurance?</label>
+                        <div class="radio-inline">
+                            <label class="i-checks">
+                                <input type="radio" value="1" name="yes" id="yes" ng-click="showInsuranceStripe('yes')"><em></em> {{'YES'|translate}}
+                            </label>
+                        </div>
+                        <div class="radio-inline">
+                            <label class="i-checks">
+                                <input type="radio" value="0" name="yes" id="no" checked="checked" ng-click="showInsuranceStripe('no')"><em></em> {{'NO'|translate}}
+                            </label>
+                        </div>
+                    </div>
+                </div>-->
+            </div>
+            <div class="payment_method">
+                <div class="insurance-tab bothdetial" id="insureanceDiv" style="display: none;" ng-if="doctorDetail.payment_mode === 'paid' && (doctorDetail.user.fees) ? doctorDetail.user.fees : ((clinicAppointmentFees) ? clinicAppointmentFees  : 0) > 0 && !rescheduleBooking">
+                    <div class="insurance-detail">
+                        <div class="row" ng-show="insurenceDetail.company_name">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label translate='INSURANCE_COMPANY_NAME'>Insurance Company Name </label>
+                                    <p>{{(insurenceDetail.company_name) ? insurenceDetail.company_name : '-' }}</p>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label translate='INSURANCE_POLICY_SUBSCRIBER_ID'>Insurance Policy (Subscriber ID)</label>
+                                    <p>{{(insurenceDetail.subscriber_id) ? insurenceDetail.subscriber_id : '-' }} </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" ng-show="insurenceDetail.company_name">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label translate='SUBSCRIBER_RELATIONSHIP'>Subscriber Relationship</label>
+                                    <p>{{(insurenceDetail.subscriber_relationship) ? insurenceDetail.subscriber_relationship : '-' }}</p>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label translate='SOCIAL_SECURITY_NUMBER'>Social Security Number</label>
+                                    <p>{{(insurenceDetail.social_security_number) ? insurenceDetail.social_security_number : '-' }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="alert alert-info" ng-hide="insurenceDetail.company_name" translate='INSURANCE_DETAILS_NOT_AVAILABLE_PLEASE_SELECT_NO_AND_PAY_BY_CARD'>
+                            Insurance details not available please select No and pay by card.
+                        </div>
+                    </div>
+                </div>
+                <div ng-if="(!goldenPayStatus && !flutterwavePayStatus)">
+                    <div class="card-tab bothdetial cardDiv" ng-if="(groupInfo.copay != '' && groupInfo.copay > 0 && !rescheduleBooking) || (((doctorDetail.payment_mode === 'paid') && ((doctorDetail.user.fees) ? doctorDetail.user.fees : ((clinicAppointmentFees) ? clinicAppointmentFees  : 0) > 0)) && !rescheduleBooking)">
+                        <h2 class="heading" translate='FILL_CARD_DETAILS'>Fill Card Details</h2>
+                        <div class="card-mainbox">
+                            <div class="card-box">
+                                <div class="top">
+                                    <div class="form-group cardno">
+                                        <label>{{'CARD_NUMBER'|translate}}<span class="red">*</span></label>
+                                        <input type="text" class="form-control" name="card_number" placeholder="{{'CARD_NUMBER'|translate}}" ng-model="cardForm.card_number" only-digits-type ng-required="card" minlength="12" maxlength="19" ng-init="card = true">
+                                        <div ng-show="form['stepFour'].$submitted || form['stepFour']['card_number'].$touched">
+                                            <span class="text-danger" ng-show="form['stepFour']['card_number'].$error.required" translate='CARD_NUMBER_IS_REQUIRED'>Card Number is required.</span>
+                                            <span class="text-danger" ng-show="form['stepFour']['card_number'].$error.minlength" translae='MINIMUM_12_DIGITS_ARE_REQUIRED'>Minimum 12 digits are required.</span>
+                                            <span class="text-danger" ng-show="form['stepFour']['card_number'].$error.maxlength" translate='MAXIMUM_19_DIGITS_ARE_REQUIRED'>Maximum 19 digits are required.</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{'EXPIRATION_DATE' |translate}}<span class="red">*</span></label>
+                                        <div class="row flexRow">
+                                            <div class="col-xs-6">
+                                                <select class="form-control select-picker" data-style="btn-ttc" data-size="5" name="month" ng-model="cardForm.card_month" ng-required="card" ng-init="card = true">
+                                                    <option value="" translate='MONTH'>Month</option>
+                                                    <option value="01" translate='JANUARY'>January</option>
+                                                    <option value="02" translate='FEBRUARY'>February</option>
+                                                    <option value="03" translate='MARCH'>March</option>
+                                                    <option value="04" translate='APRIL'>April</option>
+                                                    <option value="05" translate='MAY'>May</option>
+                                                    <option value="06" translate='JUNE'>June</option>
+                                                    <option value="07" translate='JULY'>July</option>
+                                                    <option value="08" translate='AUGUST'>August</option>
+                                                    <option value="09" translate='SEPTEMBER'>September</option>
+                                                    <option value="10" translate='OCTOBER'>October</option>
+                                                    <option value="11" translate='NOVEMBER'>November</option>
+                                                    <option value="12" translate='DECEMBER'>December</option>
+                                                </select>
+                                                <div ng-show="form['stepFour'].$submitted || form['stepFour']['month'].$touched">
+                                                    <span class="text-danger" ng-show="form['stepFour']['month'].$error.required" translate="MONTH_IS_REQUIRED">Month is required.</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <select class="form-control select-picker" data-style="btn-ttc" data-size="5" name="year" ng-model="cardForm.card_year" ng-required="card" ng-init="card = true"> 
+                                                    <option value="" translate="YEAR">Year</option>
+                                                    <option ng-repeat="year in cardYears" value="{{year.code}}">{{year.year}}</option>
+                                                </select>
+                                                <div ng-show="form['stepFour'].$submitted || form['stepFour']['year'].$touched">
+                                                    <span class="text-danger" ng-show="form['stepFour']['year'].$error.required" translate='YEAR_IS_REQUIRED'>Year is required.</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <img class="pay_option" src="assets/images/payment-option.jpg" alt="payment">
+                                </div>
+                                <div class="row flexRow">
+                                    <div class="col-sm-8" ng-if="paymentMethod != 'singular_payment'">
+                                        <div class="form-group">
+                                            <label>{{'NAME_ON_CARD'|translate}}<span class="red">*</span></label>
+                                            <input type="text" class="form-control" placeholder="{{'NAME_ON_CARD'|translate}}" name="card_name" ng-model="cardForm.card_name" ng-required="card" ng-init="card = true">
+                                            <div ng-show="form['stepFour'].$submitted || form['stepFour']['card_name'].$touched">
+                                                <span class="text-danger" ng-show="form['stepFour']['card_name'].$error.required" translate='CARD_NAME_IS_REQUIRED'>Card Name is required.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4" ng-if="paymentMethod == 'singular_payment'">
+                                        <div class="form-group">
+                                            <label>{{'FIRST_NAME'|translate}}<span class="red">*</span></label>
+                                            <input type="text" class="form-control" placeholder="{{'FIRST_NAME'|translate}}" name="card_first_name" ng-model="cardForm.card_first_name" ng-required="card" ng-init="card = true">
+                                            <div ng-show="form['stepFour'].$submitted || form['stepFour']['card_first_name'].$touched">
+                                                <span class="text-danger" ng-show="form['stepFour']['card_first_name'].$error.required" translate='FIRST_NAME_IS_REQUIRED'></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4" ng-if="paymentMethod == 'singular_payment'">
+                                        <div class="form-group">
+                                            <label>{{'LAST_NAME'|translate}}<span class="red">*</span></label>
+                                            <input type="text" class="form-control" placeholder="{{'LAST_NAME'|translate}}" name="card_last_name" ng-model="cardForm.card_last_name" ng-required="card" ng-init="card = true">
+                                            <div ng-show="form['stepFour'].$submitted || form['stepFour']['card_last_name'].$touched">
+                                                <span class="text-danger" ng-show="form['stepFour']['card_last_name'].$error.required" translate='LAST_NAME_IS_REQUIRED'></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label>{{'CVC_CVV'|translate}} <span class="red">*</span></label>
+                                            <input type="text" class="form-control" placeholder="{{'CVC_CVV'|translate}}" name="cvv_number" ng-model="cardForm.card_cvv_number" only-digits-type maxlength="4" ng-required="card" ng-init="card = true">
+                                            <div ng-show="form['stepFour'].$submitted || form['stepFour']['cvv_number'].$touched">
+                                                <span class="text-danger" ng-show="form['stepFour']['cvv_number'].$error.required" translate='CVC_CVV_IS_REQUIRED'>CVC/CVV is required.</span>
+                                                <span class="text-danger" ng-show="form['stepFour']['cvv_number'].$error.maxlength" translate='MAXIMUM_4_DIGITS_ARE_REQUIRED'>Maximum 4 digits is required.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="checkbox term_condition bothdetial cardDiv">
+                        <label class="i-checks">
+                            <input type="checkbox" ng-model="term.accept_terms_condition"> <em></em> {{'BY_CLICKING_THE_CHECK_BOX_YOU_AGREE_TO_THE'|translate}} <a href="javascript:void(0);" data-target="#term_condition_modal" data-toggle="modal"  class="link-blue">{{'TERMS_AND_CONDITIONS'|translate}}</a> {{'OF_THIS_VISIT'|translate}}
+                        </label>
+                    </div>
+                </div>
+                <div ng-if="(goldenPayStatus)">
+                    <div class="row" ng-if="(groupInfo.copay != '' && groupInfo.copay > 0 && !rescheduleBooking) || (((doctorDetail.payment_mode === 'paid') && ((doctorDetail.user.fees) ? doctorDetail.user.fees : ((clinicAppointmentFees) ? clinicAppointmentFees  : 0) > 0)) && !rescheduleBooking)">
+                        <!-- add select box for locale language - Dec 26, 2017 -->
+                        <div class="col-lg-3 col-sm-6 col-xs-12 col-lg-offset-3">
+                            <div class="form-group">
+                                <label>{{'SELECT_LANGUAGE'|translate}} <span class="red">* </span> </label>
+                                <select class="form-control select-picker " mobile-select data-style="btn-ttc" data-ng-model="goldenpayObj.locale" data-size="5" name="locale" required>
+                                    <option value="{{tmpLocale[1]}}" ng-repeat="tmpLocale in localeList">{{tmpLocale[0]}}</option>
+                                </select>
+                                <div ng-show="form['stepFour'].$submitted || form['stepFour']['locale'].$touched">
+                                    <span class="text-danger" ng-show="form['stepFour']['locale'].$error.required" translate='LOCALE_IS_REQUIRED'>Locale is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- add select box for card type - Dec 26, 2017 -->
+                        <div class="col-lg-3 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'SELECT_CARD_TYPE'|translate}} <span class="red">* </span> </label>
+                                <select class="form-control select-picker " mobile-select data-style="btn-ttc" data-ng-model="goldenpayObj.cardType" data-size="5" name="cardType" required>
+                                    <option value="{{tmpCartType[1]}}" ng-repeat="tmpCartType in cardTypelist">{{tmpCartType[0]}}</option>
+                                </select>
+                                <div ng-show="form['stepFour'].$submitted || form['stepFour']['cardType'].$touched">
+                                    <span class="text-danger" ng-show="form['stepFour']['cardType'].$error.required" translate='CARD_TYPE_IS_REQUIRED'>Card type is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkbox term_condition bothdetial cardDiv">
+                        <label class="i-checks">
+                            <input type="checkbox" ng-model="term.accept_terms_condition"> <em></em> {{'BY_CLICKING_THE_CHECK_BOX_YOU_AGREE_TO_THE'|translate}} <a href="javascript:void(0);" data-toggle="modal" data-target="#term_condition_modal" class="link-blue">{{'TERMS_AND_CONDITIONS'|translate}}</a> {{'OF_THIS_VISIT'|translate}}
+                        </label>
+                    </div>
+
+                </div>
+                <div ng-if="(flutterwavePayStatus)">
+                    <div class="row" ng-if="(groupInfo.copay != '' && groupInfo.copay > 0 && !rescheduleBooking) || (((doctorDetail.payment_mode === 'paid') && ((doctorDetail.user.fees) ? doctorDetail.user.fees : ((clinicAppointmentFees) ? clinicAppointmentFees  : 0) > 0)) && !rescheduleBooking)">
+                        <!-- add select box for locale language - Dec 26, 2017 -->
+                        <div class="col-lg-3 col-sm-6 col-xs-12 col-lg-offset-3">
+                            <div class="form-group">
+                                <label>{{'EMAIL'|translate}}<span class="red">*</span></label>
+                                <input type="text" class="form-control" placeholder="{{'EMAIL'|translate}}" name="email" ng-model="cardForm.email" ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/" required>
+                                <div ng-show="form['stepFour'].$submitted || form['stepFour']['email'].$touched">
+                                    <span class="text-danger" ng-show="form['stepFour']['email'].$error.required" translate='EMAIL_IS_REQUIRED'></span>
+                                    <span class="text-danger" ng-show="form['stepFour']['email'].$error.pattern" translate="ENTER_VALID_EMAIL_ID">Enter valid email ID.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'PHONE_NUMBER'|translate}}<span class="red">*</span></label>
+                                <input type="text" class="form-control" placeholder="{{'PHONE_NUMBER'|translate}}" name="phon_number" ng-model="cardForm.phon_number" ng-pattern="/^[0-9]{4,15}$/" required>
+                                <div ng-show="form['stepFour'].$submitted || form['stepFour']['phon_number'].$touched">
+                                    <span class="text-danger" ng-show="form['stepFour']['phon_number'].$error.required" translate='PHONE_NUMBER_IS_REQUIRED'></span>
+                                    <span class="text-danger" ng-show="(form['stepFour']['phon_number'].$invalid && (form.$submitted || form['stepFour']['phon_number'].$touched)) && !form['stepFour']['phon_number'].$error.required" translate="ENTER_A_VALID_PHONE_NUMBER">Enter a valid phone number.</span>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="checkbox term_condition bothdetial cardDiv">
+                        <label class="i-checks">
+                            <input type="checkbox" ng-model="term.accept_terms_condition"> <em></em> {{'BY_CLICKING_THE_CHECK_BOX_YOU_AGREE_TO_THE'|translate}} <a href="javascript:void(0);" data-toggle="modal" data-target="#term_condition_modal"  class="link-blue">{{'TERMS_AND_CONDITIONS'|translate}}</a> {{'OF_THIS_VISIT'|translate}}
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="btn-toolbar flexRow">
+        <div class="btn-group bothdetial cardDiv">
+            <button type="submit" ng-click="nextStep('stepFour')" class="btn  btn-success" ng-disabled="paymentBtn"> {{'NEXT' | translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="paymentBtn"></em></button>
+        </div>
+        <div class="btn-group bothdetial verifyInsurancebtn" style="display: none;">
+            <button type="submit" ng-click="verifyInsuranceDetail()" class="btn  btn-success" ng-disabled="verifyBtn"> {{'VERIFY' | translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="verifyBtn"></em></button>
+        </div>
+        <div class="btn-group">
+            <a ng-if="userRole === 'patient'" data-ui-sref="patient.doctorListing" class="btn btn-warning">{{'CANCEL' | translate}}</a>
+            <a ng-if="userRole === 'nurse'" data-ui-sref="nurse.appointment" class="btn btn-warning">{{'CANCEL' | translate}}</a>
+        </div>
+    </div>
+</form>
+<div class="modal fade" id="term_condition_modal" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg common-modal termsandcondition-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title">AL SHAFE  Informed Consent Form</h4>
+            </div>
+            <!-- <div class="modal-body" id="careclix_t_c" ng-if="!(hostDomain == 'anywhere.doctortouch.com')">
+                <p translate="I_HEREBY_CONSENT_TO">I hereby consent to engaging in telemedicine with a Al Shafe Provider. I understand that “telemedicine” includes the practice of health care delivery, diagnosis, consultation, treatment, transfer of medical data, and education using interactive
+                    audio, video, or data communications. I understand that telemedicine also involves the communication of my medical information, both orally and visually, to health care practitioners.</p>
+                <p translate="THE_LAWS_THAT_PROTECT">The laws that protect the confidentiality of my medical information also apply to telemedicine. As such, I understand that the information disclosed by me during the course of my treatment is confidential. I understand that there are risks
+                    and consequences from telemedicine, including, but not limited to, the possibility, despite reasonable efforts on the part of my Provider, that: the transmission of my medical information could be disrupted or distorted by technical
+                    failures; the transmission of my medical information could be interrupted by unauthorized persons; and/or the electronic storage of my medical information could be accessed by unauthorized persons.</p>
+                <p translate="IN_ADDITION">In addition, I understand that telemedicine based services and care may not be as complete as face-to-face services. I also understand that if my Provider believes I would be better served by another form of medical services (e.g. face-to-face
+                    services) I will be referred to a medical services provider who can provide such services in my area. Finally, I understand that there are potential risks and benefits associated with any form of medical treatment, and that despite
+                    the efforts of my Provider, my condition may not be improve, and in some cases may even get worse. Therefore, I understand that I may benefit from telemedicine, but that results cannot be guaranteed or assured.</p>
+                <p translate="I_HAVE_NO_OTHER">I HAVE NO OTHER PRE-EXISTING MEDICAL CONDITIONS THAT HAVE NOT ALREADY BEEN DISCLOSED HERE. I understand that this visit/encounter does not and should not replace a traditional doctor’s office visit; and therefore, I am proceeding with
+                    this tele-evaluation at my own risk and understanding. I also understand that should my condition or my responsible party’s be an emergency, I should contact local emergency response by dialing 911. I certify that the information provided
+                    in this medical form is true and accurate to the best of my ability. I also understand that omitting medical information or misinforming a Al Shafe Provider may result in an inaccurate diagnosis and treatment.</p>
+                <p translate="I_HAVE_READ_AND_UNDERSTAND">I have read and understand the information provided above. I have discussed it with a Al Shafe Provider, and all of my questions have been answered to my satisfaction.</p>
+            </div>
+
+            <div class="modal-body" id="doctortouch_t_c" ng-if="hostDomain == 'anywhere.doctortouch.com'">
+                <p>I hereby consent to engaging in telemedicine with a DoctorTouch Provider. I understand that “telemedicine” includes the practice of health care delivery, diagnosis, consultation, treatment, transfer of medical data, and education using
+                    interactive audio, video, or data communications. I understand that telemedicine also involves the communication of my medical information, both orally and visually, to health care practitioners.</p>
+                <p>The laws that protect the confidentiality of my medical information also apply to telemedicine. As such, I understand that the information disclosed by me during the course of my treatment is confidential. I understand that there are risks
+                    and consequences from telemedicine, including, but not limited to, the possibility, despite reasonable efforts on the part of my Provider, that: the transmission of my medical information could be disrupted or distorted by technical
+                    failures; the transmission of my medical information could be interrupted by unauthorized persons; and/or the electronic storage of my medical information could be accessed by unauthorized persons.</p>
+                <p>In addition, I understand that telemedicine based services and care may not be as complete as face-to-face services. I also understand that if my Provider believes I would be better served by another form of medical services (e.g. face-to-face
+                    services) I will be referred to a medical services provider who can provide such services in my area. Finally, I understand that there are potential risks and benefits associated with any form of medical treatment, and that despite
+                    the efforts of my Provider, my condition may not be improve, and in some cases may even get worse. Therefore, I understand that I may benefit from telemedicine, but that results cannot be guaranteed or assured.</p>
+                <p>I HAVE NO OTHER PRE-EXISTING MEDICAL CONDITIONS THAT HAVE NOT ALREADY BEEN DISCLOSED HERE. I understand that this visit/encounter does not and should not replace a traditional doctor’s office visit; and therefore, I am proceeding with
+                    this tele-evaluation at my own risk and understanding. I also understand that should my condition or my responsible party’s be an emergency, I should contact local emergency response by dialing 911. I certify that the information provided
+                    in this medical form is true and accurate to the best of my ability. I also understand that omitting medical information or misinforming a DoctorTouch Provider may result in an inaccurate diagnosis and treatment.</p>
+                <p>I have read and understand the information provided above. I have discussed it with a DoctorTouch Provider, and all of my questions have been answered to my satisfaction.</p>
+            </div> -->
+            <div class="modal-body">
+                <p>The following terms and conditions of use (the “Terms of Use”) describe the terms on which you (referred to in this document as “you” or “user”) are permitted to use of AL SHAFE telemedicine platform, website, and mobile applications, referred to as “AL SHAFE” herein, owned and controlled by AORM LLC. including the www.alshafe.com website (the “Site”) and the services offered to users through the Site or mobile applications (“Services”). Before you register for access to the website or Services, please read all Terms of Use carefully. The Terms of Use constitute the legal agreement between the User and AL SHAFE. Your user of the Site and /or the Services is an acceptance of the Terms of Use. If you don’t agree to the Terms of Use, you may not access the Site or use the Services. compliance with these Terms of Use is a condition to your use of the Site. Please also refer to our Privacy Policy for a description of our privacy practices and policies, including collecting and managing User’s personal financial and health information.</p>
+                <h2>1. Not Medical Advice or Services</h2>
+                <p>The content and information available through the Site and Services, including but not limited to video, audio, text, email, copy, photos, graphics, or any other visual contents are not intended as a substitute for medical professional help or advice in any form. It is intended to be used for information only. You should not rely on information contained in or the Services available through this Site or AL SHAFE platform interfaces and properties in rendering a diagnosis or considering a course of treatment.</p>
+                <p>All physicians who provide telehealth services to ALSHAFE customers via ALSHAFE platform interfaces and properties are independent healthcare providers from the United States of America or other countries. All these physicians provide clinical services via the AL SHAFE platform interfaces and properties to customers of AL SHAFE. All healthcare providers identified or accessible on the Site are independent providers and are not employed by or affiliated with AL SHAFE. </p>
+                <p>All information provided by AL SHAFE or in connection with any communications supported by AL SHAFE, including but not limited to communications with AL SHAFE medical experts is for general informational purposes only, and is in no way intended to create a physician – patient relationship as defined by state and federal law.</p>
+                <h2>2.  Your Information or User’s Information</h2>
+                <p>"Your Information" or “User’s Information” is defined as any information you provide to AL SHAFE in any form uploaded directly to AL SHAFE platform (e.g., websites and mobile applications) or sent via any possible method to AL SHAFE or any users of AL SHAFE platform (e.g., websites and mobile applications). </p>
+                <p>You agree that (a) Your Information shall not be false, inaccurate, abusive ,misleading, fraudulent, defamatory, unlawfully harassing, or threatening; (b) Your Information shall not violate or infringe any copyright, patent, trademark, trade secret or other proprietary rights or rights of publicity or privacy of any person or entity; (c) Your Information shall not contain or transmit any virus or any other harmful component that are intended to damage, interfere with, intercept or expropriate any system, data or personal information; and (d) Your Information shall not create liability for AL SHAFE.</p>
+                <p>You agree not to communicate with other site users through unsolicited telephone calls, e-mail, mailings or any other method of communication. You represent and guarantee to AL SHAFE and its Providers that you have the legal right and authorization to provide all User Information to AL SHAFE and its Providers for use as set forth herein and required by AL SHAFE and the Providers. </p>
+                <h2>3. Links</h2>
+                <p>AL SHAFE makes no representations whatsoever about any other website that you may access through this Site. We are not responsible for and do not whatsoever endorse or recommend any of the content on these sites, nor are we responsible for your use of these sites or any transactions you perform on them. Please be aware that any policies that govern this Site, including these Terms of Use and our Privacy Policy, do not govern the linked websites.</p>
+                <h2>4. Ownership </h2>
+                <p>All pages within this Site and any material made available for download are the property of AL SHAFE, or its licensors or suppliers, as applicable. The Site is protected by United States and international copyright and trademark laws.</p>
+                <h2>5.  Termination of the Site or the Services</h2>
+                <p>AL SHAFE reserves the right to terminate your access to the Site or shut down the Site or the Services at any time for any reason or for no reason, without liability to you or any other person or entity. AL SHAFE need not provide you with any prior notice of any such termination or shutdown.
+                </p>
+                <h2>6.  Limitation of Liability for Use of Site</h2>
+                <p>Under no circumstances will AL SHAFE and any other third party mentioned on the Site be liable under any section of these Terms of Use or under contract, negligence, strict liability or any other legal or equitable theory for any indirect, incidental, exemplary or consequential damages (including, without limitation, loss of use, lost profits, loss of data or information of any kind, or business interruption, or loss of business goodwill or opportunity) arising out of or relating in any way to the Site, site-related services, content or information contained within the Site, and/or any linked website, and whether or not we have been advised of the possibility of such loss or damages. Your sole remedy for dissatisfaction with the Site, site-related services, and/or linked websites is to stop using the site and/or those services. To the extent any aspects of the foregoing limitations of liability are not enforceable, the maximum liability of AL SHAFE to you with respect to your use of this site is 500 (five hundred dollars).</p>
+                <h2>7.  Copyright</h2>
+                <p>All content appearing on this website is the copyrighted property of AL SHAFE unless otherwise noted. Reproduction or storage of materials retrieved from these Site or Services is subject to the U.S. Copyright Act of 1976, Title 17 U.S.C. No party may link to or frame any portion of this Site without the express prior written consent of AL SHAFE.</p>
+                <h2>8.  Right to Modify Revisions</h2>
+                <p>AL SHAFE reserves the right to modify these Terms of Use at any time, effective upon posting. Any use of this website after such changes will be deemed an acceptance of those changes. You agree to review the Terms of Use each time you access this website so that you may be aware of any changes to these Terms.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="pokitModal" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal pokitdoc-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <img src="assets/images/logo.png" class="img-resoonsive center-block" alt="logo" />
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="inner">
+                    <div class="copaydiv">
+                        <h3 class="text-uppercase" translate='COPAY'>copay</h3>
+                        <ul class="list-unstyled">
+                            <li>
+                                <label>{{'PATIENT'|translate}}: </label>
+                                <p>{{copay.patient_name}}</p>
+                            </li>
+                            <li>
+                                <label>{{'COVERAGE_LEVEL'|translate}}: </label>
+                                <p>{{copay.coverage_level}}</p>
+                            </li>
+                            <li>
+                                <label>{{'VISIT_FEE'|translate}}/{{'COPAY'|translate}}: </label>
+                                <p ng-bind-html="copay.amount | ccCurrency:patientsClinicId"></p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="clearfix"></div>
+                    <h2 class="text-uppercase" translate='MORE_INFO'>More Info</h2>
+                    <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+                        <div class="panel panel-default">
+                            <div class="panel-heading" role="tab" id="headingOne">
+                                <h4 class="panel-title">
+                                    <a role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="false" aria-controls="collapseOne">                                        
+                                        {{'ELIGIBILITY_RESULTS'|translate}} <em class="more-less fa fa-plus"></em>
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="collapseOne" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingOne">
+                                <div class="panel-body eligibility">
+                                    <ul class="list-unstyled">
+                                        <li>
+                                            <label>{{'NAME'|translate}}: </label>
+                                            <p>{{eligibility.name}}</p>
+                                        </li>
+                                        <li>
+                                            <label>{{'BIRTHDATE'|translate}}: </label>
+                                            <p>{{eligibility.dob}}</p>
+                                        </li>
+                                        <li>
+                                            <label>{{'GENDER'|translate}}: </label>
+                                            <p>{{eligibility.gender}}</p>
+                                        </li>
+                                        <li>
+                                            <label>{{'ELIGIBILITY_DATE'|translate}}: </label>
+                                            <p>{{eligibility.eligibility_date}}</p>
+                                        </li>
+                                        <li>
+                                            <label>{{'SUBSCRIBER_ID'|translate}}: </label>
+                                            <p>{{eligibility.subscriber_id}}</p>
+                                        </li>
+                                        <li>
+                                            <label>{{'INSURANCE_PAYER'|translate}}: </label>
+                                            <p>{{eligibility.payer}}</p>
+                                        </li>
+                                        <li>
+                                            <label>{{'GROUP_PLAN'|translate}}: </label>
+                                            <p>{{eligibility.plan}}</p>
+                                        </li>
+                                        <li>
+                                            <label>{{'GROUP_NUMBER'|translate}}: </label>
+                                            <p>{{eligibility.number}}</p>
+                                        </li>
+                                        <li>
+                                            <label>{{'COVERAGE_LEVEL'|translate}}: </label>
+                                            <p>{{eligibility.coverage_level}}</p>
+                                        </li>
+                                        <li>
+                                            <label>{{'COVERAGE_ACTIVE'|translate}}: </label>
+                                            <p>{{eligibility.coverage_active}}</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="buttons text-center">
+                        <button type="submit" class="btn btn-success text-uppercase" ng-click="showPaymentOptionDetail()" translate="CONTINUE"> Continue</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bootbox modal fade" id="confirmModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="bootbox-close-button close" data-dismiss="modal" aria-hidden="true" style="margin-top: -10px;">×</button>
+                <div class="bootbox-body">{{'YOUR_INSURANCE_INFORMATION_COULD_NOT_BE_VERIFIED_CONTINUE_WITHOUT_USING_INSURANCE' | translate}}</div>
+            </div>
+            <div class="modal-footer">
+                <button data-bb-handler="warning" type="button" class="btn btn btn-info" ng-click="goBackDoctorList()">{{'NO' | translate}}</button>
+                <button data-bb-handler="success" type="button" class="btn btn btn-success" onclick="$('#no').click(); $('#confirmModal').modal('hide');">{{'YES' | translate}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    setTimeout(function() {
+        $('.select-picker').selectpicker();
+    }, 1000);
+
+    function toggleIcon(e) {
+        $(e.target).prev('.panel-heading').find(".more-less").toggleClass('fa-minus');
+    }
+    $('.panel-group').on('hidden.bs.collapse', toggleIcon);
+    $('.panel-group').on('shown.bs.collapse', toggleIcon);
+</script>

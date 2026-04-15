@@ -1,0 +1,50 @@
+.form-group,
+.input-group {
+
+    .dateIcon, .timeIcon{
+      position: relative;
+      input{padding-left: 40px !important; padding-right: 15px !important;}
+      &:after{
+        left:15px;right: auto;
+      }
+    }
+    .moreField{
+      padding-left: 55px; padding-right: 0;
+      a{
+        right: auto; left: 0; 
+      }
+    }
+    @include media-breakpoint-down(lg){
+      .moreField{
+        padding-left: 50px; padding-right: 0;
+      }
+    }
+    @include media-breakpoint-down(sm){
+      .moreField{
+        padding-left:45px; padding-right: 0;
+      }
+    }
+}
+.focusField{
+  input:focus + label, textarea:focus + label, &.isFocused label,&.hash-value label
+  {right:16px;left: auto;}
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover, 
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,{
+    + label{ right:16px;left:auto; }
+  }
+   label{right:21px;left: auto; }
+
+  @include media-breakpoint-down (lg) {
+    label{right: 15px; left: auto;}
+  }
+  @include media-breakpoint-down (sm) {
+    input:focus + label, textarea:focus + label, &.isFocused label,&.hash-value label
+    {
+      right: 12px; left: auto;
+    }
+  }
+}

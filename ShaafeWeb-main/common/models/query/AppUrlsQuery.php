@@ -1,0 +1,44 @@
+<?php
+
+namespace common\models\query;
+
+/**
+ * This is the ActiveQuery class for [[\common\models\base\AppUrls]].
+ *
+ * @see \common\models\base\AppUrls
+ */
+class AppUrlsQuery extends \yii\db\ActiveQuery
+{
+    /*public function active()
+    {
+        return $this->andWhere('[[status]]=1');
+    }*/
+
+    /**
+     * @inheritdoc
+     * @return \common\models\base\AppUrls[]|array
+     */
+    public function all($db = null)
+    {
+        return parent::all($db);
+    }
+
+    /**
+     * @inheritdoc
+     * @return \common\models\base\AppUrls|array|null
+     */
+    public function one($db = null)
+    {
+        return parent::one($db);
+    }
+
+    public function byClinicId($clinicId)
+    {
+        return $this->andWhere(['clinic_id'=>$clinicId]);
+    } 
+
+    public function byDeviceType($device_type)
+    {
+        return $this->andWhere(['device_type'=>$device_type]);
+    }        
+}

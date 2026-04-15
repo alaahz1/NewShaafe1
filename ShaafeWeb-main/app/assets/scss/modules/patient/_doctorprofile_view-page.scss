@@ -1,0 +1,562 @@
+.doctorprofile_view-page{
+    padding-top:0px !important;
+    .profileview{
+        background-color:#fff;min-height:20px;padding:20px 0;
+        .inner{
+            position:relative;padding-left:150px;min-height:151px;overflow:hidden;
+            .instant-booking{
+                position:absolute;top:20px;right:0px;
+                .btn{
+                    font-weight:bold;
+                }
+            }
+            .image{
+                position:absolute;top:0px;left:0px;
+                img{
+                    width: 120px;height: 120px;border: solid 2px #38B7EA;
+                }                
+            }
+            h2 {
+                color:#202020;margin-top:19px;font-size:25px;
+            }
+            p {
+                color:#202020; font-size:16px;margin-bottom:5px;
+                @media(min-width:1200px)and(max-width:1399px){
+                    font-size:14px;
+                }
+            }
+            .rating {               
+                .glyphicon{
+                    color:#F0AD22;
+                }
+            }
+            .review{
+                a{
+                    color:#38B7EA;font-size:14px;border-bottom:1px solid #38B7EA;
+                    &.link-disable{
+                        border-bottom:1px solid #a1a1a1;
+                    }
+                }  
+            } 
+        }
+    }
+    .map_section{
+        height:200px;border-width:2px 0 2px 0;border-color:#EDEDED;border-style: solid;margin-bottom:25px;
+    }
+    .inner_section{       
+        .left_section{
+            @include make-sm-column(7);@include make-md-column(8);
+            .detail-box{
+                padding:20px 0;
+                & + .detail-box{
+                    border-top:1px solid #D0D0CF;
+                }
+                .heading{
+                    color:#212101;font-weight:bold;font-size:20px;margin-bottom:20px;text-transform:uppercase;margin-top:0px;
+                    img{
+                        margin-top:-6px;margin-right:10px;
+                    }
+                }
+                &.single-detail{                    
+                    .heading{
+                        margin-bottom:15px;
+                    }
+                    .detail{
+                        padding-left:60px;
+                        h5{
+                            color:#00A5D8;font-weight:bold;font-size:18px;
+                        }
+                    }    
+                }
+                .timeline-centered{
+                    position:relative;margin-bottom:0px;padding-left:60px;
+                    &:after{
+                        clear: both;
+                    }
+                    &:before{
+                        content:''; display: table; position: absolute; display: block; width: 2px; background: #efefef; top: 0px; bottom: 26px;  margin-left: 6px;
+                    }
+                    .timeline-entry{
+                        position:relative;margin-top:0px;margin-left:22px;margin-bottom:0px;clear: both;
+                        &:before,&:after{
+                            content: " "; display: table;clear: both;
+                        }
+                        &+.timeline-entry{
+                            margin-top:20px;
+                        }
+                        .timeline-entry-inner {
+                            position:relative;margin-left:-23px;
+                            &:after,&:before{
+                                content: " "; display: table;
+                            }
+                            .timeline-time{
+                                position:absolute;left:-100px;text-align:right;padding:10px;
+                                -webkit-box-sizing: border-box;-moz-box-sizing:border-box;box-sizing:border-box;
+                                > span {
+                                    display: block;
+                                    &:first-child{
+                                        font-size: 15px; font-weight: bold;
+                                    }
+                                    &:last-child{
+                                        font-size: 12px;
+                                    }
+                                }
+                            }
+                            .timeline-icon{
+                                background:#fff;color:#737881;display: block; width: 17px; height: 17px;-webkit-background-clip: padding-box; -moz-background-clip: padding;
+                                background-clip:padding-box;-webkit-border-radius:20px;-moz-border-radius:20px;border-radius:20px;text-align:center;line-height:14px;font-size:15px; float: left;
+                                &.bg-success{
+                                    color: #fff; border:solid 1px $border-color;
+                                    &::before{
+                                        content: "";display:inline-block;height:7px;left:5px;position:absolute;top:5px;width: 7px; -moz-border-radius: 7px;-webkit-border-radius:7px;
+                                        border-radius:7px;background-color:#02A6D8;
+                                    }
+                                }
+                            }
+                            .timeline-label{
+                                position:relative;display:table;padding:0 0 0px;margin-left:30px;margin-top:-2px;
+                                h5{
+                                    max-width:100%;min-width:100%;vertical-align: top; font-size:18px; color:#02A6D8;margin-top:1px;margin-bottom:4px;
+                                }
+                                .timeline-value{
+                                    min-width:200px;word-wrap: break-word;word-break: break-all;
+                                    p{
+                                        color:#858585;margin-bottom:0px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } 
+            } 
+        }
+        .right_section{
+            @include make-sm-column(5);@include make-md-column(4);
+            .panel{               
+                border-color:#D0D0CF;border-radius:0px;margin-top:-275px;
+                .panel-heading{
+                    background-color:#38B7EA;text-align:center;padding:15px;border-radius:0px;
+                    h4{
+                        font-weight:bold;color:#fff;                       
+                    }
+                }
+                .slider-box{
+                    background:#F7F7F7;padding:10px;
+                    .month-slider{
+                        text-align:center;color:#606060;font-size: 20px;position:relative;
+                        margin-bottom:18px;
+                        a{
+                            position:absolute;top:0px;color:#606060;
+                            &.prev-arrow{
+                                left:10px;                               
+                            }
+                            &.next-arrow{
+                                right:10px;
+                            }
+                        }
+                    }
+                    .day-slider {
+                        .item{
+                            text-align:center;
+                            a{
+                                span{
+                                    display:block;
+                                    &.month-day{
+                                        color:#606060; font-size: 14px; 
+                                    }
+                                    &.month-date{
+                                        color: #666666; font-size: 30px;font-weight:bold;
+                                        @media(max-width:1440px){font-size: 24px;}
+                                    }
+                                }
+                                &.current{
+                                    span{
+                                        &.month-day{
+                                            color:#02A6D8;
+                                        }
+                                        &.month-date{
+                                            color:#02A6D8;
+                                        }
+                                    }
+                                    &.selected{
+                                        span{
+                                            &.month-day{
+                                                color:#02A6D8;
+                                            }
+                                            &.month-date{
+                                                color:#02A6D8;
+                                            }
+                                        }  
+                                    }
+                                }
+                                &.selected{
+                                    span{
+                                        &.month-day{
+                                            color:$color-green;
+                                        }
+                                        &.month-date{
+                                            color:$color-green;
+                                        }
+                                    }
+                                }
+                                &.link-disable{
+                                    span{
+                                        &.month-day{
+                                            color:#8d8d8d;
+                                        }
+                                        &.month-date{
+                                            color:#8d8d8d;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        .owl-nav{
+                            margin-top:0px;
+                            .owl-prev{
+                                background: url('#{$imageurl}/arrow-prev.png') no-repeat; height: 25px; width: 12px; left:-7px;  position: absolute; top: 0; text-indent: -9999px; top:50%; margin-top: -13px;
+                                @media(max-width:1440px){left:-12px;}
+                            }
+                            .owl-next{
+                                background: url('#{$imageurl}/arrow-next.png')no-repeat; height: 25px; width: 12px; right:-10px; position: absolute; top: 0; text-indent: -9999px; top:50%; margin-top: -13px;
+                                @media(max-width:1440px){right:-15px;}
+                            }
+                        }
+                    }
+                }
+                .panel-body{
+                    padding-top:0px;
+                    .slot-box {
+                        .slot-avalibility {
+                            border-bottom: solid 1px #DDD;width:100%;padding:0 0 13px;margin-bottom:6px;
+                            .clinic-name {
+                                position:relative;
+                                p{
+                                    color:#878787;font-size:14px;margin-bottom:5px;                                    
+                                }
+                                h4 {
+                                    color:#333333;font-weight:bold;font-size:16px;margin-top:10px;line-height:26px;margin-bottom:0px;                                    
+                                }
+                                .price {
+                                    color: #38b7ea;font-size:20px;top:-4px;margin-top:10px;margin-bottom:0px;font-weight:bold;
+                                }
+                            }
+
+                        }
+                        .slot-timewrap{
+                            h3{
+                                font-weight: bold;color:#333;font-size:14px;margin-bottom:3px;margin-top: 5px;   
+                            }
+                            .row{
+                                margin:0 -5px;
+                            }
+                            .slot-list{
+                                max-height:238px;overflow-y:auto;overflow-x:hidden;                                
+                                .mCSB_scrollTools_vertical{
+                                    .mCSB_buttonUp,.mCSB_buttonDown{
+                                        display:none !important;
+                                    }                                    
+                                }
+                                .mCSB_scrollTools a+.mCSB_draggerContainer{
+                                    margin:4px 0px 0;
+                                }
+                                .mCSB_container{
+                                    margin-right:0px;
+                                }
+                                .mCSB_scrollTools{
+                                    width: 4px;
+                                }
+                                .mCSB_dragger{
+                                    .mCSB_dragger_bar{
+                                        width:4px;background-color:rgba(0,0,0,.4);
+                                    }
+                                }
+                            } 
+                            .col{
+                                @include make-xs-column(4);
+                                padding:0 5px;
+                                a{
+                                    display: block;background:#EFEFEF;margin:6px 0;font-size:14px;color:#878787;text-align:center;line-height:36px;
+                                    &.current{
+                                        background: $color-green; color:$color-white;
+                                    }
+                                    &.booked{
+                                        background-color:#F9F9F9;pointer-events:none;color:#AAB7B9;
+                                    }
+
+                                }
+                            }                            
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(min-width:$screen-md-min)and(max-width:$screen-md-max){
+        padding-bottom:30px;
+        .profileview{
+            .inner{ 
+                padding-left:165px;
+                .image{
+                    img{
+                        height: 130px;width: 130px;
+                    }
+                }
+                h2{
+                    font-size:26px;
+                }
+                p{
+                    font-size:14px;
+                }
+            }   
+        }
+        .inner_section{
+            .right_section{
+                .panel{
+                    .slider-box{
+                        .day-slider{
+                            .day-box{
+                                span{
+                                    font-size:24px;
+                                }
+                            }
+                        } 
+                    } 
+                    .panel-body{                        
+                        .slot-box{
+                            .slot-avalibility{
+                                .clinic-name{
+                                    .price{
+                                        font-size: 22px;
+                                    }
+                                    p{
+                                        font-size: 13px;
+                                    }
+                                    h4{
+                                        font-size: 17px;
+                                    }
+                                } 
+                            } 
+                            .slot-timewrap{
+                                .row{
+                                    margin:0 -5px;
+                                }
+                                .col{
+                                    padding:0 5px;
+                                }
+                            } 
+                        } 
+                    } 
+                } 
+            } 
+        } 
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        padding-bottom:30px;
+        .profileview{
+            .inner{
+                padding-left:165px;
+                .image{
+                    img{
+                        height: 130px;width: 130px;
+                    }
+                }
+                h2{                  
+                    margin-top: 13px;font-size:24px;
+                }
+                p{
+                    font-size:14px;
+                }
+            }   
+        } 
+        .inner_section{
+            .left_section{
+                .detail-box{
+                    .heading{
+                        font-size:17px;
+                        img{
+                            margin-right: 5px;margin-top: -6px;max-width: 30px;
+                        }
+                    }
+                    .timeline-centered{
+                        padding-left:37px;
+                        .timeline-entry{
+                            .timeline-entry-inner{
+                                .timeline-label{
+                                    display:block;
+                                    h5 {
+                                        font-size: 16px;
+                                    }
+                                    .timeline-value{
+                                        p{
+                                            font-size:15px;
+                                        }
+                                    }
+                                } 
+                            } 
+                        } 
+                    } 
+                    &.single-detail .detail {
+                        padding-left: 37px;
+                    }
+                } 
+            } 
+            .right_section{
+                .panel{
+                    .slider-box{
+                        .day-slider{
+                            .day-box{
+                                span{
+                                    font-size:24px;
+                                }
+                            }
+                        } 
+                    } 
+                    .panel-body{                        
+                        .slot-box{
+                            .slot-avalibility{
+                                .clinic-name{
+                                    .price{
+                                        font-size: 22px;
+                                    }
+                                    p{
+                                        font-size: 13px;
+                                    }
+                                    h4{
+                                        font-size: 17px;
+                                    }
+                                } 
+                            } 
+                            .slot-timewrap{
+                                .row{
+                                    margin:0 -5px;
+                                }
+                                .col{
+                                    padding:0 5px;
+                                }
+                            } 
+                        } 
+                    } 
+                } 
+            } 
+        } 
+    }
+    @media(max-width:$screen-xs-max){
+        padding-top:50px;
+        .profileview{
+            .inner{
+                padding:0 0px 0px;text-align:center;
+                .instant-booking{
+                    position:inherit;top:0px;margin-top:18px;
+                    .btn{
+                        font-size:13px;
+                    }
+                }
+                .image{
+                    position: relative;
+                    img{
+                        width:100px;height:100px;
+                    }
+                }
+                h2{                  
+                    margin-top:13px;font-size:18px;margin-bottom:5px;
+                }
+                p{
+                    font-size:13px;
+                }
+            }   
+        }
+        .map_section{
+            margin-bottom:12px;
+        }
+        .inner_section{
+            .left_section{
+                .detail-box{
+                    .heading{
+                        font-size:16px;
+                        img{
+                            margin-right: 5px;margin-top: -6px;max-width: 30px;
+                        }
+                    }
+                    .right{
+                        margin-top:20px;
+                    }
+                    .timeline-centered{
+                        padding-left:37px;
+                        .timeline-entry{
+                            .timeline-entry-inner{
+                                .timeline-label{
+                                    display:block;
+                                    h5 {
+                                        font-size:15px;
+                                    }
+                                    .timeline-value{
+                                        p{
+                                            font-size:13px;
+                                        }
+                                    }
+                                } 
+                            } 
+                        } 
+                    } 
+                    &.single-detail .detail {
+                        padding-left: 37px;
+                        h5{
+                            font-size:15px;
+                        }
+                    }
+                } 
+            } 
+            .right_section{
+                margin-top:20px;
+                .panel{
+                    margin-top:0px;margin-bottom:0px;
+                    .panel-heading{
+                        padding:10px 15px;
+                        h4{
+                            font-size: 15px;
+                        }
+                    }
+                    .slider-box{
+                        .month-slider{
+                            font-size:17px;
+                        }
+                        .day-slider{
+                            .day-box{
+                                font-size:13px;
+                                span{
+                                    font-size:20px;
+                                }
+                            }
+                        } 
+                    } 
+                    .panel-body{                        
+                        .slot-box{
+                            .slot-avalibility{
+                                .clinic-name{
+                                    .price{
+                                        font-size:18px;
+                                    }
+                                    p{
+                                        font-size:12px;
+                                    }
+                                    h4{
+                                        font-size:15px;
+                                    }
+                                } 
+                            } 
+                            .slot-timewrap{
+                                .row{
+                                    margin:0 -5px;
+                                }
+                                .col{
+                                    padding:0 5px;
+                                }
+                            } 
+                        } 
+                    } 
+                } 
+            } 
+        } 
+    }
+}

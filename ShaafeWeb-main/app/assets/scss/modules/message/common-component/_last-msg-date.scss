@@ -1,0 +1,9 @@
+&.last-msg-date{
+    font-size:13px;color:#95989A;position:relative;
+    &:after{
+        position:absolute;height:1px;width:100%;left:0px;right:0px;top:16px;background-color:#95989a45;content:"";
+    }
+    span{
+        display:inline-block;background-color:#fff;padding:3px 23px;position:relative;z-index:1;
+    }                            
+}

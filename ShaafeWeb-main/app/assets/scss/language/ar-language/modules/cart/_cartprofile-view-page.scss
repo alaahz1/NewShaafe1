@@ -1,0 +1,43 @@
+.cartprofile-view-page{
+    .cartprofile-view{
+        a.edit {
+            left:20px;right: auto;                
+        } 
+        .common_section{
+            .timeline-centered{
+               padding-left:0; padding-right: 20px;
+                &:before{margin-right: 6px; margin-left: 0;}
+                .timeline-entry{
+                    .timeline-entry-inner {
+                        .timeline-icon{float: right;
+                            &.bg-success{
+                                margin-right:-2px; margin-left: 0;
+                                &::before{
+                                    right:3px; margin-left: auto;
+                                }
+                            }
+                        }
+                        .timeline-label{
+                            margin-right:30px;margin-left: 0;
+                            .timeline-value {
+                                padding-left:0;padding-right: 5px;
+                            }
+                        }
+                    }
+                }               
+            }
+            &.basic-profile{
+                .timeline-centered{
+                    padding-right:20px; padding-left: 0;
+                }    
+            }
+        }
+    }
+    .doctorincart{
+        .searching_div{          
+            .rightbox{
+                margin-left: 0; margin-right: auto;            
+            }        
+        }
+    }
+}

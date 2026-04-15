@@ -1,0 +1,67 @@
+<link href="assets/css/icomoon-front.css" rel="stylesheet" type="text/css">
+<header class="mainHeader frontMain">
+    <nav class="navbar navbar-expand-lg p-0">
+        <div class="container">
+            <a class="navbar-brand" data-ui-sref="root">
+                <img src="assets/images/front-logo.png" class="img-fluid" alt="shaafe">
+            </a>
+
+            <div class="collapse navbar-collapse ml-auto pr-0" id="navList">
+                <ul class="navbar-nav align-items-lg-center ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" data-ui-sref="root" translate='HOME'></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="javascript:void(0);" data-ui-sref="frontend.aboutUs" class="nav-link" translate="ABOUT_US">About us</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="javascript:void(0);" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" translate="SERVICES">
+                          Services
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                          <a class="dropdown-item" data-ui-sref="frontend.business" translate="BUSINESS">Business</a>
+                          <a class="dropdown-item" data-ui-sref="frontend.patients" translate="PATIENTS">Patients</a>
+                          <a class="dropdown-item" data-ui-sref="frontend.providers" translate="PROVIDERS">Providers</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="javascript:void(0);" onclick="showcontactUs()"  class="nav-link" translate="CONTACT_US">Contact us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="javascript:void(0);" data-ui-sref="auth.doctorSignup" class="nav-link linkBTN patientBtn ripple-effect" translate="DOCTOR_SIGN_UP">Doctor Sign up</a>
+                    </li>
+                    <li class="nav-item">
+                        <!--<a href="javascript:void(0);" onclick="showjoinUS()" class="nav-link patientBtn ripple-effect">Patient Sign up</a>-->
+                        <a href="javascript:void(0);" data-ui-sref="auth.patientSignup" class="nav-link linkBTN patientBtn  ripple-effect" translate="PATIENT_SIGN_UP">Patient Sign up</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="rightMenu">
+                <ul class="list-unstyled">
+                    <li class="nav-item">
+                        <a href="javascript:void(0);" data-ui-sref="auth.login" class="btn btn-primary ripple-effect" translate="SIGN_IN">Sign in</a>
+                    </li>
+                    <li class="nav-item dropdown user language-dropdown" ng-if="userRole !== 'admin' || userRole === ''">
+                        <a class="btn btn-primary dropdown-toggle" href="javascript:void(0);" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            {{selectedLanguage}} 
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+                            <li ng-repeat="lang in languageList"><a href="javascript:void(0)" ng-click="changeLanguage(lang.abbreviation)">{{ lang.locale}}</a></li>                                
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+                <button class="navbar-toggler" id="mobileMenuBar" type="button" data-toggle="collapse" data-target="#navList" aria-controls="navList" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                </button>
+
+        </div>
+    </nav>
+</header>
+<script>
+    function showcontactUs() {
+        $("#contactUs").modal('show');
+    }
+</script>

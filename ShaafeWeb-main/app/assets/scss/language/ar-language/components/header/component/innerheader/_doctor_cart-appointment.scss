@@ -1,0 +1,18 @@
+&.doctor_cart_list{
+    li{
+        .cnt{
+            padding-left:135px; padding-right: 0;
+            .buttondiv{
+               left: 0; right: auto;
+            }
+            strong{float:right; margin-left: 3px; direction:rtl;}
+        }
+    }
+    @media(max-width:$screen-sm-min){
+        li{
+            .cnt{
+                padding-right:0; padding-left: 0;
+            }
+        } 
+    }
+}

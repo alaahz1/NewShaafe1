@@ -1,0 +1,193 @@
+.paymentprocess-modal{
+    .modal-content {
+        .modal-body{
+            padding:30px;
+            .fees{
+                text-align: center;margin-bottom:40px;margin-top:10px;
+                h3{
+                    color: #6c6c6c;font-weight:bold;margin:0px;
+                    span{
+                        font-size:24px;color:$color-blue;
+                    }
+                }
+            }
+            .new_custom_checkbox{
+                text-align:center;
+                label{
+                    font-weight:normal;
+                }
+                .select{
+                    font-weight:normal;font-weight:bold;margin-right:20px;
+                }                        
+            }
+            .alert-info{
+                padding:10px 15px;
+            }
+            .payment_method{
+                margin-top:40px;
+                &.showcard{
+                    .insurance-tab{
+                        display:none;
+                    }
+                }
+            }
+            .insurance-tab{
+                padding:0 100px;
+                .insurance-detail{
+                    .col{
+                        @include make-sm-column(6);
+                        .form-group{
+                            label{
+                                font-size: 14px;color:#393939;
+                            }
+                            p{
+                                color:#666666;background-color: #F4F4F7;padding:10px 10px;
+                            }
+                        }
+                    }
+                }
+            }
+            .card-tab{
+                margin-top:30px;
+                .heading{
+                    color:#6c6c6c;font-weight:bold;margin-bottom:20px;font-size:20px;max-width:580px;margin-left:auto;margin-right:auto;
+                }
+                .card-mainbox{
+                    width:580px;height:363px;margin:0 auto;background:url('#{$imageurl}/card-bg.png') no-repeat bottom right;
+                    .card-box{
+                        padding:20px 30px 10px;background-color:#fff;box-shadow: 0 0 20px rgba(34, 34, 34, 0.2);width:517px;border-radius:10px;
+                        .top{
+                            position:relative;padding-right:114px;
+                            .pay_option{
+                                position:absolute;right:0px;top:11px;
+                            }
+                        }
+                        .row{
+                            margin:0 -5px;
+                            .col-xs-6,.col-sm-8,.col-sm-4{
+                                padding:0 5px;
+                            }   
+                        }
+                        .form-group{
+                            margin-bottom:20px;
+                            label{
+                                font-size:14px;color:#858585;
+                            }
+                            .form-control{
+                                height:45px;
+                                .btn-ttc{
+                                    height:45px;
+                                }
+                            }                                    
+                            .text-danger{
+                                font-size:14px;white-space:nowrap;
+                            }
+                        }
+                    }
+                }
+            }
+            .term_condition{
+                text-align:center;margin-top:30px;margin-bottom:0px;
+                label{
+                    color:#6C6C6C;
+                }
+            }
+            .btn-toolbar{
+                margin-left:-10px;text-align:center;margin-top:40px;
+                .btn-group{
+                    margin-left:10px;float:none;
+                    .btn{
+                        border-radius:0;font-weight:bold;font-size:14px;line-height:27px;padding:6px 15px;width:133px;
+                    }
+                }            
+            }
+        }
+        @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+            .modal-header{
+                padding:15px;
+                .close{
+                    margin-top:10px;
+                }
+            }
+            .modal-body{
+                .alert-info{
+                    margin:0 0 30px;
+                }
+                .insurance-tab{
+                    padding: 0 49px;
+                }
+            }
+        }
+        @media(max-width:$screen-xs-max){
+            .modal-header{
+                padding:15px;
+                .modal-title{
+                    font-size:15px;margin-top:0px;
+                }
+                .close{
+                    margin-top:-3px;
+                }
+            }
+            .modal-body{
+                padding:15px;
+                .alert-info{
+                    margin:0 0 30px;
+                }
+                .new_custom_checkbox .select{
+                    display:block;margin-right:0px;margin-bottom:10px;
+                }
+                .fees{
+                    margin-bottom:25px;
+                    h3{
+                        font-size:18px;
+                        span{
+                            font-size:22px;
+                        }
+                    }
+                }
+                .term_condition{
+                    label{
+                        padding-left:15px;
+                    }   
+                } 
+                .insurance-tab{
+                    padding: 0 0px;
+                }
+                .card-tab{
+                    margin-top:20px;
+                    .heading{
+                        font-size:16px;
+                    }
+                    .card-mainbox{
+                        width:100%;background:none;
+                        .card-box{
+                            width:100%;padding:15px 15px 0;overflow:hidden;
+                            .top{
+                                padding-right:0;
+                                .cardno{
+                                    padding-right:37px;
+                                }
+                                .pay_option{
+                                    width:25px;top:7px;
+                                }
+                            }
+                            .form-group{
+                                .form-control{
+                                    height:40px;
+                                    .btn-ttc{
+                                        height:40px;
+                                    }
+                                } 
+                            }                          
+                        }
+                        .btn-box{
+                            .btn{
+                                font-size:14px;line-height:28px;
+                            }  
+                        } 
+                    }
+                }
+            }
+        }
+    }
+}

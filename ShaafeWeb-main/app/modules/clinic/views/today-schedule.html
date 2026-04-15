@@ -1,0 +1,360 @@
+<main class="main-content todayshedule-page schedular-todayshedule-page open-patientlist-sidebar" id="DoctorTodaySchedule">
+    <div class="subheader-nav hidden-lg" ng-if="userRole === 'scheduler'">
+        <div class="container-fluid">
+            <a href="javascript:void(0);" class="openpatient-list" ng-click="openPatientList();"><em class="icon-options-vertical icons"></em></a>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="subnew-header">
+            <button class="btn btn-lg btn-success addnewapp" ng-click="createAppointment()">Add New</button>
+            <ui-select  ng-model="schClinic.selected" theme="bootstrap" name="sch_clinic" on-select="onSchClinicSelect($item, $model)">
+                <ui-select-match placeholder="Select Clinic">{{ $select.selected.clinic_name | titleCaseFilter }} </ui-select-match>
+                <ui-select-choices 
+                    refresh="getSchedulerClinics($select,false,$select.open)" 
+                    refresh-delay="300" 
+                    repeat="clinic in schedulerClinics | filter: $select.search ">
+                    <span ng-bind-html=" titleCase(clinic.clinic_name) | highlight: $select.search   "></span>
+
+                    <div ng-if="$index == schedulerClinics.length-1">             
+                        <button
+                          ng-if="schClinicPage < totalSchClinicPage" 
+                          class="btn btn-xs btn-primary btn-block"                                       
+                          ng-mouseover="getSchedulerClinics($select, $event,true);"
+                          ng-click="getSchedulerClinics($select, $event,true);"
+                          ng-disabled="loadingSchClinic">click or hover to load more...
+                        </button>                 
+                    </div>
+                </ui-select-choices>
+            </ui-select>
+        </div>
+        <div class="calender">  
+            <div class="calender-wrap">
+                <div class="loader" ng-show="calendarLoder"> <em class="fa fa-spinner fa-3x fa-spin"></em></div>
+                <div ui-calendar="uiConfig.calendar" ng-model="eventSources" calendar="myCalendar">
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<aside class="patientlist-sidebar" id="patientlist-sidebar">   
+    <header>
+        <a href="javascript:void(0);" class="arrow" close-patientlistdesktop><img src="assets/images/arrows.png" alt="icon" /></a>
+        {{rightBarCurruentDate}}         
+    </header>
+    <div class="panel-body">               
+        <ul class="list-unstyled">
+            <li ng-show="todayListLoader"> <div class="text-center" ><em class="fa fa-spinner fa-2x fa-spin"></em></div></li>
+            <li ng-repeat="todayAppointment in todayApppointmentList">
+                <div class="block">
+                    <div class="top clearfix">
+                        <div class="image">
+                            <img check-profile-image ng-src="{{todayAppointment.patient_id.user_id.profile_picture}}" alt="doctor-image" class="img-circle list-doctor img-responsive">
+                        </div>
+                        <div class="m-div">
+                            <h4 ng-bind="todayAppointment.patient_id.user_id.first_name + ' ' + todayAppointment.patient_id.user_id.last_name"></h4>
+                            <h5 ng-bind="todayAppointment.doctor_id.title + '. ' + (todayAppointment.doctor_id.user_id.last_name | capitalize)"></h5>
+                            <!--<p>{{todayAppointment.patient_id.user_id.gender + ' ' + calculateAge(todayAppointment.patient_id.user_id.date_of_birth)}}</p>-->
+                            <p class="time"><em class="icon-clock icons"></em> {{formateTime(todayAppointment.start_time)}}</p>
+                        </div>
+                        <div class="r-div">
+                            <img ng-if="todayAppointment.mode === 'video'" src="assets/images/video-camera.png" alt="icon" />
+                            <img ng-if="todayAppointment.mode === 'clinic'" src="assets/images/plus-icon.png" alt="icon" />
+                            <img ng-if="todayAppointment.mode === 'phone'" src="assets/images/phone-icon.png" alt="icon" />                                    
+                            <!--     -->
+                        </div>
+                    </div>
+                    <!-- <div class="collapse in" id="{{todayAppointment.id}}">
+                        <div class="btn-group">
+                            <a data-ui-sref="doctor.patientProfile({id:todayAppointment.patient_id})" class="btn">VIEW</a>  
+                            <a data-ui-sref="calling({id:todayAppointment.code})" ng-click="admit(todayAppointment.id, todayAppointment.code)" ng-class="(todayAppointment.status!='entered')?'link-disable':''"   class="btn  " id="admit_btn_{{todayAppointment.id}}">ADMIT</a>
+                        </div>
+                    </div> -->
+                </div>
+            </li>
+            <li ng-show="todayListNoRecordFound"> <div  class="alert alert-danger text-center"> No Appointment Found !</div></li>
+        </ul>              
+    </div>
+</aside>
+
+<div class="modal fade" id="upcominappoinment-show" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal upcominappoinment-popup">
+        <div class="modal-content">
+            <div class="modal-header text-center modal-header-sm">
+                <button type="button" class="close" data-dismiss="modal"><img src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title">APPOINTMENTS</h4>
+            </div>
+            <div class="modal-body">
+                <div ng-show="upcomingListLoader" class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>                
+                <ul class="list-unstyled">                   
+                    <li ng-repeat="upcomingData in upcomingApppointmentList" id="list_{{upcomingData.id}}">
+                        <div class="innerbox">
+                            <div class="img-box" ng-click="showprofilepageNewTab(upcomingData.patient_id.id)">
+                                <img class="img-responsive img-circle" check-profile-image ng-src="{{upcomingData.patient_id.user_id.profile_picture}}" alt="profile-picture">
+                            </div>
+                            <div class="content">
+                                <p><span ng-click="showprofilepageNewTab(upcomingData.patient_id.id)">{{upcomingData.patient_id.user_id.first_name + ' ' + upcomingData.patient_id.user_id.last_name}}</span> {{(upcomingData.status == 'completed')? 'had':'has booked';}} an appointment with {{upcomingData.doctor_id.title}}. {{(upcomingData.doctor_id.user_id.last_name| capitalize)}} at {{formateTime(upcomingData.start_time)}} </p>
+                                <!--<div class="commoncheck-wrap" ng-if="((upcomingData.end_time >= currentDateTime) && (upcomingData.created_by_type!=='clinic') && (upcomingData.status !== 'completed'))">-->
+                                <div class="commoncheck-wrap" ng-if="((upcomingData.end_time >= currentDateTime) && (upcomingData.status !== 'completed'))">
+                                    <div class="common-chk accept" id="acceptbtn_{{upcomingData.id}}" ng-class="(upcomingData.status === 'accept' || upcomingData.status === 'entered') ? 'accepted':''">
+                                        <input type="radio" id="accept_{{upcomingData.id}}" value="accept" name="rad{{upcomingData.id}}" ng-checked="(upcomingData.status === 'accept' || upcomingData.status === 'entered') ? true : false" ng-click="changeStatus('accept', upcomingData.id)" ng-disabled="(upcomingData.status === 'accept' || upcomingData.status === 'entered') ? true : false"> <label for="accept_{{upcomingData.id}}" >{{(upcomingData.status === 'accept'|| upcomingData.status === 'entered') ? 'Accepted' : 'Accept'}}</label>
+                                    </div>
+                                    <div class="common-chk reject reject_{{upcomingData.id}}" ng-hide="(upcomingData.status === 'accept' || upcomingData.status === 'entered') ? true : false">
+                                        <input type="radio" id="reject_{{upcomingData.id}}" value="reject" name="rad{{upcomingData.id}}" ng-checked="(upcomingData.status === 'reject') ? true : false" ng-click="changeStatus('reject', upcomingData.id)" ng-disabled="(upcomingData.status === 'reject') ? true : false"> <label for="reject_{{upcomingData.id}}">Reject</label>
+                                    </div>
+                                    <div class="mt-10 btngrp edit_{{upcomingData.id}}" ng-if="(upcomingData.status === 'entered') ? false : true">
+                                        <button class="btn btn-block btn-warning editappointment-btn" ng-click="editBooking(upcomingData.id)">Edit</button>
+                                        <button class="btn btn-block btn-warning editappointment-btn" ng-click="deleteBooking(upcomingData.id)">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li ng-show="upcomingNoRecordFound"> <div  class="alert alert-danger text-center"> No Appointment Found !</div></li>
+                </ul> 
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- book an appointment  -->
+<div class="modal fade" id="addAppoinment" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg clinic_addappointment-popup">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title">{{addEditTitle}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="text-center loader" ng-show="formLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <form name="appointmentFrmAll" novalidate>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Clinic Name <span class="red">* </span></label>
+                                <ui-select ng-disabled="submitType == 'edit'" ng-model="selectClinic.selected" theme="bootstrap" name="clinic_name" on-select="onClinicSelect($item, $model)"  title="Select Clinic" required disabled>
+                                    <ui-select-match placeholder="Select Clinic">{{ $select.selected.clinic_name | titleCaseFilter }} </ui-select-match>
+                                    <ui-select-choices
+                                        refresh="getschedulerClinicsForm($select,false,$select.open)" 
+                                        refresh-delay="300" 
+                                        repeat="clinic in schedulerClinicsForm | filter: $select.search ">
+                                        <span ng-bind-html=" titleCase(clinic.clinic_name) | highlight: $select.search"></span>
+
+                                        <div ng-if="$index == schedulerClinicsForm.length-1">             
+                                            <button
+                                              ng-if="schFormClinicPage < totalSchFormClinicPage" 
+                                              class="btn btn-xs btn-primary btn-block"                                       
+                                              ng-mouseover="getschedulerClinicsForm($select, $event,true);"
+                                              ng-click="getschedulerClinicsForm($select, $event,true);"
+                                              ng-disabled="loadingSchFormClinic">Click or hover to load more...
+                                            </button>                 
+                                        </div>
+                                    </ui-select-choices>
+                                </ui-select>
+                                <div ng-show="appointmentFrmAll.$submitted || appointmentFrmAll.clinic_name.$touched">
+                                    <div class="text-danger" ng-show="appointmentFrmAll.clinic_name.$error.required">Clinic Name is required.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Patient Name <span class="red">* </span></label>
+                                <ui-select ng-disabled="submitType == 'edit' || !clinic_id" ng-model="selectPatient.selected" theme="bootstrap" name="patient_name" on-select="onPatientSelect($item, $model)" title="Select Patient" required>
+                                    <ui-select-match placeholder="Select Patient">{{$select.selected.user.last_name| capitalize }}, {{$select.selected.user.first_name| capitalize }} ({{changeBdayFormat($select.selected.user.date_of_birth)}}) ({{$select.selected.user.gender?$select.selected.user.gender:' - - '}}) ({{$select.selected.user.username| capitalize }}) </ui-select-match>
+                                    <ui-select-choices
+                                        refresh="getpatientName($select,false,true)" 
+                                        refresh-delay="300" 
+                                        repeat="p in patient | filter: $select.search ">
+                                        <span ng-bind-html=" titleCase(p.user.last_name) + ',' | highlight: $select.search   "></span>
+                                        <small ng-bind-html=" titleCase(p.user.first_name) | highlight: $select.search "></small>
+                                        <small ng-bind-html="' (' + changeBdayFormat(p.user.date_of_birth) + ')'"></small>
+                                        <small ng-bind-html="' (' + (p.user.gender ? p.user.gender : ' - - ') + ')'"></small>
+                                        <small ng-bind-html="' ('+ p.user.username +')' | highlight: $select.search "></small>
+
+                                        <div ng-if="$index == patient.length-1">             
+                                        <button
+                                          ng-if="PatientPage < totalPatientPage" 
+                                          class="btn btn-xs btn-danger"                                       
+                                          ng-mouseover="getpatientName($select, $event,true);"
+                                          ng-click="getpatientName($select, $event,true);"
+                                          ng-disabled="loadingPatient">click or hover to load more...
+                                        </button>                 
+                                    </div>
+                                    </ui-select-choices>
+                                </ui-select>
+                                <div ng-show="appointmentFrmAll.$submitted || appointmentFrmAll.patient_name.$touched">
+                                    <div class="text-danger" ng-show="appointmentFrmAll.patient_name.$error.required">Patient name is required.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="subhead">Search for Doctor</h3>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Speciality</label>
+                                <select selectpicker ng-change="resetDoctorDetails()" class="form-control input-lg selectpicker" mobile-select data-style="btn-ttc btn-lg" ng-model="speciality_id" data-size="5" name="speciality">
+                                    <option value="">Select Specialty</option> 
+                                    <option ng-repeat="speciality in specialities" value="{{speciality.id}}">{{speciality.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Country</label>
+                                <select-country-placeontop country="country" my-class="'form-control input-lg country common-input selectpicker select-picker'" my-model="country_id" update-fn="resetDoctorDetails(); state_id=NULL;$('.selectpicker, select[selectpicker]').selectpicker('refresh') " ></select-country-placeontop>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6" >
+                            <div class="form-group">
+                                <label>State</label>
+                                <select ng-disabled="!(country_id == 223)" selectpicker class="form-control input-lg selectpicker" mobile-select  data-style="btn-ttc btn-lg" ng-model="state_id" data-size="6" ng-change="resetDoctorDetails(); ">
+                                    <option value="">Select State</option> 
+                                    <option ng-repeat="stateData in states" value="{{stateData.id}}">{{stateData.state_name}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Doctor <span class="red">* </span></label>
+                                <ui-select ng-disabled="!clinic_id" ng-model="selectDoctor.selected" theme="bootstrap" class="onlinedropdown" name="doctor" on-select="onDoctorSelect($item, $model)" title="Select Doctor" required>
+                                    <ui-select-match placeholder="Select Doctor">{{$select.selected.title | capitalize }}. {{$select.selected.user.first_name | capitalize }} {{$select.selected.user.last_name| capitalize }} </ui-select-match>
+                                    <ui-select-choices
+                                        refresh="getDoctorName($select,false,true)" 
+                                        refresh-delay="300" 
+                                        repeat="d in doctorListForm | filter: $select.search ">
+                                        <span ng-bind-html=" titleCase(d.title) + '. ' "></span>
+                                        <span ng-bind-html=" titleCase(d.user.first_name) + ' ' | highlight: $select.search"></span>
+                                        <span ng-bind-html=" titleCase(d.user.last_name) | highlight: $select.search "></span>
+                                        <div ng-if="$index == doctorListForm.length-1">             
+                                        <button
+                                          ng-if="doctorPage < totalDoctorPage" 
+                                          class="btn btn-xs btn-danger"                                       
+                                          ng-mouseover="getDoctorName($select, $event,true);"
+                                          ng-click="getDoctorName($select, $event,true);"
+                                          ng-disabled="loadingDoctor">click or hover to load more...
+                                        </button>                 
+                                    </div>
+                                    </ui-select-choices>
+                                </ui-select>
+
+                                <div ng-show="appointmentFrmAll.$submitted || appointmentFrmAll.doctor.$touched">
+                                    <div class="text-danger" ng-show="appointmentFrmAll.doctor.$error.required">Doctor is required.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Reason for Visit <span class="red">* </span></label>
+                                <select class="form-control input-lg selectpicker" mobile-select data-size="5" data-style="btn-ttc btn-lg" selectpicker ng-model="appointmentForm.reason" name="reason" ng-change="checkothervlaue()" required>
+                                    <option value="">Select</option>
+                                    <option ng-selected="(appointmentForm.reason == ((reason.reason_of_visit_id) ? reason.reason_of_visit.reason : reason.reason))? true : false " ng-repeat="(index, reason) in reasons" value="{{(reason.reason_of_visit_id) ? reason.reason_of_visit.reason : reason.reason}}">{{(reason.reason_of_visit_id) ? reason.reason_of_visit.reason : reason.reason}}</option>
+                                </select>
+                                <div ng-show="appointmentFrmAll.$submitted || appointmentFrmAll.reason.$touched">
+                                    <div class="text-danger" ng-show="appointmentFrmAll.reason.$error.required">Reason for visit is required.</div>
+                                </div>
+                                <div class="otherReason mt-15" style="display: none;">
+                                    <input type="text" data-ng-model="otherReasonOfVisit"  class="form-control ng-pristine ng-valid ng-touched" placeholder="Other Reason for visit" maxlength="56">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Date <span class="red">* </span></label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="appointment_date" name="appointment_date" is-open="popup1.opened" datepicker-options="bookingOptions" ng-required="true"  show-button-bar=false; ng-change="selectDate();" required />
+                                    <span class="input-group-btn">
+                                        <button type="button" class="btn btn-default" ng-click="open1()"><img src="assets/images/icon-date.png" alt="date-icon" /></button>
+                                    </span>
+                                </div>
+                                <div ng-show="appointmentFrmAll.$submitted || appointmentFrmAll.date.$touched">
+                                    <div class="text-danger" ng-show="appointmentFrmAll.appointment_date.$error.required">Date is required.</div>
+                                </div>
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="slot-timewrap">
+                        <div class="slot">
+                            <div class="text-center" ng-show="scheduleLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                            <div class="row">
+                                <div class="innerbox clearfix" ng-if="fiveMinSlotes.length">
+                                    <div class="col-lg-12">
+                                        <h3>Slot Time: 5 Minute Slots</h3>
+                                    </div>
+                                    <div class="col" ng-repeat="(fiveMinIndex, fiveMinslot) in fiveMinSlotes">
+                                        <a  href="javascript:void(0);" ng-click="selectTime(fiveMinslot.slot, 5, fiveMinIndex, fiveMinslot.doctor_schedule_id)" ng-class="currentTime[fiveMinslot.slot + '-' + fiveMinIndex + '-' + 5]+' '+((!checkAppointmentBooked(fiveMinslot.slot, 5)) ? 'booked' : '')">{{fiveMinslot.slot| timeconvert}} </a>                  
+                                    </div>
+                                </div>
+                                <div class="innerbox clearfix" ng-if="fifteenMinSlotes.length">
+                                    <div class="col-lg-12">
+                                        <h3>Slot Time: 15 Minute Slots</h3>
+                                    </div>
+                                    <div class="col" ng-repeat="(fifteenMinIndex, fifteenMinslot) in fifteenMinSlotes">
+                                        <a  href="javascript:void(0);" ng-click="selectTime(fifteenMinslot.slot, 15, fifteenMinIndex, fifteenMinslot.doctor_schedule_id)" ng-class="currentTime[fifteenMinslot.slot + '-' + fifteenMinIndex + '-' + 15]+' '+((!checkAppointmentBooked(fifteenMinslot.slot, 15)) ? 'booked' : '')">{{fifteenMinslot.slot| timeconvert}} </a>                  
+                                    </div>
+                                </div>
+                                <div class="innerbox clearfix" ng-if="thirtyMinSlotes.length">
+                                    <div class="col-lg-12">
+                                        <h3>Slot Time: 30 Minute Slots</h3>
+                                    </div>
+                                    <div class="col" ng-repeat="(thirtyMinIndex, thirtyMinslot) in thirtyMinSlotes">
+                                        <a href="javascript:void(0);" ng-click="selectTime(thirtyMinslot.slot, 30, thirtyMinIndex, thirtyMinslot.doctor_schedule_id)" ng-class="currentTime[thirtyMinslot.slot + '-' + thirtyMinIndex + '-' + 30]+' '+((!checkAppointmentBooked(thirtyMinslot.slot, 30)) ? 'booked' : '')">{{thirtyMinslot.slot| timeconvert}} </a>                  
+                                    </div>
+                                </div>
+                                <div class="innerbox clearfix" ng-if="fortyfiveMinSlotes.length">
+                                    <div class="col-lg-12">
+                                        <h3>Slot Time: 45 Minute Slots</h3>
+                                    </div>
+                                    <div class="col" ng-repeat="(fortyfiveMinIndex, fortyfiveMinSlot) in fortyfiveMinSlotes">
+                                        <a href="javascript:void(0);" ng-click="selectTime(fortyfiveMinSlot.slot, 45, fortyfiveMinIndex, fortyfiveMinSlot.doctor_schedule_id)" ng-class="currentTime[fortyfiveMinSlot.slot + '-' + fortyfiveMinIndex + '-' + 45]+' '+((!checkAppointmentBooked(fortyfiveMinSlot.slot, 45)) ? 'booked' : '')">{{fortyfiveMinSlot.slot| timeconvert}} </a>                  
+                                    </div>
+                                </div>
+                                <div class="innerbox clearfix" ng-if="sixtyMinSlotes.length">
+                                    <div class="col-lg-12">
+                                        <h3>Slot Time: 60 Minute Slots</h3>
+                                    </div>
+                                    <div class="col" ng-repeat="(sixtyMinIndex, sixtyMinSlot) in sixtyMinSlotes">
+                                        <a href="javascript:void(0);" ng-click="selectTime(sixtyMinSlot.slot, 60, sixtyMinIndex, sixtyMinSlot.doctor_schedule_id)" ng-class="currentTime[sixtyMinSlot.slot + '-' + sixtyMinIndex + '-' + 60]+' '+((!checkAppointmentBooked(sixtyMinSlot.slot, 60)) ? 'booked' : '')">{{sixtyMinSlot.slot| timeconvert}} </a>                  
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" ng-model="appointmentForm.appointment.start_time" name="appointment_time" required>
+                        <div class="text-center mt-10" ng-show="appointmentFrmAll.$submitted || appointmentFrmAll.appointment_time.$touched">
+                            <span class="text-danger" ng-if="fiveMinSlotes.length || fifteenMinSlotes.length || thirtyMinSlotes.length || fortyfiveMinSlotes.length || sixtyMinSlotes.length" ng-show="appointmentFrmAll.appointment_time.$error.required">Time is required.</span>
+                            <span class="text-danger" ng-if="!fiveMinSlotes.length && !fifteenMinSlotes.length && !thirtyMinSlotes.length && !fortyfiveMinSlotes.length && !sixtyMinSlotes.length" ng-show="appointmentFrmAll.appointment_time.$error.required">Time slots are not available.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group" ng-if="videoMode || telephoneMode || clinicMode">
+                        <label>Mode of communication</label>
+                        <div class="check-wrap">
+                            <div class="common-chk" ng-if="videoMode">
+                                <input type="radio" id="videoallsch" value="video" ng-model="appointmentForm.appointment.mode" name="mode" required> <label for="videoallsch" class="video">Video</label>
+                            </div>
+                            <div class="common-chk" ng-if="telephoneMode">
+                                <input type="radio" id="callallsch" value="phone" ng-model="appointmentForm.appointment.mode" name="mode" required> <label for="callallsch" class="call">Call </label>
+                            </div>
+                            <div class="common-chk" ng-if="clinicMode">
+                                <input type="radio" id="clinicallsch" value="clinic" ng-model="appointmentForm.appointment.mode" name="mode" required> <label for="clinicallsch" class="clinic">In Person</label>
+                            </div>
+                        </div>
+                        <div ng-show="appointmentFrmAll.$submitted || appointmentFrmAll.mode.$touched">
+                            <div class="text-danger" ng-show="appointmentFrmAll.mode.$error.required">Mode of communication is required.</div>
+                        </div>
+                    </div>
+                    <div class="btns">
+                        <button type="submit" ng-if="submitType == 'addNew'" ng-click="submitAppointment();" ng-disabled="confirmPayBtn" class="btn btn-success btn-block btn-lg"> CONFIRM <em class="fa fa-spinner fa-1 fa-spin" ng-show="confirmPayBtn"></em></button>
+
+                        <button type="submit" ng-if="submitType == 'edit'" ng-click="updateAppointment();" ng-disabled="confirmPayBtn" class="btn btn-success btn-block btn-lg"> CONFIRM <em class="fa fa-spinner fa-1 fa-spin" ng-show="confirmPayBtn"></em></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

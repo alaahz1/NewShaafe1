@@ -1,0 +1,59 @@
+.add-dependent-modal{    
+    .modal-body{
+        .form-group{
+            margin-bottom:20px;
+            label{
+                color:#393939;font-size:14px;
+            }
+            .input-group{
+                .btn{
+                    height:50px;
+                }
+            }
+            .check-wrap {
+                width: 100%;
+                .common-chk{
+                    display: block; width: 50%; float:left; margin-left: -1px;     
+                    input[type=radio] {
+                        display: none;
+                    }
+                    label{
+                        border:solid 1px $border-color; width:100%; padding:14px 12px;background:#FFF;
+                        color:#666666;font-size: 14px; text-align: center; cursor:pointer;
+                        &:before {
+                            content:"";display: inline-block; position:  absolute;left: 0; background-color:#FFF;
+                        }                 
+                    }
+                    input[type=radio]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;}                
+                    input[type=checkbox] {display: none;}                
+                    input[type=checkbox]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;} 
+                }
+            } 
+        }
+        .buttons{
+            text-align:center;
+            .btn{
+                font-size:18px;font-weight:bold;line-height:36px;padding:6px 50px;
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){        
+        .modal-body{
+            .form-group{
+                .input-group{
+                    .btn{
+                        height:40px;padding:7px 10px;
+                    }
+                }
+                .check-wrap .common-chk label{
+                    padding: 9px 12px;
+                }
+            }
+            .buttons{
+                .btn{
+                   font-size: 13px;line-height:27px;width:100%;
+                }
+            }
+        }
+    }
+}

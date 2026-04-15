@@ -1,0 +1,177 @@
+<main class="main-content uploadcsv-page">
+    <div class="container-fluid">
+        <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+        <section class="upload_section">
+            <form name="form" novalidate>
+                <div class="form-group uploadcsv">
+                    <label class="control-label font-md" translate='UPLOAD_CSV_FOR_PATIENT_OR_DOCTOR'></label>
+<!--                    <div class="new_custom_checkbox">
+                        <div class="radio-inline">
+                            <label class="i-checks">
+                                <input type="radio" data-ng-model="csvForm.user_type" value="patient" name="user_type" required><em></em> {{'PATIENT'|translate}}
+                            </label>
+                        </div>
+                        <div ng-if="false" class="radio-inline">
+                            <label class="i-checks">
+                                <input type="radio" data-ng-model="csvForm.user_type" value="doctor" name="user_type" required><em></em> {{'DOCTOR'|translate}}
+                            </label>
+                        </div>  
+                        <div ng-show="isUserTypeError">
+                            <span class="text-danger" translate='PLEASE_SELECT_USER'></span> 
+                        </div>
+                    </div>-->
+                </div>
+                <div class="uploadfileDiv">
+<!--                    <label class="text-center d-block font-md" translate='UPLOAD_CSV_DOCUMENTS'></label>-->
+                    <div id="drop_zone">
+                        <div class="overlay" ng-show="loader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                        <span class="drag-text">{{'DRAG_FILE_HERE'|translate}} <strong>{{'BROWSE'|translate}}</strong> {{'TO_UPLOAD'|translate}} <strong> <em class="fa fa-cloud-upload" aria-hidden="true"></em> </strong></span> <input type="file" data-ng-model="csvForm.csv_file" id ="browseFile" onchange="angular.element(this).scope().csvFileUpload(this, 'browse')" name="csv_file" onClick="this.value = null"> </div>
+                    <output id="list"></output>
+                </div>
+            </form>
+        </section>
+
+        <section class="filter_section">
+            <form name="form" novalidate ng-submit="getCsvs()">
+                <div class="panel panel-default no-shadow">
+                    <div class="panel-body">                                              
+                        <div class="row flexRow">                        
+                            <div class="col col-lg-2 col-md-3 col-sm-6 col-xs-12 col-filename">
+                                <div class="form-group">
+                                    <label>{{'FILE_NAME'| translate}}</label>
+                                    <input type="text" data-ng-model="searchFileName" ng-keypress="($event.which === 13) ? getCsvs() : 0" class="form-control" placeholder="{{'FILE_NAME'| translate}}">
+                                </div>
+                            </div>
+                            <div class="col col-lg-2 col-md-3 col-sm-6 col-xs-12 col-status">
+                                <div class="form-group">
+                                    <label>{{'STATUS'| translate}}</label>
+                                    <select class="form-control selectpicker" ng-model="searchStatus" selectpicker mobile-select data-style="btn-ttc btn-lg" >
+                                        <option value="">{{'ALL'| translate}}</option>
+                                        <option value="uploaded">{{'UPLOADED'| translate}}</option>
+                                        <option value="pending">{{'PENDING'| translate}}</option>
+                                        <option value="completed">{{'COMPLETED'| translate}}</option>
+                                        <option value="processing">{{'PROCESSING'| translate}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col col-lg-4 col-md-6 col-sm-12 col-xs-12 col-daterange">
+                                <div class="form-group">
+                                    <label>{{'SELECT_DATE'| translate}} </label>
+                                    <div class="check-wrap clearfix">
+                                        <div class="common-chk">
+                                            <input type="radio" ng-model='dateType' name="appointment-date" id="fr1" value="all"  ng-change="changeDateType('all')">
+                                            <label for="fr1">{{'ALL'| translate}}</label>
+                                        </div>
+                                        <div class="common-chk">
+                                            <input type="radio" ng-model='dateType' value="singal date" name="appointment-date" id="fr2" ng-change="changeDateType('singal date')">
+                                            <label for="fr2">{{'SINGLE_DATE'| translate}}</label>
+                                        </div>
+                                        <div class="common-chk">
+                                            <input type="radio" ng-model='dateType' value="date range" name="appointment-date" id="fr3" ng-change="changeDateType('date range')">
+                                            <label for="fr3"> {{"DATE_RANGE"| translate}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-6 col-lg-4 col-sm-12 col-xs-12 col-dateselect" ng-hide="dateType == 'all'">
+                                <div class="row appintment_select_date flexRow">
+                                    <div class="col-lg-6 col-sm-6 col-xs-12">
+                                        <div class="form-group">
+                                            <label>{{'FROM_DATE'| translate}} </label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="from_date" name="from_date" is-open="popup1.opened"  show-button-bar=false; datepicker-options="fromDateoptions" ng-required="dateType!=='all'" ng-change="changeDate('from_date')"/>
+                                                <span class="input-group-btn">
+                                                    <button type="button" class="btn btn-default" ng-click="open1()"><img src="assets/images/calendar.png" alt="calendar" /></button>
+                                                </span>
+                                            </div>
+                                            <div ng-show="(form.$submitted || form.from_date.$touched) && (dateType !== 'all')">
+                                                <span class="text-danger" ng-show="form.from_date.$error.required">{{'FROM_DATE_IS_REQUIRED'| translate}}</span> 
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-sm-6 col-xs-12" ng-hide="dateType !== 'date range'">
+                                        <div class="form-group">
+                                            <label>{{'TO_DATE'| translate}} </label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="to_date" name="to_date" is-open="popup2.opened"   show-button-bar=false; datepicker-options="toDateoptions" ng-required="dateType=='date range'" ng-change="changeDate('to_date')"/>
+                                                <span class="input-group-btn">
+                                                    <button type="button" class="btn btn-default" ng-click="open2()"><img src="assets/images/calendar.png" alt="calendar" /></button>
+                                                </span>
+                                            </div>
+                                            <div ng-show="(form.$submitted || form.to_date.$touched) && (!form_date || dateType == 'date range')">
+                                                <span class="text-danger" ng-show="form.to_date.$error.required">{{'TO_DATE_IS_REQUIRED'| translate}}</span> 
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> 
+                        </div>                        
+                    </div>
+                </div>
+                <div class="btn-toolbar flexRow">
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-success btn-lg font-md text-uppercase" ng-disabled="!form.$valid || reportBtn">{{'SEARCH'| translate}} <em class="fa fa-spinner fa-1x fa-spin" ng-show="reportBtn"></em></button>
+                    </div>                    
+                    <div class="btn-group">
+                        <a href="javascript:void(0)" class="btn btn-warning btn-lg font-md text-uppercase" ng-click="resetForm()"> {{'RESET'| translate}} </a>
+                    </div>
+                </div> 
+            </form>
+        </section>             
+
+        <div class="table-responsive common_table tabletbody-height">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                    <tr>
+
+                        <th class="filename"><div class="thdiv" translate='FILE_NAME'>File Name</div></th>
+                        <th class="filename"><div class="thdiv" translate='User_Type'>User Type</div></th>
+                        <th class="name"><div class="thdiv" translate='TOTAL_RECORD'>Total Record</div></th>                
+                        <th class="name"><div class="thdiv" translate='SUCCESS'>Success</div></th>                
+                        <th class="name"><div class="thdiv" translate='ERROR'>Error(s)</div></th>                
+                        <th class="name"><div class="thdiv" translate='DATE'>Date</div></th>                
+                        <th class="status"><div class="thdiv" translate='STATUS'>Status</div></th>                
+                        <th class="text-center thaction"><div class="thdiv" translate='ACTION'>Action</div></th>
+                        <th class="text-center thaction" ng-if="userRole === 'admin'"><div class="thdiv">Download <em ng-if="csvDownload" class="fa fa-spinner fa-2x fa-spin"></em></div></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="9"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="csv in csvList">
+                        <td ng-bind="csv.original_name"></td>
+                        <td ng-bind="csv.user_type"></td>
+                        <td>{{(csv.total_record)?csv.total_record:'-'}}</td>
+                        <td>{{(csv.success)?csv.success:'-'}}</td>
+                        <td>{{(csv.fail)?csv.fail:'-'}}</td>
+                        <td>{{csv.created_at| listdatetimefilter}} UTC</td>
+                        <td ng-bind="csv.status"></td>      
+                        <td class="text-center" ng-if="csv.status == 'uploaded'">
+                            <a ng-if="csv.user_type == 'doctor'" href="javascript:void(0);" data-ui-sref="admin.proceedDoctorCsv({id:csv.id,filename:csv.original_name})" class="text-uppercase btn btn-success">Proceed</a>   
+                            <a ng-if="state === 'admin.uploadcsv' && csv.user_type == 'patient'" href="javascript:void(0);" data-ui-sref="admin.proceedPatientCsv({id:csv.id,filename:csv.original_name})" class="text-uppercase btn btn-success">Proceed</a>   
+                            <a ng-if="state === 'clinic.uploadcsv' && csv.user_type == 'patient'" href="javascript:void(0);" data-ui-sref="clinic.proceedPatientCsv({id:csv.id,filename:csv.original_name})" class="text-uppercase btn btn-success">Proceed</a>   
+                        </td>
+                        <td class="text-center" ng-if="csv.status != 'uploaded'">
+                            -   
+                        </td>
+                        <td ng-if="userRole === 'admin'">
+                            <span ng-if="csv.status=='completed'" >
+                                <button  ng-disabled="csvDownload" class="btn-danger" ng-click="getCsvDownloadLink(csv.id,'error')">Error File</button>
+                                <button  ng-disabled="csvDownload" class="btn-success" ng-click="getCsvDownloadLink(csv.id,'success')">Success File</button>
+                            </span>
+                        </td>
+                    </tr>                    
+                    <tr ng-show="noRecordFound"><td colspan="9"> <div class="alert alert-danger text-center mb-0" translate='NO_CSV_FOUND'> No CSV Found !</div></td></tr> 
+                </tbody>
+            </table>
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE'|translate}} {{currentPage}} - {{pagination.pageCount}} 
+            </div>
+            <div class="pull-right" >
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getCsvs(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>
+    </div>    
+</main>

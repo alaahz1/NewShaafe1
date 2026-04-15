@@ -1,0 +1,8 @@
+body{
+    &.language-az{
+        @import 'az-language/doctor/_waitingroom-page.scss';
+        @import 'az-language/doctor/_add-reason.scss';
+        @import 'az-language/patient/_appointments.scss';
+        @import 'az-language/patient/doctorlisting-page';
+    }
+}

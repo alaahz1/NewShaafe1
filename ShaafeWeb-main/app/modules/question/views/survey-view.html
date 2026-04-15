@@ -1,0 +1,15 @@
+<main class="main-content adminsurvey_view-page">
+    <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div class="container-fluid" ng-show="detailDiv">         
+        <h1 class="font-md" translate="VIEW_SURVEY"></h1>               
+        <div class="survey-content">
+            <h4>
+                {{detail.name}}
+            </h4>
+            <ul class="list-unstyled">               
+                <li ng-repeat="(index,option) in detail.options" ng-show="isOptions"><img src="assets/images/icon-check.png" alt="icon-check" /> {{option.name}}</li> 
+                <li ng-hide="isOptions"><div class="alert alert-danger text-center" translate="NO_ANSWERS_FOUND"> </div></li>                
+            </ul>             
+        </div>
+    </div>
+</main>

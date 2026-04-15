@@ -1,0 +1,317 @@
+&.step-one{
+    .leftsection{
+        @include make-sm-column(6);
+        .booking-datepicker{
+            display:inline-block;min-height:290px;width:100%;
+            .well{
+                background: $color-white; border: none; box-shadow: none; padding:0px;
+                table {
+                    width: 100%;
+                    &:focus{
+                        outline: none !important;
+                    }
+                    th{
+                        .btn{
+                            background:none;border:none;padding:0px;box-shadow:none;color:#333333;font-size:16px;font-weight:bold;text-transform:uppercase;                           
+                            
+                            &:hover, &:focus, &:active{
+                                background: none; color:#333333;
+                            } 
+
+                            .glyphicon-chevron-left{
+                                background: url('#{$imageurl}/arrow-prev.png') no-repeat; height: 25px; width: 12px; left: 0;  content: ""; 
+                                &::before{
+                                    content: "";
+                                }
+                            }
+                            .glyphicon-chevron-right{
+                                background: url('#{$imageurl}/arrow-next.png') no-repeat; height: 25px; width: 12px; right: 0; content: "";  
+                                &::before{
+                                    content: "";
+                                }
+                            }                                  
+                        }
+                        .btn.pull-left{
+                            text-align: left;
+                        }
+                        .btn.pull-right{
+                            text-align: right;
+                        }
+                        small{
+                            color:#222222;font-size: 16px;font-weight: normal;text-transform: uppercase;display: block; padding: 15px 0;                                               
+                        }
+                    }
+                    td{
+                        &.current-day{
+                            .btn,.btn.active{
+                                background:#38B7EA;color:$color-white;
+                                &:hover, &:focus {
+                                    background:#38B7EA;color:$color-white;border-color:#fff;
+                                }
+                                .text-info{
+                                    color:$color-white;
+                                }
+                            }
+                        }
+                        .btn{
+                            font-size: 16px;font-weight:bold;box-shadow:none;
+                            &.btn-info{
+                                background: $color-green;color:$color-white;
+                                &:hover, &:focus {
+                                    background: $color-green;color:$color-white;border-color:#fff;
+                                }
+                                .text-info{
+                                    color:$color-white;
+                                }
+                            }                                            
+                            &:disabled{
+                                &:hover,&:focus{
+                                    background:#f4f4f4;border-color:#fff;color:#65777c;
+                                }
+                            }
+                        } 
+                        .btn-default{
+                            background: #F4F4F4; border-color:$color-white; color:#65777C;font-weight:bold;font-size:16px;                               
+                            &:hover{
+                                background: $color-green;border-color:#fff;color:#FFF;
+                                .text-muted{
+                                    color:#fff;
+                                }
+                            }
+                            .text-muted{
+                                color:#BDC8CA;                                                
+                            }
+                        }
+                    } 
+                }
+            }
+        }
+        .instant-booking{
+            margin-top:15px;
+        }
+    }
+    .rightsection{
+        @include make-sm-column(6);
+        .clinic_name{
+            color:#333333;font-weight:bold;font-size: 18px;text-align:center;margin-top:3px;
+            text-transform:capitalize;
+        }
+        .current_date{
+            font-size:13px;color:#6c6c6c;
+        }
+        .slot-timewrap{
+            padding-top:24px;
+            .slot{
+                height:272px;
+                .row{
+                    margin:0 -5px;
+                    .col-lg-12{
+                        padding-left:5px;
+                    }
+                    .innerbox{
+                        margin-bottom:15px;
+                        h3{
+                            color:#777777;font-weight:bold;font-size:15px;margin-top:0px;margin-bottom:5px;
+                        }
+                        .col{
+                            @include make-xs-column(4);@include make-sm-column(3);padding:0 5px;
+                            a{
+                                text-decoration:none;display:block;margin:5px 0;background:#E2E9F1;font-weight:bold;font-size:14px;color:#545454;text-align:center;line-height:55px;
+                                &.current{
+                                    background:  $color-green; color:$color-white;
+                                } 
+                                &.booked{
+                                    background:#F9F9F9; cursor: default; pointer-events: none; color: #AAB7B9;
+                                }
+                            }
+                        }
+                    }
+                }
+                .mCSB_container_wrapper > .mCSB_container{
+                    padding:0px;
+                }
+            }
+        }
+        .choose_appointment{
+            margin-top:20px;
+            ul{
+                text-align:center;margin-bottom:0px;
+                li{
+                    padding:0 10px;
+                    span{
+                        color:#333333; font-size: 18px;font-weight:bold;display:block;margin-top:10px;
+                    }
+                    a{
+                        background-color:#E2E9F1;border-radius:50%;display:block;height:80px;padding-top:23px;width:80px;
+                        background-image: url('#{$imageurl}/booking-icon.png');background-repeat: no-repeat;@include transition(none);                                         
+                        &.phone{
+                            background-position:center 26px;
+                        }
+                        &.video{
+                            background-position:25px -130px;
+                        }
+                        &.clinic{
+                            background-position:center -279px;
+                        }
+                        &.active{
+                            background-color: $color-green;
+                            &.phone{
+                                background-position:center -55px;
+                            }
+                            &.video{
+                                background-position:25px -202px;
+                            }
+                            &.clinic{
+                                background-position:center -360px;
+                            }
+                        }                                    
+                    }
+                }
+            }
+        }
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        .leftsection{
+            .booking-datepicker{
+                .well{
+                    table{
+                        th{
+                            small{
+                                font-size:14px;padding:10px 0;
+                            }
+                        }
+                        td{
+                            .btn-default{
+                                font-size:14px;padding:8px 10px;   
+                            }                                            
+                        }
+                    } 
+                } 
+            } 
+        }
+        .rightsection{
+            .slot-timewrap{
+                padding-top:13px;
+                .mCSB_outside + .mCSB_scrollTools {right: -19px;}
+                .slot{
+                    height:229px;
+                    .row{
+                        .innerbox{
+                            .col{
+                                a{
+                                    font-size: 13px;line-height: 39px;
+                                }
+                            } 
+                        } 
+                    } 
+                } 
+            }
+            .choose_appointment{
+                ul{
+                    display:table;
+                    li{
+                        padding:0 5px;display:table-cell;width:1%;
+                        span{
+                            font-size:15px;
+                        }
+                        a{
+                            width:60px;height:60px;margin:0 auto;
+                            &.phone{
+                                background-position:center 17px;
+                            }
+                            &.video{
+                                background-position: 15px -139px;
+                            }
+                            &.clinic{
+                                background-position: center -289px;
+                            }
+                            &.active{                            
+                                &.phone{
+                                    background-position:center -64px;
+                                }
+                                &.video{
+                                    background-position:15px -210px;
+                                }
+                                &.clinic{
+                                    background-position:center -371px;
+                                }
+                            } 
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .leftsection{
+            .booking-datepicker{
+                .well{
+                    table{
+                        th{
+                            small{
+                                font-size:14px;padding:10px 0;
+                            }
+                        }
+                        td{
+                            .btn-default{
+                                font-size:14px;padding:6px 9px;   
+                            }                                            
+                        }
+                    } 
+                } 
+            } 
+        }
+        .rightsection{
+            .slot-timewrap{
+                padding-top:13px;
+                .mCSB_outside + .mCSB_scrollTools {right:-15px;}
+                .slot{
+                    height: auto;max-height: 245px;
+                    .row{
+                        .innerbox{
+                            .col{
+                                a{
+                                    font-size:12px;line-height:35px;
+                                }
+                            } 
+                        } 
+                    } 
+                } 
+            }
+            .choose_appointment{
+                ul{
+                    display:table;
+                    li{
+                        padding:0 5px;display:table-cell;width:1%;
+                        span{
+                            font-size:15px;
+                        }
+                        a{
+                            width:60px;height:60px;margin:0 auto;
+                            &.phone{
+                                background-position:center 17px;
+                            }
+                            &.video{
+                                background-position: 15px -139px;
+                            }
+                            &.clinic{
+                                background-position: center -289px;
+                            }
+                            &.active{                            
+                                &.phone{
+                                    background-position:center -64px;
+                                }
+                                &.video{
+                                    background-position:15px -210px;
+                                }
+                                &.clinic{
+                                    background-position:center -371px;
+                                }
+                            } 
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

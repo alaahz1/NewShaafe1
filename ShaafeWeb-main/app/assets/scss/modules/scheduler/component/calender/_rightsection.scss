@@ -1,0 +1,172 @@
+.rightsection{
+    border:1px solid #E5E5E5;background-color:#fff;
+    .apointment-header{
+        border-bottom:1px solid #E5E5E5;
+        ul{
+            li{
+                a{
+                    border:0px;text-align:left;border-radius:0px;color:$nav-text;
+                    h4{
+                        margin-bottom:5px;margin-top:5px;font-size:17px;
+                    } 
+                    span{
+                        color:$color-blue;
+                    }
+                    &:hover,&:focus{
+                        background-color:transparent;
+                    }
+                }
+                &+li{
+                    border-left:1px solid #E5E5E5; 
+                }
+                &.active{
+                    a{
+                        background-color:$color-blue;color:#fff;
+                        span{
+                            color:#fff;
+                        }
+                    }
+
+                }
+            }
+        }
+    }
+    .appointment-body{
+        height:446px;
+        overflow-y:auto;
+        .tab-pane >ul{                    
+            > li{
+                padding:10px 15px;position:relative;
+                &+li{
+                    border-top:1px solid #E5E5E5;
+                }
+                .innerbox{
+                    position: relative;padding-left:77px;
+                    .img-box{ 
+                        cursor:pointer;margin-right:20px;position:absolute;left:0px;top:0px;
+                        img{
+                            width:64px;height:64px;border:1px solid #dfdfdf;
+                        }
+                    }
+                    .content{ 
+                        @include flexbox();align-items: center; justify-content: space-between;min-height: 100%;                       
+                        p{
+                            margin-bottom:0px;padding-right:20px;color:#2A303E;font-size:14px;min-width: 0;
+                            span{
+                                &.name{
+                                    font-weight:normal;cursor:pointer;@include transition(all 0.3s ease 0s);font-weight:bold;text-transform:capitalize;
+                                    &:hover{
+                                        color:$color-green;
+                                    }   
+                                }                                    
+                                &.reason{
+                                    display:block;margin-top:5px;
+                                }
+                            }
+                            .addlink{
+                                display:inline-block;margin-top:4px;width:100%;
+                            }
+                        }
+                    }
+                    .dropdown{
+                        right:0px;position: absolute;top:10px;
+                        .dropdown-menu{
+                            left: auto;right:-10px;margin-top:10px;
+                            &:before {
+                                position:absolute;top:-7px;right:6px;display:inline-block;border-right: 7px solid transparent;  border-bottom: 7px solid #CCCCCC;  border-left: 7px solid transparent;  border-bottom-color: rgba(0, 0, 0, 0.2);  content: '';
+                            }
+                            &:after{
+                                position:absolute;top:-6px;right:7px;display:inline-block;border-right: 6px solid transparent;  border-bottom: 6px solid #ffffff;  border-left: 6px solid transparent;  content: '';
+                            }
+                            li{
+                                a{
+                                    padding:8px 15px;color:#444444;font-weight:bold;text-transform:uppercase;                                        
+                                    &:hover{
+                                        background-color:  $color-green;color: #fff;
+                                    }
+                                }
+                                &+li{
+                                    border-top:1px solid $border-color;
+                                }
+                            }
+                        }
+                        &.open{
+                            .dropdown-menu{                                                         
+                                @include animation-duration(0.3s);@include animation-name(slide-up);@include animation-delay(0s);
+                                @include animation-timing-function(ease-out);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(min-width:1200px) and (max-width:1399px){
+        .apointment-header{
+            ul{
+                li{
+                    a{                    
+                        h4{
+                            margin-bottom:5px;margin-top:5px;font-size:15px;
+                        } 
+
+                    }               
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-sm-max){
+        .apointment-header{
+            ul{
+                li{
+                    a{
+                        padding:10px 10px;
+                        h4{
+                            font-size:13px;
+                        } 
+
+                    }               
+                }
+            }           
+        }
+        .appointment-body{
+            .tab-pane >ul{
+                >li{
+                    .innerbox{
+                        padding-left: 54px;
+                        .img-box{
+                            margin-right:12px;
+                            img{
+                                width:45px;height:45px;
+                            }
+                        }
+                        .content{
+                            p{
+                                font-size:13px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        margin-top:15px;
+        .apointment-header{            
+            ul{
+                li{
+                    float:none;display:table-cell;
+                    a{                    
+                        margin:0px;
+                        h4{
+                            line-height:18px;
+                        }
+                    }               
+                }
+            }            
+        }
+        .appointment-body{
+            height:auto;max-height:400px;min-height:100px;            
+        }
+    }
+}

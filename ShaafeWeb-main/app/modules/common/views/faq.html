@@ -1,0 +1,20 @@
+<main class="main-content faq-page">
+    <div class="container">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 translate=''>FAQ</h3>
+            </div>
+            <div class="panel-body">
+                <div  ng-show="listLoader"><td colspan="5"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></div>
+                <div class="quest" ng-repeat="faq in faqList">
+                    <h2>{{faq.question}}</h2>
+                    <p ng-bind-html="faq.answer | htmlSafe"></p>                    
+                </div>                
+                <div class="quest" ng-show="noRecordFound"><td colspan="2"> <div class="alert alert-danger text-center mb-0"> No Faq Found !</div></td></div>                 
+            </div>
+        </div>
+    </div>
+</main>
+<style>
+    body{padding-top: 0;}
+</style>

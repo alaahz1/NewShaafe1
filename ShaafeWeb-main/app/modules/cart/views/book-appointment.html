@@ -1,0 +1,59 @@
+<main class="main-content cart_bookappoinment-page">
+    <div class="container-fluid">
+        <div class="inner_section">
+            <div class="head clearfix">
+                <h3 ng-show="userRole === 'patient' && cartStepOne">{{'SELECT_REASON_&_ADD_NOTE'|translate}}</h3>
+                <h3 ng-show="!userRole === 'patient' && cartStepOne">{{'SELECT_PATIENT'|translate}}, {{'SELECT_REASON_&_ADD_NOTE'|translate}}</h3>
+                <h3 ng-if="cartStepTwo" translate='QUESTIONNAIRE'>Questionnaire</h3>
+                <h3 ng-if="cartStepThree" translate="PAYMENT">Payment</h3>
+                <h3 ng-if="cartStepFour" translate="APPOINTMENT_REQUESTED">Appointment Requested</h3>
+
+                <ul id="progressbar">
+                    <li class="active"></li>
+                    <li ng-class="activeStepTwo || ((cartStepThree==true || cartStepTwo==true || cartStepFour==true) ? 'active':'')"></li>
+                    <li ng-class="activeStepThree || ((cartStepThree==true || cartStepFour==true) ? 'active':'')"></li>
+                    <li ng-class="activeStepFour"> </li>
+                </ul>
+            </div>
+            <cart-step-one ng-show="cartStepOne"></cart-step-one>
+            <cart-step-two ng-show="cartStepTwo"></cart-step-two>
+            <cart-step-three ng-show="cartStepThree"></cart-step-three>
+            <cart-step-four ng-show="cartStepFour"></cart-step-four>
+        </div>
+    </div>
+</main>
+
+<div class="modal fade" id="term_condition_modal" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg common-modal termsandcondition-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="assets/images/icon-cross.png" alt="cross" /></button>
+                <h4 class="modal-title">AL SHAFE  Informed Consent Form</h4>
+            </div>
+            <div class="modal-body">
+                <p>The following terms and conditions of use (the “Terms of Use”) describe the terms on which you (referred to in this document as “you” or “user”) are permitted to use of AL SHAFE telemedicine platform, website, and mobile applications, referred to as “AL SHAFE” herein, owned and controlled by AORM LLC. including the www.alshafe.com website (the “Site”) and the services offered to users through the Site or mobile applications (“Services”). Before you register for access to the website or Services, please read all Terms of Use carefully. The Terms of Use constitute the legal agreement between the User and AL SHAFE. Your user of the Site and /or the Services is an acceptance of the Terms of Use. If you don’t agree to the Terms of Use, you may not access the Site or use the Services. compliance with these Terms of Use is a condition to your use of the Site. Please also refer to our Privacy Policy for a description of our privacy practices and policies, including collecting and managing User’s personal financial and health information.</p>
+                <h2>1. Not Medical Advice or Services</h2>
+                <p>The content and information available through the Site and Services, including but not limited to video, audio, text, email, copy, photos, graphics, or any other visual contents are not intended as a substitute for medical professional help or advice in any form. It is intended to be used for information only. You should not rely on information contained in or the Services available through this Site or AL SHAFE platform interfaces and properties in rendering a diagnosis or considering a course of treatment.</p>
+                <p>All physicians who provide telehealth services to ALSHAFE customers via ALSHAFE platform interfaces and properties are independent healthcare providers from the United States of America or other countries. All these physicians provide clinical services via the AL SHAFE platform interfaces and properties to customers of AL SHAFE. All healthcare providers identified or accessible on the Site are independent providers and are not employed by or affiliated with AL SHAFE. </p>
+                <p>All information provided by AL SHAFE or in connection with any communications supported by AL SHAFE, including but not limited to communications with AL SHAFE medical experts is for general informational purposes only, and is in no way intended to create a physician – patient relationship as defined by state and federal law.</p>
+                <h2>2.  Your Information or User’s Information</h2>
+                <p>"Your Information" or “User’s Information” is defined as any information you provide to AL SHAFE in any form uploaded directly to AL SHAFE platform (e.g., websites and mobile applications) or sent via any possible method to AL SHAFE or any users of AL SHAFE platform (e.g., websites and mobile applications). </p>
+                <p>You agree that (a) Your Information shall not be false, inaccurate, abusive ,misleading, fraudulent, defamatory, unlawfully harassing, or threatening; (b) Your Information shall not violate or infringe any copyright, patent, trademark, trade secret or other proprietary rights or rights of publicity or privacy of any person or entity; (c) Your Information shall not contain or transmit any virus or any other harmful component that are intended to damage, interfere with, intercept or expropriate any system, data or personal information; and (d) Your Information shall not create liability for AL SHAFE.</p>
+                <p>You agree not to communicate with other site users through unsolicited telephone calls, e-mail, mailings or any other method of communication. You represent and guarantee to AL SHAFE and its Providers that you have the legal right and authorization to provide all User Information to AL SHAFE and its Providers for use as set forth herein and required by AL SHAFE and the Providers. </p>
+                <h2>3. Links</h2>
+                <p>AL SHAFE makes no representations whatsoever about any other website that you may access through this Site. We are not responsible for and do not whatsoever endorse or recommend any of the content on these sites, nor are we responsible for your use of these sites or any transactions you perform on them. Please be aware that any policies that govern this Site, including these Terms of Use and our Privacy Policy, do not govern the linked websites.</p>
+                <h2>4. Ownership </h2>
+                <p>All pages within this Site and any material made available for download are the property of AL SHAFE, or its licensors or suppliers, as applicable. The Site is protected by United States and international copyright and trademark laws.</p>
+                <h2>5.  Termination of the Site or the Services</h2>
+                <p>AL SHAFE reserves the right to terminate your access to the Site or shut down the Site or the Services at any time for any reason or for no reason, without liability to you or any other person or entity. AL SHAFE need not provide you with any prior notice of any such termination or shutdown.
+                </p>
+                <h2>6.  Limitation of Liability for Use of Site</h2>
+                <p>Under no circumstances will AL SHAFE and any other third party mentioned on the Site be liable under any section of these Terms of Use or under contract, negligence, strict liability or any other legal or equitable theory for any indirect, incidental, exemplary or consequential damages (including, without limitation, loss of use, lost profits, loss of data or information of any kind, or business interruption, or loss of business goodwill or opportunity) arising out of or relating in any way to the Site, site-related services, content or information contained within the Site, and/or any linked website, and whether or not we have been advised of the possibility of such loss or damages. Your sole remedy for dissatisfaction with the Site, site-related services, and/or linked websites is to stop using the site and/or those services. To the extent any aspects of the foregoing limitations of liability are not enforceable, the maximum liability of AL SHAFE to you with respect to your use of this site is 500 (five hundred dollars).</p>
+                <h2>7.  Copyright</h2>
+                <p>All content appearing on this website is the copyrighted property of AL SHAFE unless otherwise noted. Reproduction or storage of materials retrieved from these Site or Services is subject to the U.S. Copyright Act of 1976, Title 17 U.S.C. No party may link to or frame any portion of this Site without the express prior written consent of AL SHAFE.</p>
+                <h2>8.  Right to Modify Revisions</h2>
+                <p>AL SHAFE reserves the right to modify these Terms of Use at any time, effective upon posting. Any use of this website after such changes will be deemed an acceptance of those changes. You agree to review the Terms of Use each time you access this website so that you may be aware of any changes to these Terms.</p>
+            </div>
+        </div>
+    </div>
+</div>

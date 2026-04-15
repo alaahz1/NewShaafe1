@@ -1,0 +1,30 @@
+&.c-footer{
+	.footermiddle{
+		text-align: right;
+		ul{ padding-right:0;
+		}
+		.middlelogo{
+			a{
+				+ a{margin-right: 15px; margin-left: 0;}
+			}
+		}
+	}
+	@include media-breakpoint-down(md){
+		.footermiddle{
+			.middlelogo{
+				a{
+					+ a{margin-right: 4px; margin-left: 0;}
+				}
+			}
+		}
+	}
+	@include media-breakpoint-down(sm){
+		.footermiddle{
+			.middlelogo{
+				a{
+					+ a{margin-left:0; margin-right: 10px;}
+				}
+			}
+		}
+	}
+}

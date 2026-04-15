@@ -1,0 +1,309 @@
+<!--<div class="panel panel-default">-->
+
+    <main class="main-content create_profile_page">
+        <div class="container-fluid"> 
+            <form name="form" novalidate>
+                <div class="panel panel-default">
+                    <div class="panel-heading"><h3>{{'DIAGNOSIS' |translate}}</h3></div>
+                    <div class="panel-body">
+                        <div class="row flexRow">
+                            <div class="col-lg-6 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'ICD_CODE' |translate}}</label>
+                                    <div class="morebtn-box">
+                                        <input ng-model="prescriptionFrm.icd_code" type="text" id="icd10" placeholder="{{'ICD_CODE' |translate}}" name="icd_code" class="form-control">
+
+                                        <button type="button" ng-click="addMoreIcdCode()" class="btn btn-default btn-more" tooltip-placement="top"> <img src="assets/images/icon-plusgray.png" alt="icon" /></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                <span class="tags"  ng-repeat="(index,icd) in icdCodeArray">{{icd}}<a href="javascript:void(0);"  ng-click="removeIcdArray(index);"><img src="assets/images/cancel.png" alt="icon" class="img-responsive" /></a></span>
+                            </div>
+                            <div class="col-lg-6 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'OTHER_ICD_CODE' |translate}}</label>
+                                    <input type="text" id="otherIcdCode" class="form-control" placeholder="{{'OTHER_ICD_CODE' |translate}}" ng-model="prescriptionFrm.other_icd_code">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row flexRow">
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'DISPOSITION' |translate}}</label>
+                                    <textarea ckeditor="options" class="form-control" placeholder="{{'ENTER_DISPOSITION'| translate}}" name="disposition" rows="5" ng-model="prescriptionFrm.disposition" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="panel panel-default">
+                    <div class="panel-heading"><h3>{{'PRESCRIPTION' |translate}}</h3></div>
+                    <div class="panel-body">
+                        <div class="addMoreHeading ">
+                            <h3 class="m-0"></h3>
+                            <a href="javascript:void(0);" ng-click="addMoreMedicine()">
+                                + {{'ADD' |translate}}
+                            </a>
+                        </div>
+                        <div class="row flexRow">
+                            <div class="col-lg-3 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label >{{'MEDICINE_AND_DOSE' |translate}}</label>
+                                    <input type="text" class="form-control" name="medicine" placeholder="{{'ENTER_MEDICINE_AND_DOSE' |translate}}" minlength="3" ng-model="medicineObj.medicine">
+                                    <span class="text-danger" ng-show="form.medicine.$error.minlength">{{'PLEASE_ENTER_MEDICINE_AT_LEAST_3_CHARACTERS' |translate}}</span>
+                                </div>
+                            </div> 
+                            <div class="col-lg-3 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'DOSE_UNIT' |translate}}</label>
+                                    <select selectpicker ng-model="medicineObj.dose" data-style="btn-ttc" name="Choose Dose" class="form-control selectpicker" mobile-select data-size="7" required>
+                                        <option value="" disabled>{{'CHOOSE_DOSE_UNIT' |translate}}</option>
+                                        <option ng-repeat="dose in drugsDoses" value="{{dose.symbol}}">{{dose.symbol}}</option>
+                                    </select>                               
+                                </div>                  
+                                <div class="form-group" ng-show="medicineObj.dose == 'other'">                                 
+                                    <input type="text" class="form-control" placeholder="Enter Dose" ng-model="otherDose">                               
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'FORM' |translate}}</label>
+                                    <select selectpicker  ng-model="medicineObj.form" data-style="btn-ttc" name="Choose Form" class="form-control selectpicker" mobile-select data-size="7" required>
+                                        <option value="" disabled>{{'CHOOSE_FORM' |translate}}</option>
+                                        <option ng-repeat="form in drugsForm" value="{{form.symbol}}">{{form.symbol}}</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" ng-show="medicineObj.form == 'other'">                                 
+                                    <input type="text" class="form-control" placeholder="Enter Form" ng-model="otherForm">                               
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'ROUTE' |translate}}</label>
+                                    <select selectpicker  ng-model="medicineObj.route"  data-style="btn-ttc" name="Choose Route" class="form-control selectpicker" mobile-select data-size="7" required>
+                                        <option value="" disabled>{{'CHOOSE_ROUTE' |translate}}</option>
+                                        <option ng-repeat="route in drugsRoute" value="{{route.value}}">{{route.label}}</option> 
+                                    </select>
+                                </div>
+                                <div class="form-group" ng-show="medicineObj.route == 'other'">                                 
+                                    <input type="text" class="form-control" placeholder="Enter Route" ng-model="otherRoute">                               
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row flexRow">
+
+                            <div class="col-lg-3 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label >{{'FREQUENCY' |translate}}</label>
+                                    <input type="text" class="form-control" placeholder="{{'ENTER_FREQUENCY' |translate}}" ng-model="medicineObj.frequency">
+                                </div>
+                            </div> 
+                            <div class="col-lg-3 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label >{{'DISPENSE' |translate}}</label>
+                                    <input type="text" class="form-control" placeholder="{{'ENTER_DISPENSE' |translate}}" name="dispense" ng-model="medicineObj.dispense" minlength="1" maxlength="15">
+                                    <span class="text-danger" ng-show="form.dispense.$error.minlength">{{'DISPENSE_SHOULD_BE_BETWEEN_6_TO_15_CHARACTERS' |translate}}</span>
+                                    <span class="text-danger" ng-show="form.dispense.$error.maxlength && !form.dispense.$error.minlength">{{'MAXIMUM_15_CHARACTERS_ARE_ALLOWED' |translate}}</span>
+                                </div>
+                            </div> 
+                            <div class="col-lg-3 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label> {{'REFILLS' |translate}}</label>
+                                    <input type="text" class="form-control" name="refill" placeholder="{{'ENTER_REFILLS' |translate}}" ng-model="medicineObj.refill" minlength="1" maxlength="3" >
+                                    <!-- ng-pattern="/^[0-9]{1,3}$/" -->
+                                    <span class="text-danger" ng-show="form.refill.$invalid">{{'ONLY_INTEGER_VALUE_ALLOWED' |translate}}</span>
+                                    <span class="text-danger" ng-show="form.refill.$error.minlength">{{'REFILL_SHOULD_BE_BETWEEN_1_TO_3_CHARACTERS' |translate}}</span>
+
+                                </div>
+                            </div> 
+                            <div class="col-lg-3 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label >{{'VALIDITY_OF_MEDICINE' |translate}}</label>
+                                    <select selectpicker  data-style="btn-ttc" name="title" class="form-control selectpicker" mobile-select data-size="7" ng-model="medicineObj.validity">
+                                        <option value="" >{{'SELECT_VALIDITY_OF_MEDICINE' |translate}}</option>
+                                        <option value="1 Week" >{{'1_WEEK' |translate}}</option>
+                                        <option value="1 Month" >{{'1_MONTH' |translate}}</option>
+                                        <option value="3 Months" >{{'3_MONTH' |translate}}</option>
+                                        <option value="6 Months" >{{'6_MONTH' |translate}}</option>
+                                        <option value="A Year" >{{'A_YEAR' |translate}}</option>
+                                    </select>
+                                </div>
+                            </div> 
+                        </div>
+                        <div class="row flexRow">
+                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                <span class="tags"  ng-repeat="(index,med) in medicineArray">{{med.medicine}}, {{med.dose}},{{med.form}} ,{{med.route}},{{med.frequency}}, {{med.dispense}},{{med.refill}},{{med.validity}} <a href="javascript:void(0);"  ng-click="removeMedicineArray(index);"><img src="assets/images/cancel.png" alt="icon" class="img-responsive" /></a></span>                             
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-default">
+                    <div class="panel-heading"> <h3>{{'ORDERS' |translate}}</h3></div>
+                    <div class="panel-body">
+                        <div class="row flexRow">
+                            <div class="col-lg-6 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    <label >{{'CHOOSE_IMAGING' |translate}}</label>                                
+                                    <select selectpicker multiple title="{{'CHOOSE_IMAGING' |translate}}" data-style="btn-ttc" class="form-control selectpicker" mobile-select data-size="7" data-ng-model="prescriptionFrm.radiology" name="radiology_id">
+                                        <option value="{{radiology.id}}" ng-repeat="radiology  in radiologyListArry" >{{radiology.name}}</option>
+                                    </select>                                
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'OTHER_RADIOLOGY' |translate}}</label>
+                                    <input type="text" id="otherRadiology" class="form-control" placeholder="{{'OTHER_CODE_OR_NAME' |translate}}" ng-model="prescriptionFrm.other_radiology">
+                                </div>
+                            </div>
+                        </div>
+                        <!--                    <div class="addMoreHeading">
+                                                <h3>Lab Test</h3>
+                                                <a href="javascript:void(0);" ng-click="addMoreLabTest()">
+                                                    + More
+                                                </a>
+                                            </div>-->
+                        <div class="row flexRow">
+                            <div class="col-lg-6 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    <label >{{'LAB_TEST' |translate}}</label>                                
+                                    <select selectpicker multiple title="{{'CHOOSE_TEST' |translate}}" data-style="btn-ttc" class="form-control selectpicker" mobile-select data-size="7" data-ng-model="prescriptionFrm.labTest" name="radiology_id">
+                                        <option value="{{labTest.id}}" ng-repeat="(index, labTest) in labTestListArry" >{{labTest.name}}</option>
+                                    </select>                                
+
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'OTHER_LAB_TEST' |translate}}</label>
+                                    <input type="text" class="form-control" id="otherLabTest" placeholder="{{'OTHER_LAB_TEST' |translate}}" ng-model="prescriptionFrm.other_lab_test">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row flexRow">
+                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                <span class="tags"  ng-repeat="(index,lab) in labTestFieldArray">{{lab}}<a href="javascript:void(0);"  ng-click="removeLabTestArray(index);"><img src="assets/images/cancel.png" alt="icon" class="img-responsive" /></a></span>                             
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="panel panel-default">
+                    <div class="panel-heading"> <h3>{{'DISCHARGE_SUMMARY' |translate}}</h3></div>
+                    <div class="panel-body">
+                        <div class="discharge-summary-page">
+                            <div class="searching_div clearfix">
+                                <div class="form-group prescriptionForm">
+                                    <div class="input-group input-group-lg image_preview_box">
+                                        <span class="input-group-btn">
+                                            <input type="file" id ="browseFile" onchange="angular.element(this).scope().uploadPdf(this, 'browse')" ng-model="pdfFile" name="Browse" onClick="this.value = null" class="hidden">
+                                            <button class="btn btn-success" trigger-upload type="button">{{'BROWSE_PDF'| translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="loderBtn"></em></button>
+
+                                        </span>
+                                    </div>                               
+                                </div>            
+                                <div class="rightbox">
+                                    <div class="selectclincs clearfix" ng-show="userRole === 'clinic_admin'">
+                                        <div class="innerbox">
+                                            <label class="lbl" translate="SELECT_CLINIC"></label>
+                                            <select selectpicker mobile-select class="selectpicker form-control" title="Select clinic"  ng-model="selectedClinic" ng-change="getPatientPortal()" data-size="5"  data-style="btn-ttc btn-lg" translate-attr="{title: 'SELECT_CLINIC'}">                
+                                                <option ng-selected="{{clinic.id == selectedClinic}}" ng-repeat="clinic in schedulerClinics" ng-value="clinic.id">{{clinic.clinic_name| capitalize}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="searchbox clinic">
+                                        <div class="input-group">
+                                            <input type="text" data-ng-model="searchByFileName" ng-keypress="($event.which === 13) ? searchDischargeSummery() : 0" class="form-control ng-pristine ng-valid ng-touched" placeholder="Search by name" translate-attr="{placeholder:'SEARCH_BY_NAME'}">
+                                            <span class="input-group-btn">
+                                                <button type="button" class="btn btn-info" ng-click="searchDischargeSummery()"><span class="glyphicon glyphicon-search" aria-hidden="true" ></span></button>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-responsive front-table">
+                            <table class="table table-bordered" ts-wrapper>
+                                <thead>
+                                    <tr>
+                                        <th><div class="thdiv" ts-criteria="original_name|lowercase" translate="PATIENT_PORTAL_FILE"></div></th>
+                                <th class="text-center"><div class="thdiv" translate="ACTION"></div></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="summary in dischargeSummaryDetail">
+                                        <td class="file"><div class="image"><a href="javascript:void(0);" ng-click="downloadDischargeSummary(summary)" download><img src="assets/images/pdf01.png" alt="pdf-icon">  {{summary.original_name}}</a></div></td>
+                                        <td class="text-center">
+                                            <a class="btn btn-info" ng-class="(summary.status == 'send') ? 'btn-success disabled' : 'btn_info'" status="{{summary.status}}" id="send_{{summary.id}}" ng-click="sendDischargeSummery(summary.id)">{{((summary.status == 'send') ? 'SENT' : 'SEND') | translate}}</a>
+                                            <!--                                    <a class="btn btn-success btn-sm disabled send_sent" id="sent_{{summary.id}}" ng-if="summary.status=='send'">SENT</a>-->
+                                        </td>
+
+
+                                    </tr>   
+                                    <tr ng-show="noRecordFound"><td colspan="2"> <div class="alert alert-danger text-center mb-0" translate="NO_DISCHARGE_SUMMARY_FOUND" > No Discharge Summary Found !</div></td></tr> 
+                                </tbody>
+                            </table>            
+                        </div>  
+
+                    </div>
+                </div>
+
+                <div class="panel panel-default">
+                    <div class="panel-heading"> <h3>{{'SIGNATURE' |translate}}</h3></div>
+                    <div class="panel-body">
+                        <div class="row flexRow">
+                            <div class="col-lg-4 col-sm-4 col-xs-12">
+                                <div class="signatureBox form-group" ng-show="doctorSignature !== null && doctorSignature !== ''">
+                                    <div class="signature">
+                                        <img ng-src="{{doctorSignature}}" alt="signature" class="img-responsive">
+                                    </div>
+                                </div>
+                                <div class="form-group" ng-show="doctorSignature == null || doctorSignature == ''">
+                                    <label>{{'UPLOAD_SIGNATURE' |translate}}</label>                        
+                                    <div class="input-group input-group-lg image_preview_box">
+                                        <input type="text" ng-disabled="true" ng-readonly="true"   class="form-control image-preview-filename" placeholder="Upload Signature">
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-info" type="button" translate='UPLOAD'>UPLOAD <em class="fa fa-spinner fa-1 fa-spin" ng-show="signatureBtn"></em></button>
+                                            <input type="file" data-ng-model="signature" file-size id="chkFileDimention" onchange="angular.element(this).scope().uploadSignature(event)" file-model="signature" valid-file accept="image/x-png, image/jpeg" name="signature">
+                                        </span>
+                                    </div>
+                                    <!-- <div class="pic-box" ng-show="profilePic">                                    
+                                        <img class="img-thumbnail img-responsive" ng-src="{{doctorForm.temp_logo}}" alt="logo">
+                                    </div>-->
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="checkbox term_condition bothdetial cardDiv" ng-show="user.doctors[0].signature == null || user.doctors[0].signature == ''">
+                            <label class="i-checks">
+                                <input type="checkbox" ng-model="doctorAkw"> <em></em>
+                                <p class="m-0" translate='DOCTOR_SIGNATURE_ACKNOWLEDGEMENT'>
+                                    I hereby declare, affirm, and certify that I have read and understood the above terms and conditions and privacy policy of the Application and agree to them in their entirety. I understand that my electronic and/or digital signature is intended to and does have the same force and effect as the use of my manual signature. I further declare that the electronic signature utilized in this application and to execute this Acknowledgement is my own, regardless of the form in which it appears.</p>
+                            </label>
+                        </div>
+
+
+                        <div class="step-button btn-toolbar flexRow prescriptionStep">
+                            <div class="btn-group">
+                                <button type="button" class="btn  btn-success" ng-click="submitPrescription()" ng-disabled="prescriptionBtn"> {{'SUBMIT' |translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="prescriptionBtn"></em></button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </main> 
+
+    <script>
+
+        new Def.Autocompleter.Search('icd10', 'https://clinicaltables.nlm.nih.gov/api/icd10cm/v3/search?sf=code,name',
+                {tableFormat: true, valueCols: [0] + [1], colHeaders: ['Code', 'Name']});
+    </script> 

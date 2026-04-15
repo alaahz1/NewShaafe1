@@ -1,0 +1,10 @@
+<main class="main-content patientsurveyview-page">
+    <div class="container-fluid">         
+        <h1 class="font-md" translate='SURVEY'>Survey</h1>        
+        <div class="survey-content" ng-show="isSurvay">            
+            <p ng-bind-html="surveyMessage"></p>
+        </div>                   
+        <div ng-show="noSurvay" class="alert alert-danger text-center mb-0 mt-20" translate='NO_SURVEY_AVAILABLE'>No survey available</div>        
+    </div>
+</main>
+<patient-support></patient-support>

@@ -1,0 +1,26 @@
+.whiteboard_section{
+    .moreoptions{
+        left: 20px; right: auto;
+        .plusicon{
+            .dropup-menu{
+                ul{padding: 0;}  
+                @include translate3d(-50px,0,0);
+            }
+            &.active{
+                .dropup-menu{
+                    @include translate3d(0px,0,0);
+                }
+            }
+        }
+    }
+    .commonbutton{
+        .innerbox{
+            ul.list-inline{ padding: 0;
+            }                        
+        }
+    }
+    .icons-bar{
+        ul {padding: 0;
+        }
+    }
+}

@@ -1,0 +1,191 @@
+<main class="main-content business frontMain">
+    <section class="innerBanner bgFull" style="background-image: url('assets/images/business/banner.jpg');">
+        <div class="container d-flex flex-column justify-content-center h-100">
+            <div class="headingWrap d-flex align-items-end justify-content-center ">
+                <h1 class="heading" translate="BUSINESS">Business</h1>
+            </div>
+        </div>  
+    </section>
+    <section class="serviceSection commonSection">
+            <div class="container">
+                <ul class="list-inline d-flex flex-wrap flex-lg-nowrap mb-0">
+                    <li class="list-inline-item">
+                        <div class="left-content">
+                        <h2 translate="WHY_PARTNER_WITH_SHAAFE">Why partner with SHAAFE?</h2>
+                        <p translate="SHAAFE_TELEMEDICINE_TECHNOLOGY_DELIVERS_A_COMPREHENSIVE_VIRTUAL_CARE_SOLUTION">SHAAFE’s telemedicine technology delivers a comprehensive virtual care solution that your employees will love! Your business can reduce costs, accelerate revenue, and connect your employees to the care they need when and where they need it. </p>
+                        <a href="javascript:void(0);" ng-click="openRequestModal()"  class="btn btn-primary ripple-effect" translate="REQUEST_INFO">Request info</a>
+                        </div> 
+                    </li>
+                    <li  class="list-inline-item">
+                        <div class="right-content">
+                             <div class="right-content__box">
+                                 <div class="content d-flex">
+                                    <div class="img">
+                                     <em class="icon icon-phone-call"></em>
+                                    </div>
+                                     <p translate="QUICK_ACCESS_TO_URGENT_CARE_FROM_HOME,_WORK_OR_ANYWHERE">24/7, quick access to urgent care from home, work, or anywhere</p>
+                                 </div>
+                                 <div class="content d-flex">
+                                    <div class="img">
+                                     <em class="icon icon-users"></em>
+                                    </div>
+                                     <p translate="GROUP_PLANS_FOR_EMPLOYEES_AND_THEIR_FAMILIES_AT_SPECIAL_RATES">Group plans for employees and their families at special rates</p>
+                                 </div>
+                                 <div class="content d-flex">
+                                    <div class="img">
+                                     <em class="icon icon-eye-off"></em>
+                                    </div>
+                                     <p translate="LOWER_ABSENTEEISM">Lower absenteeism</p>
+                                 </div>
+                                 <div class="content d-flex">
+                                    <div class="img">
+                                     <em class="icon icon-arrow-up-circle"></em>
+                                    </div>
+                                     <p translate="HIGHER_UTILIZATION">Higher utilization</p>
+                                 </div>
+                                 <div class="content d-flex">
+                                    <div class="img">
+                                     <em class="icon icon-smile"></em>
+                                    </div>
+                                     <p translate="REDUCE_HEALTHCARE_COSTS">Reduce healthcare costs</p>
+                                 </div>
+                             </div>
+                         </div>
+                    </li>
+                </ul>
+            </div>
+        </section> 
+    <section class="imageSection">
+        <div class="container">
+            <div class="imageSection__img text-center">
+                <img src="assets/images/business/business-collarge.png" alt="business-collarge" class="img-fluid">
+            </div>
+            <!-- <div class="row mb-4">
+                <div class="col-6 custom-gutter text-right img-top-left">
+                    <img src="assets/images/business/doctors.png" alt="doctors" class="img-fluid">
+                </div>
+                <div class="col-6 img-position-right">
+                    <img src="assets/images/business/patient.png" alt="patient" class="img-fluid">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6 img-position-left">
+                    <img src="assets/images/business/doctor.png" alt="doctor" class="img-fluid">
+                </div>
+                <div class="col-6 custom-gutter img-bottom-right">
+                    <img src="assets/images/business/meeting.png" alt="meeting" class="img-fluid">
+                </div>
+            </div> -->
+        </div>
+    </section>
+</main>
+<div class="modal fade commonModal frontMain" id="requestinfo" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-default">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" ng-click="closeRequestModal()" aria-label="Close">
+                    <span aria-hidden="true"><em class="icon-cancel"></em></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h3 translate="WE_ARE_HERE_TO_HELP">We are here to help</h3>
+                <h6 translate="CONTACT_US_BY_FILLING_UP_THIS_FORM">Contact us by filling up this form. Should you need anything, our SHAAFE representative will be there to support.</h6>
+                <form name="form" novalidate>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group focusField">
+                                <input type="text" class="form-control" placeholder="{{'FULL_NAME'|translate}}" name="name" ng-model="requestForm.name" required>
+
+                                <label>{{'FULL_NAME'|translate}}<span class="text-danger">*</span></label>
+                                <div ng-show="form.$submitted || form.name.$touched">
+                                    <span class="text-danger" ng-show="form.name.$error.required" >{{'FULL_NAME_IS_REQUIRED'|translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group focusField">
+                                <input type="email" class="form-control" placeholder="{{'EMAIL'|translate}}" name="email" ng-model="requestForm.email" required >
+                                <label >{{'EMAIL'|translate}}<span class="text-danger">*</span></label>
+                                <div ng-show="form.$submitted || form.name.$touched">
+                                    <span class="text-danger" ng-show="form.name.$error.required" >{{'EMAIL_IS_REQUIRED'|translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group"> 
+                                <select class="forrm-control selectpicker" data-size="5" name="purchase_item" title="{{'PURCHASE_TIME_FRAME' | translate}} *" ng-model="requestForm.purchase_item" required>
+                                    <option value="< 6 month">{{'LESS_THEN_6_MONTH' |translate}}</option>
+                                    <option value="6-12 month">{{'6_TO_12_MONTH' |translate}}</option>
+                                    <option value="> 1 year"> {{'GRATER_THEN_1_YEAR' |translate}}</option>
+                                    <option value="Unknown">{{'UNKNOWN' |translate}}</option>
+                                    <option value="Not purchasing">{{'NOT_PURCHASING' |translate}}</option>
+ 
+                                </select>
+                                <div ng-show="form.$submitted || form.purchase_item.$touched">
+                                <span class="text-danger" ng-show="form.purchase_item.$error.required"> {{'PURCHASE_TIME_FRAME_IS_REQUIRED'|translate}}</span>
+                            </div>
+                            </div>
+                            
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group focusField">
+                                <input type="text" class="form-control" name="company_name" placeholder="{{'COMPANY_NAME' | translate}}"  ng-model="requestForm.company_name">
+                                <label >{{'COMPANY_NAME' | translate}}</label>
+                                <div ng-show="form.$submitted || form.company_name.$touched">
+                                    <span class="text-danger" ng-show="form.company_name.$error.required" >{{'COMPANY_NAME_IS_REQUIRED'|translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group focusField">
+                                <input type="text" class="form-control" placeholder="{{'JOB_TITLE' | translate}}" name="job_title" ng-model="requestForm.job_titile">
+                                <label >{{'JOB_TITLE' | translate}}</label>
+                                <div ng-show="form.$submitted || form.job_title.$touched">
+                                    <span class="text-danger" ng-show="form.job_title.$error.required">{{'JOB_TITLE_IS_REQUIRED'|translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group focusField">
+                                <input type="text" class="form-control" placeholder="{{'PHONE_NUMBER' | translate}}" name="phone_number" ng-model="requestForm.phone_number">
+                                <label >{{'PHONE_NUMBER' | translate}}</label>
+<!--                                <div ng-show="form.$submitted || form.phone_number.$touched">
+                                    <span class="text-danger" ng-show="form.phone_number.$error.required">Phone number is required.</span>
+                                </div>-->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group focusField">
+                                <textarea rows="5" class="form-control" name="tell_us" placeholder="{{'TELL_US_HOW_WE_CAN_HELP_YOU' | translate}}" ng-model="requestForm.tell_us" ></textarea>
+                                <label >{{'TELL_US_HOW_WE_CAN_HELP_YOU' | translate}}</label>
+                                <div ng-show="form.$submitted || form.tell_us.$touched">
+                                    <span class="text-danger" ng-show="form.tell_us.$error.required">{{'TELL_US_HOW_WE_CAN_HELP_YOU' | translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button class="btn btn-primary btn-lg ripple-effect" ng-click="requestUs()" type="submit" ng-disabled="requestBtn">{{'SUBMIT' |translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="requestBtn"></em></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function requestinfo() {
+        $("#requestinfo").modal('show');
+    } 
+    $(document).ready(function () {
+        $(window).scrollTop(0);
+    });
+
+</script>
+

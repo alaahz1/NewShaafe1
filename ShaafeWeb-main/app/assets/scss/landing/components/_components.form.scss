@@ -1,0 +1,166 @@
+.form-group,
+.input-group {
+    margin-bottom: 20px;
+    position: relative;
+
+    label {
+        font-size: 16px;
+        font-family: 'Gotham-Book';
+        color: #707070;
+        display: block;
+        margin-bottom: 5px;font-weight:400;
+    }
+    .form-control {
+        color: color(600);
+        font-size: 16px;
+        font-family:'Gotham-Book';
+        border-radius: 5px;
+        height: 50px;
+        border-color:rgba(#83909E,0.64);
+
+        &:focus {
+            outline: none;
+            box-shadow: none;
+            border-color: color(500);
+        }
+
+        &:valid,
+        &:invalid {
+            &:focus {
+                outline: none;
+                box-shadow: none;
+            }
+        }
+        &.bootstrap-select{
+          padding: 0 !important; margin: 0;
+        }
+    }
+
+    textarea.form-control {
+        height: auto;
+        resize: none
+    }
+
+    @include placeholder {
+        color: rgba(color(600),0.49);
+        opacity: 1;
+    }
+
+    input.form-control,
+    textarea.form-control {
+        padding: 11px 20px 10px;
+    }
+    .dateIcon, .timeIcon{
+      position: relative;
+      input{padding-right: 40px !important;}
+      &:after{
+        right:15px; position: absolute;top:16px;content: "\e905";
+        font-family: 'icomoon';color:#B1B2B4;
+        font-size:20px;line-height: 20px;
+      }
+ 
+    }
+    .dateIcon{
+      &:after{content:"\e902";}
+    }
+    .moreField{
+      position: relative; padding-right: 55px;
+      a{
+        position: absolute;right: 0; height: 50px;width: 50px;@include align-center(all);
+        border-radius:5px; border:1px solid rgba(#83909E,0.64); color:color(400); top: 0; cursor: pointer;
+        &:hover{color:color(500); border-color:color(500);}
+        &.removeField{
+          i{position: absolute; height: 2px; background:rgba(#83909E,0.64); width: 20px; left: 50%; top: 50%;
+            transform:translate(-50%,-50%);
+          }
+          &:hover{
+            i{background:color(400);}
+          }
+        }
+      }
+      .tags{min-height:50px; display: block;}
+    }
+    @include media-breakpoint-down(lg){
+      .form-control {height: 44px; font-size:15px; padding: 8px 15px;}
+      input.form-control,
+      textarea.form-control {
+          padding:9px 15px;
+      }
+      .dateIcon, .timeIcon{
+        &:after{
+          top:13px;font-size:18px;
+        }
+      }
+      .moreField{
+        position: relative; padding-right: 50px; min-height:44px;
+        a{height: 44px;width: 44px;}
+        .tags{min-height:44px;}
+      }
+    }
+    @include media-breakpoint-down(sm){
+      margin-bottom: 15px;
+      .form-control {height: 40px;padding: 8px 15px;}
+      input.form-control,
+      textarea.form-control {
+          padding:8px 15px;
+      }
+      .dateIcon, .timeIcon{
+        &:after{
+          top:10px;
+        }
+      }
+      .moreField{
+        position: relative; padding-right:45px;
+        a{height: 40px;width: 40px;
+          &.removeField{
+            i{width: 15px;}
+          }
+        }
+        .tags{min-height:40px;}
+      }
+    }
+}
+.focusField{
+  @include placeholder {
+    color: color(50);
+  }
+  input:focus, textarea:focus{background-color: #fff;}
+  input:focus + label, textarea:focus + label, &.isFocused label,&.hash-value label
+  {
+    font-size: 12px;color:color(600);font-family: 'Gotham-Book';margin-bottom: 0;
+    background-color: #fff;top:-9px;left:16px;padding:0 5px;
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover, 
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,{
+    background-color: #fff !important;
+    + label{
+      top:-10px;left:16px;padding:0 5px;font-size: 12px;margin-bottom: 0;
+    background-color: #fff;
+    }
+  }
+   label{
+    position:absolute;cursor:text;opacity:1;transition:.2s ease all;pointer-events:none;user-select:none;
+    top:13px;left:21px;color:#83909E;font-family:'Gotham-Book';z-index: 3;
+    span{font-size:16px;}
+  }
+
+  @include media-breakpoint-down (lg) {
+    label{top:12px; font-size:14px; left: 15px; span{line-height: 10px;}}
+    input:focus + label, textarea:focus + label, &.isFocused label,&.hash-value label
+    {
+      font-size: 14px;top:-10px;
+    }
+  }
+  @include media-breakpoint-down (sm) {
+    label{top:11px;}
+    input:focus + label, textarea:focus + label, &.isFocused label,&.hash-value label
+    {
+      font-size: 14px;top:-10px; left: 12px;
+    }
+  }
+
+}

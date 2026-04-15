@@ -1,0 +1,53 @@
+.appointment-modal{    
+    .modal-body{
+        padding:60px 60px;
+        h4{
+            font-weight:bold;color:#515151;font-size:20px;margin-bottom:50px;
+        }
+        .form-group{
+            margin-bottom:40px;
+            .new_custom_checkbox{
+                .radio-inline{
+                    &+.radio-inline{
+                        margin-left:30px;
+                    }
+                }
+            }
+        }
+        .custom-row{
+            margin:0 -5px;
+                .cols{
+                padding:0 5px;
+            }
+        }
+        .btndiv{
+            .btn{
+                min-width:120px;
+                &+.btn{
+                    margin-left:10px; 
+                }
+            }
+        }
+        @media(max-width:$screen-xs-max){
+            padding:20px;
+            h4{
+                margin-bottom: 20px;font-size:18px;
+            }
+            .form-group{
+                margin-bottom:24px;
+                .new_custom_checkbox{
+                    .radio-inline{
+                        &+.radio-inline{
+                            margin-left:12px;
+                        }
+                    }
+                }
+            }
+            .btndiv{
+                .btn{
+                    padding:8px 10px;font-size:14px;
+                }
+            }
+        }
+    }
+}

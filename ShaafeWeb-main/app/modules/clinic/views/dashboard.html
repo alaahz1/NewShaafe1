@@ -1,0 +1,27 @@
+<main class="main-content clinic-dashboard-page text-center">
+    <div class="container-fluid">
+        <div class="table-cell">
+            <h3 > {{'WELCOME' | translate}}, <span class="text-capitalize color-green">{{user.username}} </span></h3>
+            <h2 translate="ON_YOUR_DASHBOARD_YOU_CAN_DO_THE_FOLLOWING_THINGS" > </h2>
+            <div class="clearfix"></div>
+            <div class="buttons">
+                <a  href="javascript:void(0);" ng-click="checkClinicDoctorLimit()" class="btn btn-info font-md"><img src="assets/images/icon-add.png" alt="add-icon" /> {{'ADD_DOCTOR' | translate}} </a>
+                <a data-ui-sref="clinic.createPatientProfile" class="btn btn-success font-md"> <img src="assets/images/icon-add.png" alt="add-icon" /> {{'ADD_USER' | translate}}</a>
+            </div>
+        </div>
+    </div>       
+</main>
+<div class="modal fade" id="stripe-modal" tabindex="-1" >
+    <div class="modal-dialog">
+        <div class="modal-content common-modal stripe-modal">
+            <div class="modal-body text-center">                
+                <p translate="YOUR_STRIPE_INFORMATION_IS_NOT_AVAILABLE" ></p>
+                <div class="clearfix"></div>
+                <div class="btn-box">
+                    <a data-ui-sref="clinic.myProfile" class="btn btn-success btn-lg" ng-click="myProfile()" translate="CONTINUE"></a>
+                    <a href="javascript:void(0);" class="btn btn-warning btn-lg" data-dismiss="modal" translate="CANCEL"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

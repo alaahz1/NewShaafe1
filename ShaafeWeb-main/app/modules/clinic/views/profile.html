@@ -1,0 +1,350 @@
+<main class="main-content common-profileview-page">
+    <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div class="container-fluid" ng-show="detailDiv"> 
+        <div class="profiletop_view doctor">
+            <div class="user-pic">
+                <div class="image">
+                    <img check-clinic-profile-image src="{{detail.logo}}" class="img-responsive center-block" alt="user-profile">
+                </div>
+            </div>
+            <h2 ng-bind="detail.clinic_name"></h2>
+            <p ng-bind="(detail.user.email) ? detail.user.email : '- '"></p>
+        </div>
+
+        <div class="profileview clinicprofileview"> 
+            <a href='javascript:void(0)' data-ui-sref="clinic.updateClinic" class="edit"> <em class="fa fa-pencil"></em> {{'EDIT'| translate }}</a>
+            <div class="row flexRow">
+                <div class="common_section basic-profile"> 
+                    <h2 class="heading"><img alt="PROFILE" src="assets/images/profile-icon.png"> {{'PROFILE'| translate}} </h2>
+                    <div class="timeline-centered">
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label split-text">
+                                    <label>{{'USERNAME'|translate}}:</label> 
+                                    <div class="timeline-value"><p ng-bind="(detail.user.username) ? detail.user.username : '- '"></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'EMAIL' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind="(detail.user.email) ? detail.user.email : '- '"> </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'CLINIC_NAME'|translate}}:</label> 
+                                    <div class="timeline-value text-capitalize"><p ng-bind="(detail.clinic_name) ? detail.clinic_name : '- '"> </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'CONTACT_NAME'|translate}}:</label> 
+                                    <div class="timeline-value text-capitalize"><p ng-bind="(detail.contact_name) ? detail.contact_name : '- ' "></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'PHONE_NO'|translate}}:</label> 
+<!--                                    <div class="timeline-value"><p ng-bind="(detail.user.phone_number) ? detail.user.phone_number : '- '"></p> </div>-->
+                                    <div class="timeline-value phoneNumber"><p>+{{(detail.user.phone_number) ? (detail.user.country_code + detail.user.phone_number) : '- '}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'CLINIC_ID'|translate}}:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind="(detail.clinic_id) ? detail.clinic_id : '- '"></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'NO_OF_DOCTORS'|translate}}:</label> 
+                                    <div class="timeline-value"><p ng-bind="detail.number_of_doctors"></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'FEE'|translate}}:</label> 
+                                    <div class="timeline-value"><p ng-bind="(detail.user.fees) ? detail.user.fees : '-'"></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'STREET'|translate}}:</label> 
+                                    <div class="timeline-value text-capitalize"><p ng-bind="(detail.address[0].street) ? detail.address[0].street : '- '"></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'CITY'|translate}}:</label> 
+                                    <div class="timeline-value text-capitalize"><p ng-bind="(detail.address[0].city) ? detail.address[0].city : '- '"> </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'STATE'|translate}}:</label> 
+                                    <div class="timeline-value text-capitalize"><p ng-bind="(detail.address[0]['state_id']['state_name']) ? detail.address[0]['state_id']['state_name'] : '- '"> </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'COUNTRY'|translate}}:</label> 
+                                    <div class="timeline-value text-capitalize"><p ng-bind="(detail.address[0]['country_id']['country_name']) ? detail.address[0]['country_id']['country_name'] : '- '">   </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'ZIP_CODE'|translate}}:</label> 
+                                    <div class="timeline-value"><p ng-bind="(detail.address[0]['zipcode']) ? detail.address[0]['zipcode'] : '- '"> </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'CLINIC_KEY'|translate}}:</label> 
+                                    <div class="timeline-value split-text"><p  ng-bind="(detail.clinic_key) ? detail.clinic_key : '- '">  </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>Eazyscripts</label> 
+                                    <div class="timeline-value split-text"><p  ng-bind="(detail.eazyscripts===1) ? 'Yes' : 'No'">  </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'BOOKING_TYPE' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p  ng-bind="detail.booking_type | capitalize">  </p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'ADD_CART' | translate}}</label> 
+                                    <div class="timeline-value split-text"><p>{{(detail.add_cart) ?'Yes':'No'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'NO_OF_CART' | translate}}</label> 
+                                    <div class="timeline-value split-text"><p>{{(detail.add_cart===1) ? (detail.number_of_cart) ?detail.number_of_cart :'-' : '-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'ALLOW_MESSAGING' | translate}}</label> 
+                                    <div class="timeline-value split-text"><p>{{(detail.allow_messaging===1) ? 'Yes': 'No'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'EMAIL_SEND_FROM_NAME' | translate}}</label> 
+                                    <div class="timeline-value split-text"><p>{{(detail.email_sent_from_name) ? detail.email_sent_from_name: '-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'EMAIL_SEND_FROM' | translate}}</label> 
+                                    <div class="timeline-value split-text"><p>{{(detail.email_sent_from) ? detail.email_sent_from: '-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <div class="common_section contact-detail">
+                    <h2 class="heading"> <img alt="CONTACT" src="assets/images/outher-detail.png"> {{'OTHER_DETAILS'|translate}} </h2>
+                    <div class="timeline-centered">
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'DOCTOR_PRIVILEGES'| translate}}:</label> 
+                                    <div class="timeline-value text-capitalize">
+                                        <p>{{getPrivilegesName(detail.privileges, 'doctor')}}</p> 
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'PATIENT_PRIVILEGES'|translate}}:</label> 
+                                    <div class="timeline-value text-capitalize"><p>{{getPrivilegesName(detail.privileges, 'patient')}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'EMR_LINK' |translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{(detail.emr_link) ?detail.emr_link:'-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'STRIPE_PRIVATE_KEY' |translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{clinicForm.stripe_private_key}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'STRIPE_PUBLIC_KEY'|translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{clinicForm.stripe_public_key}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+<!--                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'AUTHORIZE_TRANSACTION_KEY'|translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{clinicForm.authorize_private_key || '-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'AUTHORIZE_LOGIN_ID'|translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{clinicForm.authorize_public_key || '-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'GOLDENPAY_MERCHANT_NAME'|translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{clinicForm.goldenpay_merchant_name || '-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'GOLDENPAY_AUTHKEY'|translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{clinicForm.goldenpay_authkey || '-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'SINGULAR_PARTNER_KEY' |translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{clinicForm.singular_partner_key}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'SINGULAR_PARTNER_ID'|translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{clinicForm.singular_partner_id}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'FLUTTERWAVE_PUBLIC_KEY'|translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{clinicForm.flutterwave_public_key}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'FLUTTERWAVE_SECRET_KEY'|translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{clinicForm.flutterwave_secret_key}}</p> </div>
+                                </div>
+                            </div>
+                        </article>-->
+
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'ACTIVE_PAYMENT_GATWAY' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{((payment_gatway|translate) || '-') | capitalize}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

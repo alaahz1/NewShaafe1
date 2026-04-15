@@ -1,0 +1,46 @@
+.adminsurvey_grid-page{    
+    .searching_div{
+        margin-bottom:15px;
+        h3{
+            float:left;color:$nav-text;font-size:20px;margin:13px 0 0px;
+        }        
+        .rightbox{
+            float:right;display:flex;
+            .btn{
+                font-size:15px;font-weight:bold;line-height:33px;position:relative;padding:6px 27px;
+                img{
+                    margin-right:5px;
+                }
+            }
+        }        
+    }
+    .common_table{
+        margin-bottom:20px;
+        .table{
+            margin-bottom:0px;
+           
+            tbody{              
+                tr{
+                    td{                        
+                        ul{
+                            width:127px;                                                       
+                        }
+                    }
+                }
+            }
+        }
+    }    
+    @media(max-width:$screen-xs-max){     
+        .searching_div{
+            h3{
+                margin-top:8px;font-size:18px;
+            }
+            .rightbox{
+                float:right;
+                .btn{
+                    line-height:24px;padding:6px 12px;font-size:13px;
+                }
+            }
+        }        
+    }
+}

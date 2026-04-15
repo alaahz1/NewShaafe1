@@ -1,0 +1,31 @@
+.note-des-modal{    
+    .modal-body{
+        .form-group{
+            display:flex;align-items: baseline;justify-content: left;vertical-align: top;margin-bottom:0px;
+            label,p{
+                margin-bottom:0px;
+            }
+            label{
+                span{
+                    padding-right:5px;display:inline-block;min-width:73px;
+                    em{
+                        font-style:inherit;float: right;
+                    }
+                }
+            }
+            p{
+                line-height:24px;word-break:break-all;padding:0;  
+            }
+        } 
+        @media(max-width:$screen-xs-max){        
+            .form-group{
+                display:block;
+                label{
+                    span{
+                        min-width:0px;
+                    }
+                }                
+            }
+        }
+    }
+}

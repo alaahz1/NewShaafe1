@@ -1,0 +1,282 @@
+.dailyappointment-page{
+    .head{
+        margin-bottom:20px;
+        h3{
+            color:$nav-text;font-size:20px;margin:0px;      
+        }
+    }
+    section{
+        border:1px solid $border-color;position:relative;background-color:#fff;padding:30px;min-height:300px;
+
+        .selectclinicdiv{
+            @include flexbox(); @include align-items(center);@include align-content(space-between);margin-bottom:20px;
+            .control-label{
+                padding-right:10px;margin-bottom:0px;
+            }
+            .form-control-static{
+                width:300px;
+                .ui-select-bootstrap{
+                    .ui-select-match .ui-select-toggle{
+                        height: 40px;line-height: 27px;
+                    }
+                    .form-control{
+                        height: 40px;
+                    }
+                } 
+            }
+            @media(max-width:767px){
+                margin-bottom:10px;
+                display:inherit;
+                .form-control-static{
+                    width:100%;
+                }
+            }
+        }
+
+        @import "component/month-slider";
+        @import "component/week-slider";
+        @import "component/doctor-slider";        
+
+        .slotsmaindiv{
+            .rightsection{
+                .availability{
+                    margin-bottom:20px;
+                    .items{
+                        border:1px solid #E5E5E5;@include flexbox(); @include align-items(center);@include align-content(space-between);padding:15px;
+                        height:50px;
+                        h4{
+                            font-size:18px;text-transform: capitalize;   
+                        }
+                        span{
+                            margin-left:auto;font-size:30px;color:#FECDBC;
+                            &.pending{
+                                color:#DEC0FF;
+                            }
+                            &.available{
+                                color:#A5A5A5;
+                            }
+                            &.video{
+                                color:lighten(#FF0000,20%);
+                            }
+                            &.completed{
+                                color:#dbe809;
+                            }
+                        }
+                        &+.items{
+                            margin-top:20px;
+                        }
+
+                    }
+                }
+                .buttondiv{
+                    .btn{
+                        @include flexbox(); @include align-items(center);padding:15px;
+                        @include flex-direction(row);@include justify-content(center);
+                        font-size:18px;height:50px;
+                        &+.btn{
+                            margin-top:20px;
+                        }
+                    }
+                }
+            }
+            .leftsection{
+                header{
+                    @include flexbox();@include flex-direction(row);@include align-content(space-between);
+                    @include align-items(center);margin-bottom:20px;
+                    h4{
+                        margin:0px;
+                    }
+                    ul{
+                        margin-bottom:0px;margin-left:auto;
+                        li {
+                            position: relative;padding:6px 8px 0px 21px;font-size:13px;text-transform: capitalize;
+                            &:before {
+                                content: "";position: absolute;left:0px;top:7px;height:15px;width:15px;border:1px solid #707070;
+                            }
+                            &.available {
+                                &:before {
+                                    background-color: #fff;
+                                }
+                            }
+                            &.book {
+                                &:before {
+                                    background-color: #FFCCBB;                                    
+                                }
+                            }
+                            &.accept {
+                                &:before {
+                                    background-color: #DFBFFF;                                   
+                                }
+                            }
+                            &.entered {
+                                &:before {
+                                    background-color: #FF0000;                                    
+                                }
+                            }
+                            &.completed {
+                                &:before {
+                                    background-color: #f0ff00;                                    
+                                }
+                            }
+                        }
+                    }
+                }
+                .panel-maindiv{
+                    .panel{
+                        .panel-body{
+                            .row-fluid{
+                                margin:0 -1px;max-height:320px;overflow-y: auto;
+                                .column{
+                                    font-size:14px;color:#515151;border-right:1px solid #E5E5E5;text-align:center;padding:10px 10px;
+                                    border-bottom:1px solid #E5E5E5;margin-bottom: -1px;
+                                    a{
+                                        color:#fff;display: block;
+                                    }
+                                    &.booked{
+                                        background-color:#FECDBC;
+                                    }
+                                    &.newrequest{
+                                        background-color:#DEC0FF;
+                                    }
+                                    &.videocall{
+                                        background-color:#F70000;
+                                        a{
+                                            color:#fff;
+                                        }
+                                    }
+                                    &.completed{
+                                        background-color:#f0ff00;
+                                        a{
+                                            color:#515151;
+                                        }                                        
+                                    }
+                                } 
+                            }                                                       
+                        }
+                        &:last-child{
+                            margin-bottom:0px;
+                        }
+                    }
+                }
+            }
+            @media(max-width:1500px){
+                .leftsection{
+                    header{
+                        display:inherit;
+                        h4{
+                            margin-bottom:10px;
+                        }
+                    }
+                }
+            }            
+        }
+    }
+    @media(max-width:1399px){
+        section{
+            padding:15px;
+            .slotsmaindiv{
+                .leftsection{
+                    .panel-maindiv{
+                        .panel{
+                            .panel-body{
+                                .row-fluid{
+                                    .column{
+                                        font-size:14px;
+                                    }
+                                } 
+                            } 
+                        } 
+                    } 
+                }
+                .rightsection{
+                    .availability{
+                        .items{
+                            h4{
+                                font-size: 16px;
+                            }
+                            span{
+                                font-size:25px;
+                            }
+                        }
+                    }
+                    .buttondiv{
+                        .btn{
+                            font-size: 16px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-sm-max){        
+        section{            
+            .slotsmaindiv{
+                .rightsection{
+                    margin-top:20px;
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .head{
+            margin-bottom:15px;
+            h3{
+                font-size:15px;
+            }
+        }
+        section{           
+            .slotsmaindiv{
+                .leftsection{
+                    .panel-maindiv{
+                        .panel{
+                            .panel-body{
+                                .row-fluid{
+                                    .column{
+                                        font-size:12px;padding:9px 7px;
+                                    }
+                                } 
+                            } 
+                        } 
+                    } 
+                }
+                .rightsection{
+                    .availability{
+                        .items{
+                            height:40px;
+                            h4{
+                                font-size:14px;
+                            }
+                            span{
+                                font-size:22px;
+                            }
+                        }
+                    }
+                    .buttondiv{
+                        .btn{
+                            font-size:14px;height:40px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:359px){        
+        section{           
+            .slotsmaindiv{
+                .leftsection{
+                    .panel-maindiv{
+                        .panel{
+                            .panel-body{
+                                .row-fluid{
+                                    .column{
+                                        width:33.333333%;
+                                    }
+                                } 
+                            } 
+                        } 
+                    } 
+                }                
+            }
+        }
+    }
+}

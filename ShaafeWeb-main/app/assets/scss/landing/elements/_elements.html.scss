@@ -1,0 +1,21 @@
+&.main-content{
+    font-family: 'Gotham-Book' !important;font-size:16px; color: color(600); padding-top: 70px;
+    @include media-breakpoint-down(lg) {
+    	font-size:15px; padding-top: 64px;
+    }
+    @include media-breakpoint-down(md) {
+    	padding-top: 60px;
+    }
+    @include media-breakpoint-down(sm) {
+    	font-size:14px; padding-top: 55px;
+    }
+    @include media-breakpoint-down(xs) {
+        padding-top:49px;
+    }
+}
+
+a{
+    &:hover{text-decoration: none;}
+}
+
+:focus{outline: 0 !important;}

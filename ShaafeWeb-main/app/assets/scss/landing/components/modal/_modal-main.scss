@@ -1,0 +1,82 @@
+.modal-backdrop.show,.modal-backdrop.in {
+  opacity: 0.40;
+}
+
+&.modal{
+  &.fade {
+    visibility: hidden;
+    @include transition(all 0.3s);
+    .modal-content {
+      @include scale(0.7);
+      opacity: 0;
+      @include transition(all 0.3s);
+      border: 0;
+    }
+    &.show,&.in {
+      visibility: visible; display: block; opacity: 1 !important;
+      .modal-content {
+        @include scale(1);
+        opacity: 1;
+      }
+      .modal-dialog{transform:none;}
+    }
+  }
+    .modal-content{border-radius:0; box-shadow:none;}
+    .modal-header{ border:0 ; padding: 0;
+        .close{
+            height: 38px; width: 38px; @include align-center(all); background:#DBF6FC; padding: 0;margin-top: 0;
+            color:color(900); font-size:14px; opacity: 1; text-shadow:none; @include transition(all 0.2s ease); border-bottom-left-radius: 5px;
+            &:hover{background: color(500); opacity:1; color:color(50);}
+        }
+    }
+    .modal-body{padding: 20px 50px 50px;
+        h3{font-size:35px; font-family:"GothamMedium"; margin-bottom:25px;}
+        h6{font-size:18px; margin-bottom: 30px;}
+        h4{font-size:22px; font-family:font(sm); margin-top: 10px;}
+    }
+    @media(max-width:1440px) {
+      .modal-body{padding: 20px 35px 35px;
+          h3{font-size:30px;margin-bottom:20px;}
+          h6{margin-bottom: 20px;}
+          h4{font-size:20px;}
+      }
+    }
+    @include media-breakpoint-down(lg){
+      .modal-body{padding: 20px 25px 25px;
+          h3{font-size:26px;margin-bottom:15px;}
+          h6{font-size:16px;margin-bottom: 15px;}
+          h4{font-size:18px; margin-top: 5px;}
+      }
+    }
+    @include media-breakpoint-down(sm){
+      .modal-header{ border:0 ;
+        .close{
+            height: 30px; width: 30px; font-size:12px;}
+        }
+      .modal-dialog{padding: 0 10px; margin-left:0; margin-right: 0;}
+      .modal-body{padding: 10px 20px 20px;
+        h3{font-size:22px;}
+        h4{font-size:16px; margin-top:0px;}
+        .row{margin: 0 -10px;
+          [class*="col-"]{padding: 0 10px;}
+        }
+      }
+    }
+    .inputField{
+      .bootstrap-select{
+        .btn{border-radius:5px 0px 0px 5px !important;}
+      }
+    }
+}
+.modal-default{
+  width: 100%;
+  @include media-breakpoint-up(lg) {
+    max-width: 825px;
+  }
+  @include media-breakpoint-down(md) {
+    max-width: 720px;
+  }
+  @include media-breakpoint-down(sm) {
+    max-width:100%;
+  }
+}

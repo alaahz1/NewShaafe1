@@ -1,0 +1,55 @@
+<div class="message-box-board" id="messageCardboard">
+    <div class="panel panel-info mb-0">
+        <div class="panel-heading">
+            <h4 class="panel-title" ng-click="showMinimizeBox()"><a href="javascript:void(0);" ng-click="redirectToMessages(chatData.chatRoomId)">{{ chatData.chatBoxTitle}}</a></h4>
+            <a class="close_card minimize-icon" href="javascript:void(0);" ng-click="minimizeBox()"><em class="fa fa-minus"></em></a>
+            <a class="close_card close-icon" href="javascript:void(0);" ng-click="closeMessageBox()"><em class="icon-close icons"></em></a>
+        </div>
+        <div class="panel-body p-0" id="panelBody">
+            <div class="messagelisting" id="sideMessageList" sidemessage-list scroll-callback="loadMoreSideChat()">
+                <div class="text-center" ng-show="false"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <div class="alert alert-danger mt-15 text-center mb-0" ng-show="false"> {{'NO_CHAT_FOUND' | translate}}</div>
+
+                <div class="text-center loadmore-chat"  ng-show="loadMoreChatLoader"><span>{{'LOADING' | translate}} <em class="fa fa-spinner fa-1x fa-spin"></em></span></div>
+                <ul class="list-unstyled mb-0" id="sideChatContainer">
+                    <!-- message list -->
+                    <!-- <li class="side-chat-date">Jan 14, 2018</li> -->
+                </ul>                
+                <div class="alert_rechat text-center" ng-if="(isChatDecline || isChatEnd) && user.user_role == 'patient'"><span>{{'WOULD_YOU_LIKE_TO_RECHAT_WITH_DOCTOR' | translate}} <a href="" ng-click="reCreateChatRoom();">{{'PLEASE_CLICK_HERE' |translate}}</a></span></div>                        
+            </div>            
+            <div class="commentbox">
+                <div  class="typing-alert"></div>
+                <div class="inner">
+                    <form novalidate ng-submit="sendMessage()">
+                        <input type="text" class="form-control input-lg" ng-model="message" ng-disabled="disabledChat" placeholder="{{'WRITE_A_MESSAGE' | translate}}" ng-keyup="keyup($event)" ng-keydown="keydown($event)">
+                    </form>
+                    <label><input type="file" data-ng-model="updated_room_image" file-size="" file-model="chat_media" onchange="angular.element(this).scope().sendMedia(event)" valid-file="" name="chat_media"><em class="fa fa-paperclip" ng-hide="disabledChat || disableAttechmentIcon"></em></label>
+                    <button type="button" class="btn btn-info" ng-click="sendMessage()" ng-disabled="disabledChat"><em class="icon-paper-plane icons"></em></button>
+                </div>
+            </div>
+        </div>  
+    </div>
+</div>
+
+
+<div class="modal fade" id="reasonModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog common-modal decline-modal">
+        <div class="modal-content">            
+            <div class="modal-body text-center">
+                <h4 class="mt-0" translate="ENTER_REASON">Enter reason?</h4>
+                <form name="acceptForm" novalidate>
+                    <div class="form-group">
+                        <input type="text" class="form-control" name="reason" data-ng-model="acceptfieldForm.reason" placeholder="{{'ENTER_REASON'|translate}}" required maxlength="100">
+                        <div ng-show="acceptForm.$submitted || acceptForm.reason.$touched" class="text-left">
+                            <span class="text-danger" ng-show="acceptForm.reason.$error.required" translate="REASON_IS_REQUIRED">Reason is required.</span>                             
+                        </div>
+                    </div>
+                    <div class="btndiv">
+                        <button type="submit" class="btn btn-info btn-lg" ng-disabled="acceptForm.reason.$error.required" data-dismiss="modal" ng-click="createChatRoom()">{{'SUBMIT' | translate}}</button> 
+                        <button type="button" data-dismiss="modal" class="btn warning-secondary-btn btn-lg" ng-click="clearAcceptForm()">{{'CANCEL' | translate}}</button> 
+                    </div>
+                </form>
+            </div>            
+        </div>
+    </div>
+</div>

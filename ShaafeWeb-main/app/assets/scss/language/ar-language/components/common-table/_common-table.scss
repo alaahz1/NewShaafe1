@@ -1,0 +1,55 @@
+.common_table,.front-table{
+    .table{
+        thead{
+            tr{
+                th{ text-align: right;
+                    .thdiv{
+                        &.sortby{
+                            position:relative;
+                            &.tablesort-sortable:after{
+                                left:12px;right: auto;                                
+                            }
+                        }
+                        @media(max-width:$screen-xs-max){
+                            padding:12px 8px 8px;
+                        }
+                    }
+                    &.text-left{
+                        text-align:right;
+                    }
+                    &.text-center{
+                        text-align:center;
+                    }
+                }
+            }
+        }
+        tbody{              
+            tr{
+                td{                   
+                    ul{padding: 0;                           
+                    }
+                    .image{
+                        padding-right:53px; padding-left: 0; text-align: right;
+                        &.text-left{text-align: right;}
+
+                        img{
+                            right: 0; left: auto;                            
+                        }
+                    }
+                    &.text-left{text-align:right;}
+                }
+            }
+        }
+        @media(max-width:$screen-md-max){        
+            tbody{
+                tr{
+                    td{
+                        .image{
+                           padding-right:55px; padding-left: 0;
+                        }
+                    }
+                }
+            }        
+        }        
+    }    
+}

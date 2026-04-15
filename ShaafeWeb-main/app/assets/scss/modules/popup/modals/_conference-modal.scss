@@ -1,0 +1,72 @@
+.conference-modal{
+    .modal-header{
+        padding:15px 15px;
+        .close{
+            margin-top:2px;
+        }
+    }
+    .modal-body{
+        padding:30px 90px;
+        &.stethoscope-modal-body{
+            padding:20px 30px;
+            ul{
+                li{
+                    background:url("#{$imageurl}/triangleright.png") no-repeat 0 3px;
+                    margin: 0 0 10px;padding-left:15px;
+                }
+            }
+        }       
+        h3{
+            font-size:18px;margin-top:0px;
+            font-weight:bold;
+            line-height:27px;margin-bottom:20px;
+        }        
+        .form-group{
+            label{
+                font-size:15px;color:#393939;
+            }
+            .bootstrap-select{
+                height:48px;
+                .btn-ttc{
+                    height:48px;
+                }
+            }
+        }
+        .or-box {
+            margin:35px 0;text-align:center;width:100%; position:relative;
+            &::after{
+                background: #dedede; content: ""; height: 1px; left: 0; position: absolute; top: 50%; width: 100%;
+            }
+            .ortext{
+                color:#888888; font-size: 14px; background: $color-white; border: 1px solid #dedede;  border-radius: 50%; display: inline-block; height: 30px; line-height: 30px; text-align: center; width: 30px; position: relative; z-index: 1;
+            }            
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .modal-header{
+            .close{
+                margin-top:-2px;
+            }
+        }
+        .modal-body{
+            padding:15px;
+            h3{
+                font-size: 15px;line-height:23px;
+            }           
+            .form-group{
+                .bootstrap-select{
+                    height:41px;
+                    .btn-ttc{
+                        height:41px;
+                    }
+                }
+            }
+            .or-box{
+                    margin:21px 0;
+            }
+            &.stethoscope-modal-body{
+                padding:15px;
+            }            
+        }
+    }
+}

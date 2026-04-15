@@ -1,0 +1,608 @@
+<main class="main-content daily-appointments-page" ng-class="(userRole === 'scheduler')?'add-scheduler-app':''">
+    <div class="container-fluid">
+        <div class="topheading clearfix">
+            <h1 class="font-md">Daily Appointment</h1>
+            <div class="right" ng-show="userRole === 'scheduler' || userRole === 'clinic_admin'">                
+                <div class="selectclinic clearfix">
+                    <!-- <select selectpicker mobile-select class="selectpicker form-control" title="Select clinic"  ng-model="selectedClinic" ng-change="getDoctorSchedule(currentDate)" data-size="5"  data-style="btn-ttc btn-lg">                
+                        <option ng-selected="{{clinic.id == selectedClinic}}" ng-repeat="clinic in schedulerClinics" ng-value="clinic.id">{{clinic.clinic_name| capitalize}}</option>
+                    </select> -->
+
+                    <ui-select ng-model="schClinic.selected" theme="bootstrap" class="" on-select="onSchClinicSelect($item, $model)" >
+                        <ui-select-match placeholder="Select Clinic">{{$select.selected.clinic_name| capitalize}}</ui-select-match>
+                        <ui-select-choices 
+                            refresh="getSchedulerClinics($select,false,$select.open)" 
+                            refresh-delay="300"
+                            repeat="c in schedulerClinics | filter: $select.search ">
+                            <span ng-bind-html="c.clinic_name | highlight: $select.search"></span>
+                            <div ng-if="$index == schedulerClinics.length - 1">             
+                                <button
+                                    ng-if="schClinicPage < totalSchClinicPage" 
+                                    class="btn btn-xs btn-danger"
+                                    ng-mouseover="getSchedulerClinics($select, $event,true);"
+                                    ng-click="getSchedulerClinics($select, $event,true);"
+                                    ng-disabled="loadingSchClinic">click or hover to load more...
+                                </button>                 
+                            </div>
+                        </ui-select-choices>
+                    </ui-select>
+
+
+                </div>
+            </div>
+        </div>
+        <div class="days-sliderbox">
+            <div class="shows_month">
+                <h3 class="font-md">{{monthYear.format('MMMM YYYY')}}</h3>
+                <div class="customNavigation">
+                    <a class="customPrevBtnMonth prev" href="javascript:void(0);" ng-click="getPrevMonth();"><em class="fa fa-angle-left"></em></a>
+                    <a class="customNextBtnMonth next" href="javascript:void(0);" ng-click="getNextMonth();"><em class="fa fa-angle-right"></em></a>
+                </div>
+            </div>
+            <div class="appointmentday-mainbox"> 
+                <div class="owl-carousel appointmentday-slider" id="appointment_day_slider">
+                    <div class="item" ng-repeat="(index, day) in weekDays" id="{{day.name}}">
+                        <a class="alldates" ng-class="(currentDay === day.name && todayDate == day.date) ? 'active' : ''" href="javascript:void(0);" ng-click="getDoctorSchedule(day.date, index, day.name)" id="selectedDate_{{day.name}}">{{day.changedDateFormat}}<br>{{day.name}}</a>
+                    </div>
+                </div>
+                <div class="customNavigation">
+                    <a class="customPrevBtn prev" href="javascript:void(0);" ng-click="getPrevDates();"><em class="fa fa-angle-left"></em></a>
+                    <a class="customNextBtn next" href="javascript:void(0);" ng-click="getNextDates();"><em class="fa fa-angle-right"></em></a>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="calender">
+            <div class="loader text-center mtb-10" ng-show="apLoader"> <em class="fa fa-spinner fa-2x fa-spin"></em></div>
+            <div class="staff-schedule-section" ng-show="drResource.length">
+                <div class="left">                    
+                    <table class="table time-table">
+                        <thead>
+                            <tr>
+                                <th class="text-center">
+                        <div class="time-heading"><img src="assets/images/timing-img.png" alt="icon" /><span>TIMING</span></div>
+                        </th>
+                        </tr>
+                        </thead>
+                        <tbody id="slotTbody" class="bothscroll">
+                            <tr ng-repeat="(dur, duration) in durationSlot">
+                                <td class="disableArea_{{dur}}">{{duration.format('LT');}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="right">
+                    <table class="table" id="appointmentTable">
+                        <thead id="theadScroll">
+                            <tr>
+                                <th ng-repeat="(drIndex, dr) in drResource">
+                                    <div class="staff-info" style="width: 154px">
+                                        <div class="owner-pic" ng-class="(dr.is_online)? 'online' : ''">
+                                            <span class="count">{{dr.appointment_count||0}}</span>
+                                            <img check-profile-image src="{{dr.dp}}" class="img-circle" alt="user">
+                                        </div>
+                                        <div class="owner-name">{{dr.title}}</div>
+                                        <div ng-show="(currentDate >= todayDate)"><a href="javascript:void(0);" class="btn btn-info btn-sm" ng-click="createAppointmentAllSchedule(drIndex);
+                                        $event.stopPropagation();">ADD NEW</a>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th ng-repeat="fake in fakeDoctors" ng-show="fakeDoctors.length">
+                                    <div class="staff-info" style="width: 154px">
+                                        <div class="owner-pic"><img src="api/web/images/defaultUser.jpg" class="img-circle" alt="user"></div>
+                                        <div class="owner-name">No Doctor</div>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentTbody" class="bothscroll2">
+                            <tr ng-repeat="(duIndex, duration) in durationSlot">
+                                <td ng-repeat="(drIndex, dr) in drResource" id="app_{{duIndex + '_' + drIndex}}" data-index="{{duIndex}}" ng-init="check = checkSchedule(duIndex, drIndex);" ng-class="(check[0].i == 1) ? 'book '+check[0].status+'' : 'disableArea'" custor="{{check[0].j}}">
+                                    <div ng-show="check[0].i == 1" class="appoinnment-box" ng-click="showAppointment(duIndex, drIndex, check[0].app_id);">
+                                        <a href="javascript:void(0);" ng-show="(check[0].j)" conte="{{drIndex}}" index="{{check[0].j}}">
+                                            {{(check[0].appointment.total > 1)?'APPOINTMENTS': (check[0].appointment.total == 1)?'APPOINTMENT':'' }}
+                                        </a>
+                                    </div>
+                                    <div ng-hide="check[0].i == 1" class="appoinnment-box"></div>
+                                </td>
+                                <td ng-repeat="fake in fakeDoctors" ng-show="fakeDoctors.length">
+                                    <div class="appoinnment-box"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div ng-hide="drResource.length" class="text-center mtb-20">
+                <div class="alert alert-danger mb-0">No doctors available for the day.</div>
+            </div>
+        </div>
+        <div class="slotsavailability text-center">
+            <ul class="list-inline">
+                <li class="noslots">No Slots (which means no schedule)</li>
+                <li class="available">Available Slots</li>
+                <li class="book">Booked Slots</li>
+                <li class="accept">New Request received</li>
+                <li class="entered">In Video Calling</li>
+                <li class="completed">Appointment Completed</li>
+            </ul>
+        </div>
+        <button class="btn btn-info" id="showAppointment" ng-hide="true" data-toggle="modal" data-target="#appoinment">APPOINTMENTS</button>
+        <button class="btn btn-info" id="showaddappoinment" ng-hide="true" data-toggle="modal" data-target="#addappoinment"> ADD A NEW APPOINTMENTS</button>
+        <button class="btn btn-info" id="showpaynemt" ng-hide="true" data-toggle="modal" data-target="#paynemt"> PAYMENT</button>
+    </div>
+</main>
+
+<!-- NoteA: didn't get use -->
+<div class="modal fade" id="displayModal" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal doctorselect-popup">
+        <div class="modal-content">
+            <div class="modal-header" id="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title">Doctors to show on the daily schedule</h4>                
+            </div>
+            <div class="modal-body">
+                <div class="tophead clearfix" id="topHead">                    
+                    <div class="input-group input-group-lg">
+                        <input type="text" class="form-control" placeholder="Search by name">
+                        <span class="input-group-btn">
+                            <button class="btn btn-info" type="button">Search</button>
+                        </span>
+                    </div>
+                </div>
+                <div id="CntHeight">
+                    <div class="table-responsive front-table">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th class="select">
+                            <div class="thdiv">
+                                <div class="checkbox-inline">
+                                    <label class="i-checks">
+                                        <input type="checkbox" ><em></em>
+                                    </label>
+                                </div>
+                            </div>
+                            </th>
+                            <th><div class="thdiv">Doctor</div></th>
+                            </tr>
+                            </thead>
+                            <tbody>                            
+                                <tr>
+                                    <td>
+                                        <div class="checkbox-inline">
+                                            <label class="i-checks">
+                                                <input type="checkbox" ><em></em>
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td>test</td>
+                                </tr> 
+                                <tr>
+                                    <td>
+                                        <div class="checkbox-inline">
+                                            <label class="i-checks">
+                                                <input type="checkbox" ><em></em>
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td>test</td>
+                                </tr>
+                            </tbody>
+                        </table>            
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="text-center m-t-15 savbtn" id="savbtn">
+                    <a href="#" class="btn btn-success">Save</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- upcomming appointment  -->
+<div class="modal fade" id="appoinment" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog upcominappoinment-popup">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title">APPOINTMENTS</h4>
+                <p>You have {{appointmentsCount}} {{(appointmentsCount > 1)?'Appointments':'Appointment'}}</p>
+            </div>
+            <div class="modal-body">
+                <div ng-show="upcomingListLoader" class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <ul class="list-unstyled">
+                    <li ng-repeat="apnt in appointments" id="list_{{apnt.id}}">
+                        <div class="innerbox">
+                            <div class="img-box" ng-click="showprofilepageNewTab(apnt.patient.id)">
+                                <img class="img-responsive img-circle" src="{{apnt.patient.user.profile_picture}}" alt="icon">
+                            </div>
+                            <div class="content">
+                                <p><span ng-click="showprofilepageNewTab(apnt.patient.id)">{{(apnt.patient.user.first_name| capitalize) + ' ' + (apnt.patient.user.last_name | capitalize)}}</span> has {{(apnt.status === 'accept'|| apnt.status === 'entered') ? 'confirmed' : 'requested'}} appointment at {{formatTime(apnt.start_time)}}</p>
+                                <div class="commoncheck-wrap" ng-if="apnt.end_time >= currentDateTime"  ng-hide="(apnt.status === 'completed') ? true : false">
+                                    <div class="common-chk accept" id="acceptbtn_{{apnt.id}}" ng-class="(apnt.status === 'accept' || apnt.status === 'entered') ? 'accepted':''">
+                                        <input type="radio" id="accept_{{apnt.id}}" value="accept" name="rad{{apnt.id}}" ng-checked="(apnt.status === 'accept' || apnt.status === 'entered') ? true : false" ng-click="changeStatus('accept', apnt.id)" ng-disabled="(apnt.status === 'accept' || apnt.status === 'entered') ? true : false"> <label for="accept_{{apnt.id}}">{{(apnt.status === 'accept'|| apnt.status === 'entered') ? 'Accepted' : 'Accept'}}</label>
+                                    </div>
+                                    <div class="common-chk reject reject_{{apnt.id}}" ng-hide="(apnt.status === 'accept' || apnt.status === 'entered') ? true : false">
+                                        <input type="radio" id="reject_{{apnt.id}}" value="reject" name="rad{{apnt.id}}" ng-checked="(apnt.status === 'reject') ? true : false" ng-click="changeStatus('cancelled', apnt.id)" ng-disabled="(apnt.status === 'reject') ? true : false"> <label for="reject_{{apnt.id}}">Reject</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li ng-hide="appointmentsCount">
+                        <div class="alert alert-danger text-center"> No Appointment Found !</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NoteA: add appointment   -->
+<div class="modal fade" id="addappoinment" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal addappointment-popup">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="assets/images/icon-cross.png" alt="icon"/></button>
+                <h4 class="modal-title">ADD A NEW APPOINTMENTS</h4>
+            </div>
+            <div class="modal-body">
+                <div class="text-center loader" ng-show="formLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <form name="appointmentFrm" novalidate>
+                    <div class="form-group">
+                        <label>Patient Name</label>
+                        <ui-select ng-model="selectPatient.selected" theme="bootstrap" name="patient_name" on-select="onSelectCallback($item, $model)" title="Select Patient" required>
+                            <ui-select-match placeholder="Select Patient">{{$select.selected.user.last_name| capitalize}},  {{$select.selected.user.first_name| capitalize}} ({{changeBdayFormat($select.selected.user.date_of_birth)}}) ({{$select.selected.user.gender?$select.selected.user.gender:' - '}}) ({{$select.selected.user.username}}) </ui-select-match>
+                            <ui-select-choices 
+                                refresh="getpatientName($select)" 
+                                refresh-delay="300"
+                                repeat="p in patient | filter: $select.search ">
+                                <span ng-bind-html=" titleCase(p.user.last_name) + ',' | highlight: $select.search   "></span>
+                                <small ng-bind-html=" titleCase(p.user.first_name) | highlight: $select.search "></small>
+                                <small ng-bind-html="' (' + changeBdayFormat(p.user.date_of_birth) + ')'"></small>
+                                <small ng-bind-html="' (' + (p.user.gender ? p.user.gender : ' - ') + ')'"></small>
+                                <small ng-bind-html="' ('+ p.user.username +')' | highlight: $select.search "></small>
+
+                                <div ng-if="$index == patient.length-1">             
+                                    <button
+                                      ng-if="page < totalPage" 
+                                      class="btn btn-xs btn-danger" 
+                                      style="width: 100%; margin-top: 5px;" 
+                                      ng-mouseover="getpatientName($select, $event);"
+                                      ng-click="getpatientName($select, $event);"
+                                      ng-disabled="loadingPatient">click or hover to load more...
+                                    </button>                 
+                                </div>
+                            </ui-select-choices>
+                        </ui-select>
+                        <div ng-show="appointmentFrm.$submitted || appointmentFrm.patient_name.$touched">
+                            <div class="text-danger" ng-show="appointmentFrm.patient_name.$error.required">Patient name is required.</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason for Visit</label>
+                        <select class="form-control input-lg selectpicker" mobile-select data-size="5" data-style="btn-ttc btn-lg" selectpicker ng-model="reason" name="reason" required>
+                            <option value="">Select</option>
+                            <option ng-repeat="(index, reason) in reasons" value="{{(reason.reason_of_visit_id) ? reason.reason_of_visit.reason : reason.reason}}">{{(reason.reason_of_visit_id) ? reason.reason_of_visit.reason : reason.reason}}</option>
+                        </select>
+                        <div ng-show="appointmentFrm.$submitted || appointmentFrm.reason.$touched">
+                            <div class="text-danger" ng-show="appointmentFrm.reason.$error.required">Reason for visit is required.</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" readonly="true" value="{{selectedDate}}" ng-model="selectedDate" name="date" required placeholder="MM/DD/YYYY" />
+                            <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" ng-click="open1()"><img src="assets/images/icon-date.png" alt="icon" /></button>
+                            </span>
+                        </div>
+                        <div ng-show="appointmentFrm.$submitted || appointmentFrm.date.$touched">
+                            <div class="text-danger" ng-show="appointmentFrm.date.$error.required">Date is required.</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Start Time</label>
+                                <select class="form-control input-lg selectpicker" mobile-select data-size="5" data-style="btn-ttc btn-lg" selectpicker ng-model="appointmentForm.start" name="start_time" required>
+                                    <option value="">Select Start Time</option>
+                                    <option ng-repeat="slots in schSlots" value="{{slots.format('HH:mm:ss')}}">{{formatTime(slots)}}</option>
+                                </select>
+                                <div ng-show="appointmentFrm.$submitted || appointmentFrm.start_time.$touched">
+                                    <div class="text-danger" ng-show="appointmentFrm.start_time.$error.required">Start time is required.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Mode of communication</label>
+                        <div class="check-wrap">
+                            <div class="common-chk" ng-if="appoitmentModeVideo == 'video'">
+                                <input type="radio" id="video" value="video" ng-model="appointmentForm.mode" name="mode" required> <label for="video" class="video">Video</label>
+                            </div>
+                            <div class="common-chk" ng-if="appoitmentModePhone == 'phone'">
+                                <input type="radio" id="call" value="phone" ng-model="appointmentForm.mode" name="mode" required> <label for="call" class="call">Call </label>
+                            </div>
+                            <div class="common-chk" ng-if="appoitmentModeClinic == 'clinic'">
+                                <input type="radio" id="clinic" value="clinic" ng-model="appointmentForm.mode" name="mode" required> <label for="clinic" class="clinic">In Person</label>
+                            </div>
+                        </div>
+                        <div ng-show="appointmentFrm.$submitted || appointmentFrm.mode.$touched">
+                            <div class="text-danger" ng-show="appointmentFrm.mode.$error.required">Mode of communication is required.</div>
+                        </div>
+                    </div>
+                    <div class="btns">
+                        <button type="submit" ng-click="submitAppointments();" ng-disabled="confirmPayBtn" class="btn btn-success btn-block btn-lg"> CONFIRM <em class="fa fa-spinner fa-1 fa-spin" ng-show="confirmPayBtn"></em></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- payment -->
+<div class="modal fade" id="paynemt" tabindex="-1">
+    <div class="modal-dialog modal-lg common-modal payment-popup">
+        <div class="modal-content ">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img alt="close" src="assets/images/icon-cross.png" /></button>
+                <h4 class="modal-title">Make Payment</h4>
+            </div>
+            <div class="modal-body">
+
+                <div class="new_custom_checkbox" ng-show="isDoctorAcceptInsurance">
+                    <label class="select">Do you want to pay by insurance?</label>
+                    <div class="radio-inline">
+                        <label class="i-checks">
+                            <input type="radio" value="1" name="yes" id="yes" ng-click="showInsuranceStripe('yes')"><em></em> YES
+                        </label>
+                    </div>
+                    <div class="radio-inline">
+                        <label class="i-checks">
+                            <input type="radio" value="0" name="yes" id="no" checked="checked" ng-click="showInsuranceStripe('no')"><em></em> NO
+                        </label>
+                    </div>
+                </div>
+                <div class="payment_method">
+                    <div class="insurance-tab bothdetial" id="insureanceDiv" style="display: none;">
+                        <div class="insurance-detail">
+                            <div class="row" ng-show="insurenceDetail.company_name">
+                                <div class="col">
+                                    <div class="form-group">
+                                        <label>Insurance Company Name  </label>
+                                        <p>{{insurenceDetail.company_name}}</p>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-group">
+                                        <label>Insurance Policy (Subscriber ID)  </label>
+                                        <p>{{insurenceDetail.subscriber_id}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" ng-show="insurenceDetail.company_name">
+                                <div class="col">
+                                    <div class="form-group">
+                                        <label>Subscriber Relationship</label>
+                                        <p>{{insurenceDetail.subscriber_relationship}}</p>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="form-group">
+                                        <label>Social Security Number</label>
+                                        <p>{{insurenceDetail.social_security_number}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="alert alert-info" ng-hide="insurenceDetail.company_name">
+                                Insurance details not available please select No and pay by card.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-tab bothdetial cardDiv">
+                        <form name="formCard" novalidate>
+                            <div class="card-mainbox">
+                                <div class="card-box">
+                                    <div class="top">
+                                        <div class="form-group cardno">
+                                            <label>Card Number<span class="red">*</span></label>
+                                            <input type="text" class="form-control" name="card_number" placeholder="Card Number" ng-model="cardForm.card_number" only-digits-type minlength="12" maxlength="19" required>
+                                            <div ng-show="formCard.$submitted || formCard['card_number'].$touched">
+                                                <span class="text-danger" ng-show="formCard['card_number'].$error.required">Card Number is required.</span>
+                                                <span class="text-danger" ng-show="formCard['card_number'].$error.minlength">Minimum 12 digits is required.</span>
+                                                <span class="text-danger" ng-show="formCard['card_number'].$error.maxlength">Maximum 19 digits is required.</span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Expiration date<span class="red">*</span></label>
+                                            <div class="row">
+                                                <div class="col-xs-6">
+                                                    <select selectpicker class="form-control selectpicker" mobile-select data-style="btn btn-ttc" data-size="6" name="month" ng-model="cardForm.card_month" required>
+                                                        <option value="">Month</option>
+                                                        <option value="01">January</option>
+                                                        <option value="02">February</option>
+                                                        <option value="03">March</option>
+                                                        <option value="04">April</option>
+                                                        <option value="05">May</option>
+                                                        <option value="06">June</option>
+                                                        <option value="07">July</option>
+                                                        <option value="08">August</option>
+                                                        <option value="09">September</option>
+                                                        <option value="10">October</option>
+                                                        <option value="11">November</option>
+                                                        <option value="12">December</option>
+                                                    </select>
+                                                    <div ng-show="formCard.$submitted || formCard['month'].$touched">
+                                                        <span class="text-danger" ng-show="formCard['month'].$error.required">Month is required.</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xs-6">
+                                                    <select selectpicker class="form-control selectpicker" mobile-select data-size="6" data-style="btn btn-ttc" name="year" ng-model="cardForm.card_year" required> 
+                                                        <option value="">Year</option>
+                                                        <option ng-repeat="year in cardYears" value="{{year.code}}">{{year.year}}</option>
+                                                    </select>
+                                                    <div ng-show="formCard.$submitted || formCard['year'].$touched">
+                                                        <span class="text-danger" ng-show="formCard['year'].$error.required">Year is required.</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <img class="pay_option" src="assets/images/payment-option.jpg" alt="payment">
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-8">
+                                            <div class="form-group">
+                                                <label>Name on Card <span class="red">*</span></label>
+                                                <input type="text" class="form-control" placeholder="Card Name" name="card_name" ng-model="cardForm.card_name" required>
+                                                <div ng-show="formCard.$submitted || formCard['card_name'].$touched">
+                                                    <span class="text-danger" ng-show="formCard['card_name'].$error.required">Card Name is required.</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="form-group">
+                                                <label>CVC / CVV <span class="red">*</span></label>
+                                                <input type="text" class="form-control" placeholder="CVC/CVV" name="cvv_number" ng-model="cardForm.card_cvv_number" only-digits-type maxlength="4" required>
+                                                <div ng-show="formCard.$submitted || formCard['cvv_number'].$touched">
+                                                    <span class="text-danger" ng-show="formCard['cvv_number'].$error.required">CVC/CVV is required.</span>
+                                                    <span class="text-danger" ng-show="formCard['cvv_number'].$error.maxlength">Maximum 4 digits is required.</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="btn-box">
+                                        <div class="form-group">
+                                            <button type="submit" ng-click="submitFinalAppointments();" class="btn btn-info btn-block" ng-disabled="paymentBtn">PAY NOW</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- add all schedule appointment currently this is in use -->
+<div class="modal fade" id="addAllScheduleAppoinment" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal addappointment-popup">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title">ADD A NEW APPOINTMENTS</h4>
+            </div>
+            <div class="modal-body">
+                <div class="text-center loader" ng-show="formLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <form name="appointmentFrmAll" novalidate>
+                    <div class="form-group">
+                        <label>Patient Name</label>
+
+                        <ui-select ng-model="selectPatient.selected" theme="bootstrap" name="patient_name" on-select="onSelectCallback($item, $model)" title="Select Patient" required>
+                            <ui-select-match placeholder="Select Patient">{{$select.selected.user.last_name| capitalize}}, {{$select.selected.user.first_name| capitalize}} ({{changeBdayFormat($select.selected.user.date_of_birth)}}) ({{$select.selected.user.gender?$select.selected.user.gender:' - '}}) ({{$select.selected.user.username}}) </ui-select-match>
+                            <ui-select-choices 
+                                refresh="getpatientName($select)" 
+                                refresh-delay="300"
+                                repeat="p in patient | filter: $select.search ">
+                                <span ng-bind-html=" titleCase(p.user.last_name) + ',' | highlight: $select.search   "></span>
+                                <small ng-bind-html=" titleCase(p.user.first_name) | highlight: $select.search "></small>
+                                <small ng-bind-html="' (' + changeBdayFormat(p.user.date_of_birth) + ')'"></small>
+                                <small ng-bind-html="' (' + (p.user.gender ? p.user.gender : ' - ') + ')'"></small>
+                                <small ng-bind-html="' ('+ p.user.username +')' | highlight: $select.search "></small>
+
+                                <div ng-if="$index == patient.length-1">             
+                                    <button
+                                      ng-if="page < totalPage" 
+                                      class="btn btn-xs btn-danger" 
+                                      style="width: 100%; margin-top: 5px;" 
+                                      ng-mouseover="getpatientName($select, $event);"
+                                      ng-click="getpatientName($select, $event);"
+                                      ng-disabled="loadingPatient">click or hover to load more...
+                                    </button>                 
+                                </div>
+                            </ui-select-choices>
+                        </ui-select>
+
+                        <div ng-show="appointmentFrmAll.$submitted || appointmentFrmAll.patient_name.$touched">
+                            <div class="text-danger" ng-show="appointmentFrmAll.patient_name.$error.required">Patient name is required.</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason for Visit</label>
+                        <select class="form-control input-lg selectpicker" mobile-select data-size="5" data-style="btn-ttc btn-lg" selectpicker ng-model="reason" name="reason" ng-change="checkothervlaue()" required>
+                            <option value="">Select</option>
+                            <option ng-repeat="(index, reason) in reasons" value="{{(reason.reason_of_visit_id) ? reason.reason_of_visit.reason : reason.reason}}">{{(reason.reason_of_visit_id) ? reason.reason_of_visit.reason : reason.reason}}</option>
+                        </select>
+                        <div ng-show="appointmentFrmAll.$submitted || appointmentFrmAll.reason.$touched">
+                            <div class="text-danger" ng-show="appointmentFrmAll.reason.$error.required">Reason for visit is required.</div>
+                        </div>
+                        <div class="otherReason mt-15" style="display: none;">
+                            <input type="text" data-ng-model="otherReasonOfVisit"  class="form-control ng-pristine ng-valid ng-touched" placeholder="Other Reason for visit" maxlength="56">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" readonly="true" value="{{selectedDate}}" ng-model="selectedDate" name="date" required placeholder="MM/DD/YYYY" />
+                            <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" ng-click="open1()"><img src="assets/images/icon-date.png" alt="icon" /></button>
+                            </span>
+                        </div>
+                        <div ng-show="appointmentFrmAll.$submitted || appointmentFrmAll.date.$touched">
+                            <div class="text-danger" ng-show="appointmentFrmAll.date.$error.required">Date is required.</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Start Time</label>
+                                <select id="allappointmentstarttime" class="form-control input-lg selectpicker" mobile-select data-size="5" data-style="btn-ttc btn-lg" selectpicker ng-model="appointmentForm.start" name="start_time" ng-change="setScheduleId()" ng-disabled="!schAllSlots.length" required>
+                                    <option value="">Select Start Time </option>
+                                    <option ng-repeat="slots in schAllSlots" value="{{slots.time.format('HH:mm:ss')}}" data-sch-id="{{slots.sch_id}}">{{formatTime(slots.time)}}</option>
+                                </select>
+                                <div ng-show="appointmentFrmAll.$submitted || appointmentFrmAll.start_time.$touched">
+                                    <div class="text-danger" ng-show="appointmentFrmAll.start_time.$error.required">Start time is required.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Mode of communication</label>
+                        <div class="check-wrap">
+                            <div class="common-chk" ng-if="appoitmentModeVideo == 'video'">
+                                <input type="radio" id="videoallsch" value="video" ng-model="appointmentForm.mode" name="mode" required> <label for="videoallsch" class="video">Video</label>
+                            </div>
+                            <div class="common-chk" ng-if="appoitmentModePhone == 'phone'">
+                                <input type="radio" id="callallsch" value="phone" ng-model="appointmentForm.mode" name="mode" required> <label for="callallsch" class="call">Call </label>
+                            </div>
+                            <div class="common-chk" ng-if="appoitmentModeClinic == 'clinic'">
+                                <input type="radio" id="clinicallsch" value="clinic" ng-model="appointmentForm.mode" name="mode" required> <label for="clinicallsch" class="clinic">In Person</label>
+                            </div>
+                        </div>
+                        <div ng-show="appointmentFrmAll.$submitted || appointmentFrmAll.mode.$touched">
+                            <div class="text-danger" ng-show="appointmentFrmAll.mode.$error.required">Mode of communication is required.</div>
+                        </div>
+                    </div>
+                    <div class="btns">
+                        <button type="submit" ng-click="submitAppointments();" ng-disabled="confirmPayBtn" class="btn btn-success btn-block btn-lg"> CONFIRM <em class="fa fa-spinner fa-1 fa-spin" ng-show="confirmPayBtn"></em></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $('.right').scroll(function () {
+        $('.right table').width($('.right').width() + $('.right').scrollLeft());
+    });
+    $(".bothscroll").on("scroll", function () {
+        $("#appointmentTbody").scrollTop($(this).scrollTop());
+    });
+    $(".bothscroll2").on("scroll", function () {
+        $("#slotTbody").scrollTop($(this).scrollTop());
+    });
+</script>

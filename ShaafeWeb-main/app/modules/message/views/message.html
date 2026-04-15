@@ -1,0 +1,303 @@
+<main class="main-content messaging-page" ng-class="(state === 'doctor.message')?'doctor-messaging-page':'' || (state === 'patient.message')?'patient-messaging-page':'' || (state === 'clinic.message')?'clinic-messaging-page':''" message-page>
+    <div class="container-fluid message-container">
+        <div class="head clearfix">
+            <h3 class="font-md">Messages</h3>
+            <a href="javascript:void(0);" ng-click="openNewMessageModal();" class="btn btn-success pull-right" ng-if="userRole === 'clinic_admin'">New Message</a>
+            <a href="javascript:void(0);" ng-click="openNewMessageModal();" class="btn btn-success pull-right" ng-if="userRole === 'clinic'">New Message</a>
+            <a href="javascript:void(0);" ng-click="openNewMessageModal();" class="btn btn-success pull-right" ng-if="userRole === 'patient'">New Message</a>
+        </div>
+        <section class="mainmessage_box" id="mainMessageBox">
+            <div class="row">
+                <div class="col-lg-4 leftsection">
+                    <div class="innerbox">
+                        <div class="topbox">
+                            <div class="searching">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Search by name">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button"><em class="icon-magnifier icons"></em></button>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="heading clearfix">
+                                <h4>Chat</h4>
+                                <div class="btn-group" ng-hide="state === 'patient.message'">
+                                    <button type="button" class="btn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        All <span class="caret"></span>
+                                    </button>
+                                    <div class="dropdown-menu">
+                                        <ul class="list-unstyled mb-0">
+                                            <li><a href="#">McLeode Clinic</a></li>                                        
+                                            <li><a href="#">McLeode Clinic</a></li>                                        
+                                            <li><a href="#">McLeode Clinic</a></li>                                        
+                                            <li><a href="#">McLeode Clinic</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="userlisting" id="userListing">
+                            <!-- Room list -->
+                            <ul class="list-unstyled mb-0">
+                                <li class="active">
+                                    <a href="javascript:void(0);" class="offline">
+                                        <div class="userpic">
+                                            <img src="assets/images/drdp.jpg" class="img-responsive img-circle" alt="user-image">
+                                        </div>
+                                        <h4 class="name">Jesse Phoenix</h4>
+                                        <p class="mb-0 clinic_name">McLeod Clinic</p>
+                                        <span class="time">1 Hours</span>                                        
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="javascript:void(0);" class="online">
+                                        <div class="userpic">
+                                            <img src="assets/images/drdp.jpg" class="img-responsive img-circle" alt="user-image">
+                                        </div>
+                                        <h4 class="name">Jesse Phoenix</h4>
+                                        <p class="mb-0 clinic_name">McLeod Clinic</p>
+                                        <span class="time">11/10/2107</span>
+                                        <span class="count">02</span>
+                                    </a>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8 rightsection">
+                    <div class="tophead">
+                        <div class="inner clearfix">
+                            <!-- group name  -->
+                            <div class="left">
+                                <div class="groupname" id="groupName">
+                                    <h3 id="groupText">{{name}}</h3>
+                                    <div class="changegroupname" id="updateName" style="display:none;">
+                                        <input type="text" class="form-control" ng-model="name"/>  
+                                    </div>
+                                    <a href="javascript:void(0);" class="edit" id="editName" ng-click="editName()"><em class="icon-pencil icons"></em></a>
+                                    <div class="closediv" id="closeDiv">
+                                        <a href="javascript:void(0);" ng-click="confirmName()"><em class="icon-check icons"></em></a>
+                                        <a href="javascript:void(0);" ng-click="closeName()"><em class="icon-close icons"></em></a>
+                                    </div>
+                                </div>
+                                <div class="addeduser">
+                                    <div class="userimg online"><a href="#"><img src="assets/images/cross-icon.svg" class="img-responsive" alt="cross-icon" /></a><img src="assets/images/drdp.jpg" class="img-responsive img-circle userpic" alt="user-image"></div>
+                                    <div class="userimg offline"><a href="#"><img src="assets/images/cross-icon.svg" class="img-responsive" alt="cross-icon" /></a><img src="assets/images/drdp.jpg" class="img-responsive img-circle userpic" alt="user-image"></div>
+                                    <div class="userimg moreusers"><a href="javascript:void(0);" ng-click="showList()" class="img-circle">2+</a></div>
+                                </div>
+                            </div>
+                            <div class="right" ng-hide="state === 'patient.message'">
+                                <!-- contact list at clinic side  -->
+                                <div class="dropdown" id="openUserDropdown">
+                                    <button type="button" class="btn btn-link" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-backdrop="false" add-user>
+                                        <img src="assets/images/add_user.svg" class="img-responsive" alt="add-user" />
+                                    </button>
+                                    <div class="dropdown-menu" id="AdduserDropdown">
+                                        <div class="usersearch">
+                                            <input type="text" class="form-control" placeholder="Search Name" />
+                                        </div>
+                                        <div class="contactdiv">
+                                            <h4 class="color-blue mt-0">Contacts</h4>
+                                            <div class="userlist" id="addUserList">
+                                                <ul class="list-unstyled mb-0">
+                                                    <li>
+                                                        <a href="javascript:void(0);" class="offline">
+                                                            <div class="userpic">
+                                                                <img src="assets/images/drdp.jpg" class="img-responsive img-circle" alt="user-image">
+                                                            </div>
+                                                            <h4 class="name">Jesse Phoenix</h4>
+                                                            <p class="mb-0">Lorem ipsum dolor sit amet</p>                                                                                                   
+                                                        </a>  
+                                                    </li>
+                                                    <li>
+                                                        <a href="javascript:void(0);" class="online selected">
+                                                            <div class="userpic">
+                                                                <img src="assets/images/drdp.jpg" class="img-responsive img-circle" alt="user-image">
+                                                            </div>
+                                                            <h4 class="name">Jesse Phoenix</h4>
+                                                            <p class="mb-0">Lorem ipsum dolor sit amet</p>                                                                                                   
+                                                        </a>  
+                                                    </li>
+                                                    <li>
+                                                        <a href="javascript:void(0);" class="offline">
+                                                            <div class="userpic">
+                                                                <img src="assets/images/drdp.jpg" class="img-responsive img-circle" alt="user-image">
+                                                            </div>
+                                                            <h4 class="name">Jesse Phoenix</h4>
+                                                            <p class="mb-0">Lorem ipsum dolor sit amet</p>                                                                                                   
+                                                        </a>  
+                                                    </li>
+                                                </ul>
+                                            </div>                                            
+                                        </div>
+                                        <div class="buttondiv text-right">
+                                            <button type="submit" class="btn btn-success btb-sm text-uppercase">ADD</button> 
+                                            <button type="submit" class="btn btn-warning btb-sm text-uppercase" ng-click="closeAddDropdown();">Cancel</button> 
+                                        </div>
+                                        <div class="invitemail">
+                                            <h4 class="color-blue mt-0">Invite</h4>
+                                            <div class="emaildiv">
+                                                <input type="text" class="form-control" placeholder="" />
+                                                <button type="submit" class="btn btn-link">Email</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contentbox">
+                        <div class="useradded_list" id="useraddedList">
+                            <div class="addeduser">
+                                <!-- total users in room -->
+                                <div class="userimg online"><a href="#"><img src="assets/images/cross-icon.svg" class="img-responsive" alt="cross-icon" /></a><img src="assets/images/drdp.jpg" class="img-responsive img-circle userpic" alt="user-image"></div>
+                                <div class="userimg offline"><a href="#"><img src="assets/images/cross-icon.svg" class="img-responsive" alt="cross-icon" /></a><img src="assets/images/drdp.jpg" class="img-responsive img-circle userpic" alt="user-image"></div>                                
+                                <div class="userimg online"><a href="#"><img src="assets/images/cross-icon.svg" class="img-responsive" alt="cross-icon" /></a><img src="assets/images/drdp.jpg" class="img-responsive img-circle userpic" alt="user-image"></div>
+                                                              
+                            </div>
+                        </div>
+
+                        <!--  Accpet decline box start   -->
+                        <div class="requestchat text-center" ng-if="userRole === 'clinic'">
+                            <div class="table-row">
+                                <div class="table-cell">
+                                    <h1><a href="javascript:void(0);">Josse Phoenix</a> requested for <a href="javascript:void(0);">Dr. Jane</a>.</h1>
+                                    <div class="btndiv">
+                                        <button type="button" class="btn btn-info btn-lg">Accept</button> 
+                                        <button type="button" class="btn warning-secondary-btn btn-lg" data-toggle="modal" data-target="#declineModal">Decline</button> 
+                                    </div>
+                                </div>
+                            </div> 
+                        </div>
+                        <!--  Accpet decline box end   -->
+                        <div class="innermessagebox" id="chatListing">
+                            <div class="text-center mt-15" style="display:none;"><em class="fa fa-spinner fa-2x fa-spin"></em></div>                           
+                            <div class="alert alert-danger mt-15 text-center mb-0 m-lr-15" style="display:none;"> No Chat Found !</div>
+                            <div class="messages">
+                                <ul class="list-unstyled">
+                                    <!-- message list -->
+                                    <li class="recieved">
+                                        <div class="common">
+                                            <div class="inner">
+                                                <div class="userimg"><img src="assets/images/drdp.jpg" class="img-responsive img-circle" alt="user-image"></div>
+                                                Lorem ipsum dolor sit amet, coectr adipisci elit, sed ipcing elid...</div>
+                                            <p>12:57 PM</p>
+                                        </div>                                                    
+                                    </li>
+                                    <li class="sent">
+                                        <div class="common">
+                                            <div class="inner">
+                                                <div class="userimg"><img src="assets/images/drdp.jpg" class="img-responsive img-circle" alt="user-image"></div>
+                                                Lorem ipsum dolor sit amet, coectr adipisci elit, sed ipcing elid...</div>
+                                            <p>12:57 PM</p>
+                                        </div>                                               
+                                    </li>
+                                    
+                                </ul>
+
+                                <!-- add user in grp -->
+                                <div class="alert_adduser text-center" style="display:none;">
+                                    <span>Dr. Jane</span> added <span>Josse Phoenix</span>
+                                </div>
+
+                                <!-- Rename grp conversation -->
+                                <div class="alert_renamegroup text-center" style="display:none;">
+                                    <span>Dr. Jane</span> has renamed this conversation to <span>{{name}}</span>                                    
+                                </div>
+
+                            </div>
+                        </div>                    
+                        <div class="commentbox">
+                            <div class="inner">
+                                <input type="text" class="form-control input-lg" placeholder="Write a message">
+                                <label><input type="file"><em class="fa fa-paperclip"></em></label>
+                                <button type="button" class="btn btn-info"><em class="icon-paper-plane icons"></em></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<div class="modal fade" id="declineModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog common-modal decline-modal">
+        <div class="modal-content">            
+            <div class="modal-body text-center">
+                <h4 class="mt-0">Are you sure you want to decline the request?</h4>
+                <form name="acceptForm" novalidate>
+                    <div class="form-group">
+                        <input type="text" class="form-control" name="reason" data-ng-model="acceptfieldForm.reason" placeholder="Enter reason to decline" required>
+                        <div ng-show="acceptForm.$submitted || acceptForm.reason.$touched" class="text-left">
+                            <span class="text-danger" ng-show="acceptForm.reason.$error.required">Reason to decline is required.</span>                             
+                        </div>
+                    </div>
+                    <div class="btndiv">
+                        <button type="submit" class="btn btn-info btn-lg">Yes</button> 
+                        <button type="button" data-dismiss="modal" class="btn warning-secondary-btn btn-lg">No</button> 
+                    </div>
+                </form>
+            </div>            
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="newMessageModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal newmessage-popup">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="assets/images/icon-cross.png" alt="cross-icon" /></button>
+                <h4 class="modal-title" id="title">Start New Message</h4>                
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group" ng-if="userRole === 'clinic_admin'">
+                        <label>Select Clinic</label> 
+                        <select data-dropup-auto="false" title="Select Clinic" data-live-search="true" mobile-select data-style="btn-ttc" data-size="5" class="form-control select-picker selectpicker">
+                            <option>Select Cinic</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                        </select>
+                    </div>                    
+                    <div class="form-group" ng-if="userRole === 'clinic' || userRole === 'clinic_admin'">
+                        <label>Select Doctor</label> 
+                        <select data-dropup-auto="false" title="Select Doctor" data-live-search="true" mobile-select data-style="btn-ttc" data-size="5" class="form-control select-picker selectpicker">
+                            <option>Select Doctor</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                        </select>
+                    </div>                    
+                    <div class="form-group">
+                        <label>Select Patient</label> 
+                        <select data-dropup-auto="false" title="Select Patient" data-live-search="true" mobile-select data-style="btn-ttc" data-size="5" class="form-control select-picker selectpicker">
+                            <option>Select Patient</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                            <option>Test</option>
+                        </select>
+                    </div>                    
+                    <div class="clearfix"></div>
+                    <div class="btn-box text-center">
+                        <button type="submit" class="btn btn-success btn-lg">START <em class="fa fa-spinner fa-1 fa-spin" style="display:none;"></em></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>        
+</div>
+
+<patient-support ng-show="state === 'patient.message'"></patient-support>

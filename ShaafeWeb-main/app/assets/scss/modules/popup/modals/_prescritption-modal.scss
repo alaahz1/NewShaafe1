@@ -1,0 +1,91 @@
+.prescritption-modal{
+    font-family: 'Gotham-Book';
+    .modal-content{border:0;}
+    .modal-border{
+        border:1px solid $color-green; padding: 20px 0;
+        .hospitalImg{text-align: center; padding: 0 15px 20px;
+            img{height: 150px; width: 150px;}
+        }
+        .doctorDetail{
+            @include flexbox();@include justify-content(space-between);  padding: 0 15px;
+            h3{font-size:20px; margin-top: 0; margin-bottom: 5px; color: $color-green; font-family: 'GothamMedium';}
+            p{margin: 0; color:#737374;}
+            .hospitalName,.drlName{flex:1 1 50%; max-width:50%}
+            .hospitalName{padding-right: 4px;}
+            .drlName{padding-left: 4px;}
+        }
+        .divider {
+            border-top: 2px solid #F7F8F9;
+            margin: 15px 0;
+        }
+        .commonList{color:#737374; padding: 0 15px; font-size:14px; font-weight: normal;
+            span{color:#000; font-family: 'GothamMedium';}
+            &:not(:last-child){margin-bottom: 5px;}
+        }
+        h4{color:#000; font-family: 'GothamMedium'; margin-top: 0; margin-bottom: 15px; padding: 0 15px;}
+        ul{
+            @include flexbox(); flex-wrap: wrap; padding: 0 15px; margin: 0 -5px; list-style: none;
+            li{flex: 1 1 50%; max-width: 50%; padding: 0 5px;
+                label{color:#000; margin-bottom: 3px; display: block;}
+                span{color:#737374;}
+                &:not(:last-child){margin-bottom: 10px;}
+            }
+            &:not(:last-child){
+                border-bottom: 2px solid #F7F8F9;
+                margin-bottom: 10px;
+                padding-bottom: 5px;
+            }
+        }
+        .medicineList {
+            max-height: 235px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+    }
+    .doctorSignature{
+        @include flexbox(); @include justify-content(center); @include align-items(center);border: 1px solid #333;margin-top: 20px;padding: 15px;
+        h5{font-size:18px; font-family: 'GothamMedium'; margin-right: 5px;}
+        img{max-height: 50px; max-width: 130px;}
+    }
+    .modal-footer{
+        background: $color-green;text-align: center;color:$color-white;border: 0;
+    }
+    @media(max-width:$screen-md-max){
+        .modal-border{
+           .doctorDetail{
+                h3{font-size:18px;}
+            } 
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .modal-border{
+            padding: 15px 0;
+            .hospitalImg{text-align: center; padding: 0 15px 20px;
+                img{height:100px; width:100px;}
+            }
+            .doctorDetail{
+                padding: 0 10px;
+                h3{font-size:15px;}
+            }
+            .divider {margin: 10px 0;}
+            .commonList{padding:0 10px; font-size:13px;}
+            h4{font-size:16px; margin-bottom: 10px;}
+            .doctorSignature{
+                margin-top: 15px; padding: 10px;
+                h5{font-size:15px;}
+                img{max-height:45px; max-width: 120px;}
+            }
+        }
+        .modal-footer{
+           padding: 10px;
+        }
+    }
+    @media (max-width:480px) {
+        .modal-border{
+            .doctorDetail{ flex-wrap:wrap;
+                .drlName{margin-top: 10px;}
+                .hospitalName,.drlName{flex:1 1 100%; max-width:100%}
+            }
+        }
+    }
+}

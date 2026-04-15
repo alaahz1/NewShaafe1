@@ -1,0 +1,63 @@
+<main class="main-content create_profile_page">
+    <div class="container-fluid">
+        <form name="form" novalidate>
+            <div class="panel panel-default">
+                <div class="panel-heading"><h3>Add FAQ</h3></div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Question In English</label>
+                                <input type="text" class="form-control" name="question_eng" data-ng-model="faqForm.en.question" placeholder="Question" required>
+                                <div ng-show="form.$submitted || form.question_eng.$touched">
+                                    <span class="text-danger" ng-show="form.question_eng.$error.required">Question is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Answer In English</label>
+                                <div ckeditor="options" ng-model="faqForm.en.answer" name="answer_eng" ready="onReady()" required></div>   
+                                <div ng-show="form.$submitted || form.answer_eng.$touched">
+                                    <span class="text-danger" ng-show="form.answer_eng.$error.required">Answer is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" dir="rtl">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Question In Arabic</label>
+                                <input type="text" class="form-control" name="question_ar"  data-ng-model="faqForm.ar.question" placeholder="Question" required>
+                                <div ng-show="form.$submitted || form.question_ar.$touched">
+                                    <span class="text-danger" ng-show="form.question_ar.$error.required">Question is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Answer In Arabic</label>
+                                <div ckeditor="options1" ng-model="faqForm.ar.answer" name="answer_ar" ready="onReady()" required></div>
+                                <div ng-show="form.$submitted || form.answer_ar.$touched">
+                                    <span class="text-danger" ng-show="form.answer_ar.$error.required">Answer is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-button btn-toolbar flexRow">
+                <div class="btn-group" ng-if="currentState==='admin.createFaq'">
+                    <button type="submit" class="btn btn-success" ng-click="createFaq()" ng-disabled="cmsBtn">{{'SUBMIT'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="cmsBtn"></em></button>
+                </div>
+                <div class="btn-group" ng-if="currentState==='admin.editFaq'">
+                    <button type="submit" class="btn btn-success" ng-click="updateFaq()" ng-disabled="cmsBtn">{{'UPDATE'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="cmsBtn"></em></button>
+                </div>
+                <div class="btn-group">
+                    <a data-ui-sref="admin.faq" class="btn btn-warning"> {{'CANCEL'|translate}} </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>

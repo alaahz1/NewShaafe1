@@ -1,0 +1,165 @@
+<main class="main-content adminsetting-page">
+    <div class="container-fluid">
+        <div class="panel panel-default">
+            <div class="panel-heading"><h3>{{'CLINIC_SFTP_ACCOUNT' | translate }}</h3></div>
+            <div class="panel-body">
+                <div class="row">
+                    <form name="SFTPForm" novalidate>
+                        <div class="column col-lg-4 col-sm-8 col-md-6 col-xs-12 col-lg-offset-4 col-md-offset-3 col-sm-offset-2">
+                            <div class="form-group">
+                                <label translate="CLINIC">Clinic<span class="red">* </span></label>
+                                <ui-select ng-model="selectedClinic.selected" theme="bootstrap" name="clinic_name" on-select="onClinicSelectSFTP($item, $model)" required>
+                                    <ui-select-match placeholder="{{'SELECT_CLINIC'|translate}}">{{$select.selected.clinic_name| capitalize}}</ui-select-match>
+                                    <ui-select-choices 
+                                        refresh="allClinicsList($select)" 
+                                        refresh-delay="300"
+                                        repeat="c in clinicList | filter: $select.search ">
+                                        <span ng-bind-html="c.clinic_name | highlight: $select.search"></span>
+                                        <div ng-if="$index == clinicList.length - 1">             
+                                            <button
+                                                ng-if="clinicListpage < clinicTotalPage" 
+                                                class="btn btn-xs btn-danger"
+                                                ng-mouseover="allClinicsList($select, $event);"
+                                                ng-click="allClinicsList($select, $event);"
+                                                ng-disabled="loadingClinic">{{'CLICK_OR_HOVER_TO_LOAD_MORE'|translate}}
+                                            </button>                 
+                                        </div>
+                                    </ui-select-choices>
+                                </ui-select>
+                                <div ng-show="SFTPForm.$submitted || SFTPForm.clinic_name.$touched">
+                                    <span class="text-danger" ng-show="SFTPForm.clinic_name.$error.required" translate='CLINIC_NAME_IS_REQUIRED'>Clinic name is required.</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label translate='USERNAME'>UserName<span class="red">* </span></label>                                
+                                <input type="text" class="form-control ng-pristine ng-invalid ng-invalid-required ng-valid-minlength ng-valid-maxlength ng-touched" placeholder="{{'USERNAME'|translate}}" name="uname" required ng-model="SFTPFdata.username">
+                                <div ng-show="SFTPForm.$submitted || SFTPForm.uname.$touched">
+                                    <span class="text-danger" ng-show="SFTPForm.uname.$error.required" translate='USERNAME_IS_REQUIRED'>Username is required.</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label translate='PASSWORD'>Password<span class="red">* </span></label>
+                                <input type="text"  placeholder="{{'PASSWORD'|translate}}" name="pass" class="form-control ng-pristine ng-invalid ng-invalid-required ng-valid-minlength ng-valid-maxlength ng-touched"  required ng-model="SFTPFdata.password">
+                                <div ng-show="SFTPForm.$submitted || SFTPForm.pass.$touched">
+                                    <span class="text-danger" ng-show="SFTPForm.pass.$error.required" translate='PASSWORD_IS_REQUIRED'>Password is required.</span>
+                                </div>                                                                
+                            </div>
+                            <password-generator field="SFTPFdata.password" password-length="12" class="btn btn-success bgn-lg mb-15" uppercase="true" numbers="true" button-text="{{'GENERATE_PASSWORD'| translate}}"></password-generator>
+                            <div class="buttons">
+                                <button type="submit"  ng-click="createSFTPAccount()"  class="btn btn-block btn-info btn-lg" ng-disabled="changeBtn">{{'SUBMIT'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="sftpSaveBtn"></em></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="panel panel-default changepassword-panel">
+            <div class="panel-heading"><h3> Clinic Settings</h3></div>
+            <div class="panel-body">
+                <div class="row">
+                    <form name="form" novalidate>
+                        <div class="column col-lg-4 col-sm-8 col-md-6 col-xs-12 col-lg-offset-4 col-md-offset-3 col-sm-offset-2">
+                            <div class="form-group">
+                                <label>Clinic Name:  <span class="red">* </span></label>
+                                <input type="text" data-ng-model="adminSettingForm.name" placeholder="Clinic Name" name="name" class="form-control" required>
+                                <div ng-show="form.$submitted || form.name.$touched">
+                                    <span class="text-danger" ng-show="form.name.$error.required">Clinic name is required.</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Clinic Image  <span class="red">* </span></label>                                
+                                <div class="input-group input-group-lg image_preview_box">
+                                    <input type="text" ng-readonly="true" ng-disabled="true" ng-value="(adminSettingForm.clinic_logo)?adminSettingForm.clinic_logo:adminSettingForm.temp_logo" class="form-control image-preview-filename" placeholder="Upload Clinic Image">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-info" type="button">UPLOAD</button>
+                                        <input type="file" data-ng-model="adminSettingForm.clinic_logo" file-size id="clinicImage" file-model="clinic_image" onchange="angular.element(this).scope().uploadClinicImage(event)" valid-file  accept="image/x-png" name="clinic_image" required>
+
+                                    </span>
+                                </div>
+                                <div ng-show="form.$submitted || form.clinic_logo.$touched">
+                                    <span class="text-danger" ng-show="form.clinic_logo.$error.required">Clinic Image is required.</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Clinic Logo:  <span class="red">* </span></label>
+                                <div class="input-group input-group-lg image_preview_box">
+                                    <input type="text" ng-readonly="true" ng-disabled="true" ng-value="(adminSettingForm.clinic_image)?adminSettingForm.clinic_image:adminSettingForm.clinic_image" class="form-control image-preview-filename" placeholder="Upload Clinic Logo">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-info" type="button">UPLOAD</button>
+                                        <input type="file" data-ng-model="adminSettingForm.clinic_image" id="clinicLogo" file-size  file-model="clinic_logo" onchange="angular.element(this).scope().uploadClinicLogo(event)" valid-file  accept="image/x-png" name="clinic_logo" required>
+
+                                    </span>
+                                </div>
+                                <div ng-show="form.$submitted || form.clinic_image.$touched">
+                                    <span class="text-danger" ng-show="form.clinic_image.$error.required">Clinic Logo is required.</span>
+                                </div>
+                            </div>
+                            <div class="form-group buttons">
+                                <button type="submit"  ng-click="submitSetting()"  class="btn btn-block btn-info" ng-disabled="changeBtn">SUBMIT <em class="fa fa-spinner fa-1 fa-spin" ng-show="changeBtn"></em></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div> -->
+        <div class="clinic-ftpsection">
+            <h2 class="mt-0" translate='CLINIC_SFTP_ACCOUNT_LIST'>Clinic SFTP Account List</h2>
+            <div class="table-responsive front-table">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>
+                                <div class="thdiv" translate='CLINIC'>Clinic</div>
+                            </th>
+                            <th>
+                                <div class="thdiv" translate='USERNAME'>Username</div>
+                            </th>
+                            <th style="width:10%">
+                                <div class="thdiv" translate="ACTION">Action</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-show="listLoaderSFTP">
+                            <td colspan="2">
+                                <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                            </td>
+                        </tr>
+                        <tr ng-repeat="(index, account) in clinicSFTPAccountList" >
+                            <td>{{account.clinic_name}}</td>
+                            <td>{{account.username}}</td>
+                            <td>
+                                <ul class="list-inline">                               
+                                    <li><a href="javascript:void(0);" ng-click="deleteSftUser(account.id)"><img src="assets/images/icon-remove.png" alt="remove"></a></li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr ng-show="noRecordFoundSFTP">
+                            <td colspan="3">
+                                <div class="alert alert-danger text-center mb-0" translate='NO_CLINIC_SFTP_ACCOUNT_FOUND'> No Clinic SFTP Account Found !</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <nav class="com_pagination clearfix" ng-if="paginationSFTP.pageCount > 1">
+                <div class="pull-left count">
+                    {{'PAGE'| translate}} {{currentPageSFTP}} - {{paginationSFTP.pageCount}}
+                </div>
+                <div class="pull-right">
+                    <ul uib-pagination total-items="paginationSFTP.totalItems" ng-model="currentPagePD" ng-click="getClinicSFTPAccount(currentPagePD)" max-size="paginationSFTP.maxSize" items-per-page="paginationSFTP.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                </div>
+            </nav>
+        </div>
+    </div>
+</main>
+
+
+
+
+
+
+
+
+
+

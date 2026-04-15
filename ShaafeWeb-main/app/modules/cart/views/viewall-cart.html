@@ -1,0 +1,41 @@
+<main class="main-content carthome-page">    
+    <section class="cart-listing">
+        <div class="container-fluid">
+            <div class="top clearfix">
+                <h4 class="heading font-md">Carts1</h4>                
+            </div>
+            <div class="cart-boxes grid">
+                <div class="text-center mb-10" ng-show="listLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <div class="row">
+                    <div class="col col-md-4 col-lg-3 col-xs-6" ng-repeat="doctor in doctors">
+                        <div class="gridbox">
+                            <div class="topdiv">                                
+                                <div class="image_box text-center">
+                                    <div class="doctorpic">
+                                        <img check-profile-image ng-src="{{doctor.profile_picture}}" alt="doctor-image" class="img-circle center-block img-responsive">
+                                        <span class="status text-uppercase" ng-show="{{doctor.is_online}}" translate='ONLINE'>ONLINE</span>
+                                        <span class="status text-uppercase" ng-show="(doctor.is_online===0) ?true: false" translate='OFFLINE'>OFFLINE</span>
+                                    </div>
+                                    <h4 class="name"><a href="javascript:void(0);">{{doctor.title}} {{doctor.name |capitalize}}</a></h4>
+                                    <div class="post">{{getSpecialityName(doctor.speciality)}}</div>
+                                </div>                                
+                                <div class="btn-toolbar row">
+                                    <div class="buttons col-xs-6 col-xs-offset-3">
+                                        <a class="btn btn-info btn-block" href="javascript:void(0);" data-ui-sref="patient.doctor({id:doctor.doctor_id})" translate='VIEW'>View</a>
+                                    </div>                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>                    
+                                    
+                                       
+                                      
+                </div>
+                <div class="common_loadmore" ng-show="showLoadMoreBtn && pagination.totalItems > 9">
+                    <button class="btn btn-default" ng-click="loadMore(page + 1)" ng-disabled="loadMoreBtn">{{'LOAD_MORE'|translate}} <em class="fa fa-spinner fa-spin  fa-fw" ng-show="loadMoreBtn"></em></button>
+                </div>
+                <div ng-show="noRecordFound" class="alert alert-danger text-center" translate='NO_DOCTOR_FOUND'> No Doctor Found !</div>
+            </div>
+        </div>
+    </section>
+</main>

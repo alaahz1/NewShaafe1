@@ -1,0 +1,129 @@
+$screen-xs:                  480px !default;
+$screen-xs-min:              $screen-xs !default;
+$screen-phone:               $screen-xs-min !default;
+$screen-sm:                  768px !default;
+$screen-sm-min:              $screen-sm !default;
+$screen-tablet:              $screen-sm-min !default;
+$screen-md:                  992px !default;
+$screen-md-min:              $screen-md !default;
+$screen-desktop:             $screen-md-min !default;
+$screen-lg:                  1200px !default;
+$screen-lg-min:              $screen-lg !default;
+$screen-lg-desktop:          $screen-lg-min !default;
+$screen-xs-max:              ($screen-sm-min - 1) !default;
+$screen-sm-max:              ($screen-md-min - 1) !default;
+$screen-md-max:              ($screen-lg-min - 1) !default;
+$grid-columns:              12 !default;
+$grid-gutter-width:         30px !default;
+$grid-float-breakpoint:     $screen-sm-min !default;
+$grid-float-breakpoint-max: ($grid-float-breakpoint - 1) !default;
+
+
+//variables
+$header-bg  :          #3D0D59;
+$footer-bg  :          #44195E;
+$color-white:          #ffffff;
+$color-green:          #05B7EC;
+$color-red:            #ED2437;
+$color-blue:           #05B7EC;
+$dark-gray:            #393939;
+$light-gray:           #EEEEEE; 
+$medium-gray:          #858585;
+$color-lightgreen:     #2fd2d4;
+$nav-text:             #515151;
+$color-darkblue:       #01709D;
+$border-color:         #E5E5E5;
+$font-size-medium:     14px;
+$margin-xs-small:      5px;
+$margin-small:         10px;
+$margin-medium:        15px;
+$margin-large:         30px; 
+$padding-xs-small:     5px;  
+$padding-small:        10px;  
+$padding-medium:       15px;  
+$padding-large:        30px;
+$custom-desktop-width: 1600px;
+$custom-laptop-width:  1240px;
+$screen-lg-max:        1400px;
+$avant-md: 'ITCAvantGardeStd-Md';
+$avant-book:'ITCAvantGardeStd-Bk';
+$proximanova-regular: 'proxima_nova_rgregular';
+$imageurl:  "../../assets/images";
+$fonturl :  "../fonts";
+$container-ex-lg: ceil((1140px + $grid-gutter-width*15.33));
+$container-custom-md:ceil((1140px + $grid-gutter-width*8));
+$screen-xlg-max : 1800px; 
+$screen-xlgmin-max : 1600px;
+.btn-default{
+    font-size: 14px; background-color: $color-white; border-radius: 0px;font-weight:bold;padding: 10px 15px; border:1px solid $border-color;
+}
+$btn-primary-color:    #666666;
+$btn-primary-bg:       $color-white;
+$btn-primary-border:   $border-color;
+.btn-primary {
+    @include button-variant($btn-primary-color, $btn-primary-bg, $btn-primary-border);
+    &:hover,&:focus,&:active:focus,&:active,&:active:hover {
+        background:$color-green;
+        border-color:$color-green;
+        color:$color-white;
+    }  
+}
+$btn-success-color:    $color-white;
+$btn-success-bg:       $color-green;
+$btn-success-border:   $btn-success-bg;
+.btn-success {
+    @include button-variant($btn-success-color, $btn-success-bg, $btn-success-border);
+    &:hover,&:focus,&:active:focus,&:active,&:active:hover {
+        background: darken($btn-success-bg, 5%);
+        border-color: darken($btn-success-bg, 5%);
+    }  
+}
+$btn-info-color:    $color-white;
+$btn-info-bg:       #C2D5B2;
+$btn-info-border:   $btn-info-bg;
+.btn-info {
+    @include button-variant($btn-info-color, $btn-info-bg, $btn-info-border);
+    &:hover,&:focus,&:active:focus,&:active,&:active:hover {
+        background: darken($btn-info-bg, 5%);
+        border-color: darken($btn-info-bg, 5%);
+    }  
+}
+$btn-warning-color:    $color-white;
+$btn-warning-bg:       #888888;
+$btn-warning-border:   $btn-warning-bg;
+.btn-warning {
+    @include button-variant($btn-warning-color, $btn-warning-bg, $btn-warning-border);
+    &:hover,&:focus,&:active:focus,&:active,&:active:hover {
+        background: darken($btn-warning-bg, 5%);
+        border-color: darken($btn-warning-bg, 5%);
+    }  
+}
+.info-secondary-btn{
+    border:1px solid #39A1DA;color:#39A0D9;border-radius:4px !important;
+    &:hover,&:focus,&:active:focus,&:active,&:active:hover{
+        background: darken(#39A1DA, 5%);
+        border-color: darken(#39A1DA, 5%);
+        color:#fff;
+    }
+}
+.warning-secondary-btn{
+    border:1px solid #C1C1C1;color:#C1C1C1;background-color:#fff;
+    &:hover,&:focus,&:active:focus,&:active,&:active:hover{
+        background: darken(#95989A, 5%);
+        border-color: darken(#95989A, 5%);
+        color:#fff;
+    }
+}
+.btn-success-secondary{
+    border-color:$color-green;color:$color-green;padding:10px 15px;    
+    &:hover,&:focus,&:active:focus,&:active,&:active:hover{
+        background-color:$color-green;color:#fff;border-color:#fff;
+    }
+}
+@mixin box-shadow($top, $left, $blur, $color, $inset:"") {
+    -o-box-shadow:$top $left $blur $color #{$inset};
+    -ms-box-shadow:$top $left $blur $color #{$inset};
+    -webkit-box-shadow:$top $left $blur $color #{$inset};
+    -moz-box-shadow:$top $left $blur $color #{$inset};
+    box-shadow:$top $left $blur $color #{$inset};
+}

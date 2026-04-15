@@ -1,0 +1,11 @@
+.disposition-modal{
+    max-width:497px;    
+    .modal-body{
+        .form-group{
+            margin-bottom:30px;
+        }
+    }
+    @media(max-width:$screen-xs-max){        
+
+    }
+}

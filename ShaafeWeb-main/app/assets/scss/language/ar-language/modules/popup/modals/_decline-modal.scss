@@ -1,0 +1,42 @@
+.decline-modal{    
+    .modal-body{
+        .form-group{
+            .new_custom_checkbox{
+                .radio-inline{
+                    + .radio-inline{
+                        margin-left:0; margin-right: 30px;
+                    }
+                }
+            }
+        }
+        .btndiv{
+            .btn{
+                &+.btn{
+                    margin-left: 0; margin-right: 10px;
+                }
+            }
+        }
+        @media(max-width:$screen-xs-max){
+            .form-group{
+                .new_custom_checkbox{
+                    .radio-inline{
+                        &+.radio-inline{
+                            margin-left:12px;
+                        }
+                    }
+                }
+            }
+        }
+        .ui-select-bootstrap {
+            .ui-select-match {
+                .ui-select-toggle{
+                    text-align: right !important;
+                    .caret{left: 10px; right: auto;}
+                }
+            }
+            .dropdown-menu{
+                text-align: right;
+            }
+        }
+    }
+}

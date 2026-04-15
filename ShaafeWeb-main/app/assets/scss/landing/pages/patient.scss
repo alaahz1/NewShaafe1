@@ -1,0 +1,191 @@
+&.patientPage{
+	.aboutSection{
+		padding:60px 0 50px;position:relative;
+		&:before{
+			content:"";height:100%;width:27%;position:absolute;bottom:0;left:0;
+			background-color:color(500);   
+		}
+    .carousel-indicators{
+      bottom:-20px;left:460px; margin: 0; right: auto; width: auto;
+       li{
+        height:7px;border-radius: 7px; margin-top: 0;  padding: 0; border: 0; background:#FFA238; width: 30px !important;
+        margin-right: 5px !important; padding: 0; margin: 0 !important; opacity:0.5;
+        &.active{
+          opacity:1;
+        }
+       }
+    }
+
+      .silderItem{
+      	 &__left{
+      	 	max-width:430px;min-width:430px;
+      	 }
+      	 &__right{
+      	 	margin-left:30px;
+      	 	.topCnt{
+      	 		margin:25px 0 10px; height: 260px;      
+              h4{
+              	font-size:34px;font-family:"GothamMedium";color:color(500);margin-bottom:15px;   
+              }
+              p{font-size:19px;line-height:26px;color:color(600); margin-bottom: 7px;}
+              } 
+            .bottomCnt{
+              &__img{ display: inline-block;
+                &:after,&:before{content:""; position: absolute; height: 115px; width: 115px; background: rgba(#FFA238,0.5);
+                  left: -10px; bottom: -10px; z-index: -1;
+                }
+                &:before{right: -10px; top: -10px; left: auto; bottom: auto;}
+              }
+            	h2{
+            		font-family:"Gotham-Book";font-size:45px;color:#83909e57;line-height:58px;
+                padding-top:10px; font-weight:400;    
+            	}
+            }   
+      	 }
+      }
+      @media(max-width:1599px){
+        padding: 40px 0 35px;
+        &:before{width: 26%;}    
+        .carousel-indicators{left:410px; }
+        .silderItem{
+          &__left{max-width:380px;min-width:380px;}
+          &__right{
+          margin-left:30px;
+          .topCnt{ height: 230px; 
+              h4{font-size:32px;   }
+              p{font-size:18px;line-height:23px;}
+              } 
+            .bottomCnt{
+              h2{
+                font-size:40px;line-height:50px;
+              }
+            }   
+         }
+        }
+      }
+      @media(max-width:1439px){
+        padding:35px 0 25px;
+        .carousel-indicators{
+          bottom:-10px;left:380px; 
+        }
+        .silderItem{
+          &__left{
+            max-width:350px;min-width:350px; 
+          }
+          &__right{
+            .topCnt{
+              margin:10px 0 20px; height: 195px;
+              h4{font-size:30px; margin-bottom: 8px;}
+              p{font-size:16px;line-height:21px; margin-bottom: 4px;}
+            }
+            .bottomCnt{
+              &__img{padding-right: 5px;
+                &:after,&:before{height: 100px; width: 100px;
+                  left: -5px; bottom: -5px;
+                }
+                &:before{right: -5px; top: -5px; left: auto; bottom: auto;}
+              }
+              h2{
+                padding-top:5px;font-size:36px;  line-height:45px;
+              }
+            }
+          }
+        }
+      }
+      @include media-breakpoint-down(lg){
+        &:before{width: 25%;}      
+        .carousel-indicators{  
+          bottom:-10px;
+          left: 370px;
+          li{height: 4px; border-radius:15px;}
+        }
+        .silderItem{
+          &__left{
+            max-width:350px;min-width:350px; 
+          }
+          &__right{
+            margin-left:20px;  
+            .topCnt{
+              margin:30px 0 ; height: 200px;
+              h4{font-size:26px;}
+            }
+            .bottomCnt{
+               &__img{ padding-right: 0;
+                &:after,&:before{display: none;}
+              }
+              h2{
+                padding-top:5px;font-size: 35px;line-height:40px;  
+              }
+            }
+          }
+        }
+      }
+      @include media-breakpoint-down(md){
+        padding:30px 0 10px; margin-top: 30px;     
+        .carousel-indicators{   
+          left:270px;  bottom:-7px;
+        }
+        .silderItem{
+          &__left{
+            max-width:250px;min-width:250px; 
+          }
+          &__right{
+            .topCnt{
+              margin:0px 0 20px; height: 230px;
+              h4{font-size:22px;margin-bottom:10px;}
+              p{font-size:15px;line-height:19px; margin-bottom: 3px;}
+            }
+            .bottomCnt{
+              h2{
+               font-size:26px; 
+              }
+            }
+          }
+        }
+      }
+      @include media-breakpoint-down(sm){
+        padding: 20px 0; margin: 0;
+         &:before{display: none;}
+         .carousel-indicators{   
+            left: 0; margin: 0; bottom: -10px; right: auto;
+            li{width: 20px !important; height: 3px;}
+          }   
+          .silderItem{
+            &__left{display: none;}
+            &__right{margin-left: 0;
+              .topCnt{ height: auto; margin:0 0 25px;
+                h4{font-size:20px;}              }
+              .bottomCnt{
+                h2{
+                 font-size:20px; line-height: 25px;
+                }
+              }
+            }
+        }
+      }
+      @include media-breakpoint-down(xs){
+          .silderItem{
+            &__right{
+              .bottomCnt{
+                h2{
+                 font-size:18px;
+                }
+              }
+            }
+        }
+      }
+	}
+	.btnRow{
+		margin:30px 0; text-align: center;
+    @media (min-width:1200px) and (max-width:1439px) {
+      margin-top: 0; text-align: right; margin-bottom: 15px;
+      a{margin-top: -120px;}
+    }
+    @include media-breakpoint-down(lg){
+      margin:25px 0;  
+    }
+    @include media-breakpoint-down(md){
+      margin:20px 0;    
+    }
+	}
+}

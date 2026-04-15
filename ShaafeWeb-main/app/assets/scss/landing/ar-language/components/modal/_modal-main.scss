@@ -1,0 +1,7 @@
+&.modal{
+    .modal-header{
+        .close{left: 0; right: auto; border-bottom-left-radius:0; border-bottom-right-radius:5px; position: absolute; z-index:1;}
+    }
+    .modal-body{h3,h6{text-align: right;}}
+    .modal-dialog{text-align: right;}
+}

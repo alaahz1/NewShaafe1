@@ -1,0 +1,24 @@
+.adminsurvey_add-page{    
+    .survey-content{
+        form{
+            .form-group{
+                .switch{
+                   padding-right:76px;padding-left: 0;
+                   span{margin-left: 0;margin-right: 10px;}
+
+                }
+                .cmn-toggle + label {
+                    right:0px;left: auto;
+                }
+            }
+            .btn-toolbar{
+                .innerbtns{
+                    .btn-group{
+                        float: right;
+                    }
+
+                }
+            }
+        }
+    }
+}

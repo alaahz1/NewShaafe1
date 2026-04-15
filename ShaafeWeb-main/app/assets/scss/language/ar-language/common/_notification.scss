@@ -1,0 +1,43 @@
+.notification-page{   
+    .searching_div{
+        h3{
+            float:right;
+        } 
+        .btn{
+            float:left;
+        }    
+    }
+
+    .common_table{
+        .table{
+            tbody{              
+                tr{
+                    td{                       
+                        .images{
+                            padding-right:70px;padding-left: 0;
+                            img{
+                                right: 0; left: auto;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @media(max-width:$screen-xs-max){       
+        .common_table{
+            .table{
+                tbody{
+                    tr{
+                        td{                            
+                            .images{
+                                padding-right:60px;
+                            }
+                        }
+                    }
+                }
+            } 
+        }
+    }
+}

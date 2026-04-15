@@ -1,0 +1,46 @@
+.requestchat{
+    position:absolute;padding:20px;width:100%;height:100%;background-color:#fff;z-index:3;
+    .table-row{
+        display:table;height:100%;width:100%;
+        .table-cell{
+            display:table-cell;vertical-align:middle;
+        }
+    }
+    h1{
+        font-size:27px;color:#95989A;margin-bottom:25px;
+        a{
+            color:$color-blue;text-decoration:none;font-weight:bold;
+            &:hover{
+                color:darken($color-blue, 10%);
+            }
+        }
+    }
+    .btndiv{
+        .btn{
+            min-width:160px;font-size:18px;
+            &+.btn{
+                margin-left:10px;
+            }
+        }
+    }
+    @media(max-width:1399px){
+        h1{
+            font-size:17px;line-height:24px;
+        }
+        .btndiv{
+            .btn{
+                min-width:140px;font-size:15px;            
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        h1{
+            font-size:15px;line-height:24px;
+        }
+        .btndiv{
+            .btn{
+                min-width:120px;font-size:14px;
+            }
+        }
+    }
+}

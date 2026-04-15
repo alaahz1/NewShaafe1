@@ -1,0 +1,37 @@
+.toplogo{
+    padding:10px 15px;border-bottom:1px solid #E5E5E5;text-align:center;
+    @import 'toplogo-comp/_admin.scss';
+    @import 'toplogo-comp/_common.scss';
+    @import 'toplogo-comp/_doctor.scss';
+    @import 'toplogo-comp/_scheduler.scss';
+    .clinicDetail{                
+        h2 {
+            color:#38B7EA;font-size:18px;font-weight:bold;margin:7px 0;text-transform:capitalize;@include text-overflow();
+        }
+        p{
+            color:#6E6E6E;font-size:13px;margin:0px;
+        }
+    } 
+    @media(min-width:1400px)and(max-width:1699px){        
+        padding:10px 10px;                   
+    }
+    @media(min-width:1200px)and(max-width:1399px){
+        padding:10px 10px;        
+        .clinicDetail{
+            h2{
+                font-size:16px;
+            }
+        }
+    }
+    @media(max-width:$screen-md-max){
+        padding:10px 10px;        
+        .clinicDetail{
+            p{
+                font-size:13px;
+            }
+            h2{
+                font-size:14px;
+            }  
+        }       
+    }    
+}

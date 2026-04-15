@@ -1,0 +1,32 @@
+<main class="main-content add_reason-page">
+    <div class="container-fluid"> 
+        <h3 class="mt-0 font-md text-center text-uppercase" translate="ADD_REASON_FOR_VISIT"></h3>
+        <div class="inner_section">
+            <form name="form" novalidate="">
+                <div class="form-group">
+                    <label translate="SELECT_REASON_FOR_VISIT"></label>                    
+                    <select selectpicker multiple title="Select Reason" class="form-control selectpicker" mobile-select data-style="btn-ttc" data-size="7" data-ng-model="reasonForm.reason_of_visit_id" name="reason_of_visit_id" ng-required="!(reasonForm.reason_of_visit_id.length || reasonForm.reason)" translate-attr="{title: 'SELECT_REASON'}">
+                        <option value="{{reasons.id}}" ng-repeat="reasons in reasonList">{{reasons.reason}}</option>
+                    </select>
+                </div>
+                <div class="or-box">
+                    <span class="ortext" translate="OR"></span>
+                </div>
+                <div class="form-group">
+                    <label  translate="ADD_REASON_FOR_VISIT" ></label>
+                    <input type="text" data-ng-model="reasonForm.reason"  name="reason" id="reason" class="form-control" ng-required="!(reasonForm.reason_of_visit_id.length || reasonForm.reason)" maxlength="56">
+                </div>
+                <div ng-show="form.$submitted">
+                    <span class="text-danger" ng-show="!form.$valid" translate="SELECT_OR_ENTER_REASON"></span> 
+                </div>
+                <button type="submit" class="btn btn-info btn-lg btn-block"  ng-disabled="reasonSaveBtn" ng-click="createReason()" ng-disabled="reasonSaveBtn">{{'ADD'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="reasonSaveBtn"></em></button>
+            </form>
+        </div>
+    </div>
+</main>
+
+
+
+
+
+

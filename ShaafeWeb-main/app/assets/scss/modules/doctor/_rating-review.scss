@@ -1,0 +1,123 @@
+.rating_review-page{   
+    h3{
+        color:$nav-text;font-size:20px;
+    }
+    .inner_section{
+        border:1px solid $border-color;position:relative;background-color:#fff;padding:20px;margin-top:20px;
+        .media{
+            margin-top:0px;
+            &+.media{
+                margin-top:15px;
+            }
+            .media-left{
+                text-align:center;padding-right:35px;
+                .img-responsive{
+                    border: 1px solid #dfdfdf;height:90px;width:90px; max-width: none;
+                }
+                .name{
+                    margin-top:10px;color:#393939;font-size:14px;text-transform:capitalize;font-weight:bold;
+                }
+            }
+            .media-body{
+                .name{
+                    margin-top:0px;color:#393939;font-size:15px;font-weight:bold;text-transform:capitalize;margin-bottom:15px;
+                }
+                border: solid 1px $border-color; position: relative; overflow: visible !important; padding: 20px;
+                @media(min-width:767px){
+                    &:after {
+                        right:100%;top:40px;margin-top:-15px; content: " "; height: 0; width: 0; position: absolute; pointer-events: none; border-left:14px solid transparent; border-top:14px solid transparent; border-bottom:14px solid transparent;  border-right:14px solid #FFF;
+                        @media(max-width:$screen-xs-max){
+                            top:25px;
+                        }
+                    }
+                    &:before{
+                        right: 100%;top:40px; border-left:15px solid transparent; border-top:15px solid transparent; border-bottom:15px solid transparent; border-right:15px solid $border-color; margin-top: -16px; content: " "; height: 0; width: 0; position: absolute; pointer-events: none;
+                        @media(max-width:$screen-xs-max){
+                            top:25px;
+                        }
+                    }
+                }
+                .media-top{
+                    margin-bottom: 10px; width:100%;
+                    .glyphicon{
+                        color:#F0AD22;
+                    }
+                    .time{
+                        float:right; font-size:12px; color:#858585;
+                    }
+                }
+                p{
+                    color:#858585; font-size: 16px; color:#858585; margin-bottom: 0px;line-height:28px;
+                }
+            }    
+        }
+        .loadmore{
+            margin:30px 0 0;text-align:center; 
+            .btn{
+                border-radius:40px;padding:10px 25px;font-size:18px;color:#A3A3A3;border-color:$border-color;
+                &:focus, &:active, &:hover{
+                    background-color:$color-green; color: $color-white;border:1px solid $color-green;
+                }
+            }  
+        }
+    }
+    @media(min-width:$screen-md-min)and(max-width:$screen-md-max){
+        .inner_section{
+            .media{
+                .media-body{
+                    p{
+                        font-size:15px;line-height:27px;
+                    }      
+                } 
+            } 
+        } 
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){        
+        h3{
+            font-size:22px;
+        }
+        .inner_section{
+            margin-top:20px;padding:20px;
+            .media{
+                .media-body{
+                    p{
+                        font-size:15px;line-height:27px;
+                    }      
+                } 
+            } 
+        } 
+    }
+    @media(max-width:$screen-xs-max){       
+        h3{
+            font-size:18px;
+        }
+        .inner_section{
+           padding:0px;background-color:transparent;border:0px;
+            .media{
+                display:block;
+                .media-left{
+                    padding-right:0px;display:block;margin-bottom:20px;
+                    .img-responsive{
+                        width:60px;height:60px;margin-left:0px;
+                    }
+                }
+                .media-body{
+                    padding:10px;background-color:#fff;display:block;width:100%;
+
+                    &:after, &:before {
+                        bottom: 100%;left:26px;border: solid transparent;content:"";height: 0;width: 0;position: absolute;pointer-events: none;
+                    }
+                    &:after {
+                        border-color: rgba(255, 255, 255, 0);border-bottom-color: #fff;border-width: 15px;margin-left: -15px;
+                    }
+                    &:before {
+                        border-color: rgba(223, 223, 223, 0);border-bottom-color: #dfdfdf;border-width: 16px;margin-left: -16px;
+                    }
+                    p{
+                        font-size:13px;line-height:23px;
+                    }      
+                } 
+            } 
+        } 
+    }
+}

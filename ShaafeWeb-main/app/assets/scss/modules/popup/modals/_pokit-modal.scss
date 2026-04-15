@@ -1,0 +1,136 @@
+.pokitdoc-modal{
+    .modal-content {
+        background:#F4F4F4;
+        .modal-header{
+            border-bottom: none; color:#333333; text-align:center;padding:9px 15px;background:#F4F4F4; 
+            h4{
+                img{
+                    width:160px;
+                }
+            }
+            .close {
+                margin-top:13px;
+            }
+        }
+        .modal-body{
+            padding:0 30px 0px;margin-bottom:20px;
+            .buttons{           
+                .btn{
+                    font-size:18px;line-height:36px;padding:6px 50px;
+                }
+            }
+            .inner{
+                padding:20px;background-color:#fff;
+                .copaydiv{
+                    margin-bottom:30px;
+                    h3{
+                        margin-top:0px;font-size:18px;font-weight:bold;margin-bottom:14px;color:$color-blue;
+                    }
+                    ul{
+                        margin-bottom:0px;
+                        li{
+                            display:table;padding:5px 0;font-size:15px;
+                            label,p{
+                                margin-bottom:0px;font-weight:normal;display:table-cell;
+                            }
+                            label{
+                                width:150px;
+                            }                            
+                        }
+                    }   
+                }
+                h2{
+                    margin-top:0px;font-size:18px;font-weight:bold;margin-bottom:14px;
+                }
+                .panel-group{
+                    .panel{
+                        .panel-heading{
+                            padding:0;text-align:left;background-color:$color-blue;
+                            a{
+                                color:#fff;font-weight:bold;position:relative;text-decoration: none;display: block;padding:10px 15px;
+                                .more-less {
+                                    top:0px;color:#fff;position:absolute;right:0px;padding:10px 15px;
+                                }
+                            }
+                        }
+                        .panel-body{
+                            padding:15px;min-height:50px; 
+                            &.eligibility{
+                                ul{
+                                    margin-bottom:0px;
+                                    li{
+                                        display:table;padding:5px 0;font-size:15px;
+                                        label,p{
+                                            margin-bottom:0px;font-weight:normal;display:table-cell;
+                                        }
+                                        label{
+                                            width:150px;
+                                        }                            
+                                    }
+                                } 
+                            }
+                        }
+                    }
+                }
+            }
+        }        
+        @media(max-width:$screen-xs-max){
+            .modal-header{ 
+                h4{
+                    img{
+                        width:126px;
+                    }
+                }
+            }
+            .modal-body{
+                padding:0 16px 0px;
+                .inner{
+                    padding:15px;
+                    .copaydiv{
+                        h3{
+                            font-size:16px;
+                        }
+                        ul{
+                            li{
+                                font-size:13px;
+                                label{
+                                    width:121px;
+                                }
+                            }
+                        }
+                    }                    
+                    h2{
+                        font-size:15px;
+                    }
+                    .panel-group{
+                        .panel{
+                            .panel-heading{
+                                .panel-title{
+                                    font-size:14px;
+                                }
+                            }
+                            .panel-body{
+                                padding: 5px 10px;
+                                &.eligibility{
+                                    ul{
+                                        li{
+                                            font-size:13px;
+                                            label{
+                                                width:100px;padding-right:7px;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } 
+                }
+                .buttons{
+                    .btn{
+                        font-size: 13px;line-height:27px;width:100%;
+                    }
+                }
+            }
+        }
+    }
+}

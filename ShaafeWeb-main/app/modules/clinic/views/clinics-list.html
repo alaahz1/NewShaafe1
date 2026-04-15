@@ -1,0 +1,72 @@
+<main class="main-content assignedclinic-grid-page">
+    <div class="container-fluid">
+        <div class="searching_div clearfix">
+            <h3 class="font-md mb-0 mt-0" translate='CLINIC_LIST'>Clinic List</h3>            
+        </div>        
+        <div class="sortby_alphabet">
+            <ul class="list-inline">
+                <li ng-repeat="(index,alphabet) in alphabets">
+                    <div class="radio">                    
+                        <input type="radio" data-ng-model="alphabetValue" id="alphabet_{{index}}" name="alphabetValue" value="{{alphabet}}" ng-click='searchByAlphabet(alphabet, index)'>
+                        <label for="alphabet_{{index}}" class="alphabet_{{alphabet}}">{{alphabet}}</label>
+                    </div>
+                </li>
+            </ul>
+            <button ng-click="resetAll()" class="btn btn-success" translate='RESET'>Reset</button>
+        </div>
+        <div class="entry-searchdiv clearfix">
+            <div class="inner_entries">
+                <label class="title font-md" translate='SHOW_ENTRIES'>Show Entries</label>
+                <select selectpicker class="form-control select-picker show-number selectpicker" mobile-select data-style="btn-ttc" data-ng-model="selectedPageSize" ng-change="schedulerAssginedClinics(1)"> 
+                    <option value="{{pageLimit.id}}" ng-repeat="pageLimit in showPagination"> {{pageLimit.label}}</option> 
+                </select>
+            </div>
+            <div class="searchbox">
+                <div class="input-group">
+                    <input type="text" data-ng-model="searchUserName"  class="form-control" ng-keypress="($event.which === 13) ? schedulerAssginedClinics() : 0" placeholder="{{'NAME'| translate}}, {{'USERNAME'| translate}}, {{'EMAIL'| translate}} & {{'PHONE_NUMBER'|translate}}">
+                    <span class="input-group-btn">
+                        <button class="btn btn-info" ng-click="schedulerAssginedClinics()" type="button"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive common_table tabletbody-height">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                    <tr>
+                <th class="clinic_name" ><div class="thdiv sortby th_clinicname" ng-click="orderByField = 'clinic_name'; reverseSort = !reverseSort" ts-default translate = 'CLINIC_NAME'></div></th>
+                <th class="username" ><div class="thdiv sortby th_username" ng-click="orderByField = 'user.username'; reverseSort = !reverseSort" ts-default translate = 'USERNAME'></div></th>
+                <th class="clinic_id"><div class="thdiv sortby" translate = 'CLINIC_ID'></div></th>
+                <th class="date"><div class="thdiv sortby th_created" translate = 'DATE_CREATED'></div></th>
+                <!--<th class="date text-center"><div class="thdiv">No. of Group</div></th>-->
+                <th class="text-center" width="20%"><div class="thdiv" translate = 'Is_FAVORITE'></div></th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="5"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="(index, clinic) in assignedClinics |orderBy:orderByField:reverseSort" id="list_{{index}}">
+                        <td ng-bind="(clinic.clinic_name) ? clinic.clinic_name : '- '"></td>
+                        <td ng-bind="(clinic.username) ? clinic.username : '- '"></td>
+                        <td ng-bind="(clinic.clinic_id) ? clinic.clinic_id : '- '"></td>
+                        <td ng-bind="clinic.clinic_created_at | listdatefilter"></td> 
+                        <td class="text-center" width="15%">
+                            <ul class="list-inline" ng-class="(state === 'clinic.assignedClinics') ? 'clinic-action' : ''">
+                                <li ng-if="state === 'clinic.assignedClinics' && clinic.is_favorite == '1'"><input type="checkbox" class="my-checkbox" name="my-checkbox" data-on-text="YES" checked data-on-color="success" data-size="small" data-off-text="NO" ng-init="ld = makeFavUnfav();" data-id="{{clinic.id}}"></li>
+                                <li ng-if="state === 'clinic.assignedClinics' && clinic.is_favorite == '0'"><input type="checkbox" class="my-checkbox" name="my-checkbox" data-on-text="YES" data-on-color="success" data-size="small" data-off-text="NO" ng-init="ld = makeFavUnfav();" data-id="{{clinic.id}}"></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr ng-show="noRecordFound"><td colspan="6"> <div class="alert alert-danger text-center mb-0" translate='NO_CLINIC_FOUND'> No Clinic Found !</div></td></tr> 
+                </tbody>
+            </table>
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE'|translate}} {{currentPage}} - {{pagination.pageCount}} 
+            </div>
+            <div class="pull-right" >
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="schedulerAssginedClinics(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>
+    </div>
+</main>

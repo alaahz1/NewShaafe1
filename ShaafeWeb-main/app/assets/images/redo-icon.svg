@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="884.179 200 413.82 254.236">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g id="Group_3" data-name="Group 3" transform="translate(884.179 200)">
+    <g id="Group_2" data-name="Group 2">
+      <g id="Group_1" data-name="Group 1">
+        <path id="Path_1" data-name="Path 1" class="cls-1" d="M127.326,174.8H359.474l-68.311-68.205a15.9,15.9,0,0,1,22.5-22.47l95.5,95.347a15.884,15.884,0,0,1,0,22.47l-95.495,95.347a15.9,15.9,0,0,1-22.5-22.47l68.311-68.237H127.326c-63.664,0-95.495,58.67-95.495,111.239a15.916,15.916,0,0,1-31.831,0C0,247.673,31.83,174.8,127.326,174.8Z" transform="translate(0.001 -79.473)"/>
+      </g>
+    </g>
+  </g>
+</svg>

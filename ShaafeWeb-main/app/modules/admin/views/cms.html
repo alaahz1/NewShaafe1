@@ -1,0 +1,25 @@
+<main class="main-content faqPage cmsPages">
+    <div class="container-fluid">
+        <div class="head">
+            <h3 class="text-capatilize font-md">CMS</h3>
+        </div>
+        <div class="table-responsive common_table">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                    <tr>
+                        <th>Page Name</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="5"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="cms in cmsList">
+                        <td>{{cms.title}}</td>
+                        <td><a data-ui-sref="admin.editCms({id:cms.id})"><em class="fa fa-pencil"></em></a> </td>
+                    </tr>
+                    <tr ng-show="noRecordFound"><td colspan="2"> <div class="alert alert-danger text-center mb-0"> No CMS Found !</div></td></tr> 
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main> 

@@ -1,0 +1,39 @@
+<main class="main-content adminsurvey_add-page">
+    <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div class="container-fluid" ng-show="detailDiv">         
+        <h1 class="font-md" translate="UPDATE_SURVEY"></h1>
+        <div class="survey-content"> 
+            <form name="form" novalidate>
+                <div class="form-group">
+                    <label translate="TEXT"></label>
+                    <input type="text" data-ng-model="surveyForm.text" name="text" class="form-control input-lg" placeholder="Text" required translate-attr="{placeholder: 'TEXT'}" >
+                    <div ng-show="form.$submitted || form.text.$touched">
+                        <span class="text-danger" ng-show="form.text.$error.required" translate="PLEASE_ENTER_TEXT"></span>
+                    </div>
+                </div> 
+                <div class="form-group">
+                    <label translate="LINK"></label>
+                    <input type="text" data-ng-model="surveyForm.link" name="name" class="form-control input-lg" placeholder="Link" required ng-pattern="/^(http[s]?:\/\/){0,1}(www\.){0,1}[a-zA-Z0-9\.\-]+\.[a-zA-Z]{2,5}[\.]{0,1}/" translate-attr="{placeholder: 'LINK'}">
+                    <div ng-show="form.$submitted || form.name.$touched" >
+                        <span class="text-danger" ng-show="form.name.$error.required" translate="PLEASE_ENTER_LINK"></span>
+                        <span class="text-danger" ng-show="form.name.$error.pattern" translate="PLEASE_ENTER_VALID_LINK"></span>
+                    </div>
+                </div>
+                <div class="form-group">                    
+                    <div class="switch">
+                        <input name="sendInMail" id="status" class="cmn-toggle cmn-toggle-round" data-ng-model="sendInMail" ng-click="setSendInMail()" type="checkbox" >
+                        <label for="status"></label>
+                        <span translate="EMAIL_THE_SURVEY_TO_USER_AFTER_APPOINTMENT_IS_COMPLETED"></span>
+                    </div>
+                </div>
+                <div class="btn-toolbar">
+                    <div class="innerbtns clearfix">
+                        <div class="btn-group" ng-if="state === 'clinic.updateSurveyText'">
+                            <button  type="submit" ng-click="updateSurveryLink()" class="btn  btn-success btn-lg" ng-disabled="questionBtn">{{'SUBMIT'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="questionBtn"></em></button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>

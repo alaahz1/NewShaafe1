@@ -1,0 +1,41 @@
+<main class="main-content tools-page">    
+    <div class="container">
+        <div class="heading clearfix">
+            <h3 class="mb-xs-15 font-md">{{'DOCTOR_TOOLS' | translate}} </h3>
+            <div class="selectclincs clearfix mb-0" ng-show="userRole === 'doctor'">
+                <div class="innerbox">
+                    <label class="lbl">{{'SELECT_CLINIC' | translate}}</label>
+                    <select selectpicker mobile-select class="selectpicker form-control" title="Select clinic"  ng-model="selectedClinic" ng-change="getDoctorTools()" data-size="5"  data-style="btn-ttc btn-lg" translate-attr="{title:'SELECT_CLINIC'}">                
+                        <option ng-selected="{{clinic.id == selectedClinic}}" ng-repeat="clinic in clinicList" ng-value="clinic.id">{{clinic.clinic_name| capitalize}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>        
+        <div class="table-responsive front-table">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th class="text-left"><div class="thdiv">{{'NAME' | translate}}</div></th>
+                        <th class="text-left"><div class="thdiv">{{'LINK' | translate}}</div></th>                        
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="3"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="(index, doctorTool) in clinicDoctorList" id="list_{{index}}">
+                        <td>{{doctorTool.name| titleCaseFilter}}</td>
+                        <td class="link"><a href="{{doctorTool.link}}" target="_blank"> {{doctorTool.link}}</a></td>
+                    </tr>
+                    <tr ng-show="noRecordFound"><td colspan="5"> <div class="alert alert-danger text-center mb-0" > {{'NO_TOOL_FOUND' | translate}}</div></td></tr>
+                </tbody>
+            </table>            
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE' | translate}} {{currentPage}} - {{pagination.pageCount}} 
+            </div>
+            <div class="pull-right" >
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getDoctorTools(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage"  boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>
+    </div>
+</main>

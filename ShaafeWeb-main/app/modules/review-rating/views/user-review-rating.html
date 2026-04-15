@@ -1,0 +1,26 @@
+<main class="main-content rating_review-page">
+    <div class="container-fluid">                        
+        <h3 class="font-md mb-0 mt-0" translate='RATINGS_&_REVIEWS'>Ratings & Reviews</h3>                  
+        <section class="inner_section">      
+            <div class="text-center" ng-show="listLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+            <div class="media" ng-repeat="(index, reviewData) in doctorReviewRatings">
+                <div class="media-left">
+                    <img class="media-object img-responsive img-circle center-block" check-profile-image ng-src="{{reviewData.patient.user.profile_picture}}" alt="image">
+                    <div class="name hidden-xs" ng-bind="reviewData.patient.user.first_name + ' ' + reviewData.patient.user.last_name"></div>  
+                </div>
+                <div class="media-body">
+                    <div class="name visible-xs" ng-bind="reviewData.patient.user.first_name + ' ' + reviewData.patient.user.last_name"></div>
+                    <div class="media-top">
+                        <span uib-rating ng-model="reviewData.rating" max="max" read-only="true"   aria-labelledby="default-rating"></span>
+                        <div class="time">{{reviewData.created_at| datefilter}}</div>
+                    </div>
+                    <p ng-bind="reviewData.review"></p> 
+                </div>
+            </div>
+            <div class="loadmore" ng-show="showListPagination">
+                <a href="javascript:void(0);" class="btn btn-default" ng-click="loadMorePastList()" ng-disabled="loadMoreBtn"><em class="fa fa-spinner fa-spin  fa-fw" ng-show="loadMoreBtn"></em> {{'LOAD_MORE'|translate}}</a>
+            </div> 
+            <div ng-show="noRecordFound" class="alert alert-danger text-center mb-0" translate='NO_REVIEW_FOUND'> No Review Found !</div>                     
+        </section> 
+    </div> 
+</main>

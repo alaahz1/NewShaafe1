@@ -1,0 +1,36 @@
+//select ui
+.ui-select-bootstrap{
+    .ui-select-match{      
+        .ui-select-toggle{ 
+            .ui-select-match-text{text-align: right !important; padding-right: 0; padding-left: 1em;}
+            a.btn{left: 10px; right: auto;} 
+            .ui-select-placeholder{float: right;}
+            .caret{left: 10px; right: auto;}        
+        }       
+    }
+    .dropdown-menu{
+        text-align: right;       
+    }
+    &.ui-select-multiple{
+        .ui-select-match-item{
+            text-align: right;
+        }
+        .ui-select-match{
+            .ui-select-match-close{
+                float: left;
+            }
+        }
+    }
+    &.onlinedropdown{
+        .dropdown-menu{
+            .ui-select-choices-row{ 
+                span{display: inline-block;
+                    &.ui-select-choices-row-inner{display: block; padding-right: 25px; position: relative;}
+                }
+                .status{padding-left: 0; padding-right:0; position: static;
+                    &:before{right:7px; top:11px; left: auto;}
+                }
+            }
+        }
+    }
+} 

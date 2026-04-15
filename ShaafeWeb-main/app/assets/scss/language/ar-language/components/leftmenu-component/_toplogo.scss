@@ -1,0 +1,9 @@
+.toplogo{
+    @import 'toplogo-comp/_admin.scss';
+    @import 'toplogo-comp/_common.scss';
+    @import 'toplogo-comp/_doctor.scss';
+    @import 'toplogo-comp/_scheduler.scss';
+    .clinicDetail {
+    	p{direction:ltr;}
+    }
+}

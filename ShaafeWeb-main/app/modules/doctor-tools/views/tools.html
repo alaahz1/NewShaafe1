@@ -1,0 +1,103 @@
+<main class="main-content tools-page">
+    <div class="container-fluid">
+        <div class="searching_div clearfix">
+            <h3 class="font-md mb-0 mt-0">{{'DOCTOR_TOOLS' | translate}}</h3>
+            <div class="rightbox">
+                <div class="entries" ng-show="userRole === 'clinic_admin'">
+                    <div class="inner_entries clearfix">
+                        <div class="col" >
+                            <label class="title assign-text font-md">{{'SELECT_CLINIC' | translate}}</label>
+                            <select selectpicker mobile-select class="selectpicker form-control" title="Select clinic"  ng-model="selectedClinic" ng-change="getDoctorToolList()" data-size="5"  data-style="btn-ttc btn-lg" translate-attr="{title:'SELECT_CLINIC'}">                
+                    <option ng-selected="{{clinic.id == selectedClinic}}" ng-repeat="clinic in schedulerClinics" value="{{clinic.id}}">{{clinic.clinic_name| capitalize}}</option>
+                </select>
+                        </div>                        
+                    </div>
+                </div>
+                <div class="btn-toolbar">
+                    <div class="innerbtns">
+                        <div class="btn-group">
+                            <a href="javascript:void(0)" ng-click="showDoctorToolModal()" class="btn btn-success btn-lg"><span class="ti-plus"></span> {{'ADD_TOOL'| translate}}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive front-table">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th class="text-left"><div class="thdiv">{{'NAME' | translate}}</div></th>
+                <th class="text-left"><div class="thdiv">{{'LINK' | translate}}</div></th>
+                <th class="text-center"><div class="thdiv">{{'ACTION' | translate}}</div></th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="3"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="(index, doctorTool) in clinicDoctorList" id="list_{{index}}">
+                        <td>{{doctorTool.name| titleCaseFilter}}</td>
+                        <td class="link"><a href="{{doctorTool.link}}" target="_blank"> {{doctorTool.link}}</a></td>
+                        <td class="text-center">
+                            <ul class="list-inline">                                
+                                <li><a href="javascript:void(0);" ng-click="editDoctorTool(doctorTool.id)"><img src="assets/images/icon-edit.png" alt="icon" /></a></li>
+                                <li><a href="javascript:void(0);" ng-click="deleteDoctorTool(doctorTool.id)"><img src="assets/images/icon-remove.png" alt="icon" /></a></li>
+                            </ul>
+                        </td>
+                    <tr ng-show="noRecordFound"><td colspan="5"> <div class="alert alert-danger text-center mb-0" > {{'NO_TOOL_FOUND' | translate}}</div></td></tr>
+                </tbody>
+            </table>            
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE' | translate}} {{currentPage}} - {{pagination.pageCount}} 
+            </div>
+            <div class="pull-right" >
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getDoctorToolList(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage"  boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>
+    </div>
+</main>
+
+<div class="modal fade" id="addtoolModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal add-dependent-modal">
+        <div class="modal-content">
+            <div class="modal-header modal-header-sm">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title" >{{formTitle | translate}}</h4>
+            </div>
+            <div class="modal-body">
+                <form name="form" novalidate>
+                    <div class="row">
+                        <div class="col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'NAME' | translate}} <span class="red">*</span></label>
+                                <input type="text" class="form-control" ng-model="doctorToolForm.name" placeholder="Name" name="name" ng-pattern="/^[a-zA-Z\s]*$/" required translate-attr="{placeholder: 'NAME'}" /> 
+                                <div ng-show="form.$submitted || form.name.$touched">
+                                    <span class="text-danger" ng-show="form.name.$error.required">{{'NAME_IS_REQUIRED' | translate}}</span>
+                                    <span class="text-danger" ng-show="form.name.$error.pattern">{{'ENTER_ONLY_ALPHABETS' | translate}}</span> 
+                                </div>                               
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'LINK' | translate}} <span class="red">*</span></label>
+                                <input type="text" class="form-control"  placeholder="Link" ng-model="doctorToolForm.link" name="link" ng-pattern="/^(http[s]?:\/\/){0,1}(www\.){0,1}[a-zA-Z0-9\.\-]+\.[a-zA-Z]{2,5}[\.]{0,1}/" required translate-attr="{placeholder: 'LINK'}" /> 
+                                <div ng-show="form.$submitted || form.link.$touched">
+                                    <span class="text-danger" ng-show="form.link.$error.required">{{'LINK_IS_REQUIRED' | translate}}</span>
+                                    <span class="text-danger" ng-show="form.link.$error.pattern" translate="ENTER_A_VALID_LINK"></span>
+
+                                </div>                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="buttons">
+                        <button type="submit" class="btn btn-success" ng-if="doctorToolNew" ng-click="validateDoctorTool('create')">{{'SAVE' | translate}} <em ng-show="clinicToolBtn" class="fa fa-spinner fa-1 fa-spin"></em></button> 
+                        <button type="submit" class="btn btn-success" ng-if="!doctorToolNew" ng-click="validateDoctorTool('update')">{{'SAVE' | translate}} <em ng-show="clinicToolBtn" class="fa fa-spinner fa-1 fa-spin"></em></button>                        
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

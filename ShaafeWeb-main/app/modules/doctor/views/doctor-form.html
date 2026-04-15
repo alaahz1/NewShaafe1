@@ -1,0 +1,661 @@
+<main class="main-content create_profile_page">
+    <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div class="container-fluid" ng-show="detailDiv"> 
+        <form name="form" novalidate>
+            <div class="panel panel-default">
+                <div class="panel-heading"><h3> {{(state === 'admin.updateDoctorProfile'|| state === 'clinic.updateDoctorProfile') ? ('UPDATE_DOCTOR_PROFILE' | translate) : ('CREATE_DOCTOR_PROFILE' | translate)}}</h3></div>
+                <div class="panel-body">
+                    <div class="row flexRow">
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'USERNAME'| translate}} <span class="red">* </span></label>
+                                <input type="text" ng-disabled="(state === 'admin.updateDoctorProfile' || state === 'clinic.updateDoctorProfile') ? true : false" data-ng-model="doctorForm.username" ng-blur="checkUserNameExist()" name="username" disallow-spaces class="form-control" placeholder="{{'USERNAME'|translate}}" required>
+                                <div ng-show="form.$submitted || form.username.$touched">
+                                    <span class="text-danger" ng-show="form.username.$error.required">{{'USERNAME_IS_REQUIRED'| translate}}</span> 
+                                </div>
+                                <span class="text-danger" id="usernameExist" style="display:none" ng-show="!form.username.$error.required" traslate='USERNAME_ALREADY_EXIST'>{{'USERNAME_ALREADY_EXIST'| translate}}</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'FIRST_NAME'| translate}} <span class="red">* </span></label>
+                                <!-- <input type="text" class="form-control" data-ng-model="doctorForm.first_name" name="first_name" placeholder="{{'FIRST_NAME'|translate}}" ng-pattern="/^[a-zA-Z\s]*$/" required> -->
+                                <input type="text" class="form-control" data-ng-model="doctorForm.first_name" name="first_name" placeholder="{{'FIRST_NAME'|translate}}" ng-pattern="/^[\u0600-\u065F\u066A-\u06EF\u06FA-\u06FFa-zA-Z]+[\u0600-\u065F\u066A-\u06EF\u06FA-\u06FFa-zA-Z-_]*$/" required>
+                                <div ng-show="form.$submitted || form.first_name.$touched">
+                                    <span class="text-danger" ng-show="form.first_name.$error.required" >{{'FIRST_NAME_IS_REQUIRED'|translate}}</span> 
+                                    <span class="text-danger" ng-show="form.first_name.$error.pattern" >{{'ENTER_ONLY_ALPHABETS'| translate}}</span> 
+                                </div>
+                            </div>
+                        </div>                 
+                    </div>
+                    <div class="row flexRow">
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'LAST_NAME'| translate}} <span class="red">* </span></label>
+                                <!-- <input type="text" class="form-control" data-ng-model="doctorForm.last_name" name="last_name" placeholder="{{'LAST_NAME'|translate}}" ng-pattern="/^[a-zA-Z\s]*$/" required> -->
+                                <input type="text" class="form-control" data-ng-model="doctorForm.last_name" name="last_name" placeholder="{{'LAST_NAME'|translate}}" ng-pattern="/^[\u0600-\u065F\u066A-\u06EF\u06FA-\u06FFa-zA-Z]+[\u0600-\u065F\u066A-\u06EF\u06FA-\u06FFa-zA-Z-_]*$/" required>
+                                <div ng-show="form.$submitted || form.last_name.$touched">
+                                    <span class="text-danger" ng-show="form.last_name.$error.required" >{{'LAST_NAME_IS_REQUIRED'| translate}}</span> 
+                                    <span class="text-danger" ng-show="form.last_name.$error.pattern" >{{'ENTER_ONLY_ALPHABETS'| translate}}</span> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'EMAIL'| translate}} <span class="red">* </span></label>                                
+                                <input type="email" class="form-control"  data-ng-model="doctorForm.email" ng-blur="checkEmailExist()" name="email" placeholder="{{'EMAIL'|translate}}" ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/" required>
+                                <div ng-show="form.$submitted || form.email.$touched">
+                                    <span class="text-danger" ng-show="form.email.$error.required" >{{'EMAIL_IS_REQUIRED'| translate}}</span> 
+                                    <span class="text-danger" ng-show="form.email.$error.pattern" >{{'ENTER_VALID_EMAIL_ID'| translate}}</span> 
+                                </div>
+                                <span class="text-danger" id="emailExist" style="display:none" >{{'EMAIL_ALREADY_EXIST'| translate}}</span>
+                            </div>                 
+                        </div>            
+                    </div>
+                    <div class="row flexRow">
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            <div class="row flexRow">
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <div class="form-group">
+                                        <label >{{'DATE_OF_BIRTH'| translate}} <span class="red">* </span></label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" ng-readonly="true" uib-datepicker-popup="{{format}}" data-ng-model="doctorForm.user_dob" name="date_of_birth" is-open="popup1.opened" datepicker-options="dobDateOptions" placeholder="MM/DD/YYYY" ng-required="true" show-button-bar=false; />
+                                            <span class="input-group-btn">
+                                                <button type="button" class="btn btn-default" ng-click="open1()"><img src="assets/images/icon-date.png" alt="date-icon" /></button>
+                                            </span>
+                                        </div>
+                                        <div ng-show="form.$submitted || form.date_of_birth.$touched">
+                                            <span class="text-danger" ng-show="form.date_of_birth.$error.required" >{{'DATE_OF_BIRTH_IS_REQUIRED'| translate}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <div class="form-group">
+                                        <label >{{'GENDER'| translate}} <span class="red">* </span></label>
+                                        <div class="check-wrap clearfix">
+                                            <input type="hidden" ng-model="user_gender" name="user_gender" required>
+                                            <div class="common-chk">
+                                                <input type="radio" ng-model="doctorForm.gender" ng-click="user_gender = doctorForm.gender" name="gender" value="M" id="fr1"> <label for="fr1" >{{'MALE'| translate}}</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" ng-model="doctorForm.gender" ng-click="user_gender = doctorForm.gender" name="gender" value="F" id="fr2"> <label for="fr2" >{{'FEMALE'| translate}}</label>
+                                            </div>
+                                        </div>
+                                        <div ng-show="form.$submitted || form.user_gender.$touched">
+                                            <span class="text-danger" ng-show="form.user_gender.$error.required" >{{'GENDER_IS_REQUIRED'| translate}}</span> 
+                                        </div>
+                                    </div>
+                                </div> 
+                            </div>                 
+                        </div>
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'NATIONAL_PROVIDER_IDENTIFIER_NUMBER'| translate}}</label>
+                                <input type="text" data-ng-model="doctorForm.npi_number" name="npi_number" class="form-control" ng-blur="checkNpiNumberExist()" placeholder="{{'NATIONAL_PROVIDER_IDENTIFIER_NUMBER'|translate}}" ng-pattern="/^[0-9\b]+$/" maxlength="10">
+                                <div ng-show="form.$submitted || form.npi_number.$touched">
+                                    <!--<span class="text-danger" ng-show="form.npi_number.$error.required" >{{'ENTER_A_VALID_NUMBER'| translate}}</span>-->
+                                    <span class="text-danger" ng-show="form.npi_number.$error.pattern" >{{'ENTER_A_VALID_NUMBER'| translate}}</span>
+                                    <span class="text-danger" ng-show="form.npi_number.$error.maxlength" >{{'NUMBER_LENGTH_MUST_BE_10_DIGIT'| translate}}</span>
+                                </div>
+                                <span class="text-danger" id="npiExist" style="display:none" >{{'NPI_NUMBER_ALREADY_EXIST'| translate}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row flexRow">
+                        <div class="col-md-6 col-sm-6 col-xs-12" ng-if="state !== 'admin.updateDoctorProfile' && state !== 'admin.createDoctorProfile'">
+                            <div class="form-group">
+                                <label >{{'FEE'| translate}} </label>
+                                <input type="text" class="form-control"  placeholder="{{'FEE'|translate}}" ng-model="doctorForm.fees" value="{{doctorForm.fees}}" ng-disabled="(doctorForm.payment_mode === 'free') ? true : false">
+                            </div>                 
+                        </div> 
+                        <div class="{{(state === 'admin.updateDoctorProfile'|| state === 'admin.createDoctorProfile') ? 'col-md-6' : 'col-md-6'}} col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'UPLOAD_PROFILE_PHOTO'| translate}} </label>
+                                <div class="input-group input-group-lg image_preview_box">
+                                    <input type="text" ng-disabled="true" ng-readonly="true" ng-value="(doctorForm.user_pic)?doctorForm.user_pic:doctorForm.temp_logo"  class="form-control image-preview-filename" placeholder="{{'UPLOAD_PROFILE_PHOTO'|translate}}" id="profilePic">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-info" type="button" >{{'UPLOAD'| translate}}</button>
+                                        <input type="file" data-ng-model="doctorForm.user_pic" file-size id="chkFileDimention" file-model="user_pic" onchange="angular.element(this).scope().profilePicUpload(event)" valid-file accept="image/x-png, image/jpeg" name="profile_picture"> 
+                                    </span>
+                                </div>                                
+                            </div>  
+                        </div>
+                    </div>
+                    <div class="row flexRow">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'RESOURCE_ID'| translate}} </label>
+                                <input type="text" class="form-control"  placeholder="{{'RESOURCE_ID'|translate}}" ng-model="doctorForm.resource_id">
+                            </div>                 
+                        </div> 
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'PREFERRED_LANGUAGE'| translate}} <span class="red">* </span></label>
+                                <select selectpicker multiple title="{{'SELECT_LANGUAGE'|translate}}" data-style="btn-ttc" class="form-control selectpicker" mobile-select data-size="7" data-ng-model="doctorForm.languageIds" name="language_id" required data-max-options="4">
+                                    <option value="{{language.id}}" ng-repeat="language in languageArray">{{language.name}}</option>
+                                </select>
+                                <div ng-show="form.$submitted || form.language_id.$touched">
+                                    <span class="text-danger" ng-show="form.language_id.$error.required" translate='LANGUAGE_IS_REQUIRED'>Language is required.</span> 
+                                </div>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-default">
+                <div class="panel-heading"><h3>{{'CONTACT_DETAILS'| translate}}</h3></div>
+                <div class="panel-body">
+                    <div class="row flexRow">
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'DOCTOR_TITTLE'|translate}} <span class="red">*</span></label>
+                                <select selectpicker ng-model="doctorForm.title" data-style="btn-ttc" name="title" class="form-control selectpicker" mobile-select required>
+                                    <option value="" >{{'SELECT_TITLE'| translate}}</option>
+                                    <option value="{{title.id}}" ng-repeat="title in docTitles">{{title.label}}</option>
+                                    <!--                                    <option value="Dr">Dr</option>
+                                                                        <option value="Mr">Mr</option>
+                                                                        <option value="Ms">Ms</option>
+                                                                        <option value="Mrs">Mrs</option>-->
+                                </select>
+                                <div ng-show="form.$submitted || form.title.$touched">
+                                    <span class="text-danger" ng-show="form.title.$error.required">{{'TITLE_IS_REQUIRED'| translate}}</span> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-3 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'PHONE_NUMBER'| translate}} <span class="red">* </span></label>
+                                <div class="input-group">
+                                    <div class="input-group-btn">
+                                        <select-country-code my-model="doctorForm.phone_number_iso" my-id="dialCode" my-required="true" my-selected="doctorForm.phone_number_iso" ></select-country-code>
+                                    </div>
+                                    <input type="text" class="form-control" name="phone_number" ng-model="doctorForm.phone_number" id="phone_number" ng-blur="checkPhoneNumberExist()" my-keyup="checkValidation('phone')" ng-pattern="/^[0-9]{4,15}$/" required />
+                                </div>
+
+                                <div ng-show="form.$submitted || form.phone_number.$touched">
+                                    <span class="text-danger" ng-show="form.phone_number.$invalid && (form.$submitted || form.phone_number.$touched)" >{{'ENTER_A_VALID_PHONE_NUMBER'| translate}}</span>
+                                </div>
+                                <span class="text-danger" id="phoneNumberExist" style="display: none" >{{'PHONE_NUMBER_ALREADY_EXIST'| translate}}</span>
+                            </div>
+                        </div> 
+                        <div class="col-lg-3 col-sm-3 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'OFFICE_NUMBER'| translate}} </label>
+                                <div class="input-group">
+                                    <div class="input-group-btn">
+                                        <select-country-code my-model="doctorForm.alternate_number_iso" my-id="alternateNumberDialCode" my-selected="doctorForm.alternate_number_iso" ></select-country-code>
+                                    </div>
+                                    <input type="text" class="form-control" name="alternate_number" ng-model="doctorForm.alternate_number" id="alternate_number" ng-pattern="/^[0-9]{4,15}$/" />
+                                </div>
+                                <div ng-show="form.$submitted || form.alternate_number.$touched"  >
+                                    <span class="text-danger" ng-show="form.alternate_number.$invalid && (form.$submitted || form.alternate_number.$touched)">{{'ENTER_A_VALID_PHONE_NUMBER'| translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row flexRow">
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'MEDICAL_SCHOOL'| translate}}</label>
+                                <input type="text" data-ng-model="doctorForm.medical_school" name="medical_school"  class="form-control" placeholder="{{'MEDICAL_SCHOOL'| translate}}" maxlength="100">
+                                <div ng-show="form.zipcode.$touched">  
+                                    <span class="text-danger" ng-show="form.medical_school.$error.maxlength" >{{'MAXIMUM_100_CHARACTERS_ARE_ALLOWED'| translate}}</span>
+                                </div>
+                            </div>
+                        </div> 
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'WEBSITE'| translate}}</label>
+                                <input type="url" data-ng-model="doctorForm.website" name="website" class="form-control"  placeholder="{{'WEBSITE'| translate}}" ng-pattern='/^(http|https|ftp):\/\/[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?$/i'>
+                                <div ng-show="form.$submitted || form.website.$touched">
+                                    <span class="text-danger" ng-show="form.website.$error.pattern" >{{'ENTER_A_VALID_URL'| translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>       
+
+                    <div class="row flexRow">
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'RESIDENCY'| translate}}</label>
+                                <input type="text" data-ng-model="doctorForm.residency" name="residency" class="form-control"  placeholder="{{'RESIDENCY'| translate}}" maxlength="100">
+                                <div ng-show="form.zipcode.$touched">  
+                                    <span class="text-danger" ng-show="form.residency.$error.maxlength" >{{'MAXIMUM_100_CHARACTERS_ARE_ALLOWED'| translate}}</span>
+                                </div>
+                            </div>
+                        </div> 
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'FELLOWSHIP'| translate}}</label>
+                                <input type="text" data-ng-model="doctorForm.fellowship" name="fellowship"  class="form-control" maxlength="100" placeholder="{{'FELLOWSHIP'| translate}}">
+                                <div ng-show="form.fellowship.$touched">  
+                                    <span class="text-danger" ng-show="form.fellowship.$error.maxlength" >{{'MAXIMUM_100_CHARACTERS_ARE_ALLOWED'| translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                    
+
+                    <div class="row flexRow">
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'SPECIALITY'| translate}} <span class="red">* </span></label>
+                                <select selectpicker multiple title="{{'SELECT_SPECIALTY'|translate}}" data-style="btn-ttc" data-size="5"  class="form-control selectpicker" mobile-select data-ng-model="doctorForm.specialityIds" name="speciality_id" required  data-max-options="3">
+                                    <option value="{{speciality.id}}" ng-repeat="speciality in specialities">{{speciality.name}}</option>
+                                </select>
+                                <div ng-show="form.$submitted || form.speciality_id.$touched">
+                                    <span class="text-danger" ng-show="form.speciality_id.$error.required" >{{'SPECIALITY_IS_REQUIRED'| translate}}</span> 
+                                </div>
+                            </div>
+                        </div> 
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'DEGREE'| translate}} <span class="red">* </span></label>
+                                <select selectpicker  class="form-control selectpicker" mobile-select data-style="btn-ttc" data-ng-model="doctorForm.degree" name="degree" required>
+                                    <option value="" > {{'SELECT_DEGREE'| translate}}</option>
+                                    <option value="{{degree.id}}" ng-repeat="degree in degries">{{degree.label}}</option>
+                                </select>
+                                <div ng-show="form.$submitted || form.degree.$touched">
+                                    <span class="text-danger" ng-show="form.degree.$error.required" >{{'PLEASE_SELECT_DEGREE'| translate}}</span> 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row flexRow">
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="row flexRow">
+                                <div class="col-md-6 col-sm-6 col-xs-4">
+                                    <div class="form-group">
+                                        <label >{{'MEDICAL_LICENSE_COUNTRY'| translate}} <span class="red">* </span> </label>                                        
+                                        <select-country-placeontop country="country" update-fn="selectLicenseCountry(countrySelectId)" my-model="licenseCountry" my-id="'licenseCountry'" ></select-country-placeontop>
+                                        <span class="text-danger" ng-show="licenseCountryError" >{{'COUNTRY_IS_REQUIRED'| translate}}</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-4">
+                                    <div class="form-group">
+                                        <label >{{'MEDICAL_LICENSE'| translate}} <span class="red" ng-show="licenseCountry==='223'">* </span> </label>
+                                        <select class="form-control select-picker selectpicker" mobile-select data-style="btn-ttc" ng-model="stateName" name="stateName" id="stateName" data-size="7" ng-disabled="!isLicenseStateAvailable">
+                                            <option value="" >{{'SELECT_STATE'| translate}}</option>
+                                            <option ng-repeat="lienseState in states" value="{{lienseState.id}}">{{lienseState.state_name}}</option>
+                                        </select>
+                                        <em class="fa fa-spinner fa-1 fa-spin" ng-show="stateLicenseLoader"></em>                               
+                                        <div ng-show="licenseCountry==='223' && stateName == ''">
+                                            <span class="text-danger">{{'PLEASE_SELECT_STATE'| translate}}</span> 
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-4">
+                                    <div class="form-group">
+                                        <label >{{'MEDICAL_LICENSE_CITY'| translate}} <!-- <span class="red" ng-show="isLicenseStateAvailable">* </span> --> </label>
+                                        <select class="form-control select-picker selectpicker" multiple mobile-select data-style="btn-ttc" title="{{'SELECT_CITY'| translate}}" ng-model="medical_license_city" name="cityName" id="cityName" data-size="7">
+                                            <!--<option value="" >{{'SELECT_CITY'| translate}}</option>-->
+                                            <option ng-repeat="city in cityArray" value="{{city.id}}">{{city.name}}</option>
+                                        </select>                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="row">
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <div class="form-group">
+                                        <label >{{'MEDICAL_LICENSE_NUMBER'| translate}} <span class="red">* </span></label>
+                                        <input type="text" class="form-control" data-ng-model="medical_license_number" name="medical_license_number"  placeholder="{{'MEDICAL_LICENSE_NUMBER'| translate}}" ng-blur="checkMedicalLicenseNumberExist()" maxlength="10">
+                                        <span class="text-danger" ng-show="medicalLicenseError" >{{'MEDICAL_LICENSE_NUMBER_IS_REQUIRED'|translate}}</span>
+                                        <span class="text-danger" ng-show="medicalLicenseNumberExist" >{{'MEDICAL_LICENSE_NUMBER_ALREADY_EXIST'|translate}}</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <div class="form-group">
+                                        <label >{{'EXPIRATION_DATE'| translate}} <span class="red">* </span></label>                                
+                                        <div class="morebtn-box">
+                                            <div class="input-group">
+                                                <input type="text" readonly="true" uib-datepicker-popup="{{format}}" name="expiration_date" placeholder="DD/MM/YYYY" class="form-control"  ng-model="expiration_date" is-open="opend[index]" datepicker-options="dateOptions"  show-button-bar=false; />
+                                                <span class="input-group-btn">
+                                                    <button type="button" class="btn btn-default" ng-click="openCalendar(index)"><img src="assets/images/icon-date.png" alt="date-icon" /></button>
+                                                </span>
+                                            </div>                                        
+                                            <span class="text-danger" ng-show="expirationDateError" >{{'EXPIRATION_DATE_IS_REQUIRED'| translate}}</span>
+                                            <button type="button" ng-click="addMoreLicenseArray()" class="btn btn-default btn-more" tooltip-placement="top" uib-tooltip="{{'ADD_MORE_LICENCE'|translate}}"> <img src="assets/images/icon-plusgray.png" alt="add-icon"/></button>                                 
+                                        </div>                                
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row flexRow">
+                        <div class="col-lg-12 col-sm-12 col-xs-12">
+                            <span class="tags" ng-repeat ="(index,license) in licenseArray">{{license.countryName}} {{license.stateName}} {{license.medical_license_number}} {{dateFormate(license.expiration_date)}} <a href="javascript:void(0);"  ng-click="removeLicenseArray(index);"><img src="assets/images/cancel.png" class="img-responsive" alt="cancel-icon" /></a></span> 
+                        </div>
+                    </div>
+<!--                    <div class="row">
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'MEDICAL_LICENSE_NUMBER'| translate}} <span class="red">* </span></label>
+                                <input type="text" class="form-control" data-ng-model="doctorForm.medical_license_number" name="medical_license_number"  placeholder="{{'MEDICAL_LICENSE_NUMBER'| translate}}" ng-blur="checkMedicalLicenseNumberExist()" maxlength="10" required>
+                                <div ng-show="form.$submitted || form.medical_license_number.$touched">
+                                    <span class="text-danger" ng-show="form.medical_license_number.$error.required" >{{'MEDICAL_LICENSE_NUMBER_IS_REQUIRED'|translate}}</span> 
+                                    <span class="text-danger" id="medicalLicenseNumberExist" style="display:none" >{{'MEDICAL_LICENSE_NUMBER_ALREADY_EXIST'|translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>-->
+                    <div class="row">
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'STREET'| translate}}</label>
+                                <input type="text" class="form-control" data-ng-model="doctorForm.street" name="street"  placeholder="{{'STREET'|translate}}">
+                                <div ng-show="form.$submitted || form.street.$touched">
+                                    <span class="text-danger" ng-show="form.street.$error.required" >{{'STREET_IS_REQUIRED'| translate}}</span> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            <div class="row flexRow">
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <div class="form-group">
+                                        <label >{{'COUNTRY'| translate}} <span class="red">* </span> </label>
+
+
+                                        <select-country-placeontop country="country" update-fn="selectCountry(countrySelectId)" my-model="doctorForm.country_id" my-id="'country'" my-required="true" ></select-country-placeontop>
+                                        <div ng-show="form.$submitted || form.country.$touched">
+                                            <span class="text-danger" ng-show="form.country.$error.required" >{{'COUNTRY_IS_REQUIRED'| translate}}</span> 
+                                        </div>
+                                    </div>
+                                </div>                     
+                                <div class="col-md-6 col-sm-6 col-xs-12">                   
+                                    <div class="form-group">
+                                        <label >{{'STATE'| translate}} <span class="red" ng-show="isStateAvailable">* </span></label>
+                                        <select selectpicker class="form-control select-picker selectpicker" mobile-select data-style="btn-ttc" data-size="5"  data-ng-model="doctorForm.state_id" id="hhh" name="state" ng-disabled="!isStateAvailable" ng-required="isStateAvailable">
+                                            <option value="" >{{'SELECT_STATE'| translate}}</option>
+                                            <option ng-selected="doctorForm.state_id == stateData.id" value="{{stateData.id}}" ng-repeat="stateData in countryStates">{{stateData.state_name}}</option>
+                                        </select>
+                                        <em class="fa fa-spinner fa-1 fa-spin" ng-show="stateLoader"></em>
+                                        <div ng-show="form.$submitted || form.state.$touched">
+                                            <span class="text-danger" ng-show="form.state.$error.required" >{{'STATE_IS_REQUIRED'| translate}}</span> 
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> 
+                    </div> 
+
+                    <div class="row flexRow">  
+                        <div class="col-md-3 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'CITY'| translate}} <span class="red">* </span> </label>
+                                <input type="text" class="form-control" data-ng-model="doctorForm.city" name="city" placeholder="{{'CITY'|translate}}" required>
+                                <div ng-show="form.$submitted || form.city.$touched">
+                                    <span class="text-danger" ng-show="form.city.$error.required" >{{'CITY_IS_REQUIRED'| translate}}</span> 
+                                </div>
+                            </div>
+                        </div>                     
+                        <div class="col-md-3 col-sm-6 col-xs-12">                   
+                            <div class="form-group">
+                                <label >{{'ZIP_CODE'| translate}} </label>
+                                <input type="text" class="form-control"  placeholder="{{'ZIP_CODE'|translate}}" data-ng-model="doctorForm.zipcode"  name="zipcode" minlength="4" maxlength="6" ng-pattern="/^([a-zA-Z0-9_-])+$/">
+                                <div ng-show="form.$submitted || form.zipcode.$touched">
+                                    <!--<span class="text-danger" ng-show="form.zipcode.$error.required" >{{'ZIPCODE_IS_REQUIRED'| translate}}</span>--> 
+                                    <span class="text-danger" ng-show="form.zipcode.$error.pattern && !form.zipcode.$error.required && !form.zipcode.$error.maxlength" >{{'ENTER_A_VALID_ZIPCODE'| translate}}</span>
+                                    <span class="text-danger" ng-show="form.zipcode.$error.minlength && !form.zipcode.$error.pattern || form.zipcode.$dirty.minlength" >{{'ZIPCODE_SHOULD_4_TO_6_CHARACTERS'| translate}}</span>
+                                    <span class="text-danger" ng-show="form.zipcode.$error.maxlength && !form.zipcode.$error.minlength">{{'MAX_ZIPCODE_CHARACTERS_LIMIT'| translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-sm-6 col-xs-12" ng-if="(state ==='clinic.updateDoctorProfile' || userRole == 'clinic') ? false : true ">
+                            <div class="form-group">
+                                <label >{{'CLINICS_ASSIGNED_TO'| translate}}</label> 
+
+
+                                <ui-select multiple ng-model="clinicAssigned.selected" theme="bootstrap" name="clinic_id" title="{{'SELECT_CLINIC'| translate}}" close-on-select="false" on-select="onClinicAssigned($item, $model,$select)" on-remove="onClinicRemoved($item, $model)">
+                                    <ui-select-match placeholder="{{'SELECT_CLINIC'|translate}}">{{$item.clinic_name| capitalize}}</ui-select-match>
+                                    <ui-select-choices 
+                                        refresh="clinicAssignTo($select, false, $select.open)" 
+                                        refresh-delay="300"
+                                        repeat="c in clinicAssignToList | filter: $select.search ">
+                                        <span ng-bind-html="c.clinic_name | highlight: $select.search"></span>
+                                        <div ng-if="$index == $select.items.length - 1">             
+                                            <button
+                                                ng-if="clinicAssignTopage < clinicAssingToTotalPage" 
+                                                class="btn btn-xs btn-primary btn-block"                                                     
+                                                ng-mouseover="clinicAssignTo($select, $event, true);"
+                                                ng-click="clinicAssignTo($select, $event, true);"
+                                                ng-disabled="loadingClinicAssignTo">{{'CLICK_OR_HOVER_TO_LOAD_MORE'| translate}}
+                                            </button>                 
+                                        </div>
+                                    </ui-select-choices>
+                                </ui-select>
+
+
+
+                                <!-- <select selectpicker="" title="{{'SELECT_CLINIC'|translate}}" data-style="btn-ttc" multiple ng-model="doctorForm.clinicIds" name="clinic_id"  class="form-control select-picker selectpicker" mobile-select data-size="5" ng-change="selectClinic()"  ng-required="(state ==='clinic.updateDoctorProfile' || userRole == 'clinic') ? false : true">
+
+                                    <option ng-if="(state==='clinic.createDoctorProfile' || state ==='clinic.updateDoctorProfile') ? false: true" ng-repeat="clinic in clinicList" value="{{clinic.id}}" >{{clinic.clinic_name}}</option>
+
+                                    <option ng-if="((state==='clinic.createDoctorProfile' || state ==='clinic.updateDoctorProfile') && userRole==='clinic_admin') ? true: false" ng-repeat="clinic in schedulerClinics" value="{{clinic.id}}" >{{clinic.clinic_name}}</option>
+                                </select> -->
+
+
+
+                                <div ng-show="form.$submitted || form.clinic_id.$touched">
+                                    <!--<span class="text-danger" ng-show="form.clinic_id.$error.required" >{{'PLEASE_SELECT_CLINIC' | translate}}</span>--> 
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default" ng-show="(state=='clinic.createDoctorProfile' || state=='clinic.updateDoctorProfile') ? true : false">
+                <div class="panel-heading"> <h3 >{{'CONTROL'| translate}}</h3></div>
+                <div class="panel-body">
+                    <div class="row flexRow">
+                        <!--                        <div class="col-md-4 col-sm-6 col-xs-12">
+                                                    <div class="form-group">
+                                                        <div class="new_custom_checkbox">
+                                                            <div class="checkbox-inline">
+                                                                <label class="i-checks">
+                                                                    <input type="checkbox" data-ng-model="acceptInsurance" name="insurance"><em></em> {{'ACCEPT_INSURANCE'|translate}}
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>-->
+                        <div class="col-md-4 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <div class="new_custom_checkbox">
+                                    <div class="checkbox-inline">
+                                        <label class="i-checks">
+                                            <input type="checkbox" data-ng-model="scheduler_controlled" value="1" name="scheduler_controlled" id="scheduler_controlled1"><em></em>{{'SCHEDULER_CONTROLLED'|translate}}
+                                        </label>
+                                    </div>
+                                </div>                                  
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default doctorform-control" ng-show="(state!=='clinic.createDoctorProfile' && state!=='clinic.updateDoctorProfile') ? true : false">
+                <div class="panel-heading"> <h3>{{'CONTROL'| translate}}</h3></div>
+                <div class="panel-body">
+                    <div class="row toprow">
+                        <div class="columns">
+                            <div class="form-group">
+                                <label>{{'MODE_OF_COMMUNICATION'|translate}} <span class="red">* </span></label>
+                                <div class="new_custom_checkbox">
+                                    <div class="checkbox-inline">
+                                        <label class="i-checks">
+                                            <input type="checkbox" data-ng-model="mode_of_appointment['clinic']" ng-click="communication_mode = ((mode_of_appointment['clinic'] || mode_of_appointment['video'] || mode_of_appointment['phone']) ? 'true' : '')" value="clinic" name="clinic" id="01"><em></em> {{'IN_PERSON'|translate}}
+                                        </label>
+                                    </div>
+                                    <div class="checkbox-inline">
+                                        <label class="i-checks">
+                                            <input type="checkbox" data-ng-model="mode_of_appointment['video']" ng-click="communication_mode = ((mode_of_appointment['clinic'] || mode_of_appointment['video'] || mode_of_appointment['phone']) ? 'true' : '')" value="video" name="video" id="02"><em></em> {{'VIDEO'|translate}}
+                                        </label>
+                                    </div>
+                                    <div class="checkbox-inline">
+                                        <label class="i-checks">
+                                            <input type="checkbox" data-ng-model="mode_of_appointment['phone']" ng-click="communication_mode = ((mode_of_appointment['clinic'] || mode_of_appointment['video'] || mode_of_appointment['phone']) ? 'true' : '')" value="phone" name="phone" id="03"><em></em> {{'PHONE'|translate}}
+                                        </label>
+                                    </div>
+                                </div>
+                                <input type="hidden" name="communication_mode" ng-model="communication_mode" ng-required="{{(state!=='clinic.createDoctorProfile' && state!=='clinic.updateDoctorProfile') ? true : false}}">
+                                <div ng-show="form.$submitted || form.communication_mode.$touched">
+                                    <span class="text-danger" ng-show="form.communication_mode.$error.required" >{{'MODE_OF_COMMUNICATION_IS_REQUIRED'| translate}}</span> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="columns">
+                            <div class="form-group">
+                                <label >{{'SELECT_REASON_FOR_VISIT'| translate}} </label>
+                                <div class="new_custom_checkbox">
+                                    <div class="radio-inline">
+                                        <label class="i-checks">
+                                            <input type="radio" data-ng-model="reason_for_visit" value="1" name="que0" id="res1"><em></em> {{'YES'|translate}}
+                                        </label>
+                                    </div>
+                                    <div class="radio-inline">
+                                        <label class="i-checks">
+                                            <input type="radio" data-ng-model="reason_for_visit" value="0" name="que0" id="res2"><em></em> {{'NO'|translate}}
+                                        </label>
+                                    </div>
+                                </div>                                
+                            </div>
+                        </div>
+                        <div class="columns">
+                            <div class="form-group">
+                                <label>{{'UPDATE_QUESTIONNAIRE'| translate}}</label>                                
+                                <div class="new_custom_checkbox">
+                                    <div class="radio-inline">
+                                        <label class="i-checks">
+                                            <input type="radio" name="Questionnaire" data-ng-model="update_questionnaire" value="1" id="que1"><em></em> {{'YES'|translate}}
+                                        </label>
+                                    </div>
+                                    <div class="radio-inline">
+                                        <label class="i-checks">
+                                            <input type="radio" name="Questionnaire" data-ng-model="update_questionnaire" value="0" id="que2"><em></em> {{'NO'|translate}}
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="columns">
+                            <div class="form-group">
+                                <label >{{'PAYMENT_MODE'| translate}}</label>
+                                <div class="new_custom_checkbox">
+                                    <div class="radio-inline">
+                                        <label class="i-checks">
+                                            <input type="radio" data-ng-model="payment_mode" value="paid" name="payment" id="payment1"><em></em> {{'PAID'|translate}}
+                                        </label>
+                                    </div>
+                                    <div class="radio-inline">
+                                        <label class="i-checks">
+                                            <input type="radio" name="payment" data-ng-model="payment_mode" value="free" id="payment2"><em></em> {{'FREE'|translate}}
+                                        </label>
+                                    </div>
+                                </div>                                  
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row toprow">
+                        <div class="columns">
+                            <div class="form-group">
+                                <label >{{'SCHEDULER_CONTROLLED'| translate}}</label>
+                                <div class="new_custom_checkbox">
+                                    <div class="checkbox-inline">
+                                        <label class="i-checks">
+                                            <input type="checkbox" data-ng-model="scheduler_controlled" value="1" name="scheduler_controlled" id="scheduler_controlled2"><em></em>
+                                        </label>
+                                    </div>
+                                </div>                                  
+                            </div>
+                        </div>
+
+                        <div class="columns">
+                            <div class="form-group">
+                                <label >{{'EASY_SCRIPT_ACCOUNT'| translate}}</label>
+                                <div class="new_custom_checkbox">
+                                    <div class="checkbox-inline">
+                                        <label class="i-checks">
+                                            <input type="checkbox" data-ng-model="easy_script_status" value="1" name="easy_script_status" id="easy_script_status"><em></em>
+                                        </label>
+                                    </div>
+                                </div>                                  
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-default doctorform-control" ng-if="(userRole == 'admin' && easy_script_status)">
+                <div class="panel-heading"> <h3>{{'EASY_SCRIPT_DETAILS'| translate}}</h3></div>
+                <div class="panel-body">
+                    <div class="row flexRow">
+                        <div class="col-md-4 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'EASY_SCRIPT_EMAIL'| translate}} <span class="red">* </span> </label>
+                                <input type="text" class="form-control" data-ng-model="doctorForm.easy_script_uname" name="easy_script_uname" placeholder="{{'EASY_SCRIPT_EMAIL'|translate}}" required>
+                                <div ng-show="form.$submitted || form.easy_script_uname.$touched">
+                                    <span class="text-danger" ng-show="form.easy_script_uname.$error.required" >{{'EASY_SCRIPT_EMAIL_IS_REQUIRED'| translate}}</span> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label >{{'EASY_SCRIPT_PASSWORD'| translate}} <span class="red">* </span> </label>
+                                <input type="password" class="form-control" data-ng-model="doctorForm.easy_script_pass" name="easy_script_pass" placeholder="{{'EASY_SCRIPT_PASSWORD'|translate}}" required>
+                                <div ng-show="form.$submitted || form.easy_script_pass.$touched">
+                                    <span class="text-danger" ng-show="form.easy_script_pass.$error.required" >{{'EASY_SCRIPT_PASSWORD_IS_REQUIRED'| translate}}</span> 
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-button btn-toolbar flexRow">
+                <div ng-if="state === 'admin.createDoctorProfile' || state === 'clinic.createDoctorProfile'" class="btn-group">
+                    <button type="submit" ng-click="validateDoctor('create')" class="btn  btn-success" ng-disabled="doctorSaveBtn || disabledSaveBtn"> {{'SUBMIT'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="doctorSaveBtn"></em></button>
+                </div>
+                <div ng-if="state === 'admin.updateDoctorProfile' || state === 'clinic.updateDoctorProfile'" class="btn-group">
+                    <button  type="submit" ng-click="validateDoctor('update')" class="btn  btn-success" ng-disabled="doctorSaveBtn || disabledSaveBtn"> {{'UPDATE'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="doctorSaveBtn"></em></button>
+                </div>
+                <div class="btn-group">
+                    <a data-ui-sref="{{userRole}}.doctorList" ng-disabled="cancelBtn" class="btn btn-warning" >{{'CANCEL'| translate}}</a> 
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script>
+    $(document).ready(function () {
+        // $('.selectpicker').selectpicker();
+
+    });
+
+    setTimeout(function () {
+        $('.selectpicker').selectpicker('refresh');
+    }, 2000);
+
+    function checkValidation(type) {
+        if (type === 'username') {
+            angular.element("#userNameExist").hide();
+        }
+        if (type === 'email') {
+            angular.element("#emailExist").hide();
+        }
+        if (type === 'clinic') {
+            angular.element("#invalidClinic").hide();
+        }
+        if (type === 'phone') {
+            angular.element("#phoneNumberExist").hide();
+        }
+
+    }
+
+</script>

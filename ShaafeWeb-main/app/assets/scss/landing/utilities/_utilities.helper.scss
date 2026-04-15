@@ -1,0 +1,50 @@
+// text preset
+.text-black {color: color(900) !important;}
+.color-primary{color: color(600) !important;}
+
+
+// link preset
+.link-primary{
+  color: color(600);@include transition(.3s);
+  &:hover, &:active, &:focus{color: darken(color(500), 8%);}
+}
+// link preset
+.theme-color{
+  color: color(500);@include transition(.3s);
+  &:hover, &:active, &:focus{color: darken(color(500), 8%);}
+}
+.h-100{max-height:100% !important; height: 100% !important;}
+.w-100{max-width:100% !important; width: 100% !important;} 
+.main-content{padding: 0 !important;} 
+.toast-top-right{
+	.toast{
+		&.toast-success{background-color:green;}
+		&.toast-error{background-color:red;}
+	}
+	.toast-message{font-size:15px;}
+}
+.uib-datepicker-popup{
+	.uib-daypicker{
+		thead tr th{
+			small{font-size:14px;}
+		}
+	}
+	thead tr th,tbody tr td{
+		button{border-radius:0;}
+	}
+}
+.container,.row,[class*="col-"]{
+	&:after,&:before{display: none !important;}
+}
+.ml-auto{
+	margin-left: auto;
+}
+.text-white{color:color(50);}
+.text-center{text-align:center;}
+.img-fluid{max-width:100%;}
+h1,h2,h3,h4,h5,h6{margin-top: 0;}
+.font-gmedium{
+	font-family: 'GothamMedium';
+}
+.shadow-none{box-shadow:none;}
+.mt-40{margin-top: 40px;}

@@ -1,0 +1,14 @@
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <h3><img src="assets/images/booking-confirm.png" alt="confirm"> {{'APPOINTMENT_REQUESTED'|translate}} </h3>
+    </div>
+    <div class="panel-body fifthstep">                   
+        <img src="assets/images/confirm-icon.png" class="img-responsive center-block" alt="confirm">
+        <h1 translate='PENDING_APPROVAL'>Pending approval</h1>
+        <h3>{{'APPOINTMENT_IS_BOOKED_FOR' | translate}} <span >{{appointmentTimeInstant}}</span>
+        <!--<span ng-if="instantBookingStatus">{{appointmentTimeInstant)}}</span>-->
+        </h3>
+        <a data-ui-sref="patient.home" class="btn btn-info" translate='GO_TO_HOME' ng-if="userRole==='patient'">GO TO HOME</a>                    
+        <a data-ui-sref="nurse.appointment" class="btn btn-info" translate='GO_TO_HOME' ng-if="userRole==='nurse'">GO TO HOME</a>                    
+    </div>
+</div>

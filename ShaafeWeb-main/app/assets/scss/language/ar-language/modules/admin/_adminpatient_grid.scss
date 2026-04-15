@@ -1,0 +1,42 @@
+.adminpatient-grid-page{   
+    .searching_div{
+        h3{margin-right: 0; margin-left: auto;}        
+        .rightbox{
+            .entries{
+                margin-left:10px; margin-right: 0;
+            }
+            .btn-toolbar{                
+                .innerbtns{
+                    .btn-group{                        
+                        margin-right: 5px; margin-left: 0;                     
+                    }
+                }
+                .btn-group{
+                    .btn{
+                        span{
+                           margin-left: 5px; margin-right: 0;
+                        }
+                    }
+                }                
+            }
+        }        
+    }
+    .entry-searchdiv.newentry-searchdiv{
+        .leftside{
+            margin-right: 0; margin-left: auto;
+            .inner_entries{
+                +.inner_entries{margin-left: 0; margin-right: 10px;}
+                .title{padding-left: 10px; padding-right: 0;}
+            }
+        }
+    }          
+    @media(max-width:$screen-xs-max){
+        .searching_div{
+            .rightbox{   
+                .entries{   
+                    margin-right:0px; margin-left: 0;                   
+                }
+            }
+        }          
+    }
+}

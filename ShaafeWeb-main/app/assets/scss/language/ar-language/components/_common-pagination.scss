@@ -1,0 +1,23 @@
+.com_pagination{
+    .count{
+        float: right !important;
+    }
+    .pull-right{float: left !important;}
+    .pagination{
+        li{ float:right;
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .count{
+            float:none !important;
+        }
+        .pull-right{
+            float:none !important;text-align:center;
+        }
+        .pagination{
+            li{
+                float: none;
+            }
+        }
+    }
+}

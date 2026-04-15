@@ -1,0 +1,146 @@
+.support_messagebutton{
+    position: fixed;right:40px;z-index:700;bottom:10px;
+    a{
+        background-color:$color-blue;display:inline-block;padding:14px;border-radius:50%;height:60px;width:60px;text-align:center;
+        box-shadow:0 0px 17px 1px rgba(197,76,92,0.3);        
+        &:hover{
+            background-color:darken($color-blue, 5%);
+        }
+    }
+    @media(min-width:$screen-sm-min) and(max-width:1399px){
+        right: 14px;bottom:5px;
+        a{
+            height:50px;width:50px;padding:11px;
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        right:15px;
+        a{
+            width:45px;height:45px;padding:10px;
+        }
+    }
+}
+.support-box-board{
+    width:340px;box-shadow:0 -3px 20px 0 rgba(35,50,56,0.3);position: fixed;right:15px;z-index:700;border-radius:8px;
+    bottom:90px;-webkit-animation-duration: .5s;animation-duration:.5s;visibility:hidden;opacity:0;
+    @media(min-width:$screen-sm-min){
+        -webkit-animation-name:rotateOutDownRight;animation-name:rotateOutDownRight;-webkit-transition-timing-function: cubic-bezier(0.86,0,0.07,1);
+        transition-timing-function: cubic-bezier(0.86,0,0.07,1);
+    }
+    .panel{
+        border-color:#3798D3;border:0px;border-radius:8px;
+        .panel-heading{
+            position: relative;background-color:$color-blue;border-color:$color-blue;border-radius:8px 8px 0 0;padding:10px 15px;
+            .panel-title{
+                font-size:15px;color:#fff;font-weight:bold;
+            }
+            .close_card{
+                position: absolute;right:15px;top:9px;color:#fff;
+            }
+        }
+        .panel-body{
+            position: relative;            
+            .sendmsg{
+                background-color:#EEEEF2;border-radius:0px 0px 8px 8px;box-shadow:0 -2px 8px 0px rgba(0,0,0,0.15);position:relative;
+                .form-control{
+                    border-radius:0px;height:43px;padding:6px 12px;border:0px;background-color:transparent;color:$nav-text;
+                     @include placeholder($color:#666666);
+                }
+                .btn{
+                    border:0px;background-color:transparent;color:#3798D3;font-size:21px;                    
+                    &:focus,&:active{
+                        background-color:transparent;
+                    }
+                }
+            }
+            .messagelisting{
+                padding:10px;height:260px;overflow-y:auto;
+                ul{
+                    li{
+                        overflow:hidden;padding:5px 0;                        
+                        .common{
+                            position:relative;
+                            .userimg{
+                                position:absolute;display:inline-block;background-color:#fff;border-radius:100%;top:3px;border:1px solid #C7C7D3;
+                                img{
+                                    height:50px;width:50px;
+                                }
+                            }
+                            .inner{
+                                margin-bottom:10px;padding:10px;font-size:14px;min-height:50px;color:#fff;position:relative;
+                                .receive-arrow{
+                                    position:absolute;bottom:0px;
+                                }
+                                .time{
+                                    color:#fff;font-size:10px;text-align:right;margin-bottom:-6px;margin-top:10px;
+                                }
+                            }
+                        }                        
+                        &.recieved{                            
+                            .common{
+                                padding-left:62px;
+                                .userimg{
+                                    left:4px;
+                                }
+                                .inner{
+                                    background-color:#EEEEF2;color:#393939;border-radius:4px 4px 4px 0px;
+                                    .receive-arrow{
+                                        left:-17px;
+                                    }
+                                    .time{
+                                        text-align:left;color:#393939;
+                                    }
+                                }                                    
+                            }
+                        }
+                        &.sent{
+                            .common{
+                                padding-right:62px;
+                                .userimg{
+                                    right:0;
+                                }
+                                .inner{
+                                    background-color:#65CEF8;border-radius:4px 4px 0px 4px;
+                                    .receive-arrow{
+                                        right:-17px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            @media(min-width:$screen-sm-min){
+                &:after{
+                    position: absolute;content: '';display: block;bottom: -7px;right:45px;width: 20px;height: 20px;-webkit-border-radius: 3px;
+                    border-radius: 3px;-webkit-transform: rotate(45deg);transform: rotate(45deg);z-index: 15;background:#EEEEF2;
+                }
+            }
+
+        }
+    }
+    &.active{
+        opacity:1;visibility:visible;
+        @media(min-width:$screen-sm-min){
+            -webkit-animation-name:rotateInUpRight;animation-name: rotateInUpRight;
+        }        
+    }
+    @media(min-width:$screen-sm-min) and(max-width:1399px){
+        bottom:86px;
+        .panel{
+            .panel-body{
+                &:after{
+                    right:13px;
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        width:100%;top:0px;bottom:auto;right:0px;border-radius:0px;z-index:999;  
+        .panel{
+            .panel-heading{
+                border-radius:0px;
+            }
+        }
+    }
+}

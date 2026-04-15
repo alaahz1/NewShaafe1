@@ -1,0 +1,93 @@
+.superadmin_dashboard_page{
+    h3,h2{
+        color:$nav-text;
+    }
+    h3{
+        font-size: 26px;        
+    }
+    h2{
+        margin-top:0px;
+    }
+    .btn-toolbar{
+        margin-top:15px;
+        .btn-group{
+            float:none;
+            @media(min-width:1200px){
+                margin:5px;
+            }
+            .btn{
+                line-height:44px;padding:6px 40px;
+                img{
+                    margin-top:-3px;margin-right:5px;
+                }            
+            } 
+        }          
+    }
+    @media(max-width:1499px){       
+        .btn-toolbar{        
+            .btn-group{            
+                .btn{
+                    line-height:39px;padding:6px 30px;
+                } 
+            }          
+        }
+    }
+    @media(min-width:1200px)and(max-width:1399px){
+        h2{
+            font-size:26px;
+        }
+        .btn-toolbar{        
+            .btn-group{            
+                .btn{
+                    padding:6px 20px;line-height:35px;                           
+                } 
+            }          
+        }
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+        h3{
+            font-size:24px;
+        }
+        h2{
+            font-size:23px;
+        }
+        .btn-toolbar{        
+            .btn-group{            
+                .btn{
+                    padding:6px 20px;line-height:30px;margin:5px 0;
+                } 
+            }          
+        }
+    }
+    @media(max-width:$screen-xs-max){        
+        h3{
+            font-size:18px;font-weight:bold;
+        }
+        h2{            
+            font-size:16px;line-height:25px;margin-bottom:26px;
+        }
+        .btn-toolbar{        
+            margin-top:0px;margin-left: -5px;margin-right: -5px;
+            .btn-group{
+                display:block;width:50%;margin-top:10px;margin-left:0px;float:left;padding:0 5px;
+                .btn{
+                    padding:6px 5px;display:block;width:100%;line-height:30px;font-size:13px;text-overflow: ellipsis;overflow: hidden;                           
+                } 
+            }          
+        }       
+    }    
+    @media(max-width:359px){               
+        .btn-toolbar{        
+            margin-left:-3px;margin-right:-3px;
+            .btn-group{
+                padding:0 3px;
+                .btn{
+                    font-size:12px;
+                    img{
+                        margin-top:-3px;margin-right:5px;max-width:12px;
+                    }
+                } 
+            }          
+        }       
+    }    
+}

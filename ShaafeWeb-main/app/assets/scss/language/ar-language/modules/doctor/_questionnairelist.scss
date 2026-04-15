@@ -1,0 +1,42 @@
+.questionnairelist-page { 
+    .check-wrap-new{        
+        .common-chk{
+            padding:15px 15px 15px 243px;
+            .btn-toolbar{
+                left: 15px;right: auto;
+                .btn-group{margin-left: 0; margin-right: 5px;}
+            }
+        }
+        &.active{
+            .common-chk{
+                color:#FFF; background: #05b7ec9c;
+                .btn-toolbar{               
+                    .btn{
+                        &.btn-info{
+                            //background-color:#fff;border-color:#fff;color:#333;
+                        }
+                    }
+                }
+            }
+        }
+        .innerdiv{
+            background-color:#fff;padding:20px;border:1px solid $border-color;margin-bottom:10px;
+            position:relative;
+            &:after,&:before{
+                right:44px;left: auto;
+            }
+            &:before{
+                margin-left: 0;margin-right: -1px;
+            }          
+            ol,ul{
+                padding-right: 20px;margin-left: 0;
+            }
+        }
+        @media(max-width:$screen-xs-max){
+            .common-chk{
+                padding:13px;
+                .btn-group{float: right;}
+            }
+        } 
+    }    
+}

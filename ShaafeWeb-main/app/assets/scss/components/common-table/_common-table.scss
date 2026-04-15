@@ -1,0 +1,138 @@
+.common_table,.front-table{
+    margin-bottom:0;
+    .table{
+        margin-bottom:0px;
+        thead{
+            tr{
+                th{
+                    background-color:$color-blue;                    
+                    font-size:16px;border-color:$border-color;border-bottom-width:0px;
+                    padding:0;color:#fff;border-color:#6ACDF5; vertical-align: middle;
+                    .thdiv{
+                        padding:12px 8px;
+                        &.tablesort-sortable{
+                            cursor:pointer;
+                        }
+                        &.tablesort-asc, &.tablesort-desc {
+                            background-color:transparent;
+                        }
+                        &.sortby{
+                            position:relative;
+                            &.tablesort-sortable:after{
+                                float:none;position:absolute;right:12px;top:22px;margin-top:0px;                                    
+                            }
+                        }
+                        @media(max-width:$screen-xs-max){
+                            padding:12px 8px 8px;
+                        }
+                    }
+                    &.text-left{
+                        text-align:left;
+                    }
+                }
+            }
+            &:first-child{
+                >tr{
+                    &:first-child{
+                        th{
+                            border-top:1px solid $color-blue;
+                        }
+                    }
+                }
+            }
+        }
+        tbody{              
+            tr{
+                td{
+                    background-color:$color-white;vertical-align:middle;padding:8px 8px;color:#444444;border-top:0px;border-bottom:0px;font-size:14px;
+                    border-color:$border-color;color:#95989A;
+                    .fa-spinner{
+                        color:$nav-text;
+                    }                    
+                    ul{
+                        margin:0px auto;
+                        li{
+                            padding:0 2px;
+                            a{
+                                border:1px solid $border-color;color:#666666;display:inline-block;font-size:14px;height:32px;line-height:30px;
+                                text-align:center;width:32px;background-color:$color-white;color:#95989A;                                
+                            }
+                        }                            
+                    }
+                    .image{
+                        color:$color-blue;font-weight:bold;position:relative;padding-left:53px;
+                        height: 40px;@include text-overflow();width:513px;padding-top:8px;
+                        a{
+                            color:$color-blue;  
+                        }
+                        .image-file{
+                            width:35px;height:35px;
+                        }
+                        img{
+                            position: absolute;left:0px;top:0px;max-width:43px;                            
+                        }
+                    }
+                    .bootstrap-switch-label{
+                        background: #fff !important;border-radius: 50% !important; height: 20px !important; width: 20px !important; padding: 0 !important;
+                    }
+                    .bootstrap-switch .bootstrap-switch-handle-on.bootstrap-switch-success, 
+                    .bootstrap-switch .bootstrap-switch-handle-off.bootstrap-switch-success { background: #5eba5e; color: #fff;}    
+                    .bootstrap-switch .bootstrap-switch-handle-on.bootstrap-switch-default, 
+                    .bootstrap-switch .bootstrap-switch-handle-off.bootstrap-switch-default { background: #858585; color: #fff;}
+                    .bootstrap-switch {border-radius: 20px !important; font-weight:bold;}
+                    .bootstrap-switch-on  { background: #5eba5e;}
+                    .bootstrap-switch-off { background: #858585;}
+                    .bootstrap-switch.bootstrap-switch-small .bootstrap-switch-handle-on, 
+                    .bootstrap-switch.bootstrap-switch-small .bootstrap-switch-handle-off, 
+                    .bootstrap-switch.bootstrap-switch-small .bootstrap-switch-label {
+                        font-size: 12px; line-height: 1.5;  padding: 2px 5px;top: -1px;position: relative;
+                    }
+                }
+                &:nth-child(even){
+                    td{
+                        background-color:#F9F9F9;
+                    }
+                }
+            }
+        }
+        @media(min-width:1200px)and(max-width:1399px){
+            thead{
+                tr{
+                    th{
+                        font-size:14px;white-space:nowrap;
+                    }
+                }
+            }
+        }
+        @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+            tbody{
+                tr {
+                    td{
+                        .image{
+                            width:362px;
+                        }      
+                    } 
+                }
+            } 
+        }
+        @media(max-width:$screen-md-max){        
+            thead{
+                tr{
+                    th{
+                        white-space:nowrap;font-size:14px;
+                    }  
+                } 
+            }
+            tbody{
+                tr{
+                    td{
+                        font-size:13px;padding:5px 8px;
+                        .image{
+                            width:242px;padding-left:55px;
+                        }
+                    }
+                }
+            }        
+        }        
+    }    
+}

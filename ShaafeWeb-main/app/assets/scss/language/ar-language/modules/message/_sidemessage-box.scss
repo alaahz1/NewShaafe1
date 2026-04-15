@@ -1,0 +1,102 @@
+.message-box-board{
+    left:15px;right: auto;
+    .panel{
+        .panel-heading{
+            .close_card{
+                left: 15px;right: auto;
+            }
+        }
+        .panel-body{           
+            .commentbox{padding: 0;
+                .inner{
+                    padding-left:35px;padding-right: 0;
+                    .form-control{
+                        padding-left:42px;padding-right: 15px;
+                    }
+                    label{left:55px;right: auto;}
+                    .btn{
+                        left:0;right: auto;
+                    }
+                }
+            }
+            .messagelisting{
+                @import 'common-component/load-more-chat';
+                @import 'common-component/alert-msg-info';
+                @import 'common-component/alert-rechat';
+                ul{padding: 0;
+                    li{
+                        @import 'common-component/last-msg-date';                        
+                        &.recieved{
+                            p{
+                                .username{
+                                    float:right;
+                                }
+                                span{                                    
+                                    &.time{
+                                        float:left;
+                                    }
+                                }
+                            }
+                            .common{
+                                padding-right:30px; padding-left: 0;
+                                .inner{
+                                    padding-right:32px; padding-left: 10px;
+                                    .userimg{
+                                        right:-32px; left: auto;
+                                    }
+                                }
+                                &.sendmedia-files{
+                                    .inner{
+                                        background-color:transparent;
+                                    }
+                                }
+                            }
+                        }
+                        &.sent{
+                            .common{
+                                padding-left:30px; padding-right: 0;
+                                .inner{
+                                    padding-left:32px; padding-right: 10px; text-align: left;
+                                    .userimg{
+                                        left:-32px; right: auto;
+                                    }
+                                }
+                                &.sendmedia-files{
+                                    .inner{
+                                        background-color:transparent;
+                                        .mediafile{
+                                            a{
+                                                padding-left:0px;padding-right:50px;text-align:right;
+                                                img{
+                                                    left:auto;right:0px;
+                                                }
+                                                span{                                                    
+                                                    &.filesize{
+                                                        padding-right:21px;padding-left:0px;
+                                                        .fa{
+                                                            left:auto;right:0px;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }                                        
+                                    }
+                                }
+                            }
+                            p{
+                                .username{
+                                    float:left;
+                                }
+                                span{                                    
+                                    &.time{
+                                        float:right;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }            
+        }
+    }
+}

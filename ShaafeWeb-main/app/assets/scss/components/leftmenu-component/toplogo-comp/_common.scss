@@ -1,0 +1,18 @@
+&.common{
+    height:210px;
+    img{
+        width:120px; height:120px;border:2px solid #38b7ea;
+    }
+    @media(min-width:1200px)and(max-width:1399px){
+        height:194px;
+        img{
+            height:100px;width: 100px;
+        } 
+    }
+    @media(max-width:$screen-md-max){
+        height:174px;
+        img{
+            height:80px;width:80px;
+        } 
+    }    
+}

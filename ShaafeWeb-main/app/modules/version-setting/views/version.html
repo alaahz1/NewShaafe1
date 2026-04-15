@@ -1,0 +1,98 @@
+<main class="main-content tools-page">
+    <div class="container-fluid">
+        <div class="heading clearfix">
+            <h3> Version </h3>
+            <a href="javascript:void(0)" ng-click="showVersionSettingModal()" class="btn btn-success btn-lg pull-right"><img src="assets/images/icon-add.png" alt=""> Add Version Detail</a>
+        </div>        
+        <div class="table-responsive front-table">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th class="text-left">Type</th>
+                        <th class="text-left">Name</th>
+                        <th class="text-left">Code</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="4"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="(index, versionSetting) in versionSettingList" id="list_{{index}}">
+                        <td>{{versionSetting.version_type | titleCaseFilter}}</td>
+                        <td >{{versionSetting.version_name}}</td>
+                        <td >{{versionSetting.version_code}}</td>
+                        <td class="text-center">
+                            <ul class="list-inline">                                
+                                <li><a href="javascript:void(0);" ng-click="editVersionSetting(versionSetting.id)"><img src="assets/images/icon-edit.png" alt="icon-edit" /></a></li>
+                                <li><a href="javascript:void(0);" ng-click="deleteVersionSetting(versionSetting.id)"><img src="assets/images/icon-remove.png" alt="icon-remove" /></a></li>
+                            </ul>
+                        </td>
+                        <tr ng-show="noRecordFound"><td colspan="5"> <div class="alert alert-danger text-center mb-0" > No Tool Found !</div></td></tr>
+                </tbody>
+            </table>            
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                PAGE {{currentPage}} - {{pagination.pageCount}} 
+            </div>
+            <div class="pull-right" >
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getVersionSettingList(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage"  boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>
+    </div>
+</main>
+
+<div class="modal fade" id="addVersionSettingModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal add-dependent-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon-cross" /></button>
+                <h4 class="modal-title" ng-bind="formTitle">Add Version Detail</h4>
+            </div>
+            <div class="modal-body">
+                <form name="form" novalidate>
+                    <div class="row">
+                        <div class="col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label>Version Type <span class="red">*</span></label>
+                                <input type="text" class="form-control" ng-model="versionSettingForm.version_type" placeholder="Version Type" name="version_type" required/> 
+                                <div ng-show="form.$submitted || form.version_type.$touched">
+                                    <span class="text-danger" ng-show="form.version_type.$error.required">Version type is required.</span>
+                                </div>                               
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label>Version Name <span class="red">*</span></label>
+                                <input type="text" class="form-control" ng-model="versionSettingForm.version_name" placeholder="Version Name" name="version_name" required/> 
+                                <div ng-show="form.$submitted || form.version_name.$touched">
+                                    <span class="text-danger" ng-show="form.version_name.$error.required">Version name is required.</span>
+                                </div>                               
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label>Version Code <span class="red">*</span></label>
+                                <input type="text" class="form-control" ng-model="versionSettingForm.version_code" placeholder="Version Code" name="version_code" required/> 
+                                <div ng-show="form.$submitted || form.version_code.$touched">
+                                    <span class="text-danger" ng-show="form.version_code.$error.required">Version code is required.</span> 
+                                </div>                               
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    <div class="buttons">
+                        <button type="submit" class="btn btn-success" ng-if="versionSettingNew" ng-click="validateVersionSetting('create')">SAVE <em ng-show="versionSettingBtn" class="fa fa-spinner fa-1 fa-spin"></em></button> 
+                        <button type="submit" class="btn btn-success" ng-if="!versionSettingNew" ng-click="validateVersionSetting('update')">SAVE <em ng-show="versionSettingBtn" class="fa fa-spinner fa-1 fa-spin"></em></button>                        
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

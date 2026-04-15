@@ -1,0 +1,198 @@
+@import '../doctor/component/today-schedule/patient-sidebar';
+.appointment-dropdown{    
+    li{
+        a{
+            padding:8px 15px;color:#444444;font-weight:bold;text-transform:uppercase;                                        
+            &:hover{
+                background-color: $color-green;color: #fff;
+            }
+        }
+        &+li{
+            border-top:1px solid $border-color;
+        }
+    }
+}
+.scheduler-calender{
+    margin-right:70px; 
+    .subheader-nav{
+        background:#E2E9F1;height:50px;position:fixed;top:61px;width:100%;left:0px;z-index:1;
+        .openpatient-list{
+            position:absolute;right:10px;top:11px;color: #39B7E8;font-size:22px;
+        }
+    }
+    &.open-patientlist-sidebar{
+        margin-right:300px;
+        + .patientlist-sidebar{
+            @include translate3d(0px,0,0);
+            header{
+                .arrow{            
+                    img{
+                        @include rotate(180deg);
+                    } 
+                }   
+            }            
+        }
+    }    
+    .top-div{
+        @include flexbox();@include align-items(center);@include justify-content(space-around);margin-bottom:20px;
+        .ui-select-bootstrap{
+            margin-right:auto;width:300px;
+            .ui-select-match{
+                .form-control{
+                    height:43px;line-height: 30px;
+                }
+            }
+            .ui-select-search{
+                height:43px;line-height: 30px;
+            }
+        }
+        .custom-select{
+            margin-right:auto;width:300px;
+            .dropdown-toggle{
+                height:43px;
+                .caret{
+                    top:17px;
+                }
+            }
+        }
+
+
+        .btn-toolbar{
+            margin-left:auto;@include flexbox();@include align-self(flex-end);
+            .btn-group{
+                .btn{
+                    @include flexbox();@include align-items(center);@include justify-content(center);
+                    font-size:16px;                
+                    span{
+                        margin-right:10px;
+                    }
+                } 
+                &+.btn-group{                
+                    margin-left:10px;
+                }
+            }
+
+        }
+    }
+    .appointment_section{
+        @import 'component/calender/leftsection';  
+        @import 'component/calender/rightsection';        
+        ul.app-option{
+            margin-bottom:0px;margin-left:auto;border:1px solid #E5E5E5;border-top:0px;background-color:#fff;padding:10px;
+            li {
+                position: relative;padding:0px 18px 0px 24px;font-size:13px;
+                &:before {
+                    content: "";position: absolute;left:0px;top:0px;height:15px;width:15px;border:1px solid #707070;
+                }                            
+                &.crt {
+                    &:before {
+                        background-color:$color-green;                                    
+                    }
+                }                            
+                &.slt {
+                    &:before {
+                        background-color:$color-blue;                                    
+                    }
+                }                            
+                &.entered {
+                    &:before {
+                        background-color: #FF0000;                                    
+                    }
+                }                            
+            }
+        }         
+    }
+
+    @media(min-width:1599px) and (max-width:1699px){
+        &.open-patientlist-sidebar{
+            margin-right:247px;            
+        }
+    }
+    @media(min-width:1200px)and(max-width:1499px){
+        &.open-patientlist-sidebar{
+            margin-right:247px;            
+        }
+        .appointment_section{
+            ul.app-option li{
+                padding:0px 7px 0px 20px;
+                &:before{
+                    top: 1px;
+                }
+            }
+        }
+        .top-div .btn-toolbar .btn-group .btn{
+            font-size:14px;
+        }
+    }    
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+        margin-right:0px;
+        padding-top:70px !important;
+        &.open-patientlist-sidebar{
+            margin-right:0px;
+        }
+        .top-div .btn-toolbar .btn-group .btn{
+            font-size:14px;
+        }
+    }    
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        .appointment_section{
+            > .row{
+                margin:0 -8px;
+                .common_section{
+                    padding:0 8px;
+                }
+            }
+            ul.app-option li{
+                padding: 0px 2px 0px 20px;font-size: 11px;
+                &:before{
+                    top:-2px;
+                }
+            }
+        }
+    }    
+    @media(max-width:$screen-xs-max){
+        margin-right:0px;        
+        padding-top:65px !important;
+        .subheader-nav{
+            top:56px;            
+        }
+
+        &.open-patientlist-sidebar{
+            margin-right:0px;
+        }
+        .top-div{
+            display:block;margin-bottom:15px;
+            .ui-select-bootstrap{
+                width:100%;
+            }
+            .btn-toolbar{
+                margin:0 -5px;margin-top:10px;
+                .btn-group{
+                    margin-left:0px;padding:0 5px;width:50%;
+                    .btn{
+                        font-size: 13px;
+                        text-overflow: ellipsis;
+                        overflow: hidden;
+                        display: block;
+                        width: 100%;
+                        padding: 10px 5px;
+                    }
+                    &+.btn-group{
+                        margin-left:0px;
+                    }
+                }
+            }
+        }
+        .appointment_section{
+            ul.app-option{
+                padding:5px 10px;
+                li{
+                    padding:0px 14px 0px 20px;font-size:12px;margin: 5px 0;
+                    &:before{
+                        top:0px;
+                    }
+                }  
+            } 
+        }
+    }
+}

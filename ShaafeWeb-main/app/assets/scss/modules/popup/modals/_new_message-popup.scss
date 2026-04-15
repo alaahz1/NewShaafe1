@@ -1,0 +1,30 @@
+.newmessage-popup{      
+    .modal-header{
+        padding:15px 15px;
+        .close{
+            margin-top:2px;
+        }
+    }
+    .modal-body{
+        padding:40px 60px;
+        .form-group{
+            &+.form-group{
+                margin-top:20px;
+            }
+        }
+        .btn-box{
+            margin-top:20px;
+            .btn{
+                min-width:163px;
+            }
+        }
+        @media(max-width:$screen-xs-max){
+            padding:20px;
+            .btn-box{
+                .btn{
+                    font-size:14px;
+                }
+            }
+        }
+    }
+}

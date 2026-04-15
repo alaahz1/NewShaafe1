@@ -1,0 +1,30 @@
+<?php
+
+return [
+	"Doctor successfully created."=>  "تمت عملية إضافة الطبيب بنجاج" ,
+	"Doctor successfully updated."=> "تمت عملية تحديث بيانات الطبيب بنجاح"  ,
+	"Clinic successfully created."=>  " تمت إضافة العيادة بنجاح",
+	"Clinic successfully updated."=>"تمت عملية تحديث بيانات العيادة بنجاح" ,
+	"Patient successfully created."=>" تمت إضافة المريض بنجاح" ,
+	"Patient successfully updated."=>" تمت عملية تحديث بيانات المريض بنجاح",
+	"Question successfully created."=>"تم إنشاء السؤال بنجاح" ,
+	"Question successfully updated."=> "تمت عملية تحديث السؤال بنجاح",
+	"Patient successfully deleted."=>" تمت حذف المريض بنجاح",
+	"Doctor successfully deleted."=>"تم حذف المريض بنجاح" ,
+	"Feedback successfully saved."=>"تم حفظ التقييم بنجاح" ,
+	"File successfully deleted."=>"تم حذف الملف بنجاح" ,
+	"Clinic not found."=>  " لم يتم العثور على العيادة" ,
+	"Request successfully sent,Check your email for further instructions."=> " تم إرسال الطلب بنجاح , يرجى مراجعة بريدك الالكتروني لمزيد من التعليمات الاضافية" ,
+	"Password successfully sent to your registered phone number."=>  "تم ارسال كلمة المرور لرقم هاتفك المسجل " ,
+	"Review and rating successfully disabled."=> "تم تعطيل التقييم بنجاح" ,
+	"Review and rating successfully enabled."=> " تم تفعيل التقييم بنجاح" ,
+	"Message successfully save."=> " تم حفظ الرسالة بنجاح" ,
+	"Dependent successfully created."=> " تم إنشاء " ,
+	"Dependent successfully updated."=>  " تم تحديث ال بنجاح" ,
+	"Clinic Tool successfully created."=> "اداة العيادة اضيفت بنحاح " ,
+	"Clinic Tool successfully updated."=>  " تم تحديث اداة العيادة بنجاح" ,
+	"Version Detail successfully created."=>  " تفاصيل النسخة اضيفت بنجاح" ,
+	"Version Detail successfully updated."=>  " تم تحديث تفاصيل النسخة بنجاح" ,
+	"Doctor Tool successfully created."=>  " تمت إضافة اداة الطبيب بنجاح" ,
+	"Doctor Tool successfully updated."=>  " تم تحديث أداة الطبيب بنجاح"
+];

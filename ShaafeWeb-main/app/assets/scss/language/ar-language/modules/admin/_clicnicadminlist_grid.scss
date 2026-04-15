@@ -1,0 +1,31 @@
+.clinicadmin-grid-page{   
+    .searching_div{
+        h3{margin-left: auto; margin-right: 0;}        
+        .rightbox{
+            .entries{
+                margin-left: 10px; margin-right: 0;
+            }
+            .btn-toolbar{                
+                .innerbtns{
+                    .btn-group{                        
+                        margin-right: 5px; margin-left: 0;                    
+                    }
+                }
+                .btn-group{
+                    .btn{
+                        span{
+                            margin-left: 5px; margin-right: 0;
+                        }
+                    }
+                }                
+            }
+        }        
+    }    
+    @media(max-width:$screen-xs-max){
+        .searching_div{
+            .rightbox{   
+                .entries{margin-right:0px; margin-left: 0;}
+            }
+        }           
+    }
+}

@@ -1,0 +1,283 @@
+.innercommon-header{
+    .subnavigation-ipad{
+        .nav{
+            float:none; padding: 0;
+            > li{
+                float: right;
+                &:first-child{
+                    >a{
+                        @media(min-width:$screen-sm-min){
+                            padding-left:0px;
+                        }  
+                    }
+                }
+                .dropdown-menu{
+                    &.common-dropdown{
+                       right: 0; left: auto; text-align: right;
+                    }
+                }            
+            }
+            .caret{margin-left: 0; margin-right: 2px;}
+        }
+        .openpatient-list{
+            left:10px;right: auto;
+        }
+    }
+    .navbar-static-top{        
+        .navbar-header{
+            float:right;
+            .navbar-toggle{
+                img{
+                   left:auto; right: 0; @include rotate(0deg);
+                }
+            }
+        }
+        .navbar-collapse{
+            @media(min-width:$screen-lg-min){
+                float:right;
+                .navbar-nav{padding-right: 15px;}
+            } 
+            .nav{               
+                > li{
+                    > a{
+                        color:$nav-text;font-size:18px;padding:7px 10px;
+                        &:hover ,&:focus,&:active {
+                            background: none;color:$color-green;
+                        } 
+                    }
+                    .dropdown-menu{
+                        border:0px; right: 0; text-align: right;
+                        li a{
+                            .fa{
+                                right:8px;top:7px;
+                            }
+                        }
+                        &.doctortool-maindropdown{
+                            > li{
+                                > a{padding-right: 10px; padding-left: 25px;
+                                    .fa{transform:rotate(180deg); left: 8px; right: auto;}
+                                }
+                            }
+                           .dropdown-menu{
+                                right: 100%; left: auto;
+                           } 
+                        }
+                    }            
+                }
+                .caret{margin-left: 0; margin-right: 2px;}
+            }
+        }
+        .rightsection{
+            float:left;
+            .navbar-nav{padding-right: 0;   
+                > li{
+                    background-position: right center;           
+                    // &:first-child {
+                    //      background:url('#{$imageurl}/nav-sepreter.png') no-repeat 0 center;
+                    // }                    
+                    &.notification-alert{                       
+                        .notic-drop{
+                            left:-13px;right:auto;
+                            &:after{
+                                left:35px;right: auto;
+                            }
+                            ul{
+                                padding: 0;
+                                .mCSB_outside + .mCS-minimal-dark.mCSB_scrollTools_vertical, .mCSB_outside + .mCS-minimal.mCSB_scrollTools_vertical {
+                                    margin:0 0 0px;opacity: 1;right:-14px;
+
+                                }  
+                                li{
+                                    padding-left:10px;padding-right:80px;text-align:right;
+                                    .dr-img{
+                                        right:10px;left: auto;
+                                    }
+                                }
+                                @import "component/innerheader/doctor_cart-appointment";
+                                &.notification_list{
+                                    li{
+                                        border-right-width:3px;border-right-color:$color-blue;border-right-style:solid; border-left:0;
+                                        &.cart-type{
+                                            border-right-color:$color-red;   
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    &.user{
+                        .dropdown-toggle{
+                            &:after{
+                                right:auto;left:6px;
+                            }
+                        }
+                        img{
+                           margin-left:10px;margin-right: 0;
+                        }
+                        .user-name{
+                           margin-left: 5px; margin-right: 0;
+                        }                        
+                        .dropdown-menu{
+                            left: 0;right: auto;
+                            &:after{
+                               left:15px;right: auto;
+                            }
+                            li{
+                                button,a{text-align:right;}
+                            }
+                        }
+                        &.language-dropdown{
+                            margin-left:8px; margin-right: 0; background-image: none;
+                            .dropdown-toggle{
+                                &:after{right: auto; left: 0;}
+                            }
+                            .dropdown-menu{
+                                li{
+                                    a{                                       
+                                        text-align: right;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    &.logout{
+                        .btn{
+                            padding-right:0px;                            
+                            font-weight:bold;
+                            color: $dark-gray; font-size:16px;text-decoration:none;
+                        }
+                    }
+                }                                        
+            }
+        }        
+    }
+    @media(min-width:1200px)and(max-width:1399px){
+        .navbar-static-top{            
+            .navbar-collapse{
+                .nav{               
+                    > li{
+                        > a{
+                            font-size:16px;
+                        }                        
+                    }
+                }
+            }
+        }
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+        .navbar-static-top{
+            height:60px;padding: 13px 0;
+            .navbar-collapse{
+                display:inline-block;float:left;
+                .nav{               
+                    > li{
+                        > a{
+                            color:$nav-text;font-size:15px;padding:7px 10px;                            
+                        }
+                        .dropdown-menu{
+                            &.common-dropdown{
+                                top:47px;
+                            }
+                        }
+                    }
+                }
+            }
+            .rightsection{               
+                .navbar-nav > li{
+                    > a{
+                        line-height:35px;font-size:14px; 
+                    }
+                    &.notification-alert{
+                        > a{
+                            font-size:22px;
+                        }
+                        .notic-drop{
+                            margin-top:15px;
+                            .notic-head{
+                                h3{
+                                    font-size:16px;
+                                }
+                            }
+                        }
+                    }
+                    &.user{
+                        .user-name{
+                            vertical-align:middle;
+                        }
+                        .dropdown-menu{
+                            margin-top:11px;
+                        }
+                    }                    
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .subnavigation-ipad{
+            .navbar-header{
+                .navbar-toggle{
+                    float:right;
+                } 
+            }
+            .nav{
+                padding: 0;
+                li{ float: none;
+                    .dropdown-menu{
+                        li{text-align:right;}
+                    }
+                    .caret{margin-left: 3px; margin-right: 0;}
+                }
+            }
+        }
+        .navbar-static-top{
+            .navbar-header{
+                .navbar-toggle{
+                    margin-right:15px;margin-left: 0;
+                } 
+            }
+            .rightsection{
+                .navbar-nav{
+                   padding-left: 15px; padding-right: 0;
+                }
+                .navbar-nav > li{
+     
+                    &.user{
+                        .dropdown-menu{
+                           left:20px; right: auto;
+                            &:after{
+                                right:auto;
+                            }
+                            li{
+                                a,button{
+                                    font-size: 14px;
+                                }
+                            }
+                        }
+                        &.language-dropdown{
+                            position:relative;
+                            .dropdown-toggle{
+                                padding-left: 12px; padding-right:0px;
+                            }
+                            .dropdown-menu{
+                                right:0;left:auto;margin-top:6px;
+                                &:after{
+                                    right:5px;left:auto;
+                                }
+                            }
+                        }
+                    }
+                    &.message-icon,&.notification-alert{
+                        span.count{
+                            top:-9px;right:3px;font-size:9px;
+                        }
+                    }                    
+                    &.notification-alert{
+                        .notic-drop{                               
+                            left:15px;right:auto;
+                        } 
+                    }                    
+                }
+            } 
+        }
+    }
+}

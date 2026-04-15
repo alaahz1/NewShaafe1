@@ -1,0 +1,125 @@
+<main class="main-content common-grid-listing">
+    <div class="container-fluid">        
+        <div class="searching_div clearfix">
+            <h3 class="font-md mt-0 mb-0 text-capitalize">{{'GROUP_LIST' | translate}}</h3>
+            <div class="rightbox">
+                <div class="btn-toolbar">
+                    <div class="innerbtns clearfix">
+                        <div class="btn-group">
+                            <a data-ui-sref="clinic.createGroup" class="btn btn-success btn-lg text-uppercase font-md"><span class="ti-plus"></span> {{'CREATE_GROUP' | translate}}</a>
+                        </div>                                                
+                    </div>
+                </div>
+            </div> 
+        </div>        
+        <div class="entry-searchdiv clearfix">
+            <div class="inner_entries">
+                <label class="title font-md">{{'SHOW_ENTRIES' | translate}}</label>
+                <select selectpicker  class="form-control show-number selectpicker" mobile-select data-style="btn-ttc" data-ng-model="selectedPageSize" ng-change="getGroupList()" class="enteris"> 
+                    <option value="{{pageLimit.id}}" ng-repeat="pageLimit in showPagination"> {{pageLimit.label}}</option> 
+                </select>
+            </div>
+            <div class="searchbox">
+                <div class="input-group">
+                    <input type="text" data-ng-model="searchGroupName" ng-keypress="($event.which === 13) ? getGroupList() : 0"  class="form-control" placeholder="Search by group name" translate-attr="{placeholder:'SEARCH_BY_GROUP_NAME'}">
+                    <span class="input-group-btn">
+                        <button class="btn btn-info" ng-click="getGroupList()" type="button"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive common_table tabletbody-height">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                    <tr>
+                        <th>
+                            <div class="thdiv">{{'GROUP_NAME' | translate}}</div>
+                        </th>
+                        <th>
+                            <div class="thdiv">{{'GROUP_COPAY' | translate}}</div>
+                        </th>
+                        <th>
+                            <div class="thdiv text-capitalize">{{'NO_OF_PATIENT' | translate}}</div>
+                        </th>
+                        <th class="text-center" width="10%">
+                            <div class="thdiv">{{'ACTION' | translate}}</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="4"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="group in groupList">
+                        <td>{{group.group_name}}</td>
+                        <td>{{group.copay |roundValue}}</td>
+                        <td>{{group.patient_count}}</td>
+                        <td class="text-center">
+                            <ul class="list-inline">                                
+                                <li><a href="javascript:void(0)" ng-click="viewGroupPatient(group.id,group.group_name)" data-toggle="modal"> <img src="assets/images/icon-view.png" alt="view-icon" /> </a></li>
+                                <li><a data-ui-sref="clinic.editGroup({id:group.id})"> <img src="assets/images/icon-editsm.png" alt="edit-icon" /></a></li>
+                                <!-- <li><a href="javascript:void(0);"> <img src="assets/images/icon-remove.png" /> </a></li> -->
+                            </ul>
+                        </td>
+                    </tr>                                   
+                    <tr ng-show="noGroupRecordFound"><td colspan="4"> <div class="alert alert-danger text-center mb-0"> {{'NO_GROUP_FOUND' | translate}}</div></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE'|translate}} {{currentPage}} - {{pagination.pageCount}} 
+            </div>
+            <div class="pull-right" >                      
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getGroupList(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>
+    </div>
+</main>
+
+<div class="modal fade" id="patientListmodal" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal modal-lg discharge-modal patientlist-modal-in-group">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" ng-click="closeForm();" aria-label="Close"><img src="assets/images/icon-cross.png" alt="cross-icon" /></button>
+                <h4 class="modal-title">{{selectedGroupName}}</h4>
+            </div>             
+            <div class="modal-body discharge-modal-body" discharge-height>
+                <div class="tophead clearfix">                    
+                    <div class="input-group input-group-lg">
+                        <input type="text" class="form-control" data-ng-model="searchGroupPatientName" ng-keypress="($event.which === 13) ? getGroupPatientList() : 0" placeholder="{{'SEARCH_PATIENT' | translate}}" >
+                        <span class="input-group-btn">
+                            <button class="btn btn-info" type="button" ng-click="getGroupPatientList()">{{'SEARCH' | translate}}</button>
+                        </span>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div id="CntHeight">
+                    <div class="table-responsive front-table">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th class="file"><div class="thdiv">{{'PATIENT_NAME' | translate}}</div></th>                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-show="listPLoader"><td ><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>                            
+                                <tr ng-repeat="aPatient in groupPatientList">
+                                    <td>{{aPatient.first_name}} {{aPatient.last_name}} </td>                                    
+                                </tr>                                   
+                                <tr ng-show="noPatientRecordFound"><td > <div class="alert alert-danger text-center mb-0"> {{'NO_PATIENT_FOUND' | translate}}</div></td></tr>                  
+                            </tbody>
+                        </table>            
+                    </div>
+                    <nav class="com_pagination clearfix" ng-if="pPagination.pageCount > 1">
+                        <div class="pull-left count">
+                            {{'PAGE'|translate}} {{currentPPage}} - {{pPagination.pageCount}} 
+                        </div>
+                        <div class="pull-right" >                      
+                            <ul uib-pagination total-items="pPagination.totalItems" ng-model="currentPage" ng-click="getGroupPatientList(currentPage)" max-size="pPagination.maxSize" items-per-page="pPagination.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                        </div>
+                    </nav>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

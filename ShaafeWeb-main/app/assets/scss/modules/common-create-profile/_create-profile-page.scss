@@ -1,0 +1,445 @@
+.create_profile_page{    
+    .confirm_div{
+        margin-top:30px;
+    }
+    .panel-default{
+        border:solid 1px $border-color;margin-bottom:20px;border-radius:0px;box-shadow:none;
+        @import "component/adddoctor_in-cart_section";
+        @import "component/create_doctor_form";
+        .panel-heading{
+            border-bottom:solid 1px $border-color;padding:20px 15px;text-align:center;background-color:transparent;
+            h3{
+                color:$nav-text;font-size:20px;margin:0px;
+                font-weight:bold;
+                text-transform:capitalize;
+            }
+        }
+        .panel-body{
+            padding:30px;
+            .subheading{                
+                font-weight:bold;
+            }
+            .form-group{
+                margin-bottom:20px;
+                &.stateloader{
+                    position:relative;
+                    .fa-spin{
+                        position: absolute;right:50%;top:45px;
+                        @media(max-width:$screen-xs-max){
+                            top:39px;
+                        }
+                    }
+                }
+                .morebtn-box{
+                    padding-right:60px;position:relative;
+                    .btn-more{
+                        position:absolute;top:0px;right:0px;height: 50px;line-height:27px;display:inline-block;background-color:#ddd;
+                        @media(max-width:$screen-xs-max){
+                            height:41px;line-height:18px;
+                        }
+                    }
+                }
+                &.f-spinner{
+                    position:relative;
+                    .fa-spinner{
+                        bottom: 16px;left: 50%;position: absolute;
+                    }
+                }
+                label{
+                    color:#393939;font-size:15px;
+                }
+                .image_preview_box{
+                    position:relative;
+                    .form-control,.btn{
+                        border-radius:0px;font-size:15px;padding:6px 12px;height:50px;
+                    }                    
+                    input[type=file]{
+                        position: absolute;z-index:2;top:0;right:0;margin:0;padding:0;font-size:20px;cursor:pointer;opacity:0;filter: alpha(opacity=0);
+                        width:100%;height:100%;
+                    }
+                }
+                .input-group{
+                    .input-group-btn{
+                        .btn-default{
+                            padding:12px 15px;height:50px;
+                        }
+                    }
+                }
+                .check-wrap{
+                    width: 100%;
+                    .common-chk{
+                        display: block; width: 50%; float:left; margin-left: -1px;     
+                        input[type=radio]{
+                            display: none;
+                        }
+                        label{
+                            border:solid 1px $border-color;cursor:pointer;width:100%; padding:14px 12px; background:#FFF; color:#666666;font-size: 14px; text-align: center; cursor:pointer;margin-bottom:0px;
+                            &:before {
+                                content:"";display: inline-block; position:  absolute;left: 0; background-color:#FFF;
+                            }
+                            @media(max-width:$screen-md-max){
+                                padding:11px 12px 12px;
+                            }
+                            @media(max-width:$screen-xs-max){
+                                padding:11px 12px 8px;
+                            }
+                        }
+                        input[type=radio]:checked + label{
+                            background:$color-blue;  border: solid 1px $color-blue; color:#ffffff;
+                        }
+                        input[type=checkbox]{
+                            display: none;
+                        }
+                        input[type=checkbox]:checked + label{
+                            background:#E9E9E9;  border: solid 1px $border-color; color:#666666;
+                        }
+                    }
+                    &.newcheck-wrap{
+                        .common-chk{
+                            width:33.33333%
+                        }
+                    }
+                }
+                &.prescriptionForm{float: left; width: 150px;}
+                .check-wrap {
+                    width: 100%;
+                    .custom-checkbox{
+                        display:inline-block;margin-right:10px;
+                        input[type=checkbox],input[type=radio]{
+                            width:22px;margin:0;padding:0;opacity:0;
+                        }
+                        label{
+                            cursor:pointer;
+                        }
+                        input[type=checkbox]+ label{
+                            display: inline-block;color:#666666; font-size: 14px;padding-left:30px;
+                            background:url('#{$imageurl}/check.png') no-repeat 0 0px;  line-height : 22px; margin-left:-26px;
+
+                        }
+                        input[type=radio]+ label{
+                            display: inline-block;color:#666666;font-size:14px;padding-left:30px;background:url('#{$imageurl}/checks.png') no-repeat 0 0px;
+                            line-height:22px;margin-left: -28px;
+                        }
+                        input[type=checkbox]:checked + label{
+                            background-position : 0 -60px;
+                        }
+                        input[type=radio]:checked + label{
+                            background-position : 0 -58px;
+                        }
+                        @media (min-width: $screen-md-min) and  (max-width: $screen-md-max){
+                            label{
+                                font-size:12px;
+                            }
+                        }
+                        @media (min-width: $screen-sm-min) and  (max-width: $screen-sm-max){
+                            label{
+                                font-size:12px;
+                            }
+                        }
+                        @media(max-width:$screen-xs-max){
+                            margin-right:6px;
+                        }
+                    }
+                }
+                .bootstrap-select {                    
+                    .btn {
+                        height:50px;
+                    }                    
+                }
+                .pic-box{
+                    width: 150px;margin-top: 10px; 
+                    img{
+                        border-radius:0px;
+                    }
+                }
+                .btn-box{
+                    .btn{
+                        height: 50px;line-height:27px;display:inline-block;
+                    }
+                }
+                .new_custom_checkbox{
+                    label{
+                        font-weight:normal;font-size:14px;color:#666666;
+                        @media(max-width:$screen-xs-max){
+                            font-size:13px;
+                        }
+                    }
+                    &.v_center{
+                        margin-top:10px;
+                        .radio-inline{
+                            width:40%;float:left;
+                        }
+                    }
+                }               
+            }
+            &.privileges-content{
+                min-height:200px;padding-bottom:20px;
+                .row{
+                    margin:0 -5px;
+                    .col{
+                        @include make-xs-column(6);@include make-sm-column(6);@include make-md-column(6);@include make-lg-column(4);padding:0 5px;
+                        @media(max-width:359px){
+                            width:100%;
+                        }
+                    }
+                }
+                .common-chk01{
+                    width:100%;
+                    input[type=radio] {
+                        display: none;
+                    }
+                    label{
+                        width:100%;padding:10px 6px; background:#E2E9F1;color:#666666;margin-bottom:10px;
+                        font-size:14px;text-align: center;cursor:pointer;
+                        @media(min-width:$screen-sm-min) and (max-width:$screen-sm-max){
+                            font-size:13px;
+                        }
+                        &:before{
+                            content:"";display: inline-block; position:  absolute;left: 0; background-color:#399FD9;
+                        }                        
+                    }
+                    input[type=radio]:checked + label{
+                        background:#399FD9; color:$color-white;
+                    }
+                    input[type=checkbox] {
+                        display: none;
+                    }
+                    input[type=checkbox]:checked + label{
+                        background:#399FD9; color:$color-white;
+                    }
+                }
+            }  
+        }
+    }
+    .step-button{
+        margin-left:-10px; margin-top: 20px;
+        &.prescriptionStep{
+            .btn-group{
+                float: right;
+            }
+        }
+        .btn-group{
+            margin-left:10px;          
+        }
+        .btn{
+            border-radius:0;text-transform: uppercase;font-weight:bold;font-size:15px;line-height:38px;padding:6px 55px;            
+        }
+    }
+    .tags{
+        background:#e2e9f1;padding:10px 40px 8px 10px;display:inline-block;margin-right:10px;margin-bottom:10px;color:#666666;font-weight:bold;font-size:13px;
+        position:relative;
+        a{
+            display:inline-block;position:absolute;right:10px;top:8px;width:20px;
+        }        
+    }
+    .signatureBox{
+        .signature {
+            border: 1px solid #E6E6E6;text-align: center;padding: 15px;
+            img{max-height: 70px; display: inline-block;}
+        }
+    }
+    .term_condition{ 
+        .i-checks{font-family: 'Gotham-Book'; padding-left: 0;
+            i{
+                margin-left:0; margin-top: 0;
+            }
+            p{width:calc(100% - 30px); padding-left: 5px; display: inline-block; vertical-align: top;}
+        }
+    }
+    .addMoreHeading{
+        margin-bottom: 20px;
+        @include flexbox(); @include justify-content(space-between);
+        h3{margin: 0; color: #1B2C4F; font-family: $avant-md; font-size:20px;}
+        a{
+            color: #1FBDE4; font-family: $avant-md; font-size:16px;
+            &:hover{color:darken(#1FBDE4, 6%);}
+        }
+    }
+    @media(min-width:1200px) and(max-width:1399px){
+        .panel-default{
+            .panel-body{
+                padding:15px;
+            }
+        }
+    }
+    @media(max-width:$screen-md-max){
+        .panel-default{
+            margin-bottom:15px;
+            .panel-body{
+                padding:15px;
+                .form-group{
+                    label{
+                        font-size:13px;
+                    }                    
+                    .bootstrap-select{
+                        .btn{
+                            height:45px;
+                        }
+                    }
+                    .input-group{
+                        .input-group-btn{
+                            .btn-default{
+                                padding:8px 15px;height:45px;
+                            }  
+                        }   
+                    }
+                    .morebtn-box{
+                        .btn-more{
+                            height: 45px;line-height: 23px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(min-width:$screen-md-min)and(max-width:$screen-md-max){        
+        .panel-default{
+            .panel-heading{
+                padding:15px 15px;
+                h3{
+                    font-size: 21px;
+                }
+            }
+            .panel-body{
+                &.privileges-content{
+                    min-height:250px;
+                }
+            }
+        }
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){       
+        .panel-default{
+            .panel-heading{
+                padding:15px 15px;
+                h3{
+                    font-size: 21px;
+                }
+            }
+            .panel-body{                
+                &.privileges-content{
+                    min-height:234px;
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){       
+        .panel-default{            
+            .panel-heading{
+                padding:13px 15px;
+                h3{
+                    font-size:18px;
+                }
+            }
+            .panel-body{               
+                .subheading{
+                    font-size: 15px;
+                }
+                &.privileges-content{
+                    min-height:0;
+                }
+                .form-group{
+                    margin-bottom:15px;
+                    label{
+                        font-size:13px;
+                    }
+                    .btn-box{
+                        padding-left:0px;
+                        .btn{
+                            height:41px;line-height:18px;padding: 10px 10px;
+                        }
+                    }
+                    .bootstrap-select{
+                        .btn {
+                            height:40px;
+                        }  
+                    }
+                    .image_preview_box{                   
+                        .form-control,.btn{
+                            height:40px;font-size:13px;
+                        }
+                    }                    
+                    .input-group{
+                        .input-group-btn{
+                            .btn-default{
+                                padding:7px 15px;height:40px;
+                            }
+                            .image-preview-input{
+                                height:40px;padding:7px 15px;line-height:26px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .step-button{
+            margin-left:-5px;margin-right:-5px;
+            .btn-group{
+                width:50%;margin-left:0px;padding:0 5px;
+            }
+            .btn{
+                line-height:29px;padding:6px 37px;display:block;width:100%;
+            }
+        }
+    }
+    &.changepassword_page{
+        @media(min-width:1200px) and (max-width:1399px){
+            .column{            
+                width:50%;margin-left:25%;
+            }
+        }
+        .setting{
+            @media(min-width:$screen-md-min)and(max-width:$screen-md-max){
+                .left{
+                    padding-right:0px;
+                }
+                .middle{
+                    padding-left:30px;
+                }
+            }
+        }
+        .changepassword-panel{
+            margin-bottom:0px;            
+            .buttons{
+                .btn{
+                    border-radius:0;font-weight:bold;font-size:15px;line-height:38px;           
+                } 
+            }
+            @media(max-width:$screen-xs-max){
+                .buttons{
+                    .btn{
+                        line-height:29px;padding:6px 12px;display:block;width:100%;font-size: 14px;
+                    }
+                }
+            }            
+        }
+        @media(max-width:$screen-xs-max){
+            .setting{
+                .form-group{
+                    .selectopt{
+                        margin-bottom:10px;
+                    }
+                    .checkbox-inline{
+                        margin-left:0px;margin-right:10px;margin-bottom:5px;
+                    }
+                }
+            }
+        }
+    }
+    &.addclinic_admin-page{
+        .new_custom_checkbox{
+            .radio-inline{
+                margin-left:10px;
+                .i-checks{
+                    &+.i-checks{
+                        margin-left:15px;
+                    }
+                }
+            }
+            @media(max-width:$screen-xs-max){
+                .radio-inline{
+                    margin-left:0px;width:100%;margin-top:10px;
+                }
+            }
+        }
+    }
+}

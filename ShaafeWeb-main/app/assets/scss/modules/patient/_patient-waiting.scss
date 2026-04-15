@@ -1,0 +1,194 @@
+@import 'component/doctor_chatsidebar';
+.patientwaitingroom-page{
+    @media(min-width:1200px){
+        margin-right:70px;
+    }
+    &.cartwaitingroom-page{
+        margin-right:0px;
+    }
+    &.open-doctorchat-sidebar{
+        @media(min-width:1200px){
+            margin-right:300px;
+            + .doctor-chatsidebar{
+                @include translate3d(0px,0,0);
+                .topheading{
+                    .arrow{
+                        @include rotate(0deg);
+                    }
+                }
+            }
+        }
+        @media(max-width:1199px){           
+            + .doctor-chatsidebar{
+                @include translate3d(0px,0,0);@include box-shadow(0, 13px, 20px, 0px, rgba(135, 161, 211, 0.45));
+                .topheading{
+                    .arrow{
+                        @include rotate(0deg);
+                    }
+                }
+            }
+        }
+    }    
+    .head{
+        h3{
+            color:$nav-text;display:inline-block;font-size:20px;margin-top:4px;
+        }
+        .btn{
+            float:right;
+        }
+        margin-bottom:20px;
+    }
+    .panel-group{
+        margin-bottom:0px;
+        .panel {
+            border-radius:0px;box-shadow:none;border-color:$border-color;
+            .panel-heading{
+                border-radius:0px;padding:0;
+                .accordion-toggle{
+                    font-size:18px;font-weight:bold;display:block;padding:15px;
+                }
+                .collapse-icons{
+                    background-image: url('#{$imageurl}/plus-minus-icon.png');display:inline-block;width:30px;height:30px;float:right;
+                    background-repeat:no-repeat;background-position:center bottom;
+                    margin-top:-4px;
+                }
+            }
+            .panel-body{
+                padding:15px 15px;
+                .main-video{
+                    padding-bottom:15px;border-bottom:1px solid $border-color;
+                    .youtube{
+                        height:600px;
+                    }
+                    .inner{
+                        background-color:#000;
+                    }                      
+                }
+                .video-box{
+                    @include make-row();                   
+                    .col{
+                        @include make-xs-column(6); @include make-sm-column(4);
+                        figure{
+                            margin:15px 0;
+                        }
+                    }
+                    @media(max-width:$screen-xs-max){
+                        margin:0 -5px;
+                        .col{
+                            padding:0 5px;
+                            figure{
+                                margin:5px 0;
+                            }
+                        }
+                    }
+                }
+                .audio-box{
+                    width: 100%;margin:15px 0;
+                    audio{
+                        width:100%
+                    }
+                }
+                .pdf-box{
+                    @include make-row();
+                    .col{
+                        @include make-xs-column(4);@include make-sm-column(3);
+                        figure{
+                            margin:15px 0;text-align:center;
+                            a{
+                                color:#444444;font-size:16px;
+                                img{
+                                    width:75px;
+                                }
+                                span{
+                                    display:block;margin-top:10px; overflow: hidden;text-overflow: ellipsis;white-space: nowrap;width: 100%;
+                                }
+                            }
+                        }
+                        @media(max-width:$screen-xs-max){
+                            figure{
+                                a{
+                                    font-size:14px;
+                                    img{
+                                        width:40px;
+                                    }
+                                } 
+                            }
+                        }
+                    }
+                }
+                .doc-box{
+                    @include make-row();
+                    .col{
+                        @include make-xs-column(4);@include make-sm-column(3);
+                        figure{
+                            margin:15px 0;text-align:center;
+                            a{
+                                color:#444444;font-size:16px;
+                                img{
+                                    width:75px;
+                                }
+                                span{
+                                    display:block;margin-top:10px; overflow: hidden;text-overflow: ellipsis;white-space: nowrap;width: 100%;
+                                }
+                            }
+                        }
+                        @media(max-width:$screen-xs-max){
+                            figure{
+                                a{
+                                    font-size:14px;
+                                    img{
+                                        width:40px;
+                                    }
+                                } 
+                            }
+                        }
+                    }
+                }
+            }
+            &+.panel{
+                margin-top:10px;
+            }
+            &.panel-open{
+                .panel-heading{
+                    .collapse-icons{
+                        background-position:center 14px;
+                    }
+                }
+            }
+        }        
+    }
+    @media(max-width:$screen-xs-max){        
+        padding-top:52px;
+        .nav-inner{
+            .navbar-header{
+                padding-right:50px;
+            }
+        }
+        .head{
+            h3{
+                font-size:18px;margin-top:8px;margin-bottom:0px; 
+            }
+        }
+        .panel-group{
+            .panel{
+                .panel-heading{
+                    .accordion-toggle{
+                        font-size:15px;
+                    }
+                    .collapse-icons{
+                        width:20px;height:20px;background-image: url('#{$imageurl}/plus-minus-icon-mobile.png');margin-top:0px;background-position:center 8px; 
+                    }
+                }
+                .panel-body{
+                    padding:15px;
+                    .main-video{
+                        margin-bottom:10px;
+                        .youtube{
+                            height:240px;
+                        }
+                    }
+                }
+            } 
+        } 
+    }
+}

@@ -1,0 +1,375 @@
+<main class="main-content appointment-report-page">
+    <div class="container-fluid">
+        <section class="filter_section">
+            <form name="form" novalidate ng-submit="generateReport(1)">
+                <div class="panel panel-default no-shadow">
+                    <div class="panel-body">
+                        <div class="row flexRow">
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12" ng-if="userRole !== 'clinic'">
+                                <div class="form-group">
+                                    <label>{{'SELECT_CLINIC' | translate}} <span class="red">* </span></label>
+                                    <ui-select ng-model="clinic_id.selected" theme="bootstrap" name="clinic_name" title="{{'SELECT_CLINIC' | translate}}" on-select="onClinicSelect($item, $model)" required>
+                                        <ui-select-match placeholder="{{'SELECT_CLINIC'|translate}}">{{$select.selected.clinic_name| capitalize}}</ui-select-match>
+                                        <ui-select-choices 
+                                            refresh="getAllClinics($select)" 
+                                            refresh-delay="300"
+                                            repeat="c in slectedClinics | filter: $select.search ">
+                                            <span ng-bind-html="c.clinic_name | highlight: $select.search"></span>
+                                            <div ng-if="$index == slectedClinics.length - 1">             
+                                                <button
+                                                    ng-if="clinicListpage < clinicTotalPage" 
+                                                    class="btn btn-xs btn-primary btn-block"                                                     
+                                                    ng-mouseover="getAllClinics($select, $event);"
+                                                    ng-click="getAllClinics($select, $event);"
+                                                    ng-disabled="loadingClinic">{{'CLICK_OR_HOVER_TO_LOAD_MORE' | translate}}
+                                                </button>                 
+                                            </div>
+                                        </ui-select-choices>
+                                    </ui-select>
+                                    <div ng-show="form.$submitted || form.clinic_name.$touched">
+                                        <span class="text-danger" ng-show="form.clinic_name.$error.required">{{'CLINIC_IS_REQUIRED' | translate}}</span> 
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'SELECT_PATIENT' | translate}}</label>
+                                    <ui-select ng-model="patient_id.selected"  theme="bootstrap" name="patient_name" title="{{'SELECT_PATIENT' | translate}}" on-select="onPatientSelect($item, $model)" >
+                                        <ui-select-match placeholder="{{'ALL' | translate}}" allow-clear="true">{{$select.selected.user.first_name| capitalize}} {{$select.selected.user.last_name| capitalize}}</ui-select-match>
+                                        <ui-select-choices 
+                                            refresh="getPatients($select)" 
+                                            refresh-delay="300"
+                                            repeat="p in slectedPatients | filter: $select.search ">
+                                            <span ng-bind-html="p.user.first_name+' '+p.user.last_name+'  ('+ p.user.username+')' | highlight: $select.search"></span>
+                                            <div ng-if="$index == slectedPatients.length - 1">             
+                                                <button
+                                                    ng-if="patientListpage < patientTotalPage" 
+                                                    class="btn btn-xs btn-danger btn-block"                                                    
+                                                    ng-mouseover="getPatients($select, $event);"
+                                                    ng-click="getPatients($select, $event);"
+                                                    ng-disabled="loadingPatient">{{'CLICK_OR_HOVER_TO_LOAD_MORE' | translate}}
+                                                </button>                 
+                                            </div>
+                                        </ui-select-choices>
+                                        
+                                    </ui-select>
+                                    <div ng-show="form.$submitted">
+                                        <span class="text-danger" ng-show="form.patient_name.$error.required">{{'PATIENT_IS_REQUIRED' | translate}}</span> 
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'SELECT_DOCTOR' | translate}}</label>
+                                    <ui-select ng-model="doctor_id.selected" theme="bootstrap" name="doctor_name" title="{{'SELECT_DOCTOR' |translate}}" on-select="onDoctorSelect($item, $model)">
+                                        <ui-select-match placeholder="{{'ALL' | translate}}" allow-clear="true">{{$select.selected.user.last_name| capitalize}}  {{$select.selected.user.first_name| capitalize}}</ui-select-match>
+                                        <ui-select-choices 
+                                            refresh="getDoctors($select)" 
+                                            refresh-delay="300"
+                                            repeat="d in slectedDoctors | filter: $select.search ">
+                                            <span ng-bind-html="d.user.first_name+' '+d.user.last_name | highlight: $select.search"></span>
+                                            <div ng-if="$index == slectedDoctors.length - 1">             
+                                                <button
+                                                    ng-if="doctorListpage < doctorTotalPage" 
+                                                    class="btn btn-xs btn-danger btn-block"                                                     
+                                                    ng-mouseover="getDoctors($select, $event);"
+                                                    ng-click="getDoctors($select, $event);"
+                                                    ng-disabled="loadingDoctor">{{'CLICK_OR_HOVER_TO_LOAD_MORE' | translate}}
+                                                </button>                 
+                                            </div>
+                                        </ui-select-choices>
+                                    </ui-select>                                     
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row flexRow">
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'REASON_FOR_VISIT' | translate}}</label>
+                                    <ui-select ng-model="reason.selected" theme="bootstrap" name="reason" title="Select Reason of visit" on-select="onReasonSelect($item, $model)">
+                                        <ui-select-match placeholder="{{'SELECT_REASON' | translate}}" allow-clear="true">{{$select.selected.reason| capitalize}}</ui-select-match>
+                                        <ui-select-choices 
+                                            refresh="reasonOfVisit($select)" 
+                                            refresh-delay="300"
+                                            repeat="d in slectedReasons | filter: $select.search ">
+                                            <span ng-bind-html="d.reason | highlight: $select.search"></span>
+                                            <div ng-if="$index == slectedReasons.length - 1">             
+                                                <button
+                                                    ng-if="reasonListpage < reasonTotalPage" 
+                                                    class="btn btn-xs btn-danger btn-block"
+                                                    ng-mouseover="reasonOfVisit($select, $event);"
+                                                    ng-click="reasonOfVisit($select, $event);"
+                                                    ng-disabled="loadingReason">{{'CLICK_OR_HOVER_TO_LOAD_MORE' | translate}}
+                                                </button>                 
+                                            </div>
+                                        </ui-select-choices>
+
+                                    </ui-select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'MODE_OF_APPOINTMENT' | translate}}</label>
+                                    <select class="form-control selectpicker" ng-model="searchParams.mode" selectpicker mobile-select data-style="btn-ttc">
+                                        <option value="">{{'ALL' | translate}}</option>
+                                        <option value="clinic">{{'CLINIC' | translate}}</option>
+                                        <option value="video">{{'VIDEO' | translate}}</option>
+                                        <option value="phone">{{'TELEPHONE' | translate}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'APPOINTMENT_STATUS' | translate}}</label>
+                                    <select class="form-control selectpicker" ng-model='searchParams.appointment_status' selectpicker mobile-select data-style="btn-ttc" >
+                                        <option value="">{{'ALL' | translate}}</option>
+                                        <option value="accept">{{'ACCEPT' | translate}}</option>
+                                        <option value="cancelled">{{'CANCELLED' | translate}}</option>
+                                        <option value="completed">{{'COMPLETED' | translate}}</option>
+                                        <option value="entered">{{'ENTERED' | translate}}</option>
+                                        <option value="pending">{{'PENDING' | translate}}</option>
+                                        <option value="reject">{{'REJECT' | translate}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row flexRow">
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'GROUP' | translate}}</label>
+                                    <ui-select ng-model="group_id.selected"  theme="bootstrap" name="group_name" title="{{'SELECT_GROUP' | translate}}" on-select="onGroupSelect($item, $model)" >
+                                        <ui-select-match placeholder="{{'SELECT_GROUP' | translate}}" allow-clear="true">{{$select.selected.group_name | capitalize}} ({{$select.selected.clinic_name | capitalize}})</ui-select-match>
+                                        <ui-select-choices 
+                                            refresh="getGroups($select)" 
+                                            refresh-delay="300"
+                                            repeat="g in slectedGroups | filter: $select.search ">
+                                            <span ng-bind-html="g.group_name + ' ('+ g.clinic_name + ')' | highlight: $select.search"></span>
+                                            <div ng-if="$index == slectedGroups.length - 1">             
+                                                <button
+                                                    ng-if="groupListpage < groupTotalPage" 
+                                                    class="btn btn-xs btn-danger btn-block"                                                    
+                                                    ng-mouseover="getGroups($select, $event);"
+                                                    ng-click="getGroups($select, $event);"
+                                                    ng-disabled="loadingGroup">{{'CLICK_OR_HOVER_TO_LOAD_MORE' | translate}}
+                                                </button>                 
+                                            </div>
+                                        </ui-select-choices>
+                                         <ui-select-no-choice>
+                                            No Group Found!
+                                        </ui-select-no-choice>
+                                        
+                                    </ui-select>
+                                    
+                                </div>
+
+                            </div>
+
+                            <div class="col col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'SPONSOR' | translate}} </label>
+                                    <div class="check-wrap clearfix flexRow">
+                                        <div class="common-chk">
+                                            <input type="radio" ng-model='searchParams.sponsor' name="sponsor" id="sr1" value="both"  ng-change="changeSponsor('both')">
+                                            <label for="sr1">{{'BOTH'| translate}}</label>
+                                        </div>
+                                        <div class="common-chk">
+                                            <input type="radio" ng-model='searchParams.sponsor' value="yes" name="sponsor" id="sr2" ng-change="changeSponsor('yes')">
+                                            <label for="sr2">{{'YES' | translate}}</label>
+                                        </div>
+                                        <div class="common-chk">
+                                            <input type="radio" ng-model='searchParams.sponsor' value="no" name="sponsor" id="sr3" ng-change="changeSponsor('no')">
+                                            <label for="sr3"> {{"NO" | translate}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                                <div class="form-group">
+                                    <label>{{'SELECT_DATE' | translate}} </label>
+                                    <div class="check-wrap clearfix flexRow">
+                                        <div class="common-chk">
+                                            <input type="radio" ng-model='dateType' name="appointment-date" id="fr1" value="all"  ng-change="changeDateType('all')">
+                                            <label for="fr1">{{'ALL'| translate}}</label>
+                                        </div>
+                                        <div class="common-chk">
+                                            <input type="radio" ng-model='dateType' value="singal date" name="appointment-date" id="fr2" ng-change="changeDateType('singal date')">
+                                            <label for="fr2">{{'SINGLE_DATE' | translate}}</label>
+                                        </div>
+                                        <div class="common-chk">
+                                            <input type="radio" ng-model='dateType' value="date range" name="appointment-date" id="fr3" ng-change="changeDateType('date range')">
+                                            <label for="fr3"> {{"DATE_RANGE" | translate}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-6 col-lg-4 col-sm-12 col-xs-12" ng-hide="dateType == 'all'">
+                                <div class="row flexRow appintment_select_date">
+                                    <div class="col-lg-6 col-sm-6 col-xs-12">
+                                        <div class="form-group">
+                                            <label>{{'FROM_DATE' | translate}} </label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="from_date" name="from_date" is-open="popup1.opened"  show-button-bar=false; datepicker-options="fromDateoptions" ng-required="dateType!=='all'" ng-change="changeDate('from_date')"/>
+                                                <span class="input-group-btn">
+                                                    <button type="button" class="btn btn-default" ng-click="open1()"><img src="assets/images/calendar.png" alt="calendar" /></button>
+                                                </span>
+                                            </div>
+                                            <div ng-show="(form.$submitted || form.from_date.$touched) && (dateType !== 'all')">
+                                                <span class="text-danger" ng-show="form.from_date.$error.required">{{'FROM_DATE_IS_REQUIRED' | translate}}</span> 
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-sm-6 col-xs-12" ng-hide="dateType !== 'date range'">
+                                        <div class="form-group">
+                                            <label>{{'TO_DATE' | translate}} </label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="to_date" name="to_date" is-open="popup2.opened"   show-button-bar=false; datepicker-options="toDateoptions" ng-required="dateType=='date range'" ng-change="changeDate('to_date')"/>
+                                                <span class="input-group-btn">
+                                                    <button type="button" class="btn btn-default" ng-click="open2()"><img src="assets/images/calendar.png" alt="calendar" /></button>
+                                                </span>
+                                            </div>
+                                            <div ng-show="(form.$submitted || form.to_date.$touched) && (!form_date || dateType == 'date range')">
+                                                <span class="text-danger" ng-show="form.to_date.$error.required">{{'TO_DATE_IS_REQUIRED' | translate}}</span> 
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-toolbar flexRow">
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-success btn-lg font-md text-uppercase" ng-disabled="!form.$valid || reportBtn">{{'GENERATE_REPORT' | translate}} <em class="fa fa-spinner fa-1x fa-spin" ng-show="reportBtn"></em></button>
+                    </div>                    
+                    <div class="btn-group">
+                        <a href="javascript:void(0)" class="btn btn-warning btn-lg font-md text-uppercase" ng-click="resetForm()"> {{'CLEAR' | translate}} </a>
+                    </div>
+                </div>
+            </form>
+        </section>
+        <section class="appointment_report_list" ng-show="showlist">
+            <div class="searchdiv clearfix">
+                <div class="searchbox">
+                    <div class="input-group">
+                        <input type="text" class="form-control" ng-model="searchParams.search" placeholder="Search by patient or doctor" translate-attr="{placeholder:'SEARCH_BY_PATIENT_OR_DOCTOR'}">
+                        <span class="input-group-btn">
+                            <button class="btn btn-default" type="button"><img src="assets/images/search.png" ng-click="searchReport()" alt="calendar"></button>
+                        </span>
+                    </div>
+                </div>
+                <button type="button" ng-click="exportReport()" class="btn btn-success btn-lg export_btn" ng-disabled="appointments.length < 1 || exoprtBtn">{{'EXPORT' | translate}} <em class="fa fa-spinner fa-1x fa-spin" ng-show="exoprtBtn"></em></button>
+            </div>
+
+            <div class="appointment_info_row">
+                <ul class="list-inline">
+                    <li ng-if='userRole == "admin"'>{{'CLINIC_NAME' | translate}}: <span> {{(ganratedReportParams2.clinic_name) ? ganratedReportParams2.clinic_name : '-'}}</span></li>
+                    <li>{{'PATIENT_NAME' | translate}}: <span> {{(ganratedReportParams2.patient_name) ? ganratedReportParams2.patient_name : ('ALL' | translate) }}</span></li>
+                    <li>{{'DOCTOR_NAME' | translate}}: <span> {{(ganratedReportParams2.doctor_name) ? ganratedReportParams2.doctor_name : ('ALL' | translate)}}</span></li>
+                    <li>{{'REASON_FOR_VISIT' | translate}}: <span> {{(ganratedReportParams1.reason_for_visit) ? ganratedReportParams1.reason_for_visit : ('ALL' | translate)}}</span></li>
+                    <li>{{'MODE_OF_APPOINTMENT' | translate}}: 
+                        <span ng-if="ganratedReportParams1.mode && ganratedReportParams1.mode !== 'phone'"> {{ganratedReportParams1.mode|capitalize}}</span>
+                        <span  ng-if='!ganratedReportParams1.mode'> {{'ALL' | translate}}</span>
+                        <span  ng-if="ganratedReportParams1.mode == 'phone'">{{'TELEPHONE' | translate}}</span>
+                    </li>
+                    <li>{{'APPOINTMENT_STATUS' | translate}}: 
+                        <span ng-if='ganratedReportParams1.appointment_status'> {{ganratedReportParams1.appointment_status| capitalize}}</span>
+                        <span ng-if='!ganratedReportParams1.appointment_status'>{{'ALL' | translate}}</span>
+                    </li>
+                    <li>{{'DATE' | translate}}: 
+                        <span ng-if="ganratedReportParams1.from_date !== ''"> {{(ganratedReportParams1.from_date) ? ganratedReportParams1.from_date : ''}}  {{(ganratedReportParams1.to_date) ? '- '+ganratedReportParams1.to_date : ''}}</span>
+                        <span ng-if="ganratedReportParams1.from_date == ''"> {{'ALL' | translate}}</span>
+                    </li>
+                    <li ng-if="selectedParams.group_name" class="text-capitalize">{{'GROUP' |translate}}:<span> {{(selectedParams.group_name) ? selectedParams.group_name: '-'}}</span></li>
+                    <li ng-if="searchParams.sponsor" class="text-capitalize">{{'SPONSOR' |translate}}:<span> {{(searchParams.sponsor) ? searchParams.sponsor: '-'}}</span></li>
+                    <li>{{'TOTAL_APPOINTMENTS' | translate}}:<span> {{(totalAppointments) ? totalAppointments : 0}}</span></li>
+                </ul>
+            </div>
+            <div class="table-responsive common_table tabletbody-height">
+                <table class="table table-bordered" ts-wrapper>
+                    <thead>
+                        <tr>
+
+                            <th>
+                    <div class="thdiv">{{'CLINIC_NAME' | translate}}</div>
+                    </th>
+                    <th>
+                    <div class="thdiv">{{'PATIENT_NAME' | translate}}</div>
+                    </th>
+                    <th>
+                    <div class="thdiv">{{'DOCTOR_NAME' | translate}}</div>
+                    </th>
+                    <th>
+                    <div class="thdiv">{{'APPOINTMENT_DATE' | translate}},
+                        <br> {{'TIME_SLOT_DURATION' | translate}} </div>
+                    </th>
+                    <th>
+                    <div class="thdiv">{{'REASON_FOR_VISIT' | translate}}</div>
+                    </th>
+                    <th>
+                    <div class="thdiv">{{'MODE_OF_APPOINTMENT' | translate}} </div>
+                    </th>
+                    <th>
+                    <div class="thdiv">{{'APPOINTMENT_STATUS' | translate}}</div>
+                    </th>
+                    <th>
+                    <div class="thdiv">{{'PAYMENT_TYPE' | translate}}</div>
+                    </th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-show="listLoader">
+                            <td colspan="8">
+                                <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                            </td>
+                        </tr>
+                        <tr ng-repeat="appointment in appointments">
+                            <td ng-bind="appointment.clinic_name | capitalize"></td>
+                            <td ng-bind="appointment.patient_name | capitalize"></td>
+                            <td ng-bind="appointment.doctor_name | capitalize"></td>
+                            <td>{{appointment.date}}
+                                <br> <span class="time">{{appointment.start_time}}, {{appointment.end_time}} MIN</span></td>
+                            <td ng-bind="appointment.reason_of_visit"></td>
+                            <td class="text-capitalize">
+                                <span ng-if="appointment.mode=='clinic'">{{'CLINIC' | translate}}</span>
+                                <span ng-if="appointment.mode=='video'">{{'VIDEO' | translate}}</span>
+                                <span ng-if="appointment.mode=='phone'">{{'TELEPHONE' | translate}}</span>
+                            </td>
+                            <td class="text-capitalize">
+                                <span ng-if="appointment.status=='accept'">{{'ACCEPT' | translate}}</span>
+                                <span ng-if="appointment.status=='cancelled'">{{'CANCELLED' | translate}}</span>
+                                <span ng-if="appointment.status=='completed'">{{'COMPLETED' | translate}}</span>
+                                <span ng-if="appointment.status=='entered'">{{'ENTERED' | translate}}</span>
+                                <span ng-if="appointment.status=='pending'">{{'PENDING' | translate}}</span>
+                                <span ng-if="appointment.status=='reject'">{{'REJECT' | translate}}</span>
+                            </td>
+                            <td class="text-capitalize">
+                                <span ng-if="appointment.payment_status=='paid'">{{'PAID' | translate}}</span>
+                                <span ng-if="appointment.payment_status=='free'">{{'FREE' | translate}}</span>
+                            </td>
+                        </tr>
+                        <tr ng-show="noRecordFound">
+                            <td colspan="8">
+                                <div class="alert alert-danger text-center mb-0"> {{'NO_RECORD_FOUND' | translate}}</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+                <div class="pull-left count">
+                    {{'PAGE' | translate}} {{appointmentListPage}} - {{pagination.pageCount}}
+                </div>
+                <div class="pull-right">
+                    <ul uib-pagination total-items="pagination.totalItems" ng-model="appointmentListPage" ng-click="generateReport(appointmentListPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                </div>
+            </nav>
+        </section>
+    </div>
+</main>

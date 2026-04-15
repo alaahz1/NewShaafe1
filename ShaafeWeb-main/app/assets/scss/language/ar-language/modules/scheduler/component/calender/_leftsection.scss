@@ -1,0 +1,155 @@
+.booking-datepicker{
+    display:inline-block;width:100%;border:1px solid #E5E5E5;z-index: 0;position: relative;
+    .myCalendar{
+        background: $color-white;
+        .fc-toolbar{
+            padding:15px 0;height: 63px;border-bottom: 1px solid #E7E7E7;margin-bottom:0px;
+            .fc-center{
+                h2{
+                    font-size:20px;margin-top: 5px;
+                }
+            }
+            .fc-left{
+                .fc-button{
+                    .fc-icon-left-single-arrow{
+                        &:after{
+                            content:"\e64a";font-family:'themify';
+                        }
+                    }
+                }
+            }
+            .fc-right{
+                .fc-button{
+                    .fc-icon-right-single-arrow{
+                        &:after{
+                            content:"\e649";font-family:'themify';
+                        }
+                    }
+                }
+            }
+            .fc-right,.fc-left{                
+                .fc-button{
+                    border:0px;background-color:transparent;background-image:none;box-shadow:none;text-shadow:none;color:$color-blue;
+                    font-size:12px;line-height: 36px;
+                    .fc-icon{
+                        height:auto;line-height:normal;
+                    }
+                }               
+            }            
+        }
+        .fc-view-container *{
+            box-sizing:inherit;
+        }
+        .fc-view-container{
+            table{
+                .fc-head{
+                    .fc-widget-header{
+                        border:0px;
+                        th{
+                            border:0px;padding:15px 0;
+                        }
+                    }
+                }
+                .fc-body{
+                    .fc-widget-content{
+                        border:0px;
+                        .fc-day-grid-container{
+                            height:auto !important;padding-top:4px;
+                        }
+                        .fc-row{
+                            .fc-bg{
+                                table{
+                                    tbody{
+                                        td{                                            
+                                            &.fc-today{
+                                                &.fc-state-highlight{
+                                                    background-color:transparent;
+                                                }
+                                            } 
+                                        }
+                                    }
+                                }
+                            }                            
+                            .fc-content-skeleton{
+                                height:43px;box-sizing:inherit;
+                                &::after,&::before{
+                                    box-sizing:inherit;
+                                }                                
+                                table{
+                                    height:100%;
+                                    thead{
+                                        td{
+                                            height:43px;vertical-align: middle;text-align: center;
+                                            span{
+                                                float:none;display:inline-block;font-weight:bold;color: #65777C; padding:8px;height:40px;width:40px;border-radius:100%;
+                                                box-sizing:inherit;cursor:pointer;font-size:18px;
+                                                &::after,&::before{
+                                                    box-sizing:inherit;
+                                                }
+                                            }
+                                            &.fc-today{
+                                                &.fc-state-highlight{                                                    
+                                                    span{
+                                                        background-color:$color-green;color:#fff;
+                                                    }
+                                                }
+                                            }
+                                            &.selected-date{
+                                                span{
+                                                    background-color:$color-blue;color:#fff;
+                                                }
+                                            }
+                                            &.pending-appointment{
+                                                span{
+                                                    position:relative;
+                                                    &:before{
+                                                        content:"";position:absolute;top:0px;right:0px;background-color:red;
+                                                        height:6px;width:6px;border-radius:100%;                                         
+                                                    }
+                                                    &::after {
+                                                        position: absolute;opacity:0.6;content:" ";z-index:1;right:-5px;top:-5px;
+                                                        background-color:red;width:16px;height:16px;border-radius:100%;
+                                                        animation-fill-mode: both;
+                                                        -webkit-animation-fill-mode:both;
+                                                        -webkit-animation: pulse 1.8s ease-out;animation: pulse 1.8s ease-out;
+                                                        -webkit-animation-iteration-count: infinite;
+                                                        animation-iteration-count:infinite;
+                                                    }  
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-sm-max){
+        .myCalendar{
+            .fc-toolbar{
+                padding:11px 0;height:54px;
+                .fc-center{
+                    h2{
+                        font-size:16px;margin-top:9px;
+                    }
+                } 
+            }
+            .fc-view-container table .fc-head .fc-widget-header th{
+                padding: 12px 0;
+            }
+            .fc-view-container table .fc-body .fc-widget-content .fc-row .fc-content-skeleton table thead td span{
+                padding:10px;font-size:15px;
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .myCalendar{
+            .fc-view-container table .fc-body .fc-widget-content .fc-row .fc-content-skeleton table thead td span{
+                padding:12px;font-size:13px;
+            }
+        }
+    }
+}

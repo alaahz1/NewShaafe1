@@ -1,0 +1,21 @@
+<form  novalidate>    
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <ul class="list-inline mb-0">
+                <li>{{'CART'|translate}}: <span ng-bind="cartInfo.name | capitalize"></span></li>
+                <li>{{'PATIENT'|translate}}: <span ng-bind="user.first_name | capitalize"></span></li>
+                <li ng-if="appointmentForm.reason">{{'REASON'|translate}}: <span>{{appointmentForm.reason}}</span></li>
+                <li ng-if="appointmentForm.appointment.note">{{'NOTE' |translate}}: <span class="notes">{{appointmentForm.appointment.note}}</span></li>
+            </ul>                        
+        </div>
+        <div class="panel-body step-forth"> 
+            <img src="assets/images/confirm-icon.png" class="img-responsive center-block" alt="confirm">
+            <h1 translate='PENDING_APPROVAL'>Pending approval</h1>
+            <h3 translate='APPOINTMENT_BOOKED_WAITING_FOR_APPROVAL'>Appointment Booked, Waiting for approval.</h3>
+            <a href="javascript:void(0);" ng-click="goHome();" class="btn btn-info">{{'GO_TO_HOME'|translate}}</a>  
+            <a href="javascript:void(0);" data-ui-sref="patient.cartWaitingRoom({id:clinic_id,code:appointment_code})" class="btn btn-info">{{'WAITING_FOR_DOCTOR'|translate}}</a>  
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</form>         
+

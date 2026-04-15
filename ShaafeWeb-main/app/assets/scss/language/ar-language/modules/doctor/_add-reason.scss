@@ -1,0 +1,72 @@
+.add_reason-page{   
+    h3{
+        color:$nav-text;font-size:20px;margin-bottom:20px;
+    }
+    .inner_section{
+        background:#FFF;border:solid 1px $border-color;padding:50px 350px;
+        .form-group{
+            label{
+                font-size:15px;color:#393939;
+            }
+            .bootstrap-select{
+                height:48px;
+                .btn-ttc{
+                    height:48px;
+                }
+            }
+        }
+        .btn-info{
+            font-weight:bold;
+        }
+        .or-box {
+            margin:35px 0;text-align:center;width:100%; position:relative;
+            &::after{
+                background: #dedede; content: ""; height: 1px; left: 0; position: absolute; top: 50%; width: 100%;
+            }
+            .ortext{
+                color:#888888; font-size: 14px; background: $color-white; border: 1px solid #dedede;  border-radius: 50%; display: inline-block; height: 30px;width: 30px; position: relative; z-index: 1;
+                align-items: center;justify-content: center;display:flex; margin: 0 auto;
+            }            
+        }
+    }
+    @media(min-width:1200px)and(max-width:1399px){
+        .inner_section{
+            padding:50px 218px;
+        }
+    }
+    @media(min-width:$screen-md-min)and(max-width:$screen-md-max){
+        .inner_section{
+            padding:50px 250px;
+        }
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        .inner_section{
+            padding:50px 150px; 
+        }
+    }
+    @media(max-width:$screen-xs-max){      
+        h3{
+            font-size:16px;margin-bottom:15px;
+        }
+        .inner_section{
+            padding:15px 15px; 
+            .form-group{
+                label{
+                    font-size:14px;
+                }
+                .bootstrap-select{
+                    height:41px;
+                    .btn-ttc{
+                        height:41px;
+                    }
+                }
+            }
+            .btn-info{
+                font-size:13px;padding:9px 16px;
+            }
+            .or-box{
+                margin:20px 0;
+            }
+        }
+    }
+}

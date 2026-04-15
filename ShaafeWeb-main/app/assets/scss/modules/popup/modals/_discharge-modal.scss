@@ -1,0 +1,70 @@
+.discharge-modal{
+    .modal-header{
+        padding:15px 15px;
+        .close{
+            margin-top:2px;
+        }
+    }
+    .modal-body{
+        padding:30px 90px;        
+        &.discharge-modal-body{
+            .mCSB_outside + .mCS-minimal-dark.mCSB_scrollTools_vertical, .mCSB_outside + .mCS-minimal.mCSB_scrollTools_vertical {
+                margin:0 0 8px;opacity: 1;right:-22px;
+            } 
+            padding:20px 30px;
+            #CntHeight{
+                height:100%;
+            }           
+            .tophead{
+                margin-bottom:20px;
+                .pdfupload{
+                    float:left;
+                    .btn{
+                        padding:8px 20px;font-size:16px;
+                    }
+                    &+.pdfupload{
+                        margin-left:10px;
+                    }
+                }
+                .input-group{
+                    width:300px;float:right;
+                    .form-control,.btn{
+                        border-radius:0px;font-size:16px;height:40px;padding:8px 16px;
+                    }               
+                }
+            }            
+        }
+        .btn_info{
+            font-weight:bold;
+            @include button-variant($btn-info-color, $btn-info-bg, $btn-info-border);
+            &:hover,&:focus,&:active:focus,&:active,&:active:hover {
+                background: darken($btn-info-bg, 5%);
+                border-color: darken($btn-info-bg, 5%);
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .modal-header{
+            .close{
+                margin-top:-2px;
+            }
+        }
+        .modal-body{
+            padding:15px;
+            .btn-info{
+                font-size:15px;
+            }
+            &.discharge-modal-body{
+                padding:15px;
+                .tophead{
+                    .pdfupload{
+                        float:none;margin-bottom:15px;
+                    }
+                    .input-group{
+                        width:100%;float:none;
+                    }
+                }
+            }
+        }
+    }
+}

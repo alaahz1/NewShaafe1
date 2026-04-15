@@ -1,0 +1,7 @@
+{
+    "FLUTTERWAVE":"Flutterwave",
+    "FLUTTERWAVE_PUBLIC_KEY_IS_REQUIRED":"Flutterwave ictimai açarı tələb olunur(Flutterwave).",
+    "FLUTTERWAVE_SECRET_KEY_IS_REQUIRED":"Flutterwave gizli əsas tələb olunur(Flutterwave).",
+    "FLUTTERWAVE_PUBLIC_KEY":"Açıq ictimai açar(Flutterwave)",
+    "FLUTTERWAVE_SECRET_KEY":"Flutterwave gizli açar(Flutterwave)"
+}

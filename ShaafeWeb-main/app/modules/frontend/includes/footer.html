@@ -1,0 +1,162 @@
+<footer class="c-footer frontMain">
+    <div class="container">
+        <div class="footertop text-center">
+            <a data-ui-sref="root" class="footerLogo position-relative d-inline-block">
+                <img src="assets/images/front-logo.png" alt="shaafe">
+            </a>
+            <p class="text-white mb-0" translate="SHAAFE_PLATFORM_AND_APPS_OWNED_AND_CONTROLLED_BY_SHAAFE_GLOBAL_HEALTH_LLC">SHAAFE Platform and Apps, owned and controlled by SHAAFE Global Health LLC.</p>
+        </div>
+        <div class="footermiddle">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="middlelogo">
+                        <a href="javascript:void(0);">
+                            <img src="assets/images/secured-sectigo.png" alt="secured-sectigo">
+                        </a>
+                        <a href="javascript:void(0);">
+                            <img src="assets/images/hipaa.png" alt="hipaa">
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h4 translate="USEFUL_LINKS">Useful Links</h4>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="javascript:void(0);" data-ui-sref="root" translate="HOME">Home</a></li>
+                        <li><a href="javascript:void(0);" data-ui-sref="frontend.aboutUs" translate="ABOUT_US">About us</a></li>
+                        <!--<li><a href="javascript:void(0);" data-ui-sref="frontend.business">Business</a></li>-->
+                        <li><a href="javascript:void(0);" onclick="showcontactUs()" translate="CONTACT_US">Contact us </a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h4 translate="QUICK_LINKS">Quick Links</h4>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="javascript:void(0);"data-ui-sref="frontend.business" translate="BUSINESS">Business</a></li>
+                        <li><a href="javascript:void(0);"data-ui-sref="frontend.patients" translate="PATIENTS">Patients</a></li>
+                        <li><a href="javascript:void(0);"data-ui-sref="frontend.providers" translate="PROVIDERS">Providers</a> </li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h4 translate="POLICIES">Policies</h4>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="javascript:void(0);" data-ui-sref="auth.faq" translate="FAQ">FAQ</a></li>
+                        <li><a href="javascript:void(0);" data-ui-sref="auth.terms-and-conditions" translate="TERMS_AND_CONDITIONS">Terms and Conditions</a></li>
+                        <li><a href="javascript:void(0);" data-ui-sref="auth.privacy-policy" translate="PRIVACY_POLICY">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="copyright text-white text-center" id="footerYear">
+
+    </div>
+</footer>
+
+<div class="modal fade commonModal frontMain" id="contactUs" tabindex="-1" role="dialog"
+     aria-labelledby="" aria-hidden="true" ng-controller="FrontendController">
+    <div class="modal-dialog modal-dialog-centered modal-default">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true"><em class="icon-cancel"></em></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h3 translate="CONTACT_US">Contact Us</h3>
+                <h6 translate="PLEASE_FILL_OUT_THE_FORM_TO_BE_IN_TOUCH_SHAAFE_REPRESENTATIVE_WILL_REACH_OUT_TO_YOU">Please fill out the form to be in touch, SHAAFE representative will reach out to you.</h6>
+                <form name="form" novalidate>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group focusField">
+                                <input type="text" name="name" ng-model="contactForm.name" class="form-control required" placeholder="{{'FULL_NAME' |translate}}" required>
+                                <label >{{'FULL_NAME' |translate}}<span class="text-danger">*</span></label>
+                                <div ng-show="form.$submitted || form.name.$touched">
+                                    <span class="text-danger" ng-show="form.name.$error.required" >{{'FULL_NAME_IS_REQUIRED' |translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group focusField">
+                                <input type="text" name="email" ng-model="contactForm.email" id="txtEmail" class="form-control required" disallow-spaces required
+                                       placeholder="Email">
+                                <label >{{'EMAIL' |translate}}<span class="text-danger">*</span></label>
+                                <div ng-show="form.$submitted || form.email.$touched">
+                                    <span class="text-danger" ng-show="form.email.$error.required" >{{'EMAIL_IS_REQUIRED' |translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group focusField">
+                                <input type="text" name="number" id="txtNumber" ng-model="contactForm.phone_number" disallow-spaces
+                                       onkeypress="return isNumberKey(event)" class="form-control number_only"
+                                       placeholder="{{'PHONE_NUMBER' |translate}}">
+                                <label >{{'PHONE_NUMBER' |translate}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group focusField">
+                                <input type="text" name="subject" class="form-control" ng-model="contactForm.subject" placeholder="{{'SUBJECT' |translate}}">
+                                <label >{{'SUBJECT' |translate}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group focusField">
+                                <textarea rows="5" class="form-control" name="message" placeholder="{{'MESSAGE' |translate}}*" ng-model="contactForm.message" required></textarea>
+                                <label >{{'MESSAGE' |translate}}<span class="text-danger">*</span></label>
+                                <div ng-show="form.$submitted || form.message.$touched">
+                                    <span class="text-danger" ng-show="form.message.$error.required" > {{'MESSAGE_IS_REQUIRED' |translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button class="btn btn-primary btn-lg ripple-effect" ng-disabled="contactBtn" ng-click="contactUs()" translate="SUBMIT">Submit <em class="fa fa-spinner fa-1 fa-spin" ng-show="contactBtn"></em></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function showcontactUs() {
+        $("#contactUs").modal('show');
+    }
+    $(document).ready(function () {
+        $('.selectpicker').selectpicker();
+        var d = new Date();
+        var n = d.getFullYear();
+        $("#footerYear").text("© SHAAFE " + n + ". All Rights Reserved");
+    });
+    $('[data-dismiss="modal"]').click(function () {
+        $('.modal.show').removeClass('show');
+    });
+
+    //label effect
+
+    function checkForInput(element) {
+
+        const $label = $(element).parent('.focusField');
+
+        if ($(element).val().length > 0) {
+            $label.addClass('hash-value');
+        } else {
+            $label.removeClass('hash-value');
+        }
+    }
+    $('.focusField .form-control').on('change keyup', function () {
+        checkForInput(this);
+    });
+    $('.focusField .form-control').each(function () {
+        checkForInput(this);
+    });
+    $(document).ready(function () {
+        $(window).scrollTop(0);
+    });
+
+
+</script>

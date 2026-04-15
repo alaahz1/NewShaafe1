@@ -1,0 +1,193 @@
+<header hl-sticky class="innercommon-header" id="topHeader">
+    <nav class="navbar navbar-default navbar-static-top">
+        <div class="container-fluid clearfix">
+            <div class="navbar-header" ng-if="userRole">                
+                <button type="button" ng-click="toggleLeftMenu()" class="navbar-toggle" toggle-leftmenu>
+                    <img src="assets/images/btn-arrow.png" alt="arrow"/>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+            </div>
+            <div class="navbar-collapse collapse hidden-xs">
+                <div class="hidden-sm hidden-md">
+                    <div class="navigation" ng-include="'modules/patient/views/pateint-priviliges.html'" ng-hide="state === 'calling'" ng-if="userRole === 'patient'"></div>
+                    <emr-menu ng-if="userRole === 'doctor'" ng-hide="state === 'calling'" class="navigation" ng-show="userRole != 'scheduler'" userrole="{{userRole}}"></emr-menu>
+                </div>
+            </div>
+            <div class="rightsection" ng-if="userRole">                
+                <ul class="nav navbar-nav">
+                   <li class="dropdown user language-dropdown" ng-if="userRole !== 'admin' || userRole === ''">
+                        <a class="btn btn-default dropdown-toggle" href="javascript:void(0);" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            {{selectedLanguage}} 
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+                            <li ng-repeat="lang in languageList"><a href="javascript:void(0)" ng-click="changeLanguage(lang.abbreviation)">{{ lang.locale}}</a></li>                                
+                        </ul>
+                    </li>
+                    <li class="dropdown notification-alert cart-alert" ng-if="userRole == 'doctor' || userRole === 'scheduler' || userRole === 'clinic_admin' || userRole === 'clinic'" ng-controller="CartAppointmentHeaderController">
+                        <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" ng-click="getDoctorCartApmt();"><em class="icon-urgentcare icomoon"></em> <span  ng-class="(totalCartAppointmentCount > 0) ? 'count' : ''">{{(totalCartAppointmentCount > 0) ? totalCartAppointmentCount:''}}</span></a>
+                        <div class="dropdown-menu notic-drop" ng-class="{'doctor_cart-drop': (userRole == 'doctor')}">
+                            <div class="notic-head"> 
+                                <h3 translate="CART_APPOINTMENTS">CART APPOINTMENTS</h3>                                
+                            </div>
+                            <div class="text-center" ng-show="loadingCartApmt"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                            <ul class="list-unstyled" ng-class="{'doctor_cart_list': (userRole == 'doctor')}">                               
+                                <li ng-repeat="(index, cartApmt) in cartAppointment">
+                                    <span class="dr-img">                                                  
+                                        <img check-profile-image ng-src="{{cartApmt.patient_id.profile_picture}}" class="img-circle img-responsive" alt="image"/>                                       
+                                    </span>
+                                    <div class="cnt"> 
+                                        <strong>{{(cartApmt.patient_id.first_name| capitalize) + ' ' + (cartApmt.patient_id.last_name | capitalize)}}</strong> {{'HAS_REQUESTED_APPOINTMENT'| translate}}.
+                                        <div class="visitreason"><strong>Visit Reason: </strong> {{(cartApmt.reason_of_visit) ? cartApmt.reason_of_visit:''}}</div>
+                                        <div class="buttondiv">
+                                            <button ng-if="cartApmt.status === 'pending' && userRole === 'doctor'" class="btn btn-success font-md" ng-click="acceptCartRequest(cartApmt.id, cartApmt.code)">{{'ACCEPT'| translate}}</button>
+                                            <button ng-if="cartApmt.status !== 'pending' && userRole === 'doctor'" class="btn btn-success font-md" disabled="true">
+                                                {{(user.doctors[0].id == cartApmt.doctor_id) ? ('ACCEPTED' | translate) : ('ACCEPTED_BY_ANOTHER_DOCTOR' | translate)}} 
+                                            </button>
+                                        </div>
+                                    </div>
+                                </li>                               
+                            </ul>
+                            <div ng-show="noRecordFound" class="alert alert-danger text-center mb-0" translate="NO_CART_APPOINTMENTS_FOUND"> No cart appointments found !</div>
+                            <div class="button text-center m-t-15" ng-if="showLoadMoreBtn">
+                                <a ng-if="userRole === 'doctor'" href="javascript:void(0);" data-ui-sref="doctor.cartAppointment" class="btn btn-success">{{'VIEW_MORE'| translate}}</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li  class="dropdown message-icon">
+                        <a data-ui-sref="patient.message" ng-if="userRole === 'patient' && user.patients[0].clinic_id.allow_messaging"><img src="assets/images/messagechat-icon.svg" class="img-responsive" alt="messagechat" /> <span class=" unread-count-span " ng-cloak></span></a>                        
+                        <a data-ui-sref="doctor.message" ng-if="userRole === 'doctor'"><img src="assets/images/messagechat-icon.svg" class="img-responsive" alt="messagechat" /> <span class=" unread-count-span " ng-cloak></span></a>                        
+                        <a data-ui-sref="clinic.message" ng-if="userRole === 'clinic' && user.clinics[0].allow_messaging"><img src="assets/images/messagechat-icon.svg" class="img-responsive" alt="messagechat" /> <span class=" unread-count-span " ng-cloak></span></a>                        
+                        <a data-ui-sref="clinic.message" ng-if="userRole === 'clinic_admin'"><img src="assets/images/messagechat-icon.svg" class="img-responsive" alt="messagechat" /> <span class=" unread-count-span " ng-cloak></span></a>                        
+                        <a data-ui-sref="clinic.message" ng-if="userRole === 'scheduler'"><img src="assets/images/messagechat-icon.svg" class="img-responsive" alt="messagechat" /> <span class=" unread-count-span " ng-cloak></span></a>                        
+                    </li>
+                    <li class="dropdown notification-alert" ng-if="userRole != 'clinic_admin' && userRole != 'scheduler' && userRole != 'nurse'">
+                        <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" ng-click="getDashboardNotification();
+                            changeNotificationStatus();"><em class="icon-bell icons"></em> <span ng-class="(notificationCount > 0) ? 'count' : ''">{{(notificationCount > 0)?notificationCount : ''}}</span></a>
+                        <div class="dropdown-menu notic-drop" id="notificationDropdown">
+                            <div class="notic-head"> 
+                                <h3 translate="NOTIFICATIONS">NOTIFICATIONS </h3>                                
+                            </div>
+                            <ul class="list-unstyled notification_list" ng-hide="noRecordFound">
+                                <li ng-repeat="(index, notification) in dashboardNotification" ng-class="(notification.read_status == 'unread' ? 'unread' : '')" class="{{(notification.custom_fields.booking_type === 'cart' ? 'cart-type' : '')}}">
+                                    <span class="dr-img">                                                
+                                        <img check-profile-image ng-src="{{notification.from_user_id}}" class="img-circle img-responsive" alt="image"/>                                       
+                                    </span>                                   
+                                    <div class="cnt">{{notification.notification_id.message}}</div>
+                                </li>                               
+                            </ul>
+                            <div ng-show="noRecordFound" class="alert alert-danger text-center mb-0" translate="NO_NOTIFICATIONS_FOUND"> No notifications found !</div>
+                            <div class="button text-center m-t-15" ng-if="pagination.totalItems > 10">
+                                <a href="Javascript:void(0)" ng-if="userRole === 'patient'" data-ui-sref="patient.notification({id:user.id})" class="btn btn-success" translate="VIEW_MORE">VIEW MORE</a>
+                                <a href="Javascript:void(0)" ng-if="userRole === 'clinic'" data-ui-sref="clinic.notification({id:user.id})" class="btn btn-success" translate="VIEW_MORE">VIEW MORE</a>
+                                <a href="Javascript:void(0)" ng-if="userRole === 'doctor'" data-ui-sref="doctor.notification({id:user.id})" class="btn btn-success" translate="VIEW_MORE">VIEW MORE</a>
+                                <a href="Javascript:void(0)" ng-if="userRole === 'admin'" data-ui-sref="admin.notification({id:user.id})" class="btn btn-success" translate="VIEW_MORE">VIEW MORE</a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!--Admin Header-->
+                    <li class="dropdown user" ng-if="userRole === 'admin'">
+                        <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown">                           
+                            <span class="user-name">{{user.username}}</span>
+                        </a>
+                        <ul class="dropdown-menu">                                                            
+                            <li><a data-ui-sref="admin.changePassword"> <em class="menu-icon setting"></em> {{'CHANGE_PASSWORD'| translate}}</a></li>
+                            <li class="logout" ng-if="user.is_docsconnect_sso ? false : true"><button  class="btn btn-link" href="javascript:void(0);" ng-click="logout()" ng-disabled="logOutBtn" translate="LOGOUT">Logout</button></li>
+                        </ul>
+                    </li>
+                    <!--End-->
+                    <!--Doctor Header-->
+                    <li class="dropdown user"  ng-if="userRole === 'doctor'">
+                        <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown">
+                            <img check-profile-image ng-src="{{user.profile_picture}}" class="img-circle img-responsive" alt="profile-img">
+                            <span class="user-name">{{user.first_name + ' ' + user.last_name}} </span>
+                        </a>
+                        <ul class="dropdown-menu">                                
+                            <li><a data-ui-sref="doctor.doctorProfile({id:user.doctors[0].id})" translate="MY_PROFILE"> My Profile</a></li>
+                            <li><a data-ui-sref="doctor.changePassword"> <em class="menu-icon setting"></em> {{'SETTINGS'| translate}}</a></li>
+                            <li class="logout" ng-if="user.is_docsconnect_sso ? false : true"><button  class="btn btn-link" href="javascript:void(0);" ng-click="logout()" ng-disabled="logOutBtn" translate="LOGOUT">Logout</button></li>
+                        </ul>
+                    </li>
+                    <!--End-->
+                    <!--Clinic Header-->
+                    <li class="dropdown user"  ng-if="userRole === 'clinic' || userRole === 'clinic_admin' || userRole === 'scheduler'">
+                        <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown">                            
+                            <span class="user-name">{{user.username}}</span>
+                        </a>
+                        <ul class="dropdown-menu">                                
+                            <li ng-if="userRole != 'scheduler' && userRole != 'clinic_admin'"><a data-ui-sref="clinic.myProfile" translate="MY_PROFILE"> </a></li>
+                            <li><a data-ui-sref="clinic.changePassword"> <em class="menu-icon setting"></em> {{'SETTINGS'| translate}}</a></li>
+                            <li class="logout" ng-if="user.is_docsconnect_sso ? false : true"><button  class="btn btn-link" href="javascript:void(0);" ng-click="logout()" ng-disabled="logOutBtn" translate="LOGOUT">Logout</button></li>
+                        </ul>
+                    </li>
+                    <!--End-->
+                    <!--Patient Header-->
+                    <li class="dropdown user" ng-if="userRole === 'patient'">
+                        <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown">
+                            <img check-profile-image ng-src="{{user.profile_picture}}" class="img-circle img-responsive" alt="profile-picture">
+                            <span class="user-name">{{user.first_name + ' ' + user.last_name}}</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a data-ui-sref="patient.changePassword"> <em class="menu-icon setting"></em> {{'SETTINGS'| translate}}</a></li>
+                            <!--<li><a href="javascript:void();" ng-click="openSupportbox()"> <em class="menu-icon setting"></em> Support</a></li>-->
+                            <!--<li><a href="#"> <em class="menu-icon setting"></em> Tutorial</a></li>-->
+                            <li class="logout" ng-if="user.is_docsconnect_sso ? false : true"><button  class="btn btn-link" href="javascript:void(0);" ng-click="logout()" ng-disabled="logOutBtn" translate="LOGOUT">Logout</button></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown user" ng-if="userRole === 'nurse'">
+                        <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown">
+                            <img check-profile-image ng-src="{{user.profile_picture}}" class="img-circle img-responsive" alt="profile-picture">
+                            <span class="user-name">{{user.first_name + ' ' + user.last_name}}</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <!--<li><a data-ui-sref="patient.changePassword"> <em class="menu-icon setting"></em> Settings</a></li>-->
+                            <!--<li><a href="javascript:void();" ng-click="openSupportbox()"> <em class="menu-icon setting"></em> Support</a></li>-->
+                            <!--<li><a href="#"> <em class="menu-icon setting"></em> Tutorial</a></li>-->
+                            <li class="logout"><button  class="btn btn-link" href="javascript:void(0);" ng-click="logout()" ng-disabled="logOutBtn">{{'LOGOUT' |translate}}</button></li>
+                        </ul>
+                    </li>
+                    <!--End-->
+                </ul>
+            </div> 
+
+        </div>
+    </nav>
+
+
+    <!-- ipad and mobile view navigation -->
+    <nav class="subnavigation-ipad navbar navbar-default visible-sm visible-md visible-xs" ng-hide="state === 'calling'" ng-if="userRole === 'patient' || userRole === 'doctor'">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>          
+            </div>
+            <a href="javascript:void(0);" class="openpatient-list hidden-lg" ng-click="openPatientList();" ng-show="state === 'doctor.todaySchedule'"><em class="icon-options-vertical icons"></em></a>
+            <a href="javascript:void(0);" class="openpatient-list hidden-lg" open-waitingroomchat ng-show="state === 'patient.waitingRoom'"><em class="icon-options-vertical icons"></em></a>
+            <div id="navbar" class="collapse navbar-collapse">
+                <div class="navigation" ng-include="'modules/patient/views/pateint-priviliges.html'" ng-if="userRole === 'patient'"></div>
+                <emr-menu ng-if="userRole === 'doctor'" class="navigation"></emr-menu>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="modal fade" id="iframModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal modal-lg iframe-popup">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="assets/images/icon-cross.png" alt="cross-icon" /></button>
+                <h4 class="modal-title" id="title" translate="CC_HOME">CC Home</h4>                
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger text-center" ng-show="errorEmr" translate="EMR_LINK_NOT_FOUND">EMR Link not found!</div>
+                <iframe id="frambox" title="privilegeUrl"  height="800" width="100%" frameborder="0" ng-src="{{privilegeUrl}}"></iframe>       
+            </div>
+        </div>
+    </div>        
+</div>

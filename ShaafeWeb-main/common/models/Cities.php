@@ -1,0 +1,37 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+
+class Cities extends base\Cities
+{
+    
+
+    /**
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['id','country_id'], 'integer'],
+            [['name','status'], 'string'],
+            [['created_at'], 'safe'],            
+        ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'country_id' => 'County ID',
+            'name' => 'name',
+            'status' => 'Status',
+            'created_at' => 'Created At',
+        ];
+    }
+    
+}

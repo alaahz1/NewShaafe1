@@ -1,0 +1,70 @@
+.doctorselect-popup{
+    .modal-body{
+        .mCSB_outside + .mCS-minimal-dark.mCSB_scrollTools_vertical, .mCSB_outside + .mCS-minimal.mCSB_scrollTools_vertical {
+            margin:0 0 8px;opacity: 1;right:-22px;
+        } 
+        padding:20px 30px;
+        #CntHeight{
+            height:100%;
+        }
+        .savbtn{
+            .btn{
+                padding:8px 25px;
+            }
+        }
+        .tophead{
+            margin-bottom:20px;            
+            .input-group{
+                width:300px;float:right;
+                .form-control,.btn{
+                    border-radius:0px;font-size:16px;height:40px;padding:8px 16px;
+                }               
+            }
+        }
+        .front-table{
+            .table{
+                margin-bottom:0px;
+                thead{
+                    tr{
+                        th{                            
+                            .checkbox-inline{
+                                padding-left:0px;
+                                label{
+                                    margin-bottom:0px;
+                                }
+                            }
+                            &.select{
+                                width:30px;
+                            }
+                            .thdiv{
+                                padding:12px 8px;                              
+                            }
+                        }
+                    }
+                }
+                tbody{
+                    tr{
+                        td{                            
+                            .checkbox-inline{
+                                padding-left:0px;
+                                label{
+                                    margin-bottom:0px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .modal-body{
+            padding:15px;
+            .tophead{
+                .input-group{
+                    width:100%;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+.waitingroom_page{   
+    .file-upload{        
+        .ordiv{
+            top:42px;
+            span{
+                width:40px;height: 40px;
+            }
+            @media(min-width:$screen-sm-min){
+                &:before{
+                    height:101px;
+                }
+            }
+        }
+        @media(max-width:$screen-xs-max){
+            .ordiv{
+                top: 77px;
+                &:before{
+                    top:22px;
+                }
+                &:after{
+                    top:22px;
+                }
+            }
+        }        
+    }
+}

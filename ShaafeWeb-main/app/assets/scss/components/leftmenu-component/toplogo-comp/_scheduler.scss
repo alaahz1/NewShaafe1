@@ -1,0 +1,50 @@
+&.scheduler{
+    height:224px;
+    .multiplelogo{
+        height:132px;margin-bottom:5px;
+        .mCSB_container{
+            margin-right:0px;
+        }
+        .mCSB_scrollTools{
+            left:-6px;right:auto;width:4px;opacity:1;
+        }
+    }
+    .logoswrap{
+        width: 100%;margin-left:0px;overflow:hidden;text-align:center;
+        .doctor-logos{
+            padding:0 3px;cursor:pointer;
+            img{
+                border: 1px solid #ddd; border-radius: 50%;width:60px;height:60px;
+            }
+            &.active{
+                img{
+                    border-color:#38B7EA;
+                }
+            }
+        }
+    }
+    &.rowone{
+        height:172px;
+        .multiplelogo{
+            height:77px;
+        }
+    }
+    @media(max-width:1699px){
+        height:190px;        
+        .multiplelogo{
+            height:100px;
+        }
+        &.rowone{
+            height:152px;
+            .multiplelogo{
+                height:56px;
+            }
+        }
+        .logoswrap{
+            margin-bottom:0px;
+            .doctor-logos img{
+                width:45px;height:45px;
+            }
+        } 
+    }  
+}

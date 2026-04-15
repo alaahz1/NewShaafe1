@@ -1,0 +1,20 @@
+.confirmation-modal{
+    .modal-header{
+      padding:15px 30px 12px;        
+    }
+    .modal-body{
+        .btn-box{
+            text-align:center;margin-top:20px;
+            .btn{
+                padding:8px 34px;font-weight:bold;
+            }
+        }
+    }
+    &.summary-modal{
+        .modal-header{
+            .close{
+               margin-top:1px;
+            }
+        }
+    }
+}

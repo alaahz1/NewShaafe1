@@ -1,0 +1,23 @@
+.superadmin_dashboard_page{
+    .btn-toolbar{
+        .btn-group{
+            .btn{
+                img{
+                    margin-left: 5px; margin-right: 0;
+                }            
+            } 
+        }          
+    }
+   
+    @media(max-width:359px){               
+        .btn-toolbar{        
+            .btn-group{
+                .btn{
+                    img{
+                       margin-left: 5px; margin-right: 0;
+                    }
+                } 
+            }          
+        }       
+    }    
+}

@@ -1,0 +1,32 @@
+&.step-two{
+    padding:150px 15px;position:relative;
+    max-width:600px;margin:0 auto;
+    .loader{
+        height:100%;left:0;position:absolute;top:0;width:100%;z-index:1;padding-top:158px;
+    }    
+    .bootstrap-select{                    
+        .btn {
+            height:50px;border-color:$color-blue;
+        }
+        &.open{
+            .btn{
+                border-color:$color-blue;
+            }
+        }
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+        padding:126px 15px;
+        .loader{
+            padding-top:134px;
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        padding:30px 15px;
+        .loader{
+            padding-top:36px;
+        }
+        .bootstrap-select .btn{
+            height:42px;
+        }
+    }
+}

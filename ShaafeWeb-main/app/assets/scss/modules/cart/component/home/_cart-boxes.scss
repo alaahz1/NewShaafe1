@@ -1,0 +1,157 @@
+.cart-boxes{
+    @media(max-width:1599px){ 
+        .row{
+            margin:0 -5px;
+            .col{
+                padding:0 5px;margin-bottom:10px;
+            }
+        }
+    }
+    .common_loadmore{
+        @media(min-width:1599px){
+            margin-top:0px;
+        }
+    }
+    .col{
+        margin-bottom:30px;
+        .gridbox{
+            border:1px solid $border-color;background-color:#fff;position:relative;                   
+            @include transition(all 0.3s linear 0s);                    
+            .topdiv{
+                padding:20px;                
+                .image_box{
+                   margin-bottom:23px;
+                   .doctorpic{
+                        display:inline-block;margin-bottom: 14px;position:relative;
+                        img{
+                            height:70px;width:70px;border:1px solid #DEDEDE;
+                        }
+                        .status{
+                            background-color:$color-green;border-radius:4px;display:inline-block;color:#fff;
+                            left:6px;bottom:-5px;position:absolute;padding:4px 7px;font-size:12px;
+                        } 
+                    }
+                    .name{
+                        margin-top:0px;margin-bottom:5px;
+                        a{
+                            font-size:18px;color:$nav-text;@include text-overflow();width: 100%;display: inline-block;text-decoration:none;
+                            &:hover{
+                                color:$color-green;
+                            }
+                        }
+                    }
+                    .numbers{
+                        font-size:16px;display:flex;flex-direction:row;align-items: center;justify-content: center;color:#515151;margin-top:22px;
+                        img{
+                            width:16px;display:inline-block;margin-right:10px; 
+                        }
+                    }
+                    .post{
+                        color:#C1C1C1;font-size:14px;@include text-overflow();
+                    }
+                }                
+                .btn-toolbar{
+                    margin:0 -5px;
+                    .buttons{
+                        padding:0 5px;
+                    }
+                    .btn{
+                        line-height:30px;font-size:16px;
+                    }
+                    &.bottombtn_div{
+                        margin-top:10px;                                
+                    }
+                }
+            }
+
+        }
+    }
+    @media(min-width:1200px)and(max-width:1399px){
+        .col{
+            .gridbox{                        
+                .topdiv{
+                    padding:12px;
+                    .image_box{ 
+                        .name{
+                            a{
+                                font-size:17px;
+                            }
+                        }                        
+                    }
+                    .des{
+                        margin-bottom:15px;
+                    }
+                    .btn-toolbar{                                
+                        .btn{
+                            line-height: 24px;font-size: 15px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+        .col{
+            .gridbox{                        
+                .topdiv{
+                    padding:12px;
+                    .image_box{ 
+                        .name{
+                            a{
+                                font-size:17px;
+                            }
+                        }
+                        .post{
+                            font-size:13px;
+                        }
+                    }
+                    .des{
+                        margin-bottom:12px;
+                    }
+                    .btn-toolbar{                                
+                        .btn{
+                            line-height:24px;font-size:14px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .col{
+            .gridbox{                        
+                .topdiv{
+                    padding:12px;
+                    .image_box{
+                        .doctorpic{
+                            .status{
+                                height:23px;padding:0px 7px 0;line-height:28px;
+                            }
+                        }
+                        .name{
+                            a{
+                                font-size:17px;
+                            }
+                        }
+                        .post{
+                            font-size:13px;
+                        }
+                    }
+                    .des{
+                        margin-bottom:12px;
+                    }
+                    .btn-toolbar{                                
+                        .btn{
+                            line-height:20px;font-size: 13px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:479px){
+        .col{
+            width:100%;
+        }
+    }
+} 

@@ -1,0 +1,18 @@
+.auth-header{
+    .navbar-default{
+        .dropdown{
+           left:15px;right: auto;
+            .dropdown-menu{
+                left:0;right:auto;background:#F4F4F4;border:none;margin-top:14px;
+                &:after{left: 15px; right: auto;}
+
+            }
+        }
+
+        @media(max-width:$screen-xs-max){
+            a.logo{
+               float:right;
+            }
+        }
+    }
+}

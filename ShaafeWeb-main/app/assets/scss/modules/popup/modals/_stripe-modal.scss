@@ -1,0 +1,29 @@
+.stripe-modal{    
+    .modal-body{
+         padding:50px;
+        p{
+             font-size: 24px;margin-bottom: 30px;
+        }
+        .btn-box{            
+            .btn{
+                font-weight:bold;
+            }
+        }
+        @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+            p{
+                font-size:22px;
+            }
+        }
+        @media(max-width:$screen-xs-max){
+            padding:20px 15px;
+            p{
+                font-size: 15px;
+            }
+            .btn-box{
+                .btn{
+                    padding:7px 16px;font-size:15px;
+                }
+            }
+        }
+    }    
+}

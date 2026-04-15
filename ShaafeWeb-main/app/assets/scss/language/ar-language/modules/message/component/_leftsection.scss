@@ -1,0 +1,49 @@
+.leftsection{
+    left: auto; right: 0;
+    .innerbox{
+        @import 'leftsection-component/search-component';
+        .userlisting{
+            ul{  padding: 0;                      
+                li{                            
+                    a{
+                        padding:12px 87px 12px 62px;
+                        .userpic{
+                            right: 20px;left: auto;                                    
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:1399px){
+        .innerbox{
+            .userlisting{
+                ul{
+                    li{
+                        a{
+                            padding:12px 72px 12px 58px;
+                            .userpic{
+                                right: 15px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .innerbox{
+            .userlisting{
+                ul{
+                    li{
+                        a{padding:15px;
+                            .userpic{
+                                right: 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

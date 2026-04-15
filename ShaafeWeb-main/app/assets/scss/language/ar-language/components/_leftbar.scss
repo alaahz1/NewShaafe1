@@ -1,0 +1,115 @@
+.left-menu{
+    left:auto; right: 0;@include translate3d(300px,0,0);
+    @import 'leftmenu-component/toplogo';
+    .sidebar-links{
+        .mCSB_container{
+            > ul{
+                padding-right: 0;
+                > li{                    
+                    > a{
+                       
+                        .icomoon{
+                            margin-left:10px;margin-right: 0; 
+                        }
+                        .count{right: auto; left: 20px;}
+                    }                   
+                    a[open-collapse=""]{
+                        &:after{
+                            left:15px;right: auto;
+                        }   
+                    }
+                    .list-unstyled{ padding-right: 0;
+                        li{
+                            a{
+                                padding-right: 42px; padding-left:15px;
+                            }
+                        }
+                    }                                
+                }               
+            }
+        }
+
+    }
+    @media(min-width:1400px)and(max-width:1699px){     
+        .sidebar-links{  
+            .mCSB_container{
+                > ul{                               
+                    > li{                        
+                        .list-unstyled{
+                            li{
+                                a{
+                                    padding-right: 36px;padding-left:15px;
+                                }
+                            }
+                        }
+                    }
+                }           
+            }
+        }        
+    }
+    @media(min-width:1200px)and(max-width:1399px){    
+        .sidebar-links{  
+            .mCSB_container{
+                > ul{                               
+                    > li{                        
+                        .list-unstyled{
+                            li{
+                                a{
+                                    padding-right: 36px;padding-left:15px;
+                                }
+                            }
+                        }
+                    }
+                }           
+            }
+        }        
+    }
+    /*    .side-footer{
+            position:absolute;bottom:0px;width:100%;padding:10px 15px;font-size:14px;color:#95989A;left:0px;
+        }*/
+  
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+       @include translate3d(240px,0,0);
+       .sidebar-links{
+            .mCSB_container{
+                >ul{                               
+                    > li{                        
+                        > a{
+                            .count{
+                                left :15px; right: auto;
+                            }
+                        }
+                        .list-unstyled{
+                            li{
+                                a{
+                                    padding-right:34px; padding-left: 15px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }            
+        }        
+    }
+    @media(max-width:$screen-xs-max){
+        @include translate3d(240px,0,0);        
+        /*        .side-footer{
+                    padding:6px 15px;font-size:12px;
+                }*/
+        .sidebar-links{
+            .mCSB_container{
+                > ul{                               
+                    > li{                        
+                        .list-unstyled{
+                            li{
+                                a{
+                                   padding-right:15px;                             
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

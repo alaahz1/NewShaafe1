@@ -1,0 +1,455 @@
+.upcominappoinment_section{
+    margin-bottom:30px;
+    .inner_section{
+        padding-right:360px;position:relative;min-height:332px;
+    }
+    .top{
+        margin-bottom:15px;
+        h4{
+            color:$nav-text;font-size:20px;margin-bottom:0px;
+        }       
+    }
+    .latestappointment{
+        .viewmore{
+            margin:30px 0 15px;
+        }
+        .commonbox{
+            background-color:#fff;border:1px solid #E5E5E5;height:85px;padding:15px;
+            &+.commonbox{
+                margin-top:20px;
+            }
+        }
+        .innerdiv{
+            display:table;width:100%;height:100%;
+        } 
+        .common{
+            display:table-cell;width:1%;vertical-align:middle;padding:0 10px;            
+        }
+        .userbox{
+            position:relative;padding-left:70px;
+            .name{
+                margin-top:0px;margin-bottom:8px;font-size:16px;@include text-overflow();width:159px;padding-bottom: 2px;
+                a{
+                    color:$nav-text;
+                    &:hover{
+                        color:$color-green;
+                    }
+                }
+            }
+            p{
+                color:#C1C1C1;font-size:14px;
+                span{
+                    display:inline-block;
+                    &.degree{
+                        float:left;margin-right:12px;margin-top:2px;
+                    }
+                    &.communication{
+                        border:1px solid $color-blue;
+                        padding:5px 10px;width:43px;border-radius:30px;
+                        img{
+                            max-height:12px;
+                        }
+                    }
+                }                                 
+            }
+            .userpic{
+                position:absolute;top:0px;left:0px;
+                img{
+                    height:55px;width:55px;border:1px solid #95989A;
+                }                
+            }            
+            &.patient{
+                .name{
+                    margin-bottom:0px;
+                }                              
+            }
+        }
+        .specialities{
+            ul{
+                li{
+                    padding:0px 0;font-size:15px;@include text-overflow();width: 100%;
+                    width:200px;
+                    &+li{
+                        margin-top:4px;
+                    }
+                    color:#95989A;
+                    img{
+                        margin-top:-2px;margin-right:5px;width:16px;
+                    }
+                }
+            }
+        }
+        .reviews{               
+            font-size:14px;text-align:center;
+            .showsno_review{
+                color:#393939; font-size:16px;margin-top: 10px; 
+            }
+            .glyphicon {
+                color: #f0ad22;
+            }
+        }
+        .appointment{
+            padding-right:25px;position:relative;width:240px;float:right; 
+            &.no-appointment{
+                padding-right:0px;
+            }
+            .dropdown{
+                position:absolute;right:0;top:7px;
+                .dropdown-menu{
+                    left: auto;right:-10px;margin-top:10px;
+                    &:before {
+                        position:absolute;top:-7px;right:6px;display:inline-block;border-right: 7px solid transparent;  border-bottom: 7px solid #CCCCCC;  border-left: 7px solid transparent;  border-bottom-color: rgba(0, 0, 0, 0.2);  content: '';
+                    }
+                    &:after{
+                        position:absolute;top:-6px;right:7px;display:inline-block;border-right: 6px solid transparent;  border-bottom: 6px solid #ffffff;  border-left: 6px solid transparent;  content: '';
+                    }
+                    li{
+                        a{
+                            padding:8px 15px;color:#444444;font-weight:bold;text-transform:uppercase;                                        
+                            &:hover{
+                                background-color:  $color-green;color: #fff;
+                            }
+                        }
+                        &+li{
+                            border-top:1px solid $border-color;
+                        }
+                    }
+                }
+                &.open{
+                    .dropdown-menu{                                                         
+                        @include animation-duration(0.3s);@include animation-name(slide-up);@include animation-delay(0s);
+                        @include animation-timing-function(ease-out);
+                    }
+                }
+            }
+            .time{
+                margin-bottom:7px;color:#666666;font-size:14px;
+                .fa{
+                    color:#eb5079;
+                }
+            }
+            .btn{
+                font-size: 15px;
+                &.link-disable{
+                    border-color:#d5d5d5;
+                }
+            }
+        }
+    }
+
+    .lastmeasurement{
+        display:inline-block;position:absolute;right:0px;top:0px;width:330px;
+        .outerbox{
+            padding:15px 20px;background-color:#fff;border:1px solid #E5E5E5;
+            .boxhead{
+                margin-bottom:15px;
+                h5{
+                    font-size:17px;margin-bottom:0px;
+                }
+                span{
+                    color:#C1C1C1;display:block;margin-top:4px;font-size:13px;
+                }
+            }
+            .innerbox{
+                height:206px;overflow-y:auto;
+                .mCSB_outside+.mCS-minimal-dark.mCSB_scrollTools_vertical, .mCSB_outside+.mCS-minimal.mCSB_scrollTools_vertical{
+                    right: -16px;
+                }
+                ul{
+                    li{
+                        display:table;width:100%;font-size:16px;
+                        &+li{
+                            margin-top:14px;
+                        }
+                        label,span{
+                            display:table-cell;
+                        }
+                        label{
+                            color:$nav-text;font-weight:normal;width:169px;
+                        }
+                        span{
+                            color:#95989A;
+                        }
+                    }
+                }
+            }
+        }        
+    }
+    @media(min-width:1200px) and (max-width:1399px){
+        .inner_section{
+            padding-right:248px;
+        }
+        .top{            
+            h4{
+                font-size:18px;
+            }            
+        }
+        .latestappointment{            
+            .commonbox{
+                padding:15px 10px;height:80px;
+            }
+            .userbox{
+                padding-left:60px;
+                .name{
+                    font-size:14px;
+                }
+                .userpic{
+                    img{
+                        height:50px;width:50px;
+                    }
+                }                
+            }
+            .specialities{
+                ul{
+                    li{
+                        font-size:13px;
+                    }
+                }
+            }
+            .appointment{
+                width:209px;padding-right:20px;
+                .dropdown{
+                    top:5px;
+                }
+                .btn{
+                    font-size:13px;
+                }  
+            }   
+        } 
+        .lastmeasurement{
+            width:230px;
+            .outerbox{
+                .innerbox{
+                    height:212px;
+                    ul{
+                        li{
+                            font-size:15px;
+                            label{
+                                width:129px;
+                            }
+                            &+li{
+                                margin-top:16px;
+                            }
+                        }
+                    }
+                }   
+            }            
+        }
+    }
+    @media(min-width:$screen-sm-min) and (max-width:$screen-md-max){
+        .inner_section{
+            padding-right:248px;
+        }
+        .top{           
+            h4{
+                font-size:18px;
+            }           
+        }
+        .latestappointment{
+            .viewmore{
+                margin:20px 0 15px;
+            }
+            .mainbox{
+                margin: 0 -5px;
+            }
+            .commonbox{
+                padding:0 5px;height:auto;width:33.333333%;float:left;border:0px;background-color:transparent;
+                &+.commonbox{
+                    margin-top:0px;   
+                }
+            }            
+            .innerdiv{
+                display:block;padding:15px;background-color:#fff;border: 1px solid #E5E5E5;
+            }
+            .common{
+                display:block;width:100%;padding:0px;
+                &+.common{
+                    margin-top:15px;
+                }
+            }           
+            .userbox{
+                padding-left:50px;height:48px;
+                .name{
+                    font-size:15px;width:100%;
+                }
+                .userpic{
+                    img{
+                        height: 40px;width: 40px;
+                    }
+                }
+                &.patient{
+                    .name{
+                        padding-top: 15px;
+                    }
+                }
+            }           
+            .specialities{
+                ul{
+                    li{
+                        font-size:13px;width:100%;
+                    }
+                }
+            }
+            .appointment{
+                width:100%;padding-right:20px;float:none;
+                .dropdown{
+                    top:5px;
+                }
+                .btn{
+                    font-size:13px;
+                }  
+            }   
+        } 
+        .lastmeasurement{
+            width:230px;     
+            .outerbox{
+                padding:15px;
+                .boxhead{
+                    h5{
+                        font-size:16px;
+                    }
+                }
+                .innerbox{
+                    height:211px;
+                    ul{
+                        li{
+                            font-size:15px;
+                            label{
+                                width:129px;
+                            }
+                            &+li{
+                                margin-top:16px;
+                            }
+                        }
+                    }
+                }    
+            }            
+        }
+    }
+    @media(min-width:$screen-sm-min) and (max-width:$screen-sm-max){
+        .inner_section{
+            padding-right:0;
+        }
+        .top{
+            margin-bottom:15px;                       
+        }
+        .latestappointment{
+            .viewmore{
+                margin:20px 0 0px;
+            }              
+        } 
+        .lastmeasurement{
+            width:286px;position:relative;margin-top:30px;            
+            .outerbox{
+                .innerbox{
+                    height:244px;
+                    ul{
+                        li{
+                            font-size:15px;
+                            label{
+                                width:150px;
+                            }                            
+                        }
+                    }
+                }
+            }            
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        margin-bottom:20px;
+        .inner_section{
+            padding-right:0;
+        }
+        .top{
+            margin-bottom: 15px;
+            h4{
+                font-size:16px;
+            }            
+        }
+        .latestappointment{
+            .viewmore{
+                margin:20px 0 0px;
+            }
+            .mainbox{
+                margin: 0 -5px;
+            }
+            .commonbox{
+                padding:0 5px;height:auto;width:100%;float:left;border:0px;background-color:transparent;
+                &+.commonbox{
+                    margin-top:15px;   
+                }
+            }
+            .innerdiv{
+                display:block;padding:10px;background-color:#fff;border: 1px solid #E5E5E5;
+            }
+            .common{
+                display:block;width:100%;padding:0px;
+                &+.common{
+                    margin-top:15px;
+                }
+            }
+            .userbox{
+                padding-left:50px;height:48px;
+                .name{
+                    font-size:13px;width:100%;
+                }
+                .userpic{
+                    img{
+                        height:40px;width:40px;
+                    }
+                }
+                &.patient{
+                    .name{
+                        padding-top: 15px;
+                    }
+                    &.cart{
+                        .name{
+                            padding-top:4px;
+                        }                           
+                    }
+                }
+            }
+            .specialities{               
+                ul{
+                    li{
+                        font-size:13px;width:100%;
+                    }
+                }
+            }
+            .appointment{
+                width:100%;padding-right:20px;float:none;
+                .dropdown{
+                    top:5px;
+                }
+                .btn{
+                    font-size:13px;padding:11px 15px;
+                }  
+            }   
+        } 
+        .lastmeasurement{
+            width:100%;position:relative;margin-top:30px;
+            .outerbox{
+                padding:15px;
+                .boxhead{
+                    h5{
+                        font-size:16px;
+                    }
+                }
+                .innerbox{
+                    height:210px;
+                    ul{
+                        li{
+                            font-size:15px;
+                            label{
+                                width:150px;
+                            }
+                            &+li{
+                                margin-top:16px;
+                            }
+                        }
+                    }
+                }   
+            }            
+        }
+    }
+}

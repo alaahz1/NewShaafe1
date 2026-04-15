@@ -1,0 +1,23 @@
+<main class="main-content book_appoinment-page"> 
+    <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div class="container-fluid" ng-show="stepForm">
+        <div class="inner_section">
+            <div class="head clearfix">
+                <h3>{{'BOOK_YOUR_APPOINTMENT_WITH'|translate}} <span> {{doctorDetail.title + '. ' + doctorDetail.user.first_name + ' ' + doctorDetail.user.last_name}} </span></h3>
+                <ul id="progressbar">
+                    <li class="active"></li>
+                    <li ng-class="activeStepTwo"></li>
+                    <li ng-class="activeStepThree"></li>
+                    <li ng-class="activeStepFour"> </li>
+                    <li ng-class="activeStepFive"> </li>
+                </ul>
+            </div>             
+            <step-one ng-show="stepOne"></step-one>
+            <step-two ng-show="stepTwo"></step-two> 
+            <step-three ng-show="stepThree"></step-three>
+            <step-four ng-show="stepFour"></step-four>
+            <step-five ng-show="stepFive"></step-five>            
+        </div>
+    </div>
+</main>
+<patient-support></patient-support>

@@ -1,0 +1,58 @@
+.adminsetting-page{
+    .panel-default{
+        border:solid 1px $border-color;margin-bottom:30px;border-radius:0px;box-shadow:none;
+        .panel-heading{
+            border-bottom:solid 1px $border-color;padding:20px 15px;text-align:center;background-color:transparent;
+            h3{
+                color:$nav-text;font-size:20px;font-weight:bold;margin:0px;
+            }
+        }
+        .panel-body{
+            padding:30px;
+            .subheading{
+                font-weight:bold;
+            }
+            .column{
+                @media(min-width:1200px){
+                    width: 500px;margin: 0 auto;float: none;
+                }
+            }
+            .form-group{
+                margin-bottom:20px;
+                label{
+                    color:#393939;font-size:15px;
+                }
+            }            
+        }
+    }
+    .clinic-ftpsection{
+        margin-top:30px;
+        h2{
+            color:$nav-text;font-size:20px;
+        }
+    }
+    @media(max-width:767px){
+        .panel-default{
+            .panel-heading{
+                padding:12px 15px;
+                h3{
+                    font-size: 16px;
+                }
+            }
+            .panel-body{
+                padding:15px;
+                .buttons{
+                    .btn{
+                        padding: 8px 12px;font-size: 16px;
+                    }
+                }
+            }
+        }
+        .clinic-ftpsection{
+            margin-top:20px;
+            h2{
+                font-size:16px;
+            }
+        }
+    }    
+}

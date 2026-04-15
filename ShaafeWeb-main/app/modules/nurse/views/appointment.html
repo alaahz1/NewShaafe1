@@ -1,0 +1,311 @@
+<main class="main-content appointment-page">
+    <div class="container-fluid">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" class="active"><a href="javascript:void(0);" ng-click="getUpcomingAppointments(true)" class="font-md" ng-class="(upcTabClass) ? 'link-disable' : ''" data-target="#upcoming" aria-controls="home" role="tab" data-toggle="tab" translate="UPCOMING_APPOINTMENTS">UPCOMING APPOINTMENTS</a></li>
+            <li role="presentation"><a href="javascript:void(0);" ng-click="getPastAppointments(true)" data-target="#pastappoinment" class="font-md" ng-class="(paTabClass) ? 'link-disable' : ''" aria-controls="profile" role="tab" data-toggle="tab" translate="PAST_APPOINTMENTS">PAST APPOINTMENTS</a></li>
+        </ul>
+        <div class="tab-content">
+            <div role="tabpanel" class="tab-pane apoointments-list active" id="upcoming">
+                <div class="text-center" ng-show="upcomingListLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <div class="mainbox">                        
+                    <div class="commonbox" ng-repeat="(upcmingIndex,upcomingAppointmentData) in upcomingApppointmentList">                            
+                        <!-- start normal type appointment-->
+                        <div class="innerdiv" ng-if="upcomingAppointmentData.doctor_id">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="{{upcomingAppointmentData.doctor.user.profile_picture}}" class="img-responsive img-circle" alt="user-image">
+                                </div>
+                                <h4 class="name color-nav font-md">{{upcomingAppointmentData.doctor.title}}. {{upcomingAppointmentData.doctor.user.first_name| capitalize}} {{upcomingAppointmentData.doctor.user.last_name| capitalize}}</h4>
+                                <p class="mb-0"><span class="degree">{{upcomingAppointmentData.doctor.degree}}</span> 
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'video'">
+                                        <img src="assets/images/video-icon.svg" class="img-responsive center-block" alt="video-icon" />                                           
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'phone'">
+                                        <img src="assets/images/telephone-icon.svg" class="img-responsive center-block" alt="telephone-icon" />
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'clinic'">                                            
+                                        <img src="assets/images/inperson-icon.svg" class="img-responsive center-block" alt="inperson-icon"/>
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="{{upcomingAppointmentData.patient.user.profile_picture}}" class="img-responsive img-circle" alt="profile-image">
+                                </div>
+                                <h4 class="name color-nav font-md">{{upcomingAppointmentData.patient.user.first_name| capitalize}} {{upcomingAppointmentData.patient.user.last_name| capitalize}}</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="stethoscope-icon" /> {{getSpecialityName(upcomingAppointmentData.speciality)}}</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="date-icon"/> {{upcomingAppointmentData.start_time| listdatetimefilter}}</li>
+                                </ul>                                   
+                            </div>
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment">
+                                    <a ng-if="upcomingAppointmentData.mode === 'phone'" class="btn btn-lg btn-block btn-success-secondary" ng-class="(upcomingAppointmentData.status === 'pending' || upcomingAppointmentData.status === 'accept' || upcomingAppointmentData.mode === 'clinic')?'link-disable':''" id="enter_button_{{upcomingAppointmentData.id}}">{{(upcomingAppointmentData.status == 'accept') ? 'Accepted' :  upcomingAppointmentData.status | capitalize}}</a>
+                                    <div ng-if="!upcomingAppointmentData.entered_by || upcomingAppointmentData.entered_by == 'nurse'">
+                                        <a ng-if="upcomingAppointmentData.mode !== 'phone'" data-ui-sref="patient.waitingRoom({id:upcomingAppointmentData.doctor_id,code:upcomingAppointmentData.id})"  class="btn btn-lg btn-block btn-success-secondary" ng-class="(upcomingAppointmentData.status === 'pending' || upcomingAppointmentData.status === 'accept' || upcomingAppointmentData.mode === 'clinic')?'link-disable':''" id="enter_button_{{upcomingAppointmentData.id}}">
+                                            {{((upcomingAppointmentData.status==='pending') ? 'PENDING' : ((upcomingAppointmentData.mode==='clinic')?'APPROVED':'ENTER_APPOINTMENT')) | translate}}
+                                        </a>
+                                    </div>
+                                    <div ng-if="upcomingAppointmentData.entered_by == 'patient'">
+                                        <a ng-if="upcomingAppointmentData.mode !== 'phone'"  class="btn btn-lg btn-block btn-success-secondary link-disable">{{'ENTERED_BY_PATIENT'|translate}}</a>
+                                    </div>
+                                    <uib-dropdown on-toggle="toggled(open)">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>
+                                            <li>
+                                                <a href="javascript:void(0);" ng-click="openCancelPopup(upcomingAppointmentData)" translate="CANCEL">Cancel</a>
+                                            </li>
+                                            <li ng-if="!upcomingAppointmentData.is_instant_booking && (upcomingAppointmentData.booking_type !== 'cart')">
+                                                <a href="javascript:void(0);" ng-click="openReshedulePopup(upcomingAppointmentData)" translate="RESCHEDULE">Reschedule</a>
+                                            </li>
+                                            <li ng-if="upcomingAppointmentData.reason_of_visit || upcomingAppointmentData.cart_note">
+                                                <a href="javascript:void(0);" ng-click="openNotePopup(upcomingAppointmentData);" translate="MORE_INFORMATION">More Information</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>
+                        <!-- End normal type appointment-->
+
+                        <!-- start Cart type appointment-->
+                        <div class="innerdiv cartbooking-innerdiv" ng-if="!upcomingAppointmentData.doctor_id">
+                            <div class="userbox patient cart common"> 
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/defaultUser.jpg" class="img-responsive img-circle" alt="default-image">
+                                </div>                                    
+                                <h4 class="name color-nav font-md">Urgent Care Name</h4>
+                                <p class="color-nav mb-0">{{upcomingAppointmentData.cart.name}}</p>
+                            </div>
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="{{upcomingAppointmentData.patient.user.profile_picture}}" class="img-responsive img-circle" alt="profile-image">
+                                </div>
+                                <h4 class="name color-nav font-md">{{upcomingAppointmentData.patient.user.first_name| capitalize}} {{upcomingAppointmentData.patient.user.last_name| capitalize}}</h4>                                    
+                                <p class="mb-0">
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'video'">
+                                        <img src="assets/images/video-icon.svg" class="img-responsive center-block" alt="video-icon" />                                           
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'phone'">
+                                        <img src="assets/images/telephone-icon.svg" class="img-responsive center-block" alt="telephone-icon" />
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'clinic'">                                            
+                                        <img src="assets/images/inperson-icon.svg" class="img-responsive center-block" alt="inperson-icon"/>
+                                    </span>
+                                </p>
+                            </div>                            
+                            <div class="specialities cart common">
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="stethoscope-icon"/> -</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="date-icon"/> -</li>
+                                </ul>
+                            </div>  
+                            <div class="common appointmentbox">                                     
+                                <div class="appointment">
+
+                                    <a ng-if="(upcomingAppointmentData.entered_by == 'nurse' || upcomingAppointmentData.entered_by == null) && upcomingAppointmentData.status !== 'expired'" href="javascript:void(0);" data-ui-sref="patient.cartWaitingRoom({id:user.nurse.clinic_id,code:upcomingAppointmentData.id})"  class="btn btn-lg btn-block btn-success-secondary"  translate='GO_TO_WAITING_ROOM'>GO TO WAITING ROOM</a>                                    
+                                    <a ng-if="(upcomingAppointmentData.entered_by !== 'nurse' && upcomingAppointmentData.entered_by !== null) && upcomingAppointmentData.status !== 'expired'" href="javascript:void(0);"  class="btn btn-lg btn-block btn-success-secondary link-disable">{{'ENTERED_BY_PATIENT'|translate}}</a>                                   
+                                    <!--<a ng-if="upcomingAppointmentData.status === 'expired'" href="javascript:void(0);"  class="btn btn-lg btn-block btn-success-secondary link-disable" translate="EXPIRED"></a>-->    
+                                    <uib-dropdown on-toggle="toggled(open)">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>
+                                            <li>
+                                                <a href="javascript:void(0);" ng-click="openCancelPopup(upcomingAppointmentData)" translate="CANCEL">Cancel</a>
+                                            </li>
+                                            <li ng-if="upcomingAppointmentData.reason_of_visit || upcomingAppointmentData.cart_note">
+                                                <a href="javascript:void(0);" ng-click="openNotePopup(upcomingAppointmentData);" translate="MORE_INFORMATION">More Information</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>
+                        <!-- End normal type appointment-->
+                    </div>
+                </div>
+                <div class="common_loadmore" ng-show="showUpcomingListPagination && upcomingPagination.totalItems > 10">
+                    <a href="javascript:void(0);" class="btn btn-default" ng-click="loadMoreUpcomingList()" ng-disabled="upcomingLoadMoreBtn">{{'LOAD_MORE'| translate}} <em class="fa fa-spinner fa-spin  fa-fw" ng-show="upcomingLoadMoreBtn"></em></a>
+                </div> 
+                <div ng-show="upcomingListNoRecordFound" class="alert alert-danger text-center" translate="NO_APPOINTMENT_FOUND"> No Appointment Found !</div>
+            </div>
+
+            <div role="tabpanel" class="tab-pane apoointments-list" id="pastappoinment">
+                <div class="text-center" ng-show="pastListLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <div class="mainbox">                        
+                    <div class="commonbox" ng-repeat="pastAppointmentData in pastApppointmentList">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common" ng-if="pastAppointmentData.doctor_id">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="{{pastAppointmentData.doctor.user.profile_picture}}" class="img-responsive img-circle" alt="profile-image">
+                                </div>
+                                <h4 class="name color-nav font-md">{{pastAppointmentData.doctor.title}}. {{pastAppointmentData.doctor.user.first_name| capitalize}} {{pastAppointmentData.doctor.user.last_name| capitalize}}</h4>
+                                <p class="mb-0"><span class="degree">{{pastAppointmentData.doctor.degree}}</span></p>
+                            </div>
+                            
+                            <div class="userbox patient cart common" ng-if="!pastAppointmentData.doctor_id"> 
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/defaultUser.jpg" class="img-responsive img-circle" alt="default-image">
+                                </div>                                    
+                                <h4 class="name color-nav font-md">Urgent Care Name</h4>
+                                <p class="color-nav mb-0">{{pastAppointmentData.cart.name}}</p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="{{pastAppointmentData.patient.user.profile_picture}}" class="img-responsive img-circle" alt="user-image">
+                                </div>
+                                <h4 class="name color-nav font-md">{{pastAppointmentData.patient.user.first_name| capitalize}} {{pastAppointmentData.patient.user.last_name| capitalize}}</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="stethoscope-icon"/> {{getSpecialityName(pastAppointmentData.speciality)}}</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="date-icon"/> {{pastAppointmentData.start_time| listdatetimefilter}}</li>
+                                </ul>                                   
+                            </div>
+                            <!--                            <div class="common reviews" >
+                                                            <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                                                <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                                                    No Rating
+                                                                    <div class="showsno_review"> No reviews </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>--> 
+                            <div class="common reviews" >
+                                <div  class="riview_cnt">
+                                    <div  id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        <span uib-rating ng-model="pastAppointmentData.doctorreviews.avg" max="max" read-only="true"   aria-labelledby="default-rating"></span>
+                                        {{(pastAppointmentData.doctorreviews.avg > 0) ? pastAppointmentData.doctorreviews.avg: ''}}
+                                        <div class="showsno_review"> {{(pastAppointmentData.doctorreviews.total_reviews) ? pastAppointmentData.doctorreviews.total_reviews :'No'}} {{ 'REVIEWS'|translate}} </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--                            status_{{pastAppointmentData.status}}  mode_{{pastAppointmentData.mode}}-->
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment" xyz="{{isReviewShow}}" ng-class="(!isReviewShow) ? 'no-appointment':''">                                
+                                    <a ng-if="pastAppointmentData.status == 'completed'" ng-click="showDischargeInfo(pastAppointmentData.id)" class="btn btn-lg btn-block no-radius info-secondary-btn" translate="DISCHARGE_INFO">Discharge Info</a>
+                                    <a ng-if="(pastAppointmentData.status == 'pending')" href="javascript:void(0);" class="btn btn-lg btn-block no-radius info-secondary-btn link-disable" translate="NOT_APPROVED">Not approved</a>
+                                    <a ng-if="((pastAppointmentData.status == 'accept' && pastAppointmentData.mode == 'video') || pastAppointmentData.status == 'entered')" href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable" translate="NOT_ATTENDED">Not attended</a>
+                                    <a ng-if="pastAppointmentData.status == 'accept' && pastAppointmentData.mode !== 'video'" href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable" translate="ATTENDED">Attended</a>
+                                    <uib-dropdown ng-class="(!isReviewShow) ? 'notshow':''" on-toggle="toggled(open)" ng-show="isReviewShow" id="isDrReviewId_{{pastAppointmentData.id}}">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>                                        
+                                            <li ng-if="pastAppointmentData.reason_of_visit || pastAppointmentData.cart_note">
+                                                <a href="javascript:void(0);" ng-click="openNotePopup(pastAppointmentData);" translate="MORE_INFORMATION">More Information</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="common_loadmore" ng-show="showPastListPagination && pastPagination.totalItems > 10">
+                        <a href="javascript:void(0);" class="btn btn-default" ng-click="loadMorePastList()" ng-disabled="pastLoadMoreBtn">{{'LOAD_MORE'| translate}} <em class="fa fa-spinner fa-spin  fa-fw" ng-show="pastLoadMoreBtn"></em></a>
+                    </div> 
+                    <div ng-show="pastListNoRecordFound" class="alert alert-danger text-center" translate="NO_APPOINTMENT_FOUND"> No Appointment Found !</div>
+                </div>
+            </div>
+        </div>            
+    </div>   
+</main>
+<div class="modal fade" id="rescheduleAppoinmentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content common-modal confirmation-modal">
+            <div class="modal-header">                
+                <h4 class="modal-title" translate="RESCHEDULE_YOUR_APPOINTMENT">RESCHEDULE YOUR APPOINTMENT</h4>
+            </div>
+            <div class="modal-body">
+                <p class="text-center" translate="DO_YOU_WANT_TO_RESCHEDULE_YOUR_APPOINTMENT">DO YOU WANT TO RESCHEDULE YOUR APPOINTMENT?</p>
+                <div class="clearfix"></div>
+                <div class="btn-box">
+                    <a class="btn btn-success yes-button" ng-click="resheduleAppointment()" translate="YES">YES</a>
+                    <a href="javascript:void(0);" class="btn btn-info" data-dismiss="modal" translate="NO">NO</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="confirmation" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content common-modal confirmation-modal">
+            <div class="modal-header">                
+                <h4 class="modal-title" translate="CANCEL_YOUR_APPOINTMENT">CANCEL YOUR APPOINTMENT</h4>
+            </div>
+            <div class="modal-body">
+                <p class="text-center" translate="DO_YOU_WANT_TO_CANCEL_YOUR_APPOINTMENT">DO YOU WANT TO CANCEL YOUR APPOINTMENT?</p>
+                <div class="clearfix"></div>
+                <div class="btn-box">
+                    <button class="btn btn-success" ng-click="changeStatus('cancelled')" ng-disabled="cancelBtn">{{ 'YES'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="cancelBtn"></em></button>
+                    <button class="btn btn-info" data-dismiss="modal" translate="NO">NO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<review-rating></review-rating>
+<patient-support></patient-support>
+<div class="modal fade" id="discharge-modal" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal modal-lg discharge-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="assets/images/icon-cross.png" alt="close" /></button>
+                <h4 class="modal-title" translate="DISCHARGE">Discharge</h4>
+            </div>             
+            <div class="modal-body discharge-modal-body">
+                <div class="clearfix"></div>
+                <div id="maxHeight">
+                    <div class="table-responsive front-table">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th class="file"><div class="thdiv" translate="DISCHARGE_FILE">Discharge File</div></th>
+                            </tr>
+                            </thead>
+                            <tbody>                            
+                                <tr ng-repeat="summary in dischargeSummaryDetail">
+                                    <td class="file" ng-if="summary.file_path != ''"><div class="image"><a href="javascript:void(0);" ng-click="download(summary)"><img src="assets/images/pdf01.png" alt="pdf">  {{summary.original_name}}</a></div></td>
+                                    <td class="file" ng-if="summary.file_path == ''"><div class="image"><img src="assets/images/pdf01.png" alt="pdf">  {{summary.original_name}}    (This file is no more exist server)</div></td>
+                                </tr>   
+                                <tr ng-show="noRecordFound"><td colspan="2"> <div class="alert alert-danger text-center mb-0" translate="NO_DISCHARGE_SUMMARY_FOUND"> No Discharge Summary Found !</div></td></tr> 
+                            </tbody>
+                        </table>            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="noteModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal note-des-modal">
+        <div class="modal-content">
+            <div class="modal-header modal-header-sm">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="close"/></button>
+                <h4 class="modal-title text-capitalize">{{'NOTE_&_REASON_FOR_VISIT'|translate}}</h4>               
+            </div>
+            <div class="modal-body">
+                <div class="form-group" ng-if="appointmentReason !== ''">
+                    <label><span>{{'REASON' |translate}}<em>:</em></span></label>
+                    <p class="form-control-static">
+                        {{appointmentReason}}
+                    </p>
+                </div>
+                <div class="form-group mb-0" ng-if="appointmentNote !== ''">
+                    <label><span>{{'NOTE' |translate}}<em>:</em></span></label>
+                    <p class="form-control-static">
+                        {{appointmentNote}}
+                    </p>
+                </div>               
+            </div>
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,111 @@
+.cart_bookappoinment-page{
+    .inner_section{ 
+        .head{
+            h3{
+                float:right;
+            }
+            #progressbar{
+                float:left;margin-left:-24px;text-align: left; margin-right: 0;
+                li{
+                    &:after{
+                       right: -50%;left: auto;
+                    }
+                }
+            }
+        }
+        .panel-default{
+            .panel-heading{
+               
+                ul{padding: 0;
+                    li{
+                        span{float: left; margin-left: 0; margin-right: 5px;}
+                    }
+                }             
+            }            
+            .panel-body{
+                padding:30px 40px;min-height:300px;
+                @import 'component/bookappointment/step-second';
+                @import 'component/bookappointment/step-third';
+                .form-group{
+                    .input-group{
+                        &.datepic-box{
+                            .input-group-btn{
+                                .btn{
+                                    height:50px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .btn-toolbar{
+            .btn-group{
+                float:left;
+            }            
+        }
+        @media(min-width:$screen-sm-min) and (max-width:$screen-md-max){
+            .head{
+                h3{
+                    font-size:18px;
+                }
+            }
+            .panel-default{
+                .panel-heading{
+                    ul{
+                        li{
+                            font-size:14px;
+                        }
+                    }
+                }
+            }
+        }
+        @media(max-width:$screen-xs-max){
+            .head{
+                text-align:center;
+                h3{
+                    font-size: 16px;float: none;margin-bottom: 20px;
+                }
+                #progressbar{
+                    float:none;width:100%;text-align:center;padding-left: 0;
+                    li{
+                        width: 23%;
+                    }
+                }
+            }
+            .panel-default{
+                .panel-heading{
+                    padding:9px 15px;
+                    ul{
+                        li{
+                            font-size:14px;margin-right:7px;margin-top:5px;margin-bottom:5px;
+                        }
+                    }
+                }
+                .panel-body{
+                    padding:15px;min-height:150px;
+                    .form-group{
+                        .input-group{
+                            &.datepic-box{
+                                .input-group-btn{
+                                    .btn{
+                                        height:40px;padding: 3px 10px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .btn-toolbar{
+                margin-left:-5px;text-align:center;margin-top:0px;margin-right:-5px;
+                .btn-group{
+                    margin-left:0px;float:none;width:49%;padding:0 5px;
+                    .btn{
+                        font-size:13px;line-height:30px;padding:6px 9px;width:100%;
+                    }
+                }            
+            }
+        }
+    }
+}

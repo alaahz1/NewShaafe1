@@ -1,0 +1,252 @@
+<!-- header end -->
+<main class="main-content frontClinic frontMain">
+    <div class="container">
+        <div class="text-center clinicHeading">
+            <h1 translate="SHAAFE_AMERICAN_CLINIC"></h1>
+        </div>
+        <div class="clinicFilter">
+            <form class="clinicFilter__inner d-flex" name="searchDocFrm">
+                <div class="form-group form-icon form-icon--special">
+                    <select class="forrm-control selectpicker" data-size="5" title="{{'SELECT_SPECIALTY' |translate}}"
+                        ng-model="searchObj.specialty" multiple id="selSpecialty">
+                        <option value="" disabled>{{'SELECT_SPECIALTY' |translate}}</option>
+                        <option ng-repeat="speciality in specialities" value="{{speciality.id}}">{{speciality.name}}
+                        </option>
+                    </select>
+                </div>
+                <div class="form-group form-icon form-icon--gender">
+                    <select class="forrm-control selectpicker" data-size="5" title="{{'GENDER' |translate}}"
+                        ng-model="searchObj.gender" id="selGender">
+                        <option value="">{{'SELECT_GENDER' |translate}}</option>
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                    </select>
+                </div>
+                <div class="form-group form-icon form-icon--language">
+                    <select class="forrm-control selectpicker" data-size="5" title="{{'LANGUAGE' |translate}}"
+                        ng-model="searchObj.language" multiple id="selLanguage">
+                        <option value="" disabled>{{'SELECT_LANGUAGE' | translate}}</option>
+                        <option ng-repeat="language in languages" value="{{language.id}}">{{language.name}}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select class="forrm-control selectpicker" data-size="5" id="selAppType"
+                        title="{{'APPOINTMENT_TYPE' |translate}}" ng-model="searchObj.appointment_mode">
+                        <option value="" disabled>{{'SELECT_APPOINTMENT_TYPE' | translate}}</option>
+                        <option value="phone">{{'PHONE' | translate}}</option>
+                        <option value="video">{{'VIDEO' | translate}}</option>
+                        <option value="clinic">{{'CLINIC' | translate}}</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" ng-click="getShaafeAmericanDoctors(1)"><em class="fa fa-search"
+                        aria-hidden="true"></em></button>
+                <button class="btn btn-secondary" type="button" ng-click="resetFilter()"><em class="fa fa-refresh"
+                        aria-hidden="true"></em></button>
+            </form>
+        </div>
+        <div class="text-center mb-10" ng-show="americanListLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+        <div class="clinicTop" ng-repeat="(index,doctor) in shaafeAmericanClinicDoctors">
+            <div class="doctorList shadow-none">
+                <img ng-src="{{doctor.profile_picture}}" class="doctorImg" alt="Doctor">
+                <div class="doctorList__content d-sm-flex justify-content-between">
+                    <div class="doctorList__left">
+                        <h4><a href="javascript:void(0);" ng-click="redirectToProfile(doctor.id,'shaafe-american')" class="link-primary">
+                                {{doctor.title}}. {{doctor.first_name | capitalize}}
+                                {{doctor.last_name | capitalize}}</a></h4>
+                        <div class="speciality">{{doctor.degree}}</div>
+                        <div class="personalDetail">
+                            {{'GENDER' |translate}} : <span>{{(doctor.gender==='M') ? 'Male' : 'Female'}}</span>
+                        </div>
+                        <div class="personalDetail">
+                            {{'LANGUAGE_KNOWN' |translate}}: <span>{{(doctor.languages) ? doctor.languages : '-'}}</span>
+                        </div>
+
+                        <div class="personalDetail rating">
+                            {{'RATING' |translate}}: <span uib-rating ng-model="doctor.rating" max="5" read-only="true"
+                                aria-labelledby="default-rating"></span>
+                            {{(doctor.review_count !== '0') ? '(' + doctor.review_count + ' review)' : ''}}
+                        </div>
+                        <!--<div class="address"><em class="icon-place"></em> 47 W 13th St, New York, NY 10011, USA</div>-->
+                        <span class="listTag"
+                            ng-repeat="speciality in doctor.speciality_id">{{speciality.speciality_id.name}}</span>
+                    </div>
+                    <div class="doctorList__right">
+                        <span>{{'FEE' |translate}}</span>
+                        <div class="fees">{{(doctor.fees!=='') ? 'SAR'+doctor.fees : 'NO_FEE' |translate}}</div>
+                        <ul class="visitType list-unstyled">
+                            <li ng-repeat="mode in doctor.mode_of_appointment">
+                                <a ng-if="mode === 'phone'"><em class="icon-phone-call-fill"></em> </a>
+                                <a class="yellowBG" ng-if="mode === 'video'"><em class="icon-video-call"></em> </a>
+                                <a class="blueBG" ng-if="mode === 'clinic'">
+                                    <img src="assets/images/visit.svg" alt="visit">
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="">
+                            <!-- <button type="button" class="btn btn-primary appointmentBtn" ng-click="getDoctorSchedule(doctor.id)"  id="scheduleBtn_{{doctor.id}}">
+                                Book Appointment
+                            </button> -->
+                            <a href="javascript:void(0)" class="btn btn-primary appointmentBtn"
+                                ng-click="redirectToProfile(doctor.id,'shaafe-american')">
+                                {{'BOOK_AN_APPOINTMENT' |translate}}
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="appointmentBox " id="docScheduleBox_{{doctor.id}}" doctor-id="{{doctor.id}}"
+                doctor-appointment-mode="{{doctor.mode_of_appointment}}">
+                <div class="dateSlide d-flex align-items-center justify-content-end">
+                    <a href="javascript:void(0);" class="{{(monthYearData.isCurrentMonth) ? 'link-disable' : ''}}"
+                        ng-click="getCalendar('previous',doctor.id)" class="monthFilter arrow prevArrow"
+                        id="prev_month">
+                        <em class="icon-left-icon"></em>
+                    </a>
+
+                    <h5 class="month-text"> {{monthYearData.monthYear}}</h5>
+
+                    <a href="javascript:void(0);" class="monthFilter arrow nextArrow"
+                        ng-click="getCalendar('next',doctor.id)" id="next_month">
+                        <em class="icon-right-icon"></em>
+                    </a>
+                </div>
+
+                <div class="slider-box " id="monthSlider_{{doctor.id}}">
+                    <div class="day-slider">
+                        <div id="day-slider_{{doctor.id}}" class="owl-carousel owl-theme" day-slider max="7">
+                            <div class="item" ng-repeat="dayDateData in monthYearData.dates">
+                                <a href="javascript:void(0)"
+                                    ng-click="getAppointmentSlotes(dayDateData.date, true, doctor.id)"
+                                    class="appointment-slot {{(dayDateData.isCurrentDate) ? 'current' : ''}} {{(dayDateData.isDisable) ? 'link-disable' : ''}}"
+                                    id="date_{{dayDateData.date}}">
+                                    <span class="month-day">{{dayDateData.day}}</span> <span
+                                        class="month-date">{{dayDateData.date}}</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slot-timewrap">
+                    <!--<div class="alert alert-danger text-center mb-0" ng-show="noScheduleFound" ng-init="noScheduleFound = ((fifteenMinslots.length || thirtyMinSlotes.length || fortFiveMinSlotes.length || sixtyMinSlotes.length) ? false : true)" translate='NO_SCHEDULE_FOUND'> No Schedule Found !</div>-->
+                    <div class="alert alert-danger text-center mb-0" ng-show="noScheduleFound"
+                        translate='NO_SCHEDULE_FOUND'> No Schedule Found !</div>
+                    <div class="text-center" ng-show="scheduleLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                    <div class="clearfix">
+                        <div ng-if="fiveMinSlotes.length">
+                            <h3 class="interval" translate='5_MINUTE_SLOTS'>5 Minute Slots</h3>
+                            <div class="slot-list doctorprofile-slot">
+                                <div class="row">
+                                    <div class="col" ng-repeat="(fiveMinIndex, fiveMinslot) in fiveMinSlotes">
+                                        <a href="javascript:void(0);"
+                                            ng-click="selectTimeSlot(fiveMinslot.slot, 5, fiveMinIndex, fiveMinslot.doctor_schedule_id)"
+                                            ng-class="currentTimeSlote[fiveMinslot.slot + '-' + fiveMinIndex + '-' + 5]+' '+((!checkAppointmentBooked(fiveMinslot.slot, 5)) ? 'booked' : '')">{{fiveMinslot.slot| timeconvert}}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-if="fifteenMinSlotes.length">
+                            <h3 class="interval" translate='15_MINUTE_SLOTS'>15 Minute Slots</h3>
+                            <div class="slot-list doctorprofile-slot">
+                                <div class="row">
+                                    <div class="col" ng-repeat="(fifteenMinIndex, fifteenMinslot) in fifteenMinSlotes">
+                                        <a href="javascript:void(0);"
+                                            ng-click="selectTimeSlot(fifteenMinslot.slot, 15, fifteenMinIndex, fifteenMinslot.doctor_schedule_id)"
+                                            ng-class="currentTimeSlote[fifteenMinslot.slot + '-' + fifteenMinIndex + '-' + 15] + ' ' + ((!checkAppointmentBooked(fifteenMinslot.slot, 15)) ? 'booked' : '')">{{fifteenMinslot.slot| timeconvert}}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-if="thirtyMinSlotes.length">
+                            <h3 class="interval" translate='30_MINUTE_SLOTS'>30 Minute Slots</h3>
+                            <div class="slot-list doctorprofile-slot">
+                                <div class="row">
+                                    <div class="col" ng-repeat="(thirtyMinIndex, thirtyMinslot) in thirtyMinSlotes">
+                                        <a href="javascript:void(0);"
+                                            ng-click="selectTimeSlot(thirtyMinslot.slot, 30, thirtyMinIndex, thirtyMinslot.doctor_schedule_id)"
+                                            ng-class="currentTimeSlote[thirtyMinslot.slot + '-' + thirtyMinIndex + '-' + 30] + ' ' + ((!checkAppointmentBooked(thirtyMinslot.slot, 30)) ? 'booked' : '')">{{thirtyMinslot.slot| timeconvert}}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-if="fortyfiveMinSlotes.length">
+                            <h3 class="interval" translate='45_MINUTE_SLOTS'>45 Minute Slots</h3>
+                            <div class="slot-list doctorprofile-slot">
+                                <div class="row">
+                                    <div class="col"
+                                        ng-repeat="(fortyfiveMinIndex, fortyfiveMinSlot) in fortyfiveMinSlotes">
+                                        <a href="javascript:void(0);"
+                                            ng-click="selectTimeSlot(fortyfiveMinSlot.slot, 45, fortyfiveMinIndex, fortyfiveMinSlot.doctor_schedule_id)"
+                                            ng-class="currentTimeSlote[fortyfiveMinSlot.slot + '-' + fortyfiveMinIndex + '-' + 45] + ' ' + ((!checkAppointmentBooked(fortyfiveMinSlot.slot, 45)) ? 'booked' : '')">{{fortyfiveMinSlot.slot| timeconvert}}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-if="sixtyMinSlotes.length">
+                            <h3 class="interval" translate='60_MINUTE_SLOTS'>60 Minute Slots</h3>
+                            <div class="slot-list doctorprofile-slot">
+                                <div class="row">
+                                    <div class="col" ng-repeat="(sixtyMinIndex, sixtyMinSlot) in sixtyMinSlotes">
+                                        <a href="javascript:void(0);"
+                                            ng-click="selectTimeSlot(sixtyMinSlot.slot, 60, sixtyMinIndex, sixtyMinSlot.doctor_schedule_id)"
+                                            ng-class="currentTimeSlote[sixtyMinSlot.slot + '-' + sixtyMinIndex + '-' + 60] + ' ' + ((!checkAppointmentBooked(sixtyMinSlot.slot, 60)) ? 'booked' : '')">{{sixtyMinSlot.slot| timeconvert}}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-20" ng-show="showLoadMoreShaafeBtn && shaafePagination.totalItems > 9">
+            <button class="btn btn-default" ng-click="loadMoreShaafeAmericanDoctors(shaafePage + 1)"
+                ng-disabled="loadMoreBtn">{{'LOAD_MORE'| translate}} <em class="fa fa-spinner fa-spin  fa-fw"
+                    ng-show="loadMoreBtn"></em></button>
+        </div>
+        <div ng-show="noShaafeRecordFound" class="alert alert-danger text-center" translate="NO_DOCTOR_FOUND"> No Doctor
+            Found !</div>
+
+    </div>
+</main>
+
+<div class="modal fade" id="communMode" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content common-modal communication-mode-modal">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive"
+                        src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title" translate='COMMUNICATION_MODE'>Communication Mode</h4>
+            </div>
+            <div class="modal-body">
+                <ul class="list-inline">
+                    <li ng-show="telephoneMode">
+                        <a class="phone" href="javascript:void(0);" ng-class="telephoneActive"
+                            ng-click="selectModeOfCommunication('phone')"></a>
+                        <span translate='TELEPHONE'>Telephone</span>
+                    </li>
+                    <li ng-show="videoMode">
+                        <a class="video" href="javascript:void(0);" ng-class="videoActive"
+                            ng-click="selectModeOfCommunication('video')"></a>
+                        <span translate='VIDEO'>Video</span>
+                    </li>
+                    <li ng-show="clinicMode">
+                        <a class="clinic" href="javascript:void(0);" ng-class="clinicActive"
+                            ng-click="selectModeOfCommunication('clinic')"></a>
+                        <span translate='IN_PERSON'>In Person</span>
+                    </li>
+                </ul>
+                <div ng-show="bookAppointmentBtn" class="text-center buttons">
+                    <button type="button" class="btn btn-success btn-lg" ng-click="bookAppointment()" translate='BOOK'
+                        ng-disabled="bookAppBtn">Book <em class="fa fa-spinner fa-spin  fa-fw"
+                            ng-show="bookAppBtn"></em></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

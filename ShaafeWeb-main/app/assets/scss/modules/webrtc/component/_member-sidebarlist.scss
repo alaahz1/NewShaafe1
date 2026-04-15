@@ -1,0 +1,49 @@
+.membersidebarlist{    
+    height:100%;position:fixed;background:#F7F9FB;right:0px;top:0;width:300px;@include transition(all 0.3s ease 0s);
+    @include translate3d(300px,0,0);
+    .inner-panel{
+        .heading{
+            color:#999999;font-weight:bold;font-size:16px;padding:12px 15px;border-bottom:2px solid #D8E3F6;
+        }
+    }
+    ul{
+        .tile{
+            &+li{
+                border-top:1px solid #ececec;
+            }
+            a{
+                padding:14px 13px;display:block;position:relative;
+                .icon{
+                    position:absolute;right:10px;top:60px;
+                }                    
+                > div{
+                    display:table-cell;vertical-align: middle;width: 100%;
+                }  
+            } 
+            .tile-icon{
+                min-width: 56px;pdding: 8px 0;text-align: right;width: 56px;
+                img{
+                    border: 1px solid #dfdfdf;width:56px;height:56px;
+                }
+            }
+            .tile-text{
+                padding-left:18px;position:relative;padding-right:23px;
+                .badge{
+                    position:absolute;top:16px;right:0px;font-size:11px;background-color:$color-green;
+                }
+                .name{
+                    color:#393939;font-size:16px;font-weight:bold;margin-bottom:5px;
+                }
+                .age{
+                    color:#666666;font-size:15px;margin-bottom:0px;
+                }
+            }
+        }
+    }
+    &.active{
+        @include translate3d(0px,0,0);box-shadow: 0 8px 14px 0 rgba(135, 161, 211, 0.4);
+    }
+    @media(max-width:1400px){
+        width:260px;@include translate3d(260px,0,0);
+    }
+} 

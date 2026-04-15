@@ -1,0 +1,756 @@
+<main class="main-content appointment-page cart-appointment-page">
+    <div class="container-fluid">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" class="active"><a href="javascript:void(0);" ng-click="getUpcomingAppointments(true)" ng-class="(upcTabClass) ? 'link-disable' : ''" data-target="#upcoming" aria-controls="home" role="tab" data-toggle="tab">UPCOMING APPOINTMENTS</a></li>
+            <li role="presentation"><a href="javascript:void(0);" ng-click="getPastAppointments(true)" data-target="#pastappoinment" ng-class="(paTabClass) ? 'link-disable' : ''" aria-controls="profile" role="tab" data-toggle="tab">PAST APPOINTMENTS</a></li>
+        </ul>
+        <div class="tab-content">
+            <div role="tabpanel" class="tab-pane apoointments-list active" id="upcoming">
+                <div class="text-center" ng-show="upcomingListLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <div class="mainbox">                        
+                    <div class="commonbox">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>
+                                <p class="mb-0"><span class="degree">MD</span> 
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'video'">
+                                        <img src="assets/images/video-icon.svg" class="img-responsive center-block" alt="icon"/>                                           
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'phone'">
+                                        <img src="assets/images/telephone-icon.svg" class="img-responsive center-block" alt="icon"/>
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'clinic'">                                            
+                                        <img src="assets/images/inperson-icon.svg" class="img-responsive center-block" alt="icon"/>
+                                    </span> 
+                                </p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="icon">
+                                </div>
+                                <h4 class="name color-nav font-md">Meera Falke</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="icon"/> Emergency Medicine</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="icon"/> April 21, 2018  12:51PM</li>
+                                </ul>                                   
+                            </div>
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment">
+                                    <a ng-if="upcomingAppointmentData.mode==='phone'" class="btn btn-lg btn-block btn-success-secondary" ng-class="(upcomingAppointmentData.status==='pending' || upcomingAppointmentData.status==='accept' || upcomingAppointmentData.mode==='clinic')?'link-disable':''" id="enter_button_{{upcomingAppointmentData.id}}">{{(upcomingAppointmentData.status=='accept') ? 'Accepted' :  upcomingAppointmentData.status | capitalize}}</a>
+                                    <a ng-if="upcomingAppointmentData.mode!=='phone'" data-ui-sref="patient.waitingRoom({id:upcomingAppointmentData.doctor_id,code:upcomingAppointmentData.id})"  class="btn btn-lg btn-block btn-success-secondary" ng-class="(upcomingAppointmentData.status==='pending' || upcomingAppointmentData.status==='accept' || upcomingAppointmentData.mode==='clinic')?'link-disable':''" id="enter_button_{{upcomingAppointmentData.id}}">{{(upcomingAppointmentData.status==='pending') ? 'Pending' : ((upcomingAppointmentData.mode==='clinic')?'Approved':'Enter Appointment')}}</a>
+                                    <uib-dropdown on-toggle="toggled(open)">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>
+                                            <li>
+                                                <a href="javascript:void(0);" ng-click="openCancelPopup(upcomingAppointmentData.id, upcomingAppointmentData.created_at)">Cancel</a>
+                                            </li>
+                                            <li ng-if="!upcomingAppointmentData.is_instant_booking">
+                                                <a href="javascript:void(0);" ng-click="openReshedulePopup(upcomingAppointmentData.id, upcomingAppointmentData.doctor_id, upcomingAppointmentData.created_at)">Reschedule</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="commonbox">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>
+                                <p class="mb-0"><span class="degree">MD</span> 
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'video'">
+                                        <img src="assets/images/video-icon.svg" class="img-responsive center-block" alt="icon"/>                                           
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'phone'">
+                                        <img src="assets/images/telephone-icon.svg" class="img-responsive center-block" alt="icon"/>
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'clinic'">                                            
+                                        <img src="assets/images/inperson-icon.svg" class="img-responsive center-block" alt="icon"/>
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="icon">
+                                </div>
+                                <h4 class="name color-nav font-md">Meera Falke</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="icon"/> Emergency Medicine</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="icon"/> April 21, 2018  12:51PM</li>
+                                </ul>                                   
+                            </div>                            
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment">
+                                    <a ng-if="upcomingAppointmentData.mode==='phone'" class="btn btn-lg btn-block btn-success-secondary" ng-class="(upcomingAppointmentData.status==='pending' || upcomingAppointmentData.status==='accept' || upcomingAppointmentData.mode==='clinic')?'link-disable':''" id="enter_button_{{upcomingAppointmentData.id}}">{{(upcomingAppointmentData.status=='accept') ? 'Accepted' :  upcomingAppointmentData.status | capitalize}}</a>
+                                    <a ng-if="upcomingAppointmentData.mode!=='phone'" data-ui-sref="patient.waitingRoom({id:upcomingAppointmentData.doctor_id,code:upcomingAppointmentData.id})"  class="btn btn-lg btn-block btn-success-secondary" ng-class="(upcomingAppointmentData.status==='pending' || upcomingAppointmentData.status==='accept' || upcomingAppointmentData.mode==='clinic')?'link-disable':''" id="enter_button_{{upcomingAppointmentData.id}}">{{(upcomingAppointmentData.status==='pending') ? 'Pending' : ((upcomingAppointmentData.mode==='clinic')?'Approved':'Enter Appointment')}}</a>
+                                    <uib-dropdown on-toggle="toggled(open)">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>
+                                            <li>
+                                                <a href="javascript:void(0);" ng-click="openCancelPopup(upcomingAppointmentData.id, upcomingAppointmentData.created_at)">Cancel</a>
+                                            </li>
+                                            <li ng-if="!upcomingAppointmentData.is_instant_booking">
+                                                <a href="javascript:void(0);" ng-click="openReshedulePopup(upcomingAppointmentData.id, upcomingAppointmentData.doctor_id, upcomingAppointmentData.created_at)">Reschedule</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="commonbox">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>
+                                <p class="mb-0"><span class="degree">MD</span> 
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'video'">
+                                        <img src="assets/images/video-icon.svg" class="img-responsive center-block" alt="icon"/>                                           
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'phone'">
+                                        <img src="assets/images/telephone-icon.svg" class="img-responsive center-block" alt="icon"/>
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'clinic'">                                            
+                                        <img src="assets/images/inperson-icon.svg" class="img-responsive center-block" alt="icon"/>
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Meera Falke</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="icon"/> Emergency Medicine</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="icon"/> April 21, 2018  12:51PM</li>
+                                </ul>                                   
+                            </div>
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment">
+                                    <a ng-if="upcomingAppointmentData.mode==='phone'" class="btn btn-lg btn-block btn-success-secondary" ng-class="(upcomingAppointmentData.status==='pending' || upcomingAppointmentData.status==='accept' || upcomingAppointmentData.mode==='clinic')?'link-disable':''" id="enter_button_{{upcomingAppointmentData.id}}">{{(upcomingAppointmentData.status=='accept') ? 'Accepted' :  upcomingAppointmentData.status | capitalize}}</a>
+                                    <a ng-if="upcomingAppointmentData.mode!=='phone'" data-ui-sref="patient.waitingRoom({id:upcomingAppointmentData.doctor_id,code:upcomingAppointmentData.id})"  class="btn btn-lg btn-block btn-success-secondary" ng-class="(upcomingAppointmentData.status==='pending' || upcomingAppointmentData.status==='accept' || upcomingAppointmentData.mode==='clinic')?'link-disable':''" id="enter_button_{{upcomingAppointmentData.id}}">{{(upcomingAppointmentData.status==='pending') ? 'Pending' : ((upcomingAppointmentData.mode==='clinic')?'Approved':'Enter Appointment')}}</a>
+                                    <uib-dropdown on-toggle="toggled(open)">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>
+                                            <li>
+                                                <a href="javascript:void(0);" ng-click="openCancelPopup(upcomingAppointmentData.id, upcomingAppointmentData.created_at)">Cancel</a>
+                                            </li>
+                                            <li ng-if="!upcomingAppointmentData.is_instant_booking">
+                                                <a href="javascript:void(0);" ng-click="openReshedulePopup(upcomingAppointmentData.id, upcomingAppointmentData.doctor_id, upcomingAppointmentData.created_at)">Reschedule</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="commonbox">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>
+                                <p class="mb-0"><span class="degree">MD</span> 
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'video'">
+                                        <img src="assets/images/video-icon.svg" class="img-responsive center-block" alt="icon"/>                                           
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'phone'">
+                                        <img src="assets/images/telephone-icon.svg" class="img-responsive center-block" alt="icon"/>
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'clinic'">                                            
+                                        <img src="assets/images/inperson-icon.svg" class="img-responsive center-block" alt="icon"/>
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Meera Falke</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="icon"/> Emergency Medicine</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="icon"/> April 21, 2018  12:51PM</li>
+                                </ul>                                   
+                            </div>
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment">
+                                    <a ng-if="upcomingAppointmentData.mode==='phone'" class="btn btn-lg btn-block btn-success-secondary" ng-class="(upcomingAppointmentData.status==='pending' || upcomingAppointmentData.status==='accept' || upcomingAppointmentData.mode==='clinic')?'link-disable':''" id="enter_button_{{upcomingAppointmentData.id}}">{{(upcomingAppointmentData.status=='accept') ? 'Accepted' :  upcomingAppointmentData.status | capitalize}}</a>
+                                    <a ng-if="upcomingAppointmentData.mode!=='phone'" data-ui-sref="patient.waitingRoom({id:upcomingAppointmentData.doctor_id,code:upcomingAppointmentData.id})"  class="btn btn-lg btn-block btn-success-secondary" ng-class="(upcomingAppointmentData.status==='pending' || upcomingAppointmentData.status==='accept' || upcomingAppointmentData.mode==='clinic')?'link-disable':''" id="enter_button_{{upcomingAppointmentData.id}}">{{(upcomingAppointmentData.status==='pending') ? 'Pending' : ((upcomingAppointmentData.mode==='clinic')?'Approved':'Enter Appointment')}}</a>
+                                    <uib-dropdown on-toggle="toggled(open)">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>
+                                            <li>
+                                                <a href="javascript:void(0);" ng-click="openCancelPopup(upcomingAppointmentData.id, upcomingAppointmentData.created_at)">Cancel</a>
+                                            </li>
+                                            <li ng-if="!upcomingAppointmentData.is_instant_booking">
+                                                <a href="javascript:void(0);" ng-click="openReshedulePopup(upcomingAppointmentData.id, upcomingAppointmentData.doctor_id, upcomingAppointmentData.created_at)">Reschedule</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="commonbox">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>
+                                <p class="mb-0"><span class="degree">MD</span> 
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'video'">
+                                        <img src="assets/images/video-icon.svg" class="img-responsive center-block" alt="icon"/>                                           
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'phone'">
+                                        <img src="assets/images/telephone-icon.svg" class="img-responsive center-block" alt="icon"/>
+                                    </span>
+                                    <span class="communication" ng-if="upcomingAppointmentData.mode === 'clinic'">                                            
+                                        <img src="assets/images/inperson-icon.svg" class="img-responsive center-block" alt="icon"/>
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Meera Falke</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="icon"/> Emergency Medicine</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="icon"/> April 21, 2018  12:51PM</li>
+                                </ul>                                   
+                            </div>
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment">
+                                    <a ng-if="upcomingAppointmentData.mode==='phone'" class="btn btn-lg btn-block btn-success-secondary" ng-class="(upcomingAppointmentData.status==='pending' || upcomingAppointmentData.status==='accept' || upcomingAppointmentData.mode==='clinic')?'link-disable':''" id="enter_button_{{upcomingAppointmentData.id}}">{{(upcomingAppointmentData.status=='accept') ? 'Accepted' :  upcomingAppointmentData.status | capitalize}}</a>
+                                    <a ng-if="upcomingAppointmentData.mode!=='phone'" data-ui-sref="patient.waitingRoom({id:upcomingAppointmentData.doctor_id,code:upcomingAppointmentData.id})"  class="btn btn-lg btn-block btn-success-secondary" ng-class="(upcomingAppointmentData.status==='pending' || upcomingAppointmentData.status==='accept' || upcomingAppointmentData.mode==='clinic')?'link-disable':''" id="enter_button_{{upcomingAppointmentData.id}}">{{(upcomingAppointmentData.status==='pending') ? 'Pending' : ((upcomingAppointmentData.mode==='clinic')?'Approved':'Enter Appointment')}}</a>
+                                    <uib-dropdown on-toggle="toggled(open)">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>
+                                            <li>
+                                                <a href="javascript:void(0);" ng-click="openCancelPopup(upcomingAppointmentData.id, upcomingAppointmentData.created_at)">Cancel</a>
+                                            </li>
+                                            <li ng-if="!upcomingAppointmentData.is_instant_booking">
+                                                <a href="javascript:void(0);" ng-click="openReshedulePopup(upcomingAppointmentData.id, upcomingAppointmentData.doctor_id, upcomingAppointmentData.created_at)">Reschedule</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                </div>
+                <div class="common_loadmore" ng-show="showUpcomingListPagination && upcomingPagination.totalItems > 10">
+                    <a href="javascript:void(0);" class="btn btn-default" ng-click="loadMoreUpcomingList()" ng-disabled="upcomingLoadMoreBtn">Load More <em class="fa fa-spinner fa-spin  fa-fw" ng-show="upcomingLoadMoreBtn"></em></a>
+                </div> 
+                <div ng-show="upcomingListNoRecordFound" class="alert alert-danger text-center"> No Appointment Found !</div>
+            </div>
+
+            <div role="tabpanel" class="tab-pane apoointments-list" id="pastappoinment">
+                <div class="text-center" ng-show="pastListLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <div class="mainbox">                        
+                    <div class="commonbox">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>
+                                <p class="mb-0"><span class="degree">MD</span></p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="icon"/> Emergency Medicine</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="icon"/> April 21, 2018  12:51PM</li>
+                                </ul>                                   
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews == 0) && (pastAppointmentData.doctorreviews.avg == 0))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        No Rating
+                                        <div class="showsno_review"> No reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews >= 1) && (pastAppointmentData.doctorreviews.avg >= 1))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        <span uib-rating ng-model="pastAppointmentData.doctorreviews.avg" max="max" read-only="true"   aria-labelledby="default-rating"></span>
+                                        {{pastAppointmentData.doctorreviews.avg}}
+                                        <div class="showsno_review"> {{pastAppointmentData.doctorreviews.total_reviews}} reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment"  ng-class="(!isReviewShow) ? 'no-appointment':''">                                
+                                    <a ng-if="pastAppointmentData.status == 'completed'" ng-click="showDischargeInfo(pastAppointmentData.id)" class="btn btn-lg btn-block no-radius info-secondary-btn">Discharge Info</a>
+                                    <a ng-if="(pastAppointmentData.status == 'pending')" href="javascript:void(0);" class="btn btn-lg btn-block no-radius info-secondary-btn link-disable">Not approved</a>
+                                    <a  href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Not attended</a>
+                                    <a ng-if="pastAppointmentData.status == 'accept' && pastAppointmentData.mode !== 'video'" href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Attended</a>
+                                    <uib-dropdown ng-class="(!isReviewShow) ? 'notshow':''" on-toggle="toggled(open)" ng-show="isReviewShow" id="isDrReviewId_{{pastAppointmentData.id}}">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>                                        
+                                            <li>
+                                                <a href="javascript:void(0)" data-toggle="modal" ng-click="showReviewForm(pastAppointmentData.doctor_id)" id="yes">LEAVE REVIEW</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="commonbox">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>
+                                <p class="mb-0"><span class="degree">MD</span></p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="icon"/> Emergency Medicine</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="icon"/> April 21, 2018  12:51PM</li>
+                                </ul>                                   
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews == 0) && (pastAppointmentData.doctorreviews.avg == 0))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        No Rating
+                                        <div class="showsno_review"> No reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews >= 1) && (pastAppointmentData.doctorreviews.avg >= 1))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        <span uib-rating ng-model="pastAppointmentData.doctorreviews.avg" max="max" read-only="true"   aria-labelledby="default-rating"></span>
+                                        {{pastAppointmentData.doctorreviews.avg}}
+                                        <div class="showsno_review"> {{pastAppointmentData.doctorreviews.total_reviews}} reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment"  ng-class="(!isReviewShow) ? 'no-appointment':''">                                
+                                    <a ng-if="pastAppointmentData.status == 'completed'" ng-click="showDischargeInfo(pastAppointmentData.id)" class="btn btn-lg btn-block no-radius info-secondary-btn">Discharge Info</a>
+                                    <a ng-if="(pastAppointmentData.status == 'pending')" href="javascript:void(0);" class="btn btn-lg btn-block no-radius info-secondary-btn link-disable">Not approved</a>
+                                    <a  href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Not attended</a>
+                                    <a ng-if="pastAppointmentData.status == 'accept' && pastAppointmentData.mode !== 'video'" href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Attended</a>
+                                    <uib-dropdown ng-class="(!isReviewShow) ? 'notshow':''" on-toggle="toggled(open)" ng-show="isReviewShow" id="isDrReviewId_{{pastAppointmentData.id}}">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>                                        
+                                            <li>
+                                                <a href="javascript:void(0)" data-toggle="modal" ng-click="showReviewForm(pastAppointmentData.doctor_id)" id="yes">LEAVE REVIEW</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="commonbox">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>
+                                <p class="mb-0"><span class="degree">MD</span></p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="icon"/> Emergency Medicine</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="icon"/> April 21, 2018  12:51PM</li>
+                                </ul>                                   
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews == 0) && (pastAppointmentData.doctorreviews.avg == 0))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        No Rating
+                                        <div class="showsno_review"> No reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews >= 1) && (pastAppointmentData.doctorreviews.avg >= 1))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        <span uib-rating ng-model="pastAppointmentData.doctorreviews.avg" max="max" read-only="true"   aria-labelledby="default-rating"></span>
+                                        {{pastAppointmentData.doctorreviews.avg}}
+                                        <div class="showsno_review"> {{pastAppointmentData.doctorreviews.total_reviews}} reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment"  ng-class="(!isReviewShow) ? 'no-appointment':''">                                
+                                    <a ng-if="pastAppointmentData.status == 'completed'" ng-click="showDischargeInfo(pastAppointmentData.id)" class="btn btn-lg btn-block no-radius info-secondary-btn">Discharge Info</a>
+                                    <a ng-if="(pastAppointmentData.status == 'pending')" href="javascript:void(0);" class="btn btn-lg btn-block no-radius info-secondary-btn link-disable">Not approved</a>
+                                    <a  href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Not attended</a>
+                                    <a ng-if="pastAppointmentData.status == 'accept' && pastAppointmentData.mode !== 'video'" href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Attended</a>
+                                    <uib-dropdown ng-class="(!isReviewShow) ? 'notshow':''" on-toggle="toggled(open)" ng-show="isReviewShow" id="isDrReviewId_{{pastAppointmentData.id}}">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>                                        
+                                            <li>
+                                                <a href="javascript:void(0)" data-toggle="modal" ng-click="showReviewForm(pastAppointmentData.doctor_id)" id="yes">LEAVE REVIEW</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="commonbox">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>
+                                <p class="mb-0"><span class="degree">MD</span></p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="icon"/> Emergency Medicine</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="icon"/> April 21, 2018  12:51PM</li>
+                                </ul>                                   
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews == 0) && (pastAppointmentData.doctorreviews.avg == 0))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        No Rating
+                                        <div class="showsno_review"> No reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews >= 1) && (pastAppointmentData.doctorreviews.avg >= 1))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        <span uib-rating ng-model="pastAppointmentData.doctorreviews.avg" max="max" read-only="true"   aria-labelledby="default-rating"></span>
+                                        {{pastAppointmentData.doctorreviews.avg}}
+                                        <div class="showsno_review"> {{pastAppointmentData.doctorreviews.total_reviews}} reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment"  ng-class="(!isReviewShow) ? 'no-appointment':''">                                
+                                    <a ng-if="pastAppointmentData.status == 'completed'" ng-click="showDischargeInfo(pastAppointmentData.id)" class="btn btn-lg btn-block no-radius info-secondary-btn">Discharge Info</a>
+                                    <a ng-if="(pastAppointmentData.status == 'pending')" href="javascript:void(0);" class="btn btn-lg btn-block no-radius info-secondary-btn link-disable">Not approved</a>
+                                    <a  href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Not attended</a>
+                                    <a ng-if="pastAppointmentData.status == 'accept' && pastAppointmentData.mode !== 'video'" href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Attended</a>
+                                    <uib-dropdown ng-class="(!isReviewShow) ? 'notshow':''" on-toggle="toggled(open)" ng-show="isReviewShow" id="isDrReviewId_{{pastAppointmentData.id}}">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>                                        
+                                            <li>
+                                                <a href="javascript:void(0)" data-toggle="modal" ng-click="showReviewForm(pastAppointmentData.doctor_id)" id="yes">LEAVE REVIEW</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="commonbox">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>
+                                <p class="mb-0"><span class="degree">MD</span></p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="icon"/> Emergency Medicine</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="icon"/> April 21, 2018  12:51PM</li>
+                                </ul>                                   
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews == 0) && (pastAppointmentData.doctorreviews.avg == 0))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        No Rating
+                                        <div class="showsno_review"> No reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews >= 1) && (pastAppointmentData.doctorreviews.avg >= 1))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        <span uib-rating ng-model="pastAppointmentData.doctorreviews.avg" max="max" read-only="true"   aria-labelledby="default-rating"></span>
+                                        {{pastAppointmentData.doctorreviews.avg}}
+                                        <div class="showsno_review"> {{pastAppointmentData.doctorreviews.total_reviews}} reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment"  ng-class="(!isReviewShow) ? 'no-appointment':''">                                
+                                    <a ng-if="pastAppointmentData.status == 'completed'" ng-click="showDischargeInfo(pastAppointmentData.id)" class="btn btn-lg btn-block no-radius info-secondary-btn">Discharge Info</a>
+                                    <a ng-if="(pastAppointmentData.status == 'pending')" href="javascript:void(0);" class="btn btn-lg btn-block no-radius info-secondary-btn link-disable">Not approved</a>
+                                    <a  href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Not attended</a>
+                                    <a ng-if="pastAppointmentData.status == 'accept' && pastAppointmentData.mode !== 'video'" href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Attended</a>
+                                    <uib-dropdown ng-class="(!isReviewShow) ? 'notshow':''" on-toggle="toggled(open)" ng-show="isReviewShow" id="isDrReviewId_{{pastAppointmentData.id}}">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>                                        
+                                            <li>
+                                                <a href="javascript:void(0)" data-toggle="modal" ng-click="showReviewForm(pastAppointmentData.doctor_id)" id="yes">LEAVE REVIEW</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="commonbox">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>
+                                <p class="mb-0"><span class="degree">MD</span></p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="icon"/> Emergency Medicine</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="icon"/> April 21, 2018  12:51PM</li>
+                                </ul>                                   
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews == 0) && (pastAppointmentData.doctorreviews.avg == 0))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        No Rating
+                                        <div class="showsno_review"> No reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews >= 1) && (pastAppointmentData.doctorreviews.avg >= 1))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        <span uib-rating ng-model="pastAppointmentData.doctorreviews.avg" max="max" read-only="true"   aria-labelledby="default-rating"></span>
+                                        {{pastAppointmentData.doctorreviews.avg}}
+                                        <div class="showsno_review"> {{pastAppointmentData.doctorreviews.total_reviews}} reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment"  ng-class="(!isReviewShow) ? 'no-appointment':''">                                
+                                    <a ng-if="pastAppointmentData.status == 'completed'" ng-click="showDischargeInfo(pastAppointmentData.id)" class="btn btn-lg btn-block no-radius info-secondary-btn">Discharge Info</a>
+                                    <a ng-if="(pastAppointmentData.status == 'pending')" href="javascript:void(0);" class="btn btn-lg btn-block no-radius info-secondary-btn link-disable">Not approved</a>
+                                    <a  href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Not attended</a>
+                                    <a ng-if="pastAppointmentData.status == 'accept' && pastAppointmentData.mode !== 'video'" href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Attended</a>
+                                    <uib-dropdown ng-class="(!isReviewShow) ? 'notshow':''" on-toggle="toggled(open)" ng-show="isReviewShow" id="isDrReviewId_{{pastAppointmentData.id}}">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>                                        
+                                            <li>
+                                                <a href="javascript:void(0)" data-toggle="modal" ng-click="showReviewForm(pastAppointmentData.doctor_id)" id="yes">LEAVE REVIEW</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="commonbox">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>
+                                <p class="mb-0"><span class="degree">MD</span></p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="icon"/> Emergency Medicine</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="icon"/> April 21, 2018  12:51PM</li>
+                                </ul>                                   
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews == 0) && (pastAppointmentData.doctorreviews.avg == 0))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        No Rating
+                                        <div class="showsno_review"> No reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews >= 1) && (pastAppointmentData.doctorreviews.avg >= 1))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        <span uib-rating ng-model="pastAppointmentData.doctorreviews.avg" max="max" read-only="true"   aria-labelledby="default-rating"></span>
+                                        {{pastAppointmentData.doctorreviews.avg}}
+                                        <div class="showsno_review"> {{pastAppointmentData.doctorreviews.total_reviews}} reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment"  ng-class="(!isReviewShow) ? 'no-appointment':''">                                
+                                    <a ng-if="pastAppointmentData.status == 'completed'" ng-click="showDischargeInfo(pastAppointmentData.id)" class="btn btn-lg btn-block no-radius info-secondary-btn">Discharge Info</a>
+                                    <a ng-if="(pastAppointmentData.status == 'pending')" href="javascript:void(0);" class="btn btn-lg btn-block no-radius info-secondary-btn link-disable">Not approved</a>
+                                    <a  href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Not attended</a>
+                                    <a ng-if="pastAppointmentData.status == 'accept' && pastAppointmentData.mode !== 'video'" href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Attended</a>
+                                    <uib-dropdown ng-class="(!isReviewShow) ? 'notshow':''" on-toggle="toggled(open)" ng-show="isReviewShow" id="isDrReviewId_{{pastAppointmentData.id}}">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>                                        
+                                            <li>
+                                                <a href="javascript:void(0)" data-toggle="modal" ng-click="showReviewForm(pastAppointmentData.doctor_id)" id="yes">LEAVE REVIEW</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="commonbox">                            
+                        <div class="innerdiv">
+                            <div class="userbox doctor common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>
+                                <p class="mb-0"><span class="degree">MD</span></p>
+                            </div>
+                            <div class="userbox patient common">                                    
+                                <div class="userpic img-circle">
+                                    <img check-profile-image ng-src="assets/images/doctor-2.jpg" class="img-responsive img-circle" alt="doctor">
+                                </div>
+                                <h4 class="name color-nav font-md">Dr. Meera Falke</h4>                                    
+                            </div>
+                            <div class="specialities common">                                    
+                                <ul class="list-unstyled mb-0">
+                                    <li><img src="assets/images/stethoscope-icon.svg" alt="icon"/> Emergency Medicine</li>
+                                    <li><img src="assets/images/date-icon.svg" alt="icon"/> April 21, 2018  12:51PM</li>
+                                </ul>                                   
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews == 0) && (pastAppointmentData.doctorreviews.avg == 0))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        No Rating
+                                        <div class="showsno_review"> No reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common reviews" ng-if="((pastAppointmentData.doctorreviews.total_reviews >= 1) && (pastAppointmentData.doctorreviews.avg >= 1))">
+                                <div ng-class="(!isReviewShow) ? 'notshow':''" class="riview_cnt">
+                                    <div ng-show="{{isReviewShow}}" id="isDrReviewShowId_{{pastAppointmentData.id}}">
+                                        <span uib-rating ng-model="pastAppointmentData.doctorreviews.avg" max="max" read-only="true"   aria-labelledby="default-rating"></span>
+                                        {{pastAppointmentData.doctorreviews.avg}}
+                                        <div class="showsno_review"> {{pastAppointmentData.doctorreviews.total_reviews}} reviews </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="common appointmentbox">                                    
+                                <div class="appointment"  ng-class="(!isReviewShow) ? 'no-appointment':''">                                
+                                    <a ng-if="pastAppointmentData.status == 'completed'" ng-click="showDischargeInfo(pastAppointmentData.id)" class="btn btn-lg btn-block no-radius info-secondary-btn">Discharge Info</a>
+                                    <a ng-if="(pastAppointmentData.status == 'pending')" href="javascript:void(0);" class="btn btn-lg btn-block no-radius info-secondary-btn link-disable">Not approved</a>
+                                    <a  href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Not attended</a>
+                                    <a ng-if="pastAppointmentData.status == 'accept' && pastAppointmentData.mode !== 'video'" href="javascript:void(0);" class="btn btn-lg no-radius btn-block info-secondary-btn link-disable">Attended</a>
+                                    <uib-dropdown ng-class="(!isReviewShow) ? 'notshow':''" on-toggle="toggled(open)" ng-show="isReviewShow" id="isDrReviewId_{{pastAppointmentData.id}}">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <img src="assets/images/drops.png" alt="icon">
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>                                        
+                                            <li>
+                                                <a href="javascript:void(0)" data-toggle="modal" ng-click="showReviewForm(pastAppointmentData.doctor_id)" id="yes">LEAVE REVIEW</a>
+                                            </li>
+                                        </ul>
+                                    </uib-dropdown>
+                                </div>                                  
+                            </div>
+                        </div>                            
+                    </div>
+                <div class="common_loadmore" ng-show="showPastListPagination && pastPagination.totalItems > 10">
+                    <a href="javascript:void(0);" class="btn btn-default" ng-click="loadMorePastList()" ng-disabled="pastLoadMoreBtn">Load More <em class="fa fa-spinner fa-spin  fa-fw" ng-show="pastLoadMoreBtn"></em></a>
+                </div> 
+                <div ng-show="pastListNoRecordFound" class="alert alert-danger text-center"> No Appointment Found !</div>
+            </div>
+        </div>
+    </div> 
+    </div>
+</main>
+
+
+

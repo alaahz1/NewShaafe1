@@ -1,0 +1,22 @@
+<ul class="nav navbar-nav" id="commonmenu">
+    <!-- <li><a ng-if="cLinicCcHomeList.length > 0" href="javascript:void(0);" data-toggle="modal" ng-click="showPrivilegeDetail('CC_Home')">{{'CC_HOME'|translate}}</a></li> -->
+    <li class="dropdown" ng-if="user.doctor_clinics.length > 0"><a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">{{'EMR'|translate}} <span class="caret"></span></a>
+        <ul class="dropdown-menu common-dropdown">                           
+            <li ng-repeat="(index,clinicDetails) in user.doctor_clinics"><a href="javascript:void(0);" ng-click="showPrivilegeDetailNewWindow('EMR', clinicDetails['id'])" >{{clinicDetails['clinic_name'];}}</a></li><!--data-ui-sref="doctor.emr({id:clinicDetails['id']})"-->
+        </ul>
+    </li>
+    <li class="dropdown" ng-if="cLinicEPriscribeList.length > 0"><a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">{{'E-PRESCRIBE'|translate}} <span class="caret"></span></a>
+        <ul class="dropdown-menu common-dropdown"> 
+            <li ng-repeat="(index,clinicDetails) in cLinicEPriscribeList"><a href="javascript:void(0);" ng-click="showPrivilegeDetailNewWindow('E-Prescribe', clinicDetails['id'])" >{{clinicDetails['clinic_name'];}}</a></li>
+        </ul>
+    </li>
+    <li ng-if="doctorToolsClinic.length > 0" class="dropdown" id="doctortoolMainLink"><a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false" >{{'DOCTOR_TOOLS'|translate}}<span class="caret"></span></a>
+        <ul class="dropdown-menu doctortool-maindropdown" id="doctortoolMenu">
+            <li ng-repeat="(clinic_key, clinic) in doctorToolsClinic" class="dropdown"><a href="javascript:void(0);" id="submenu_{{+$index}}" class="submenu" data-toggle="dropdown">{{clinic.clinic_name}} <em class="fa fa-angle-right"></em></a>
+                <ul class="dropdown-menu"> 
+                    <li ng-repeat="(tools_key, tools) in clinic.clinic_tools"><a href="{{tools.link}}" target="_blank" > {{tools.name}} </a></li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+</ul>

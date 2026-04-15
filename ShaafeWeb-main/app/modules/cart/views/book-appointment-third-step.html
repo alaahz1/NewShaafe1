@@ -1,0 +1,345 @@
+<form name="form['cartStepThree']" novalidate>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <ul class="list-inline mb-0">
+                <li>{{'CART'|translate}}: <span ng-bind="cartInfo.name | capitalize"></span></li>
+                <li>{{'PATIENT'|translate}}: <span>{{user.first_name | capitalize}}
+                        {{user.last_name | capitalize}}</span></li>
+                <li ng-if="appointmentForm.reason">{{'REASON'|translate}}: <span>{{appointmentForm.reason}}</span></li>
+                <li ng-if="appointmentForm.appointment.note">{{'NOTE' |translate}}: <span
+                        class="notes">{{appointmentForm.appointment.note}}</span></li>
+            </ul>
+        </div>
+        <div class="panel-body step-third">
+            <div class="fees" ng-if="cartInfo.payment_at_booking">
+                <h3>
+                    <span ng-if="!groupInfo || groupInfo.copay == '' || groupInfo.copay == 0">
+                        {{(clinicInfo.user.fees > 0 && cartInfo.payment_at_booking===1) ? ('AMOUNT_TO_BE_PAID' | translate) +' $'+clinicInfo.user.fees: ('NO_FEE_REQUIRED' | translate )}}</span>
+                    <span ng-if="groupInfo.copay!='' && groupInfo.copay > 0">
+                        <h3><span>{{'AMOUNT_TO_BE_PAID' | translate}} ${{groupInfo.copay}}</span> </h3>
+                    </span>
+                </h3>
+            </div>
+            <div ng-if="!cartInfo.payment_at_booking">
+                <div class="fees">
+                    <h3><span>{{'NO_FEE_REQUIRED' | translate}}</span> </h3>
+                </div>
+            </div>
+            <div>
+                <!--                <div class="new_custom_checkbox">
+                    <label class="select">Do you want to pay by insurance?</label>
+                    <div class="radio-inline">
+                        <label class="i-checks">
+                            <input type="radio" value="1" name="yes" id="yes" ng-click="showInsuranceStripe('yes')"><em></em> YES
+                        </label>
+                    </div>
+                    <div class="radio-inline">
+                        <label class="i-checks">
+                            <input type="radio" value="0" name="yes" id="no" checked="checked" ng-click="showInsuranceStripe('no')"><em></em> NO
+                        </label>
+                    </div>
+                </div>-->
+            </div>
+            <div class="payment_method">
+                <div class="insurance-tab bothdetial" id="insureanceDiv" style="display:none;">
+                    <div class="insurance-detail">
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label>{{'INSURANCE_COMPANY_NAME'|translate}} </label>
+                                    <p>{{(insurenceDetail.company_name) ? insurenceDetail.company_name : '-' }}</p>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label>{{'INSURANCE_POLICY_SUBSCRIBER_ID'|translate}}</label>
+                                    <p>{{(insurenceDetail.subscriber_id) ? insurenceDetail.subscriber_id : '-' }} </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label>{{'SUBSCRIBER_RELATIONSHIP'|translate}}</label>
+                                    <p>{{(insurenceDetail.subscriber_relationship) ? insurenceDetail.subscriber_relationship : '-' }}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label>{{'SOCIAL_SECURITY_NUMBER'|translate}}</label>
+                                    <p>{{(insurenceDetail.social_security_number) ? insurenceDetail.social_security_number : '-' }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="alert alert-info" ng-hide="insurenceDetail.company_name">
+                            {{'INSURANCE_DETAILS_NOT_AVAILABLE_PLEASE_SELECT_NO_AND_PAY_BY_CARD'|translate}}
+                        </div>
+                    </div>
+                </div>
+                <div ng-if="(paymentMethod!=='goldenpay' && paymentMethod!=='flutterwave')">
+                    <div class="card-tab bothdetial cardDiv"
+                        ng-if="cartInfo.payment_at_booking && (groupInfo.copay!='' && groupInfo.copay > 0) ||((clinicInfo.user.fees > 0) && (cartInfo.payment_at_booking===1))">
+                        <h2 class="heading" translate='FILL_CARD_DETAILS'>Fill Card Details</h2>
+                        <div class="card-mainbox">
+                            <div class="card-box">
+                                <div class="top">
+                                    <div class="form-group cardno">
+                                        <label>{{'CARD_NUMBER'|translate}}<span class="red">*</span></label>
+                                        <input type="text" class="form-control" name="card_number"
+                                            placeholder="{{'CARD_NUMBER'|translate}}" ng-model="cardForm.card_number"
+                                            only-digits-type ng-required="card" minlength="12" maxlength="19"
+                                            ng-init="card = true">
+                                        <div
+                                            ng-show="form['cartStepThree'].$submitted || form['cartStepThree']['card_number'].$touched">
+                                            <span class="text-danger"
+                                                ng-show="form['cartStepThree']['card_number'].$error.required"
+                                                translate='CARD_NUMBER_IS_REQUIRED'>Card Number is required.</span>
+                                            <span class="text-danger"
+                                                ng-show="form['cartStepThree']['card_number'].$error.minlength"
+                                                translate='MINIMUM_12_DIGITS_ARE_REQUIRED'>Minimum 12 digits is
+                                                required.</span>
+                                            <span class="text-danger"
+                                                ng-show="form['cartStepThree']['card_number'].$error.maxlength"
+                                                translate='MAXIMUM_19_DIGITS_ARE_REQUIRED'>Maximum 19 digits is
+                                                required.</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{'EXPIRATION_DATE'|translate}}<span class="red">*</span></label>
+                                        <div class="row flexRow">
+                                            <div class="col-xs-6">
+                                                <select class="form-control select-picker" data-style="btn-ttc"
+                                                    data-size="5" name="month" ng-model="cardForm.card_month"
+                                                    ng-required="card" ng-init="card = true">
+                                                    <option value="">{{'MONTH'|translate}}</option>
+                                                    <option value="01">{{'JANUARY'|translate}}</option>
+                                                    <option value="02">{{'FEBRUARY'|translate}}</option>
+                                                    <option value="03">{{'MARCH'|translate}}</option>
+                                                    <option value="04">{{'APRIL'|translate}}</option>
+                                                    <option value="05">{{'MAY'|translate}}</option>
+                                                    <option value="06">{{'JUNE'|translate}}</option>
+                                                    <option value="07">{{'JULY'|translate}}</option>
+                                                    <option value="08">{{'AUGUST'|translate}}</option>
+                                                    <option value="09">{{'SEPTEMBER'|translate}}</option>
+                                                    <option value="10">{{'OCTOBER'|translate}}</option>
+                                                    <option value="11">{{'NOVEMBER'|translate}}</option>
+                                                    <option value="12">{{'DECEMBER'|translate}}</option>
+                                                </select>
+                                                <div
+                                                    ng-show="form['cartStepThree'].$submitted || form['cartStepThree']['month'].$touched">
+                                                    <span class="text-danger"
+                                                        ng-show="form['cartStepThree']['month'].$error.required"
+                                                        translate='MONTH_IS_REQUIRED'>Month is required.</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <select class="form-control select-picker" data-style="btn-ttc"
+                                                    data-size="5" name="year" ng-model="cardForm.card_year"
+                                                    ng-required="card" ng-init="card = true">
+                                                    <option value="">Year</option>
+                                                    <option ng-repeat="year in cardYears" value="{{year.code}}">
+                                                        {{year.year}}</option>
+                                                </select>
+                                                <div
+                                                    ng-show="form['cartStepThree'].$submitted || form['cartStepThree']['year'].$touched">
+                                                    <span class="text-danger"
+                                                        ng-show="form['cartStepThree']['year'].$error.required"
+                                                        translate='YEAR_IS_REQUIRED'>Year is required.</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <img class="pay_option" src="assets/images/payment-option.jpg" alt="payment">
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-8" ng-if="paymentMethod != 'singular_payment'">
+                                        <div class="form-group">
+                                            <label>{{'NAME_ON_CARD'|translate}} <span class="red">*</span></label>
+                                            <input type="text" class="form-control" placeholder="Card Name"
+                                                name="card_name" ng-model="cardForm.card_name" ng-required="card"
+                                                ng-init="card = true">
+                                            <div
+                                                ng-show="form['cartStepThree'].$submitted || form['cartStepThree']['card_name'].$touched">
+                                                <span class="text-danger"
+                                                    ng-show="form['cartStepThree']['card_name'].$error.required"
+                                                    translate='CARD_NAME_IS_REQUIRED'>Card Name is required.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4" ng-if="paymentMethod == 'singular_payment'">
+                                        <div class="form-group">
+                                            <label>{{'FIRST_NAME'|translate}}<span class="red">*</span></label>
+                                            <input type="text" class="form-control"
+                                                placeholder="{{'FIRST_NAME'|translate}}" name="card_first_name"
+                                                ng-model="cardForm.card_first_name" ng-required="card"
+                                                ng-init="card = true">
+                                            <div
+                                                ng-show="form['cartStepThree'].$submitted || form['cartStepThree']['card_first_name'].$touched">
+                                                <span class="text-danger"
+                                                    ng-show="form['cartStepThree']['card_first_name'].$error.required"
+                                                    translate='FIRST_NAME_IS_REQUIRED'></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4" ng-if="paymentMethod == 'singular_payment'">
+                                        <div class="form-group">
+                                            <label>{{'LAST_NAME'|translate}}<span class="red">*</span></label>
+                                            <input type="text" class="form-control"
+                                                placeholder="{{'LAST_NAME'|translate}}" name="card_last_name"
+                                                ng-model="cardForm.card_last_name" ng-required="card"
+                                                ng-init="card = true">
+                                            <div
+                                                ng-show="form['cartStepThree'].$submitted || form['cartStepThree']['card_last_name'].$touched">
+                                                <span class="text-danger"
+                                                    ng-show="form['cartStepThree']['card_last_name'].$error.required"
+                                                    translate='LAST_NAME_IS_REQUIRED'></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label>{{'CVC_CVV'|translate}}<span class="red">*</span></label>
+                                            <input type="text" class="form-control" placeholder="CVC/CVV"
+                                                name="cvv_number" ng-model="cardForm.card_cvv_number" only-digits-type
+                                                maxlength="4" ng-required="card" ng-init="card = true">
+                                            <div
+                                                ng-show="form['cartStepThree'].$submitted || form['cartStepThree']['cvv_number'].$touched">
+                                                <span class="text-danger"
+                                                    ng-show="form['cartStepThree']['cvv_number'].$error.required"
+                                                    translate='CVC_CVV_IS_REQUIRED'>CVC/CVV is required.</span>
+                                                <span class="text-danger"
+                                                    ng-show="form['cartStepThree']['cvv_number'].$error.maxlength"
+                                                    translate='MAXIMUM_4_DIGITS_ARE_REQUIRED'>Maximum 4 digits is
+                                                    required.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="checkbox term_condition bothdetial cardDiv">
+                        <label class="i-checks">
+                            <input type="checkbox" ng-model="term.accept_terms_condition"> <em></em>
+                            {{'BY_CLICKING_THE_CHECK_BOX_YOU_AGREE_TO_THE'|translate}} <a href="javascript:void(0);"
+                                data-toggle="modal"  data-target="#term_condition_modal"
+                                class="link-blue">{{'TERMS_AND_CONDITIONS'|translate}}</a> {{'OF_THIS_VISIT'|translate}}
+                        </label>
+                    </div>
+                </div>
+
+                <div ng-if="(paymentMethod==='goldenpay')">
+                    <div class="row"
+                        ng-if="cartInfo.payment_at_booking && (groupInfo.copay!='' && groupInfo.copay > 0)|| ((clinicInfo.user.fees > 0) && (cartInfo.payment_at_booking===1))">
+                        <!-- add select box for locale language - Dec 26, 2017 -->
+                        <div class="col-lg-3 col-sm-6 col-xs-12 col-lg-offset-3">
+                            <div class="form-group">
+                                <label>{{'SELECT_LANGUAGE'|translate}} <span class="red">* </span> </label>
+                                <select class="form-control select-picker " mobile-select data-style="btn-ttc"
+                                    data-ng-model="goldenpayObj.locale" data-size="5" name="locale" required>
+                                    <option value="{{tmpLocale[1]}}" ng-repeat="tmpLocale in localeList">
+                                        {{tmpLocale[0]}}</option>
+                                </select>
+                                <div ng-show="form['cartStepThree'].$submitted || form['cartStepThree']['locale'].$touched">
+                                    <span class="text-danger" ng-show="form['cartStepThree']['locale'].$error.required"
+                                        translate='LOCALE_IS_REQUIRED'>Locale is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- add select box for card type - Dec 26, 2017 -->
+                        <div class="col-lg-3 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'SELECT_CARD_TYPE'|translate}} <span class="red">* </span> </label>
+                                <select class="form-control select-picker " mobile-select data-style="btn-ttc"
+                                    data-ng-model="goldenpayObj.cardType" data-size="5" name="cardType" required>
+                                    <option value="{{tmpCartType[1]}}" ng-repeat="tmpCartType in cardTypelist">
+                                        {{tmpCartType[0]}}</option>
+                                </select>
+                                <div ng-show="form['cartStepThree'].$submitted || form['cartStepThree']['cardType'].$touched">
+                                    <span class="text-danger" ng-show="form['cartStepThree']['cardType'].$error.required"
+                                        translate='CARD_TYPE_IS_REQUIRED'>Card type is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkbox term_condition bothdetial cardDiv">
+                        <label class="i-checks">
+                            <input type="checkbox" ng-model="term.accept_terms_condition"> <em></em>
+                            {{'BY_CLICKING_THE_CHECK_BOX_YOU_AGREE_TO_THE'|translate}} <a href="javascript:void(0);"
+                                data-toggle="modal" data-target="#term_condition_modal"
+                                class="link-blue">{{'TERMS_AND_CONDITIONS'|translate}}</a> {{'OF_THIS_VISIT'|translate}}
+                        </label>
+                    </div>
+
+                </div>
+
+                <div ng-if="(paymentMethod==='flutterwave')">
+                    <div class="row"
+                        ng-if="cartInfo.payment_at_booking && (groupInfo.copay!='' && groupInfo.copay > 0) ||((clinicInfo.user.fees > 0) && (cartInfo.payment_at_booking===1))">
+                        <!-- add select box for locale language - Dec 26, 2017 -->
+                        <div class="col-lg-3 col-sm-6 col-xs-12 col-lg-offset-3">
+                            <div class="form-group">
+                                <label>{{'EMAIL'|translate}}<span class="red">*</span></label>
+                                <input type="text" class="form-control" placeholder="{{'EMAIL'|translate}}" name="email"
+                                    ng-model="cardForm.email" ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/" required>
+                                <div ng-show="form['cartStepThree'].$submitted || form['cartStepThree']['email'].$touched">
+                                    <span class="text-danger" ng-show="form['cartStepThree']['email'].$error.required"
+                                        translate='EMAIL_IS_REQUIRED'></span>
+                                    <span class="text-danger" ng-show="form['cartStepThree']['email'].$error.pattern"
+                                        translate="ENTER_VALID_EMAIL_ID">Enter valid email ID.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'PHONE_NUMBER'|translate}}<span class="red">*</span></label>
+                                <input type="text" class="form-control" placeholder="{{'PHONE_NUMBER'|translate}}" name="phon_number"
+                                    ng-model="cardForm.phon_number" ng-pattern="/^[0-9]{4,15}$/" required>
+                                <div ng-show="form['cartStepThree'].$submitted || form['cartStepThree']['phon_number'].$touched">
+                                    <span class="text-danger" ng-show="form['cartStepThree']['phon_number'].$error.required"
+                                        translate='PHONE_NUMBER_IS_REQUIRED'></span>
+                                    <span class="text-danger"
+                                        ng-show="(form['cartStepThree']['phon_number'].$invalid && (form.$submitted || form['cartStepThree']['phon_number'].$touched)) && !form['cartStepThree']['phon_number'].$error.required"
+                                        translate="ENTER_A_VALID_PHONE_NUMBER">Enter a valid phone number.</span>
+                                </div>
+                            </div>
+                        </div>
+                
+                
+                    </div>
+                
+                    <div class="checkbox term_condition bothdetial cardDiv">
+                        <label class="i-checks">
+                            <input type="checkbox" ng-model="term.accept_terms_condition"> <em></em>
+                            {{'BY_CLICKING_THE_CHECK_BOX_YOU_AGREE_TO_THE'|translate}} <a href="javascript:void(0);" data-toggle="modal"
+                                 class="link-blue" data-target="#term_condition_modal">{{'TERMS_AND_CONDITIONS'|translate}}</a>
+                            {{'OF_THIS_VISIT'|translate}}
+                        </label>
+                    </div>
+                
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="btn-toolbar">
+        <div class="btn-group bothdetial cardDiv">
+            <button type="submit" class="btn btn-success" ng-click="nextStep('stepThree')" ng-disabled="paymentBtn">
+                {{'NEXT'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="paymentBtn"></em></button>
+        </div>
+        <div class="btn-group bothdetial verifyInsurancebtn" style="display: none;">
+            <button type="submit" ng-click="verifyInsuranceDetail()" class="btn  btn-success" ng-disabled="verifyBtn">
+                {{'VERIFY'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="verifyBtn"></em></button>
+        </div>
+        <div class="btn-group">
+            <a href="javascript:void(0);" ng-if="userRole==='patient'" data-ui-sref="patient.appointment"
+                class="btn btn-warning text-uppercase" translate='CANCEL'> CANCEL </a>
+            <a href="javascript:void(0);" ng-if="userRole==='nurse'" data-ui-sref="nurse.appointment"
+                class="btn btn-warning text-uppercase" translate='CANCEL'> CANCEL </a>
+        </div>
+    </div>
+</form>

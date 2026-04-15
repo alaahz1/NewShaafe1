@@ -1,0 +1,16 @@
+.iframe-popup{
+    @media(min-width:1200px){
+        width:100%;
+        max-width:1170px;
+    }   
+    .modal-header{
+        padding:15px 15px;
+        .close{
+            margin-top:2px;
+        }
+    }
+    .modal-body{
+        padding:15px;
+    }
+   
+}

@@ -1,0 +1,15 @@
+body{
+    &.language-en,&.language-{
+        .auth-header .navbar-default .dropdown .dropdown-menu li a, .auth-header .navbar-default .dropdown .dropdown-menu li button,
+        .innercommon-header .navbar-static-top .rightsection .navbar-nav>li.user.language-dropdown .dropdown-menu li a
+        {
+            font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+        }        
+        .font-md,.text-bold{
+            font-family:$avant-md;
+            font-weight:normal !important;
+        } 
+        font-family:$avant-book;
+        @import "en-language/common/common";       
+    }
+}

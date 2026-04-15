@@ -1,0 +1,184 @@
+<main class="main-content goldenpay-success-page">
+    <div class="fullpage-loader text-center" ng-if="okPageLoader">
+        <div class="table-row">
+            <div class="table-cell">
+                {{'THE_PAGE_IS_LOADING_PLEASE_WAIT' | translate}} <em class="fa fa-spin fa-spinner fa-2x color-fff"></em>
+            </div>
+        </div>
+    </div>
+    <div class="container" ng-if="!okPageLoader">
+        <div ng-if="((success == false) && (errorDetail == false) && (invalidPaymentKey == false))">
+            <div class="inner_section">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3>{{'CARECLIX' | translate}}</h3>
+                    </div>
+                    <div class="panel-body">
+                       
+                            <div>
+                            <div class="">
+                                <h3 class="clinic_name text-capitalize">
+                                    {{myProfileDetail.patients[0].clinic_id.clinic_name}}</h3>
+                                    <div class="mb-20">
+                                           
+                                                <div class="datesearch">
+                                                    <div class="input-group">                                                        
+                                                        <input type="text" data-ng-model="appointment_date.date" ng-readonly="true"
+                                                            uib-datepicker-popup="{{format}}" name="appointment_date" class="form-control"
+                                                            is-open="popup1.opened" datepicker-options="appointmentDateOptions"
+                                                            placeholder="MM/DD/YYYY" ng-required="true" show-button-bar="false" ng-change="selectDate()" >
+                
+                                                        <span class="input-group-btn">
+                                                            <button type="button" class="btn btn-default" ng-click="open1()"><img
+                                                                    src="assets/images/icon-date.png" alt="icon" /></button>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                <!-- <p class="current_date text-center">{{currentSelectedDate}}</p> -->
+                                <div class="alert alert-danger text-center" ng-show="noScheduleFound"
+                                    ng-init="noScheduleFound=((fiveMinslots.length || fifteenMinslots.length || thirtyMinSlotes.length || fortFiveMinSlotes.length || sixtyMinSlotes.length) ? false : true)">
+                                    {{'NO_SCHEDULE_FOUND' | translate}}</div>
+                                <div class="slot-timewrap">
+                                    <div class="slottime" id="slotTime" goldenpay-slot>
+                                        <div class="text-center" ng-show="scheduleLoader"><em
+                                                class="fa fa-spinner fa-2x fa-spin"></em></div>
+                                        <div class="row">
+                                            <div class="innerbox clearfix" ng-if="fiveMinSlotes.length">
+                                                <div class="col-lg-12">
+                                                    <h3>{{'SLOT_TIME' | translate}}: 5 {{'MINUTE_SLOTS' | translate}}
+                                                    </h3>
+                                                </div>
+                                                <div class="col"
+                                                    ng-repeat="(fiveMinIndex, fiveMinslot) in fiveMinSlotes">
+                                                    <a href="javascript:void(0);"
+                                                        ng-click="selectTime(fiveMinslot.slot, 5, fiveMinIndex, fiveMinslot.doctor_schedule_id)"
+                                                        ng-class="currentTime[fiveMinslot.slot + '-' + fiveMinIndex + '-' + 5]+' '+((!checkAppointmentBooked(fiveMinslot.slot, 5)) ? 'booked' : '')">{{fiveMinslot.slot| timeconvert}}
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="innerbox clearfix" ng-if="fifteenMinSlotes.length">
+                                                <div class="col-lg-12">
+                                                    <h3>{{'SLOT_TIME' | translate}}: 15 {{'MINUTE_SLOTS' | translate}}
+                                                    </h3>
+                                                </div>
+                                                <div class="col"
+                                                    ng-repeat="(fifteenMinIndex, fifteenMinslot) in fifteenMinSlotes">
+                                                    <a href="javascript:void(0);"
+                                                        ng-click="selectTime(fifteenMinslot.slot, 15, fifteenMinIndex, fifteenMinslot.doctor_schedule_id)"
+                                                        ng-class="currentTime[fifteenMinslot.slot + '-' + fifteenMinIndex + '-' + 15]+' '+((!checkAppointmentBooked(fifteenMinslot.slot, 15)) ? 'booked' : '')">{{fifteenMinslot.slot| timeconvert}}
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="innerbox clearfix" ng-if="thirtyMinSlotes.length">
+                                                <div class="col-lg-12">
+                                                    <h3>{{'SLOT_TIME' | translate}}: 30 {{'MINUTE_SLOTS' | translate}}
+                                                    </h3>
+                                                </div>
+                                                <div class="col"
+                                                    ng-repeat="(thirtyMinIndex, thirtyMinslot) in thirtyMinSlotes">
+                                                    <a href="javascript:void(0);"
+                                                        ng-click="selectTime(thirtyMinslot.slot, 30, thirtyMinIndex, thirtyMinslot.doctor_schedule_id)"
+                                                        ng-class="currentTime[thirtyMinslot.slot + '-' + thirtyMinIndex + '-' + 30]+' '+((!checkAppointmentBooked(thirtyMinslot.slot, 30)) ? 'booked' : '')">{{thirtyMinslot.slot| timeconvert}}
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="innerbox clearfix" ng-if="fortyfiveMinSlotes.length">
+                                                <div class="col-lg-12">
+                                                    <h3>{{'SLOT_TIME' | translate}}: 45 {{'MINUTE_SLOTS' | translate}}
+                                                    </h3>
+                                                </div>
+                                                <div class="col"
+                                                    ng-repeat="(fortyfiveMinIndex, fortyfiveMinSlot) in fortyfiveMinSlotes">
+                                                    <a href="javascript:void(0);"
+                                                        ng-click="selectTime(fortyfiveMinSlot.slot, 45, fortyfiveMinIndex, fortyfiveMinSlot.doctor_schedule_id)"
+                                                        ng-class="currentTime[fortyfiveMinSlot.slot + '-' + fortyfiveMinIndex + '-' + 45]+' '+((!checkAppointmentBooked(fortyfiveMinSlot.slot, 45)) ? 'booked' : '')">{{fortyfiveMinSlot.slot| timeconvert}}
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="innerbox clearfix" ng-if="sixtyMinSlotes.length">
+                                                <div class="col-lg-12">
+                                                    <h3>{{'SLOT_TIME' | translate}}: 60 {{'MINUTE_SLOTS' | translate}}
+                                                    </h3>
+                                                </div>
+                                                <div class="col"
+                                                    ng-repeat="(sixtyMinIndex, sixtyMinSlot) in sixtyMinSlotes">
+                                                    <a href="javascript:void(0);"
+                                                        ng-click="selectTime(sixtyMinSlot.slot, 60, sixtyMinIndex, sixtyMinSlot.doctor_schedule_id)"
+                                                        ng-class="currentTime[sixtyMinSlot.slot + '-' + sixtyMinIndex + '-' + 60]+' '+((!checkAppointmentBooked(sixtyMinSlot.slot, 60)) ? 'booked' : '')">{{sixtyMinSlot.slot| timeconvert}}
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="hidden" ng-model="appointmentForm.appointment.start_time"
+                                    name="appointment_time" required>
+                                <div class="text-center mt-10"
+                                    ng-show="form['stepOne'].$submitted || form['stepOne']['appointment_time'].$touched">
+                                    <span class="text-danger"
+                                        ng-show="form['stepOne']['appointment_time'].$error.required">{{'TIME_IS_REQUIRED' | translate}}</span>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-toolbar">
+                    <div class="btn-group">
+                        <button type="submit" ng-click="submitAppointment()" class="btn  btn-success"
+                            ng-disabled="paymentBtn"> {{'NEXT' | translate}} <em class="fa fa-spinner fa-1 fa-spin"
+                                ng-show="paymentBtn"></em></button>
+                    </div>
+                    <div class="btn-group">
+                        <a data-ui-sref="patient.doctorListing" class="btn btn-warning"> {{'CANCEL' | translate}} </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-if="(success)">
+            <div class="inner_section">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3><img src="assets/images/booking-confirm.png" alt="icon"> {{'APPOINTMENT_REQUESTED' | translate}} </h3>
+                    </div>
+                    <div class="panel-body if-success text-center">
+                        <img src="assets/images/confirm-icon.png" class="img-responsive center-block" alt="confirm-icon">
+                        <h1>{{'PENDING_APPROVAL' | translate}}</h1>
+                        <h3>{{'APPOINTMENT_IS_BOOKED_FOR' | translate}} <span> {{appointmentTimeInstant}} </span></h3>
+                        <a data-ui-sref="patient.appointment" class="btn btn-info">{{'GO_TO_HOME' | translate}}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-if="(errorDetail)">
+            <div class="inner_section">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3><img src="assets/images/booking-confirm.png" alt="icon"> {{'BOOKING_CANNOT_BE_CONFIRMED' | translate}}
+                        </h3>
+                    </div>
+                    <div class="panel-body if-error text-center">
+                        <h3>{{'PAYMENT_WAS_SUCCESSFUL_BUT_BOOKING_CANNOT_BE_CONFIRMED' | translate}}<br
+                                class="visible-lg"> {{'PLEASE_CONTACT_CLINIC_FOR_FURTHER_ASSISTANCE' | translate}}</h3>
+                        <a data-ui-sref="patient.appointment" class="btn btn-info">{{'GO_TO_HOME' | translate}}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-if="(invalidPaymentKey)">
+            <div class="inner_section">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3><img src="assets/images/booking-confirm.png" alt="icon"> {{'BOOKING_CANNOT_BE_CONFIRMED' | translate}}
+                        </h3>
+                    </div>
+                    <div class="panel-body if-error text-center">
+                        <h3>{{'PLEASE_CONTACT_CLINIC_FOR_FURTHER_ASSISTANCE' | translate}}</h3>
+                        <a data-ui-sref="patient.appointment" class="btn btn-info">{{'GO_TO_HOME' | translate}}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

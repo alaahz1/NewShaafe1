@@ -1,0 +1,213 @@
+.bootstrap-select>select.mobile-device:focus+.dropdown-toggle,
+.bootstrap-select .dropdown-toggle:focus {
+    outline: none !important;
+    outline: 0 !important;
+    outline-offset:  0 !important;
+}
+.bootstrap-select {
+    height: 50px; margin-bottom:0 !important;
+
+    &.disabled{
+        .dropdown-toggle {
+            &.disabled{
+                background-color: #e9ecef !important;
+            }
+        }
+    }
+
+    .dropdown-toggle {
+        font-size: 16px;
+        font-family: 'Gotham-Book';
+        border-color: rgba(color(400),0.64);
+        border-radius: 5px;
+        -webkit-transition: none;
+        -o-transition: none;
+        transition: none;
+        color: color(900);
+        background-color: transparent;
+        padding: 12px 25px 10px 20px;
+        height: 100%;
+        letter-spacing: normal;
+        .caret{
+            background-image:none; @include translate(0,-50%); margin: 0; height: auto; margin-top: 0 !important; width: auto;
+            &:before{content: "\e900";font-family: 'icomoon'; color: color(400); font-size:12px; vertical-align: middle;}
+        }
+        &.btn-light {
+            border-color: #CED4DA !important;
+        }
+
+        .filter-option-inner {
+            padding-right: 0px;
+        }
+
+        &:hover,
+        &:focus,
+        &:active:focus,
+        &:active,
+        &:active:hover,
+        &:not(:disabled),
+        &:not(.disabled):active {
+            background-color: transparent !important;
+            box-shadow: none !important;
+            outline: none !important;
+            color: color(100);
+            outline: 0 !important;
+            outline-offset:  0 !important;
+        }
+
+        .filter-option-inner-inner,.filter-option {
+            color: color(600);
+            @include text-overflow(); font-weight:normal;
+            display: inline-block;
+            width: 100%;
+            padding-right: 5px;
+        }
+        .filter-option {padding-right: 0;}
+
+        &:after {
+            content: "\e900";
+            font-family: 'icomoon';
+            vertical-align: middle;
+            right: 0px;
+            border: none;
+            position: relative;
+            color: color(400);
+            top: 0;
+            font-size: 12px; display: none;
+        }
+
+        &.bs-placeholder {
+            .filter-option-inner-inner {
+                color: color(400);
+            }
+        }
+    }
+
+    .no-results{
+        margin: 0;
+        padding: 10px 20px;
+    }
+
+    // when show class add
+    &.form-control {
+        z-index: initial;
+    }
+    .dropdown-menu {
+        .inner{
+            li{
+                a {padding: 10px 15px 8px;font-size: 15px;}
+            }
+        }
+
+    }
+    &.show,&.open {
+        .dropdown-toggle {
+            border-color: color(500);
+           border-radius:5px 5px 0 0;
+            &.btn-light {
+                border-color: color(500) !important;
+            }
+        }
+
+        .dropdown-menu {
+           min-width: 100% !important;border-color: color(500);border-radius: 0 0 5px 5px;width: 100%;background-color: color(50);margin-top: 0px;padding: 0;border-top: 0;z-index: 991;
+            ul {
+                display: block !important; max-height: 150px;
+            }
+
+            .bs-searchbox{
+                .form-control{
+                    padding: 10px 15px;
+                    height: 45px;
+                }
+            }
+
+            .inner {
+                li {
+
+                    &.active,
+                    &:active,
+                    &.selected {
+                        a {
+                           background-color: color(500);
+                            color: color(50);
+
+                            span {
+                                top: 10px;
+                            }
+                        }
+                    }
+
+                    a {
+                        padding: 10px 15px 8px;
+                        font-size: 15px;
+                        white-space: normal;
+                        line-height: normal;
+                        @include transition(.3s);
+
+                        &:focus {
+                            outline: none !important;
+                        }
+
+                        &:hover,
+                        &.active,
+                        &:active {
+                            background-color: color(500);
+                            color: color(50);
+
+                            span {
+                                top: 10px;
+                            }
+                        }
+
+                        span{
+                            white-space: nowrap;
+                            overflow: hidden; 
+                            text-overflow:ellipsis;
+                            width: 100%; margin-right: 0 !important;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // when dropup class add
+    &.dropup {
+        .dropdown-menu.show {
+            >.inner.show {
+                border-top: 1px solid color(500);
+            }
+        }
+        &.show{
+            .dropdown-toggle {
+                border-radius: 0 0 5px 5px;
+            }
+
+            .dropdown-menu {
+                padding: 0;
+                margin-bottom: 0;
+                border-bottom: 0;
+                border-top: 0;
+                border-radius:5px 5px 0 0px;
+            }
+        }
+    }
+    @include media-breakpoint-down(lg){
+       height: 44px;
+       .dropdown-toggle {
+            font-size: 15px;
+            padding:9px 15px 8px;
+        }
+    }
+    @include media-breakpoint-down(sm){
+       height: 40px;
+       .dropdown-toggle {
+            padding:9px 15px;
+            &:after{top: 1px;}
+        }
+    }
+}
+.bootstrap-select:not([class*="col-"]):not([class*="form-control"]):not(.input-group-btn),.bootstrap-select:not([class*=span]):not([class*=col-]):not([class*=form-control]):not(.input-group-btn) {
+    width: 100%;
+    }

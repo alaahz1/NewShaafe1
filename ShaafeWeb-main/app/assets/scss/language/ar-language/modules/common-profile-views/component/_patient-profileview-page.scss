@@ -1,0 +1,28 @@
+&.patient-profileview-page{
+    .profiletop_view{
+        .add-depdents{
+            position:absolute;right:20px;top:30px;
+        }
+    }
+    .dependent-view{
+       position:relative;margin-top:30px;
+        h2{
+            margin-top:0px;font-size:20px;margin-bottom:20px;
+        }        
+    }
+    @media(max-width:$screen-xs-max){
+        .profiletop_view{
+            .add-depdents{
+                position:relative;right:00px;top:0px; 
+                .btn{
+                    padding:7px 29px;font-size:13px;
+                }
+            }
+        }
+        .dependent-view{            
+            h2{
+                font-size:17px;
+            }            
+        }
+    }
+}

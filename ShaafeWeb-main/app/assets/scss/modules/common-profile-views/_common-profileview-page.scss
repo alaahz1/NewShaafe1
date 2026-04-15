@@ -1,0 +1,670 @@
+.common-profileview-page{
+    @import "component/patient-profileview-page";
+    @import "component/order-tab";
+    &.patient-profile-page{
+        padding-top:0px;
+    }
+    .profile_name{
+        font-size:20px;color:$nav-text;margin-top:0px;margin-bottom:15px;font-weight:bold;
+        text-transform:capitalize;
+    }
+    .profiletop_view{
+        border:1px solid $border-color;position:relative;min-height:197px;background-color:#fff;padding:20px;padding-left:195px;border-bottom:2px solid #399FD9;
+        &.doctor{
+            padding-top:50px;min-height:188px;
+        }
+        h2{
+            margin-top:10px;font-weight:bold;font-size:26px;text-transform: capitalize;
+        }
+        p{
+            color:#858585;font-size:16px;height:25px;
+        }
+        .user-pic{
+            position:absolute;left:20px;top:20px;
+            .image{
+                position:relative;
+                .img-responsive{
+                    border:1px solid #DFDFDF;width:140px;height:140px;
+                }
+                .age{
+                    background: $color-green;border-radius:15px;bottom:-4px;color:#fff;font-weight:bold;
+                    font-size: 12px; height: 26px; left: 50%; margin-left: -30px; line-height: 26px;position:absolute;text-align:center;width:66px;
+                }
+            }
+        }
+        .nav-tabs {
+            border-bottom: none;margin-top:10px;
+            li{
+                display:inline-block;float:none;
+                @media(min-width:767px){
+                    margin:5px 0;
+                }                
+                a{
+                    background:#E2E9F1;font-size:16px;
+                    font-weight:bold;
+                    color:#333;padding:13px 40px;text-align:center;
+                    border-radius:3px;margin-right:6px;border-color:#E2E9F1;text-transform:uppercase;
+                    &:hover{
+                        border-color:#E2E9F1;
+                    }
+                    
+                }
+                &.active{
+                    a{
+                        background:$color-green;color:$color-white;border-color:$color-green;                       
+                    }  
+                }
+                &:last-child{
+                    a{
+                        margin-right:0px;
+                    }
+                }
+            }            
+        }       
+        &.doctor_patient_profiletop-view{
+            .nav-tabs{
+                li{
+                    a{
+                        padding:13px 33px;                        
+                    }
+                }
+            }            
+        }
+        &.clinic_patient_profiletop-view{
+            .nav-tabs{
+                li{
+                    a{
+                        padding:13px 40px;
+                    }
+                }
+            }  
+        }
+        @media(min-width:1400px)and(max-width:1699px){
+            .nav-tabs{
+                li{
+                    a{
+                        padding:13px 21px;font-size:14px; 
+                    }
+                }
+            } 
+            &.doctor_patient_profiletop-view{
+                .nav-tabs{
+                    li{
+                        a{
+                            padding:13px 21px; 
+                        }
+                    }
+                } 
+            }
+            &.clinic_patient_profiletop-view{
+                .nav-tabs{
+                    li{
+                        a{
+                            padding:13px 25px;
+                        }
+                    }
+                }  
+            }
+        }
+        @media(min-width:1200px)and(max-width:1400px){
+            padding:20px 20px 20px 180px;
+            &.doctor{
+                min-height:178px;
+            }
+            .user-pic .image .img-responsive{
+                width:130px;height:130px;
+            }
+            .nav-tabs{
+                li{
+                    a{
+                        padding:13px 12px; font-size:13px;
+                    }
+                }
+            } 
+            &.doctor_patient_profiletop-view{
+                .nav-tabs{
+                    li{
+                        a{
+                            padding:13px 16px; 
+                        }
+                    }
+                } 
+            }
+            &.clinic_patient_profiletop-view{
+                .nav-tabs{
+                    li{
+                        a{
+                            padding:13px 22px;
+                        }
+                    }
+                }  
+            }
+        }
+        @media(min-width:$screen-md-min)and(max-width:$screen-md-max){
+            padding:20px 20px 20px 180px;min-height:190px;
+            &.doctor{
+                min-height:178px;
+            }
+            .user-pic .image .img-responsive{
+                width:130px;height:130px;
+            }
+            .nav-tabs{
+                li{
+                    a{
+                        padding:10px 18px;font-size:15px; 
+                    }
+                }
+            } 
+            &.doctor_patient_profiletop-view{
+                .nav-tabs{
+                    li{
+                        a{
+                            padding:11px 16px;font-size:14px; 
+                        }
+                    }
+                } 
+            }
+            &.clinic_patient_profiletop-view{
+                .nav-tabs{
+                    li{
+                        a{
+                            padding:11px 24px;font-size:14px;
+                        }
+                    }
+                }  
+            }
+        }
+        @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+            padding:53px 20px 20px 180px;min-height:190px;
+            h2{
+                font-size:23px;
+            }
+            p{
+                font-size:14px;
+            }
+            &.doctor{
+                min-height:178px;
+            }
+            .user-pic .image .img-responsive{
+                width:130px;height:130px;
+            }
+            .nav-tabs{
+                margin-left:-163px;margin-top:40px;
+                li{
+                    a{
+                        font-size:14px;padding:10px 15px;
+                    }
+                }
+            } 
+            &.doctor_patient_profiletop-view{
+                .nav-tabs{
+                    li{
+                        a{
+                            padding:11px 12px;font-size:14px; 
+                        }
+                    }
+                } 
+            }
+            &.clinic_patient_profiletop-view{
+                .nav-tabs{
+                    li{
+                        a{
+                            padding:11px 18px;font-size:14px;
+                        }
+                    }
+                }  
+            }
+        }
+        @media(max-width:$screen-xs-max){
+            min-height:0px;text-align:center;border: 0 none;margin: 0 -15px 30px;padding:25px 0px 0;
+            box-shadow:0 7px 15px -4px rgba(135, 161, 211, 0.3);
+            h2{
+                font-size:16px;line-height:24px;margin-bottom:5px;padding:0 15px;
+            }
+            p{
+                font-size:12px;padding:0 15px;height:auto;
+            }
+            &.doctor{
+                min-height:0px;
+            }
+            .user-pic {
+                position:relative;left:0px;top:0px;margin-bottom:27px;
+                .image{
+                    .img-responsive{
+                        width:100px;height:100px;border:0px;box-shadow:0 4px 35px 0 rgba(135, 161, 211, 0.7);
+                    }
+                    .age{
+                        font-size: 12px;height:24px;left:50%;line-height:26px;margin-left:-27px;width:55px;
+                    }
+                } 
+            }
+            .nav-tabs{
+                margin-left:0px;margin-top:5px;white-space:nowrap;width:100%;overflow-x:auto;overflow-y:hidden;
+                li{
+                    float:none;display:inline-block;
+                    a{
+                        padding:15px 20px 10px;font-size:15px;border-radius:0px;background-color:transparent;border:0px;border-bottom:4px solid transparent;
+                    }
+                    &.active{
+                        a{
+                            background-color:transparent;color:$color-blue;border-bottom-color:$color-blue;  
+                        }
+                    }
+                }
+            }
+            &.doctor{
+                padding:25px 15px 15px;
+                h2,p{padding:0px;}
+            }
+            &.doctor_patient_profiletop-view{
+                padding:25px 0px 0;                 
+                .nav-tabs{
+                    li{
+                        a{
+                            font-size:15px;padding:15px 20px 10px; 
+                        }
+                    }
+                } 
+            }
+            &.clinic_patient_profiletop-view{
+                h2,p{padding:0px;}
+                .nav-tabs{
+                    li{
+                        a{
+                            padding:15px 20px 10px;
+                        }
+                    }
+                }  
+            }
+        }
+    }
+    .profileview{
+        border:1px solid $border-color;position:relative;background-color:#fff;padding:30px 20px;margin-top:30px;
+        a.edit {
+            background:#E2E9F1;border-radius:20px;color:#333333;display:inline-block;text-decoration:none;
+            position:absolute;right:20px;top:40px;font-size:13px;padding:9px 20px;font-weight:bold;z-index: 5;                  
+        }        
+        .common_section{
+            @include make-md-column(6);
+            .heading{
+                color:#212101;font-size:20px;margin-bottom:30px;font-weight: bold;text-transform: uppercase;
+                img{
+                    margin-top:-10px;margin-right:15px;max-width:25px;
+                }
+            }
+            .timeline-centered{
+                position:relative;margin-bottom:0px;padding-left:43px;
+                &:after{
+                    clear: both;
+                }
+                &:before{
+                    content:''; display: table; position: absolute; display: block; width: 2px; background: #efefef; top: 0px; bottom: 26px;  margin-left: 6px;
+                }
+                .timeline-entry{
+                    position:relative;margin-top:10px;margin-bottom:0px;clear: both;
+                    &:before,&:after{
+                        content: " "; display: table;clear: both;
+                    }
+                    .timeline-entry-inner {
+                        position:relative;
+                        &:after,&:before{
+                            content: " "; display: table;
+                        }
+                        .timeline-time{
+                            position:absolute;left:-100px;text-align:right;padding:10px;
+                            -webkit-box-sizing: border-box;-moz-box-sizing:border-box;box-sizing:border-box;
+                            > span {
+                                display: block;
+                                &:first-child{
+                                    font-size: 15px; font-weight: bold;
+                                }
+                                &:last-child{
+                                    font-size: 12px;
+                                }
+                            }
+                        }
+                        .timeline-icon{
+                            background:#fff;color:#737881;display: block; width: 17px; height: 17px;-webkit-background-clip: padding-box; -moz-background-clip: padding;
+                            background-clip:padding-box;-webkit-border-radius:20px;-moz-border-radius:20px;border-radius:20px;text-align:center;line-height:14px;font-size:15px; float: left;
+                            &.bg-success{
+                                color: #fff; border:solid 1px $border-color;margin-left:-2px;
+                                &::before{
+                                    content: "";display:inline-block;height:7px;left:3px;position:absolute;top:5px;width: 7px; -moz-border-radius: 7px;-webkit-border-radius:7px;
+                                    border-radius:7px;background-color:$border-color;
+                                }
+                            }
+                        }
+                        .timeline-label{
+                            position:relative;padding:0 0 10px;margin-left:30px;margin-top:-2px;font-size:15px;
+                            @media(min-width:767px){
+                                display:table;
+                            }
+                            label{
+                                vertical-align:top;color:#444444;                                
+                                /*                                @media(min-width:767px){
+                                                                   display:table-cell;max-width:265px;min-width:265px;
+                                                                }*/
+                                @media(min-width:$screen-md-min)and(max-width:$screen-md-max){
+                                    min-width:200px;max-width:200px;
+                                }
+                            }
+                            .timeline-value {
+                                padding-left:5px;
+                                &.split-text{
+                                    word-wrap: break-word;word-break: break-all;
+                                }
+                                @media(min-width:767px){
+                                    display:table-cell;min-width:200px;
+                                }
+                                p{
+                                    color:#8893A0;
+                                }
+                            }
+                        }
+                    }
+                }               
+            }
+            &.basic-profile{
+                .timeline-centered{
+                    .timeline-entry{
+                        .timeline-entry-inner{
+                            .timeline-label{
+                                label{
+                                    max-width:180px;min-width:180px;
+                                    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+                                        max-width:265px;min-width:265px;
+                                    }
+                                }
+                                .timeline-value{
+                                    width:308px;
+                                    @media(max-width:$screen-xs-max){
+                                        width:auto;
+                                    }
+                                }
+                            } 
+                        } 
+                    } 
+                }                 
+            }
+        }        
+        &.doctorprofileview{
+            .common_section {
+                &.contact-detail{
+                    .timeline-centered{
+                        .timeline-entry{
+                            .timeline-entry-inner{
+                                .timeline-label{                                   
+                                    label{
+                                        max-width: 204px;min-width: 204px;
+                                    }
+                                }
+                                @media(min-width:1200px)and(max-width:1400px){
+                                    .timeline-label{                                   
+                                        label{
+                                            max-width:190px;min-width:190px;
+                                        }
+                                    } 
+                                }
+                            } 
+                        } 
+                    } 
+                }
+            }
+        }
+        &.cartpatient-view{
+            .common_section {
+                &.contact-detail{
+                    .timeline-centered{
+                        .timeline-entry{
+                            .timeline-entry-inner{
+                                .timeline-label{                                   
+                                    label{
+                                        max-width:none;min-width:265px;
+                                    }
+                                }
+                                @media(min-width:1200px)and(max-width:1400px){
+                                    .timeline-label{                                   
+                                        label{
+                                            max-width:190px;min-width:190px;
+                                        }
+                                    } 
+                                }
+                            } 
+                        } 
+                    } 
+                }
+            }
+        }
+        &.clinicprofileview{
+            .common_section {
+                &.contact-detail{
+                    .timeline-centered{
+                        .timeline-entry{
+                            .timeline-entry-inner{
+                                .timeline-label{                                   
+                                    label{
+                                        max-width:180px;min-width:180px;
+                                    }
+                                }
+                                @media(min-width:1200px)and(max-width:1400px){
+                                    .timeline-label{                                   
+                                        label{
+                                            max-width:190px;min-width:190px;
+                                        }
+                                    } 
+                                } 
+                            } 
+                        } 
+                    } 
+                }
+            }
+        }
+        &.admin_clinicprofileview{
+            .common_section {
+                &.contact-detail{
+                    .timeline-centered{
+                        .timeline-entry{
+                            .timeline-entry-inner{
+                                .timeline-label{                                   
+                                    label{
+                                        max-width:180px;min-width:180px;
+                                    }
+                                } 
+                            } 
+                        } 
+                    } 
+                }
+            }
+        }
+        @media(min-width:1400px)and(max-width:1600px){
+            .common_section {
+                &.contact-detail{
+                    .timeline-centered{
+                        .timeline-entry{
+                            .timeline-entry-inner{
+                                .timeline-label{                                   
+                                    .timeline-value{
+                                        min-width:161px;
+                                    }
+                                } 
+                            } 
+                        } 
+                    } 
+                } 
+            } 
+        }
+        @media(max-width:1599px){
+            .common_section {                
+                .timeline-centered{
+                    padding-left:4px;
+                    .timeline-entry{
+                        .timeline-entry-inner{
+                            .timeline-label{
+                                font-size:15px;
+                            }
+                        }
+                    }
+                }                
+            } 
+        }
+        @media(max-width:$screen-xs-max){
+            background-color: transparent;border: 0 none;margin-top:0px;padding: 0;            
+            .common_section{
+                .heading{
+                    font-size:17px;margin-top:6px;
+                    img{
+                        margin-right: 10px;margin-top: -5px;max-width: 16px;
+                    }
+                }
+                .timeline-centered{                    
+                    .timeline-entry{
+                        margin-top:0px;
+                        .timeline-entry-inner{
+                            .timeline-label{
+                                font-size:15px;
+                                .timeline-value{
+                                    p{
+                                        font-size:13px; margin-bottom: 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }            
+        }
+    }
+    .tab-content{
+        @import "component/questionnair-tab/questionnair_tab";
+        .showupload-tab{
+            padding-top:30px;
+        }
+        .survey-tab{
+            h2 {
+                color:#666666;font-size:24px;
+            }
+            .inner_section{
+                background:$color-white;border:solid 1px $border-color;padding:30px;margin-top:15px;position: relative;
+                ul{
+                    li{
+                        font-weight:bold;                  
+                        .question{
+                            color:#333333;font-size:18px;margin-bottom:5px;
+                        }
+                        .ans{
+                            color:#666666;
+                            span{
+                                color:#333333;
+                            }
+                        }
+                        &+li{
+                            margin-top:20px;
+                        }
+                    }
+
+                }
+            }
+        }
+        .fileupload-tab{
+            .file-upload{
+                margin:45px 0;
+                #drop_zone{
+                    padding:45px 15px;
+                    .overlay{
+                        background:rgba(0, 0, 0, 0.5);color: #fff;height:100%;position:absolute;width:100%;z-index:2;top:0px;
+                        .fa {
+                            margin-top:-16px;position:absolute;top:50%;left:48%;
+                        }
+                    }
+                    .drag-text{
+                        font-size:16px;color:#999999;display:block;padding-top:0px;
+                        font-weight:bold;
+                        strong{
+                            color:$color-blue;
+                        }
+                    }
+                    output{
+                        display:block;text-align: center;
+                    }
+                }                
+            }
+        }        
+        .radiology-tab{
+            .radiology-view{
+                border:1px solid $border-color;position:relative;background-color:#fff;padding:30px 20px;margin-top:30px;
+            }
+        }
+        .patientportal-tab{
+            .patientportal-view{
+                margin-top:30px;                
+            }
+        }
+        .preferredpharmacy-tab{
+            .innerbox{
+                margin-top:30px;
+                .head{
+                    @include flexbox();@include justify-content(flex-end);@include align-items(center);
+                    margin-bottom:20px;
+                    .searchbox{
+                        width:432px;margin-right:10px;
+                        .input-group{
+                            .form-control,.btn{
+                                height:40px;
+                            }
+                        }
+                    }
+                    .btn-toolbar{
+                        .btn-group{
+                            .btn{
+                                height:40px;@include flexbox();@include align-items(center);
+                            }
+                        }
+                    }                    
+                }                
+            }
+        }
+    }   
+    @media(min-width:1200px)and(max-width:1400px){
+        padding:32px 0;
+    }
+    @media(min-width:$screen-md-min)and(max-width:$screen-md-max){
+        padding:30px 0;
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        padding:30px 0;        
+        .tab-content{
+            .fileupload-tab{
+                .file-upload {
+                    margin:25px 0;                    
+                }    
+            }
+        } 
+    }
+    @media(max-width:$screen-xs-max){
+        padding-top:0px !important;
+        .fa-spinner{
+            margin-top:15px;
+        }
+        .profileview{
+            a.edit{
+                font-size:12px;top:0px;right:0px;padding:5px 14px;
+            }
+        }
+        .profile_name {
+            font-size: 18px;font-weight:bold;margin-bottom:8px;display:none;
+        }
+        .tab-content{            
+            .fileupload-tab{
+                .file-upload {
+                    margin: 20px 0;
+                    #drop_zone{
+                        padding:25px 15px;height:auto;
+                        .drag-text{
+                            font-size:15px;
+                        }
+                    }
+                }    
+            }            
+        } 
+    }
+}

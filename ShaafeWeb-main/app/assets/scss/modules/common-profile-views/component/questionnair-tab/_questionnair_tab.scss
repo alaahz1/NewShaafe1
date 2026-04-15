@@ -1,0 +1,836 @@
+.questionnaire-tab{
+    .panel-default{
+        box-shadow:none;border-radius:0px;border-color:$border-color;margin-top:30px;border: 1px solid $border-color;margin-bototm:0px;box-shadow:none;
+        .panel-heading{
+            background-color:transparent;border-radius:0px;border-bottom:solid 1px $border-color; padding:20px 15px;text-align: center;
+            h3{
+                color:#6C6C6C; font-size: 24px;font-weight:bold;margin: 0px;
+                img{
+                    margin-right:5px;
+                }
+            }
+        }  
+        .panel-body{
+            padding:0px;
+            .firstrow{
+                .subheading{
+                    padding:15px 20px;border-bottom:1px solid $border-color;
+                    h2{
+                        color:#666666;font-size: 22px;margin:0px;
+                    }
+                }
+                .innerbox{
+                    padding:15px 20px;
+                    .col{
+                        @include make-sm-column(4);@include make-lg-column(3);
+                        .form-group{
+                            label{
+                                font-size:15px;color:#393939;
+                            }
+                            p{
+                                color:#666666;background-color:#F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                            }
+                        }
+                    }
+                }
+            }
+            .secondrow{
+                .subheading{
+                    padding:15px 20px;border-bottom:1px solid $border-color;border-top:1px solid $border-color;
+                    h2{
+                        color:#393939;font-size:18px;font-weight:bold;margin:0px;
+                    }
+                }
+                .innerbox{
+                    padding:15px 20px;
+                    .innerheading{
+                        font-size:15px;font-weight:bold;color:#393939;margin-bottom:15px
+                    }
+                    .one{                                
+                        .new_custom_checkbox{
+                            label{
+                                font-size: 12px;color:#666666;
+                            }
+                        }
+                    }
+                    .two{
+                        margin-top:20px;
+                        .new_custom_checkbox{
+                            .col-f{
+                                @include make-md-column(3);
+                                .form-group{
+                                    .checkbox{
+                                        margin-bottom:3px; 
+                                        label{
+                                            font-size: 12px;color:#666666;
+                                        }
+                                    }
+                                    p{
+                                        color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                                    }
+                                }
+                            }                                    
+                        }
+                    }
+
+                }
+            }
+            .thirdrow{
+                border-bottom:1px solid $border-color;border-top:1px solid $border-color;
+                .innerbox{
+                    padding:15px 20px;
+                    .innerheading{
+                        font-size:15px;font-weight:bold;color:#393939;margin-bottom:15px;
+                    }
+                    p.show{
+                        color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                    }
+                }
+            }
+            .fourthrow{
+                border-bottom:1px solid $border-color;
+                .innerbox{
+                    padding:15px 20px;
+                    .innerheading{
+                        font-size:15px;font-weight:bold;color:#393939;margin-bottom:15px;
+                    }
+                    .table-responsive{
+                        .table{
+                            margin-bottom:0px;
+                            thead{
+                                th{
+                                    border:none;color: #666666;font-size: 12px;
+                                }
+                            }
+                            tbody{
+                                td{
+                                    border:none;
+                                    p{
+                                        color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                                    }
+                                }
+                            }
+                        }
+                    }                            
+                }
+            }
+            .fifthrow{
+                border-bottom:1px solid $border-color;
+                .innerbox{
+                    padding:15px 20px;
+                    .innerheading{
+                        font-size:15px;font-weight:bold;color:#393939;margin-bottom:15px;
+                    }
+                    .table-responsive{
+                        .table{                                   
+                            thead{
+                                th{
+                                    border:none;color: #666666;font-size: 12px;
+                                }
+                            }
+                            tbody{
+                                td{
+                                    border:0px;
+                                    p{
+                                        color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                                    } 
+                                }
+                            }
+                        }
+                    }                           
+                    label{
+                        color:#666666;font-size:12px;font-size:13px;
+                    } 
+                    .commoncheck-wrap {
+                        display:inline-block; width:180px; vertical-align: middle; margin-left:10px;
+                        .common-chk{
+                            display: block; width: 50%; float:left; margin-left: -1px;     
+                            input[type=radio] {display: none;}
+                            label{
+                                border:solid 1px $border-color; width:100%; padding:8px 12px; background:#FFF; color:#666666;font-size:11px;text-align: center; cursor:pointer;
+                                &:before { content:"";display: inline-block; position:  absolute;left: 0; background-color:#FFF;}                 
+                            }
+                            input[type=radio]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;}                
+                            input[type=checkbox] {display: none;}                
+                            input[type=checkbox]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;} 
+                        }
+                    }
+                }
+            }
+            .sixthrow{
+                border-bottom:1px solid $border-color;
+                .innerbox{
+                    padding:15px 20px;
+                    .innerheading{
+                        font-size:15px;font-weight:bold;color:#393939;margin-bottom:15px;
+                    }
+                    .table-responsive{
+                        .table{
+                            margin-bottom:0px;
+                            thead{
+                                th{
+                                    border:none;color: #666666;font-size:12px;
+                                }
+                            }
+                            tbody{
+                                td{
+                                    border:none;
+                                    p{
+                                        color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                                    } 
+                                }
+                            }
+                        }
+                    }                            
+                }
+            }
+            .seventhrow{
+                border-bottom:1px solid $border-color;
+                .innerbox{
+                    padding:15px 20px;
+                    .innerheading{
+                        font-size:15px;font-weight:bold;color:#393939;margin-bottom:15px;
+                    }
+                    .table-responsive{
+                        .table{
+                            margin-bottom:0px;
+                            thead{
+                                th{
+                                    border:none;color: #666666;font-size: 12px;
+                                }
+                            }
+                            tbody{
+                                td{
+                                    border:none;
+                                    p{
+                                        color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                                    }
+                                }
+                            }
+                        }
+                    }                            
+                }
+            }
+            .eightrow{
+                border-bottom:1px solid $border-color;
+                .innerbox{
+                    .subheading{
+                        padding:15px 20px;
+                        h2{
+                            color:#393939;font-size:20px;font-weight:bold;margin-top:0px;margin-bottom:5px;
+                        }
+                        .innerheading{
+                            font-size:16px;color:#666666;margin-bottom:15px;margin-bottom:0px;
+                        }
+                    }
+                    .common-boxes{
+                        border-top:1px solid $border-color;
+                        padding:15px 20px;
+                        .innerheading{
+                            font-size:14px;font-weight:bold;color:#393939;margin-bottom:15px;
+                        }
+                        .form-control{
+                            height:36px;
+                        }
+                        .new_custom_checkbox{
+                            label{
+                                font-size: 12px;color:#666666;
+                            }
+                        }
+                        &.alcohol-box{
+                            .yesno_choose{
+                                margin-bottom:15px;
+                                label{
+                                    color:#666666;font-size:12px;font-size:13px;
+                                }
+                            }
+                            .col{
+                                margin-right: 10px;width: 120px;display:inline-block;
+                                label{
+                                    color:#666666;font-size:12px;font-size:13px;
+                                }
+                                p{
+                                    color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                                }
+                            }
+                        }
+                        .col-age{
+                            @include make-sm-column(2);
+                            label{
+                                color:#666666;font-size:12px;font-size:13px;
+                            }
+                            p{
+                                color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                            }
+                        }
+                        .col-health{
+                            @include make-sm-column(10);
+                            label{
+                                color:#666666;font-size:12px;font-size:13px;
+                            }
+                            p{
+                                color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                            }
+                        } 
+                        .table-responsive{
+                            .table{
+                                thead{
+                                    th{
+                                        border:none;color: #666666;font-size:12px;
+                                    }
+                                }
+                                tbody{
+                                    td{
+                                        border:none; 
+                                        p{
+                                            color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        &.exercise{
+                            .yesno_choose{
+                                margin-bottom:15px;
+                                label{
+                                    color:#393939;font-size:12px;font-size:13px;
+                                }
+                            }
+                        }
+                        &.sibling{
+                            .commoncheck-wrap{
+                                margin-left:0px;
+                            }
+                        }
+                    }
+                    .commoncheck-wrap {
+                        display:inline-block; width:180px; vertical-align: middle; margin-left:10px;
+                        .common-chk{
+                            display: block; width: 50%; float:left; margin-left: -1px;     
+                            input[type=radio] {display: none;}
+                            label{
+                                border:solid 1px $border-color; width:100%; padding:8px 12px; background:#FFF; color:#666666;font-size: 11px;text-align: center; cursor:pointer;
+                                &:before { content:"";display: inline-block; position:  absolute;left: 0; background-color:#FFF;}                 
+                            }
+                            input[type=radio]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;}                
+                            input[type=checkbox] {display: none;}                
+                            input[type=checkbox]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;} 
+                        }
+                    }
+                } 
+            }
+            .ninthrow{
+                .subheading{
+                    padding:15px 20px;border-bottom:1px solid $border-color;
+                    h2{
+                        color:#393939;font-size:20px;font-weight:bold;margin-top:0px;margin-bottom:0px;line-height:27px;
+                    }
+                    .innerheading{
+                        font-size:16px;margin-bottom:15px;margin-bottom:0px;
+                    }
+                }
+                .innerbox{
+                    padding:15px 20px;
+                    .innerheading{
+                        font-size:16px;color:#393939;margin-bottom:15px;
+                    }
+                    .col-f{
+                        @include make-sm-column(4);
+                        .form-group{
+                            .checkbox{
+                                margin-bottom:3px; 
+                                label{
+                                    font-size: 12px;color:#666666;
+                                }
+                            }
+                            p{
+                                color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                            }                                                                              
+                        }
+                    }
+                }
+            }
+            .tenthrow{
+                .subheading{
+                    padding:15px 20px;border-bottom:1px solid $border-color;
+                    h2{
+                        color:#393939;font-size:17px;margin-top:0px;margin-bottom:5px;line-height: 24px;
+                    }
+                    .innerheading{
+                        font-size:14px;color:#666666;margin-bottom:15px;margin-bottom:0px;
+                    }
+                }
+                .innerbox{
+                    padding: 15px 20px;
+                    .questdiv{
+                        padding-left:25px;position:relative;margin:5px 0;
+                        .counter{
+                            position:absolute;left:0px;top:0px;font-size:14px;font-weight:700;
+                        }
+                        .quest{
+                            display:block;margin-bottom:8px;
+                        }
+                        .commoncheck-wrap {
+                            display:inline-block; width:180px; vertical-align: middle;
+                            .common-chk{
+                                display: block; width: 50%; float:left; margin-left: -1px;     
+                                input[type=radio] {display: none;}
+                                label{
+                                    border:solid 1px $border-color; width:100%; padding:8px 12px; background:#FFF; color:#666666;font-size:11px;text-align: center; cursor:pointer;
+                                    &:before { content:"";display: inline-block; position:  absolute;left: 0; background-color:#FFF;}                 
+                                }
+                                input[type=radio]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;}                
+                                input[type=checkbox] {display: none;}                
+                                input[type=checkbox]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;} 
+                            }
+                        }
+
+                    }
+                }
+                @media(max-width:1399px){
+                    .subheading{
+                        h2{
+                            font-size:17px;
+                        }
+                        .innerheading{
+                            font-size: 14px;
+                        }
+                    }
+                    .innerbox{
+                        .questdiv .quest{
+                            font-size: 13px;
+                        }
+                    }
+                }
+                @media(max-width:$screen-xs-max){
+                    .subheading{
+                        padding:15px;
+                        h2{
+                            font-size: 14px;
+                            line-height: 20px;
+                        }
+                        .innerheading{
+                            font-size:13px;
+                        }
+                    }
+                    .innerbox{
+                        padding:15px;
+                        .questdiv{
+                            .counter{
+                                font-size: 12px
+                            }
+                            .quest{
+                                font-size: 12px;
+                            }  
+                        } 
+                    }
+                }
+            }
+            .eleventhrow{
+                .subheading{
+                    padding:15px 20px;border-bottom:1px solid $border-color;
+                    h2{
+                        color:#393939;font-size:20px;margin-top:0px;margin-bottom:5px;line-height: 24px;
+                    }
+                    .innerheading{
+                        font-size:16px;color:#666666;margin-bottom:15px;margin-bottom:0px;
+                    }
+                }
+                .innerbox{
+                    padding: 15px 20px;
+                    .innerheading{
+                        font-size: 15px;font-weight: bold;color: #393939;margin-bottom: 15px
+                    }
+
+                    .table-responsive{
+                        .table{
+                            thead{
+                                th{
+                                    border:none;color: #666666;font-size: 12px;
+                                }
+                            }
+                            tbody{
+                                td{
+                                    border:none;vertical-align: middle;
+                                    p{
+                                        color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                                    } 
+                                }
+                            }
+                        }
+                        @media(min-width:1200px){
+                            overflow:visible;
+                        }
+                    }                    
+                    .onediv{
+                        overflow: hidden;width:366px;padding-left: 5px;
+                    }
+                    .new_custom_checkbox{
+                        margin-top:6px;float: left;width: 130px;
+                    }
+                    .commoncheck-wrap {
+                        display:inline-block; width:180px; vertical-align: middle;float: left;
+                        margin-right: 14px;
+                        .common-chk{
+                            display: block; width: 50%; float:left; margin-left: -1px;     
+                            input[type=radio] {display: none;}
+                            label{    margin-bottom: 0;
+                                      border:solid 1px $border-color; width:100%; padding:8px 12px; background:#FFF; color:#666666;font-size:11px;text-align: center; cursor:pointer;
+                                      &:before { content:"";display: inline-block; position:  absolute;left: 0; background-color:#FFF;}                 
+                            }
+                            input[type=radio]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;}                
+                            input[type=checkbox] {display: none;}                
+                            input[type=checkbox]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;} 
+                        }
+                    }
+                }
+                @media(max-width:1399px){
+                    .innerbox .table-responsive .table tbody td{
+                        font-size: 13px;
+                    }
+                }
+                @media(max-width:$screen-xs-max){
+                    .innerbox{
+                        padding:15px;
+                        .innerheading{
+                            font-size: 13px;
+                        }
+                    }
+                }
+            }
+            .twelvethrow{
+                .subheading{
+                    padding:15px 20px;border-bottom:1px solid $border-color;
+                    h2{
+                        color:#393939;font-size:20px;margin-top:0px;margin-bottom:5px;line-height: 24px;
+                    }
+                    .innerheading{
+                        font-size:16px;color:#666666;margin-bottom:15px;margin-bottom:0px;
+                    }
+                }
+                .innerbox{
+                    padding: 15px 20px;
+                    .innerheading{
+                        font-size: 15px;font-weight: bold;color: #393939;margin-bottom: 15px
+                    }
+
+                    .table-responsive{
+                        .table{
+                            thead{
+                                th{
+                                    border:none;color: #666666;font-size: 12px;
+                                }
+                            }
+                            tbody{
+                                td{
+                                    border:none;vertical-align: middle;
+                                    p{
+                                        color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                                    }
+                                }
+                            }
+                        }
+                        @media(min-width:1200px){
+                            overflow:visible;
+                        }
+                    }
+                    .onediv{
+                        overflow: hidden;width:366px;padding-left: 5px;
+                    }
+                    .new_custom_checkbox{
+                        margin-top:6px;float: left;width: 130px;
+                    }
+                    .commoncheck-wrap {
+                        display:inline-block; width:180px; vertical-align: middle;float: left;
+                        margin-right: 14px;
+                        .common-chk{
+                            display: block; width: 50%; float:left; margin-left: -1px;     
+                            input[type=radio] {display: none;}
+                            label{    margin-bottom: 0;
+                                      border:solid 1px $border-color; width:100%; padding:8px 12px; background:#FFF; color:#666666;font-size:11px;text-align: center; cursor:pointer;
+                                      &:before { content:"";display: inline-block; position:  absolute;left: 0; background-color:#FFF;}                 
+                            }
+                            input[type=radio]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;}                
+                            input[type=checkbox] {display: none;}                
+                            input[type=checkbox]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;} 
+                        }
+                    }
+                }
+                @media(max-width:1399px){
+                    .innerbox .table-responsive .table tbody td{
+                        font-size: 13px;
+                    }
+                }
+                @media(max-width:$screen-xs-max){
+                    .innerbox{
+                        padding:15px;
+                        .innerheading{
+                            font-size: 13px;
+                        }
+                    }
+                }
+            }
+            .thirteenrow{
+                .subheading{
+                    padding:15px 20px;border-bottom:1px solid $border-color;
+                    h2{
+                        color:#393939;font-size:20px;margin-top:0px;margin-bottom:5px;line-height: 24px;
+                    }
+                    .innerheading{
+                        font-size:16px;color:#666666;margin-bottom:15px;margin-bottom:0px;
+                    }
+                }
+                .innerbox{
+                    padding: 15px 20px;
+                    .innerheading{
+                        font-size: 15px;font-weight: bold;color: #393939;margin-bottom: 15px
+                    }
+
+                    .table-responsive{
+                        .table{
+                            thead{
+                                th{
+                                    border:none;color: #666666;font-size: 12px;
+                                }
+                            }
+                            tbody{
+                                td{
+                                    border:none;vertical-align: middle;
+                                    p{
+                                        color:#666666;background-color: #F4F4F7;padding:6px 15px;font-size:15px;margin-bottom:0px;
+                                    }
+                                    .inputnew{
+                                        .input-group-addon{
+                                            background-color:transparent;border:0px;min-width: 112px;text-align: left;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        @media(min-width:1200px){
+                            overflow:visible;
+                        }
+                    }
+
+                    .new_custom_checkbox{
+                        margin-top:6px;float: left;width: 130px;
+                    }
+                    .commoncheck-wrap {
+                        display:inline-block; width:180px; vertical-align: middle;float: left;
+                        margin-right: 14px;
+                        .common-chk{
+                            display: block; width: 50%; float:left; margin-left: -1px;     
+                            input[type=radio] {display: none;}
+                            label{    margin-bottom: 0;
+                                      border:solid 1px $border-color; width:100%; padding:8px 12px; background:#FFF; color:#666666;font-size:11px;text-align: center; cursor:pointer;
+                                      &:before { content:"";display: inline-block; position:  absolute;left: 0; background-color:#FFF;}                 
+                            }
+                            input[type=radio]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;}                
+                            input[type=checkbox] {display: none;}                
+                            input[type=checkbox]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;} 
+                        }
+                    }
+                }
+                @media(max-width:1399px){
+                    .innerbox .table-responsive .table tbody td{
+                        font-size: 13px;
+                    }
+                }
+                @media(max-width:$screen-xs-max){
+                    .innerbox{
+                        padding:15px;
+                    }
+                }
+            }
+        }
+        @media(min-width:1200px)and(max-width:1400px){
+            .panel-body{
+                .ninthrow{
+                    .subheading h2{
+                        font-size:18px;
+                    }    
+                } 
+            } 
+        }
+        @media(min-width:$screen-md-min)and(max-width:$screen-md-max){
+            .panel-body{
+                .ninthrow{
+                    .subheading h2{
+                        font-size:16px;
+                    }    
+                } 
+            } 
+        }
+        @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+            .panel-heading{
+                padding: 15px;
+                h3{
+                    font-size: 20px;
+                }
+            }
+            .panel-body{
+                .firstrow .innerbox .col .form-group label {
+                    font-size:14px;
+                }
+                .ninthrow{
+                    .subheading h2{
+                        font-size:16px;
+                    }    
+                } 
+            } 
+        }
+        @media(max-width:$screen-xs-max){
+            margin-top:0px;
+            .panel-heading{
+                padding: 15px;
+                h3{
+                    font-size:18px;
+                    img{
+                        width:24px;
+                    }
+                }
+            }
+            .panel-body{
+                .firstrow{
+                    .innerbox{
+                        padding:15px;
+                        .col{
+                            .form-group{
+                                label {
+                                    font-size:14px;
+                                }
+                                p{
+                                    font-size:13px;padding: 8px 15px;
+                                }
+                            } 
+                        } 
+                    } 
+                }
+                .secondrow{
+                    .subheading{
+                        padding:15px;
+                        h2{
+                            font-size:16px;
+                        }
+                    }
+                    .innerbox{
+                        padding:15px;
+                        .one{
+                            .new_custom_checkbox{
+                                .checkbox-inline{
+                                    margin-right:10px;
+                                    &.checkbox-inline{
+                                        margin-left:0px;
+                                    }   
+                                }
+                            }
+                        }
+                    }
+                }
+                .thirdrow {
+                    .innerbox{
+                        padding:15px;
+                        .innerheading {
+                            font-size: 13px;
+                        }
+                    }
+                }
+                .fourthrow {
+                    .innerbox{
+                        padding:15px;
+                        .innerheading {
+                            font-size: 13px;
+                        }    
+                    }
+                }
+                .fifthrow{
+                    .innerbox{
+                        .innerheading {
+                            font-size: 13px;
+                        }
+                        padding:15px;
+                        .commoncheck-wrap{
+                            margin-left:0px;width:100%;margin-top:5px;
+                        }
+                    }
+                }
+                .sixthrow{
+                    .innerbox{
+                        .table-responsive{
+                            margin-bottom:0px;
+                        }
+                        .innerheading {
+                            font-size: 13px;
+                        }
+                        padding:15px;
+                    }
+                }
+                .seventhrow{
+                    .innerbox{
+                        padding:15px;
+                        .innerheading {
+                            font-size: 13px;
+                        }
+                    }
+                }
+                .eightrow{                            
+                    .innerbox{
+                        .subheading{
+                            padding:15px;
+                            h2{
+                                font-size:15px;line-height:23px;
+                            }
+                            .innerheading{
+                                font-size:13px;
+                            }
+                        }
+                        .common-boxes{
+                            padding:15px;
+                            &.exercise{
+                                .yesno_choose{
+                                    margin-bottom:0px;                                            
+                                }   
+                            }
+                            .commoncheck-wrap{
+                                margin-left:0px;width:100%;margin-top:5px;
+                            }
+                            &.alcohol-box{
+                                .col{
+                                    width:122px;
+                                    &+.col{
+                                        margin-right:0px;
+                                    }
+                                }
+                                .yesno_choose{
+                                    margin-bottom:0px;
+                                }
+                            }
+                            .col-health{
+                                margin-top:15px;
+                            }
+                            &.sibling{
+                                .commoncheck-wrap{
+                                    width:180px;
+                                }
+                            }
+                        }
+                    }
+                }
+                .ninthrow{
+                    .subheading{
+                        padding:15px;                                       
+                        h2{
+                            font-size:15px;line-height: 24px;
+                        }  
+                    }
+                    .innerbox{
+                        padding:15px;
+                        .innerheading{
+                            font-size:13px;
+                        }
+                    }
+                } 
+            } 
+        }
+    }
+}

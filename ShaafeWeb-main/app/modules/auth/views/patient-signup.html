@@ -1,0 +1,320 @@
+<main class="main-content signup account-height">
+    <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <!--    <div class="container" ng-show="detailDiv">-->
+    <div class="container">
+        <form name="form" novalidate>
+            <div class="sign-upcontent doctorSignup">
+                <div class="heading">
+                    <h3 translate="SIGN_UP_FOR_NEW_ACCOUNT">  Sign Up for New Account </h3>
+                </div>
+                <div class="inner_div signupRow">
+                    <div class="row">
+                        <div class="col-lg-6 col-sm-6">
+                            <div class="form-group">
+                                <label >{{'FIRST_NAME'| translate}} <span class="red">* </span></label>
+                                <!-- <input type="text" data-ng-model="signupForm.first_name" name="first_name" placeholder="First Name" class="form-control" ng-pattern="/^[a-zA-Z\s]*$/" required translate-attr="{placeholder: 'FIRST_NAME'}"> -->
+                                <input type="text" data-ng-model="signupForm.first_name" name="first_name" placeholder="First Name" class="form-control" ng-pattern="/^[\u0600-\u065F\u066A-\u06EF\u06FA-\u06FFa-zA-Z]+[\u0600-\u065F\u066A-\u06EF\u06FA-\u06FFa-zA-Z-_]*$/" required translate-attr="{placeholder: 'FIRST_NAME'}">
+                                <div ng-show="form.$submitted || form.first_name.$touched">
+                                    <span class="text-danger" ng-show="form.first_name.$error.required" translate="FIRST_NAME_IS_REQUIRED">First name is required.</span>
+                                    <span class="text-danger" ng-show="form.first_name.$error.pattern" translate="ENTER_ONLY_ALPHABETS">Enter only alphabets.</span>
+                                </div> 
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-sm-6">
+                            <div class="form-group">
+                                <label class="d-block p-relative">{{'LAST_NAME'| translate}} <span class="red">* </span></label>
+                                <!-- <input type="text" data-ng-model="signupForm.last_name" placeholder="Last Name" name="last_name"  class="form-control"  ng-pattern="/^[a-zA-Z\s]*$/" required translate-attr="{placeholder: 'LAST_NAME'}"> -->
+                                <input type="text" data-ng-model="signupForm.last_name" placeholder="Last Name" name="last_name"  class="form-control"  ng-pattern="/^[\u0600-\u065F\u066A-\u06EF\u06FA-\u06FFa-zA-Z]+[\u0600-\u065F\u066A-\u06EF\u06FA-\u06FFa-zA-Z-_]*$/" required translate-attr="{placeholder: 'LAST_NAME'}">
+                                <div ng-show="form.$submitted || form.last_name.$touched">
+                                    <span class="text-danger" ng-show="form.last_name.$error.required" translate="LAST_NAME_IS_REQUIRED">Last name is required.</span>
+                                    <span class="text-danger" ng-show="form.last_name.$error.pattern" translate="ENTER_ONLY_ALPHABETS">Enter only alphabets.</span>
+                                </div>
+                            </div>
+                        </div>                 
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label>{{'USERNAME'| translate}} <span class="red">*</span></label>
+                                <input type="text" data-ng-model="signupForm.username" onkeyup="checkValidation('username')" id="userNameVal" name="username" placeholder="Username" class="form-control" disallow-spaces required translate-attr="{placeholder: 'USERNAME'}">
+                                <div ng-show="form.$submitted || form.username.$touched">
+                                    <span class="text-danger" ng-show="form.username.$error.required" translate="USERNAME_IS_REQUIRED">Username is required.</span>
+                                </div>
+                                <span class="text-danger" id="userNameExist" style="display: none" translate="USERNAME_ALREADY_EXIST">Username already exist.</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="row">
+                                <div class="col-lg-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label class="d-block p-relative">{{'DATE_OF_BIRTH'| translate}} <span class="red">* </span><a href="javascript:void(0);" class="pull-right infotooltip" tooltip-placement="left" data-uib-tooltip="{{'TO_NAVIGATE_QUICKLY_CLICK_MONTHYEAR' | translate }}" tooltip-append-to-body="true"><img src="assets/images/info_icon.png" alt="info" /></a></label>
+                                        <div class="input-group">
+                                            <input type="text" data-ng-model="date_of_birth" ng-readonly="true" uib-datepicker-popup="{{format}}" name="date_of_birth" class="form-control datePicker" is-open="popup1.opened" datepicker-options="dobDateOptions" placeholder="MM/DD/YYYY" ng-required="true" show-button-bar=false; >
+                                            <span class="input-group-btn">
+                                                <button type="button" class="btn btn-default" ng-click="open1()"><img src="assets/images/icon-date.png" alt="date-icon" /></button>
+                                            </span>                                            
+                                        </div>
+                                        <div ng-show="form.$submitted || form.date_of_birth.$touched">
+                                            <span class="text-danger" ng-show="form.date_of_birth.$error.required" translate="DATE_OF_BIRTH_IS_REQUIRED">Date of birth is required.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-6">
+                                    <div class="form-group clearfix">
+                                        <label >{{'GENDER'| translate}} <span class="red">* </span></label>
+                                        <input type="hidden" data-ng-model="user_gender" name="user_dob" ng-value="user_dob" required>
+                                        <div class="check-wrap">
+                                            <div class="common-chk">
+                                                <input type="radio" name="gender" data-ng-model="signupForm.gender" ng-click="user_gender = signupForm.gender" value="M" id="fr1"> <label for="fr1" translate="MALE">Male</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" name="gender" data-ng-model="signupForm.gender" ng-click="user_gender = signupForm.gender" value="F" id="fr2"> <label for="fr2" translate="FEMALE">Female</label>
+                                            </div>
+                                        </div>
+                                        <div ng-show="form.$submitted || form.user_dob.$touched">
+                                            <span class="text-danger" ng-show="form.user_dob.$error.required" translate="GENDER_IS_REQUIRED">Gender is required.</span>
+                                        </div>
+                                    </div>
+                                </div> 
+                            </div>                 
+                        </div>            
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6 col-sm-6">
+                            <div class="form-group">
+                                <label>{{'PHONE_NUMBER'| translate}} <span class="red">* </span></label>
+                                <!-- <input type="text" class="form-control" name="phone_number" ng-model="phone_number" onkeyup="checkValidation('phone')" id="phone_number" ng-intl-tel-input data-selected-country="selectedcountry" required /> -->
+
+                                <div class="input-group">
+                                    <div class="input-group-btn">
+                                        <select-country-code my-model="signupForm.phone_number_iso" my-id="dialCode" my-required="true" my-selected="'us'"></select-country-code>
+                                    </div>
+                                    <input type="text" class="form-control" name="phone_number" ng-model="signupForm.phone_number" id="phone_number" ng-pattern="/^[0-9]{4,15}$/" required translate-attr="{placeholder: 'PHONE_NUMBER'}" />
+                                </div>
+
+                                <div ng-show="form.$submitted || form.phone_number.$touched">
+                                    <span class="text-danger" ng-show="form.phone_number.$invalid && (form.$submitted || form.phone_number.$touched)" translate="ENTER_A_VALID_PHONE_NUMBER">Enter a valid phone number.</span>
+                                </div>
+                                <span class="text-danger" id="phoneNumberExist" style="display: none" translate="PHONE_NUMBER_ALREADY_EXIST">Phone number already exist.</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-sm-6">
+                            <div class="row">
+                                <div class="col-lg-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label >{{'CLINIC_ID'| translate}} </label>
+                                        <input type="text" data-ng-model="signupForm.clinic_ref_id" id="clinicVal" onkeyup="checkValidation('clinic')" name="clinic_ref_id" placeholder="Clinic ID" class="form-control" ng-pattern="/^\w+$/" translate-attr="{placeholder: 'CLINIC_ID'}">
+                                        <div ng-show="form.$submitted || form.clinic_ref_id.$touched">
+                                            <!--<span class="text-danger" ng-show="form.clinic_ref_id.$error.required" translate="CLINIC_ID_IS_REQUIRED">Clinic ID is required.</span>-->
+                                            <span class="text-danger" ng-show="form.clinic_ref_id.$error.pattern" translate="PLEASE_ENTER_ONLY_ALPHA_NUMERIC_VALUE">Please enter only alpha numeric value.</span>
+                                        </div>
+                                        <span class="text-danger" id="invalidClinic" style="display: none" translate="CLINIC_ID_DOES_NOT_EXIST">Clinic ID does not exist.</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label translate="GROUP"></label>
+                                        <input type="text" data-ng-model="signupForm.group_name" id="group_name" name="group_name" class="form-control"  translate-attr="{placeholder: 'ENTER_GROUP_NAME'}" onkeyup="checkValidation('group')" onfocus="checkValidation('group')">
+
+                                        <span class="text-danger" id="invalidGroup" style="display: none" >{{'INVALID_GROUP_NAME' | translate}}</span>                                    
+                                    </div>
+                                </div>
+                            </div>
+                        </div>                 
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label translate="EMAIL_ADDRESS">Email Address</label>
+                                <input type="email" data-ng-model="signupForm.email" id="emailVal" onkeyup="checkValidation('email')" name="email" placeholder="Email Address" class="form-control" ng-pattern="/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/" translate-attr="{placeholder: 'EMAIL_ADDRESS'}">
+                                <div ng-show="form.email.$touched">
+                                    <span class="text-danger" ng-show="form.email.$error.pattern" translate="ENTER_A_VALID_EMAIL_ID">Enter a valid email ID.</span>
+                                </div>
+                                <span class="text-danger" id="emailExist" style="display: none" translate="EMAIL_ALREADY_EXIST">Email already exist.</span>
+                            </div>
+                        </div>
+<!--                        <div class="col-md-3 col-sm-6">
+                            <div class="form-group">
+                                <label >{{'PASSWORD'| translate}} <span class="red">* </span></label>
+                                <input type="password" data-ng-model="signupForm.password" name="password" placeholder="Password" class="form-control" minlength="6" maxlength="15"  disallow-spaces required translate-attr="{placeholder: 'PASSWORD'}">
+                                <div ng-show="form.$submitted || form.password.$touched">
+                                    <span class="text-danger" ng-show="form.password.$error.required" translate="PASSWORD_IS_REQUIRED">Password is required.</span>
+                                    <span class="text-danger" ng-show="form.password.$error.minlength" translate="PASSWORD_SHOULD_BE_BETWEEN_6_TO_15_CHARACTERS">Password should be between 6 to 15 characters.</span>
+                                    <span class="text-danger" ng-show="form.password.$error.maxlength && !form.password.$error.minlength" translate="MAXIMUM_15_CHARACTERS_ARE_ALLOWED">Maximum 15 characters are allowed.</span>
+                                </div>
+                            </div>
+                        </div> 
+                        <div class="col-md-3 col-sm-6">
+                            <div class="form-group">
+                                <label >{{'CONFIRM_PASSWORD'| translate}} <span class="red">* </span></label>
+                                <input type="password" data-ng-model="signupForm.confirm_password" name="confirm_password" placeholder="Confirm Password" ng-compare="password" minlength="6" maxlength="15" class="form-control"  disallow-spaces required translate-attr="{placeholder: 'CONFIRM_PASSWORD'}">
+                                <div ng-show="form.$submitted || form.confirm_password.$touched">
+                                    <span class="text-danger" ng-show="form.confirm_password.$error.required" translate="CONFIRM_PASSWORD_IS_REQUIRED">Confirm password is required.</span>
+                                    <span class="text-danger" ng-show="form.confirm_password.$error.minlength" translate="PASSWORD_SHOULD_BE_BETWEEN_6_TO_15_CHARACTERS">Password should be between 6 to 15 characters.</span>
+                                    <span class="text-danger" ng-show="form.confirm_password.$error.compare && !form.confirm_password.$error.required && !form.confirm_password.$error.minlength" translate="CONFIRM_PASSWORD_DOES_NOT_MATCH">Confirm password does not match.</span>
+                                    <span class="text-danger" ng-show="form.confirm_password.$error.maxlength && !form.confirm_password.$error.minlength" translate="MAXIMUM_15_CHARACTERS_ARE_ALLOWED">Maximum 15 characters are allowed.</span>
+                                </div>
+                            </div>
+                        </div>-->
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label translate="STREET">Street</label>
+                                <input type="text" placeholder="Street" data-ng-model="signupForm.street" name="street" class="form-control" translate-attr="{placeholder: 'STREET'}">
+                            </div>
+                        </div> 
+                        <div class="col-md-3 col-sm-6">
+                            <div class="form-group">
+                                <label >{{'COUNTRY'| translate}} <span class="red">* </span></label>
+                                <select-country-placeontop country="country" update-fn="selectCountry(countrySelectId)" my-model="signupForm.country_id" my-id="'country_id'" my-required="true" ></select-country-placeontop>
+                                <div ng-show="form.$submitted || form.country_id.$touched">
+                                    <span class="text-danger" ng-show="form.country_id.$error.required" translate="COUNTRY_IS_REQUIRED">Country is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="form-group state-loader">
+                                <label >{{'STATE'| translate}} <span class="red" ng-show="isStateAvailable">* </span></label>
+                                <select selectpicker class="form-control selectpicker" mobile-select data-size="8" title="Select State" data-style="btn-ttc" data-ng-model="signupForm.state_id" name="state_id" ng-disabled="!isStateAvailable" ng-required="isStateAvailable">
+                                    <option value="" >{{'SELECT_STATE' | translate}}</option>
+                                    <option ng-repeat="stateData in states" value="{{stateData.id}}">{{stateData.state_name}}</option>
+                                </select>
+                                <em class="fa fa-spinner fa-1 fa-spin" ng-show="stateLoader"></em>
+                                <div ng-show="form.$submitted || form.state_id.$touched">
+                                    <span class="text-danger" ng-show="form.state_id.$error.required" translate="STATE_IS_REQUIRED">State is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 col-sm-6 ">
+                            <div class="form-group">
+                                <label>{{'CITY'| translate}} <span class="red">* </span> </label>
+                                <input type="text" placeholder="City" data-ng-model="signupForm.city" name="city" class="form-control" required translate-attr="{placeholder: 'CITY'}">
+                                <div ng-show="form.$submitted || form.city.$touched">
+                                    <span class="text-danger" ng-show="form.city.$error.required" translate="CITY_IS_REQUIRED">City is required.</span>
+                                </div>
+                            </div>
+                        </div>                     
+                        <div class="col-md-3 col-sm-6">                   
+                            <div class="form-group">
+                                <label>{{'ZIP_CODE'| translate}} </label>
+                                <input type="text" placeholder="Zip Code" data-ng-model="signupForm.zipcode" name="zipcode" class="form-control" minlength="4" maxlength="6" ng-pattern="/^([a-zA-Z0-9_-])+$/" translate-attr="{placeholder: 'ZIP_CODE'}">
+                                <div ng-show="form.$submitted || form.zipcode.$touched">
+                                    <!--<span class="text-danger" ng-show="form.zipcode.$error.required" translate="ZIPCODE_IS_REQUIRED">Zipcode is required.</span>-->
+                                    <span class="text-danger" ng-show="form.zipcode.$error.pattern && !form.zipcode.$error.required && !form.zipcode.$error.maxlength" translate="ENTER_A_VALID_ZIPCODE">Enter a valid zipcode.</span>
+                                    <span class="text-danger" ng-show="form.zipcode.$error.minlength && !form.zipcode.$error.pattern || form.zipcode.$dirty.minlength" translate="ZIPCODE_SHOULD_BE_BETWEEN_4_TO_6_CHARACTERS">Zipcode should be between 4 to 6 characters.</span>
+                                    <span class="text-danger" ng-show="form.zipcode.$error.maxlength && !form.zipcode.$error.minlength" translate="MAXIMUM_6_CHARACTERS_ALLOWED">Maximum 6 characters allowed.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+<!--                    <div class="row">
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="new_custom_checkbox">
+                                <div class="checkbox mt-0 mb-0">
+                                    <label class="i-checks">
+                                        <input type="checkbox" name="insurance_chk" ng-model="insuranceChk" ng-click="insuranceForm = ((insuranceChk) ? true : false)"><em></em> {{'DO_YOU_WANT_TO_FILL_INSURANCE_DETAILS'| translate}}
+                                    </label>
+                                </div>
+                            </div>                            
+                        </div>
+                    </div>-->
+                    <div class="secured-logo">
+                        <img check-image ng-src="assets/images/secured-sectigo.png" class="img-responsive" alt="secured-sectigo">
+                    </div>
+                </div>
+            </div>
+            <div class="sign-upcontent" ng-show="insuranceForm">
+                <div class="heading">
+                    <h3 translate="INSURANCE_DETAILS">  Insurance Details </h3>
+                </div>
+                <div class="inner_div">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>{{'INSURANCE_COMPANY_NAME'| translate}} <span class="red">*</span> </label>
+                                <input type="text" class="form-control" placeholder="Insurance Company Name" ng-model="signupForm.company_name" name="company_name" ng-required="insuranceForm" translate-attr="{placeholder: 'INSURANCE_COMPANY_NAME'}">
+                                <div ng-show="form.$submitted || form.company_name.$touched">
+                                    <span class="text-danger" ng-show="form.company_name.$error.required" translate="INSURANCE_COMPANY_NAME_IS_REQUIRED">Insurance company name is required.</span> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>{{'INSURANCE_POLICY_SUBSCRIBER_ID'| translate}}<span class="red">*</span>  </label>
+                                <input type="text" class="form-control" placeholder="Subscriber ID" ng-model="signupForm.subscriber_id" name="subscriber_id" ng-required="insuranceForm" translate-attr="{placeholder: 'INSURANCE_POLICY_SUBSCRIBER_ID'}">
+                                <div ng-show="form.$submitted || form.subscriber_id.$touched">
+                                    <span class="text-danger" ng-show="form.subscriber_id.$error.required" translate="SUBSCRIBER_ID_IS_REQUIRED">Subscriber ID is required.</span> 
+                                </div>
+                                <span class="text-danger" id="insuranceExist" style="display:none" translate="SUBSCRIBER_ID_ALREADY_EXISTS">Subscriber ID already exists.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>{{'SUBSCRIBER_RELATIONSHIP'| translate}}  <span class="red">*</span> </label>
+                                <!-- <input type="text" class="form-control" placeholder="Subscriber Relationship" ng-model="signupForm.subscriber_relationship" name="subscriber_relationship" ng-required="insuranceForm" translate-attr="{placeholder: 'SUBSCRIBER_RELATIONSHIP'}"> -->
+
+                                <select selectpicker class="form-control selectpicker" mobile-select data-size="8" title="Select Relationship" data-style="btn-ttc" data-ng-model="signupForm.subscriber_relationship" name="subscriber_relationship" ng-required="insuranceForm" translate-attr="{placeholder: 'SUBSCRIBER_RELATIONSHIP'}">
+                                    <option value="" >{{'SELECT' | translate}}</option>
+                                    <option ng-repeat="relation in subscriberRelationList" value="{{relation.relation}}">{{relation.locale_relation}}</option>
+                                </select>
+
+                                <div ng-show="form.$submitted || form.subscriber_relationship.$touched">
+                                    <span class="text-danger" ng-show="form.subscriber_relationship.$error.required" translate="SUBSCRIBER_RELATIONSHIP_IS_REQUIRED">Subscriber relationship is required.</span> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6" ng-if="false">
+                            <!-- <div class="form-group">
+                                <label>{{'SOCIAL_SECURITY_NUMBER'| translate}}</label>
+                                <input type="text" class="form-control" placeholder="Enter 9 digits SSN" minlength="9" maxlength="9" ng-model="signupForm.social_security_number" name="social_security_number"  ng-pattern="/^[0-9]+$/" translate-attr="{placeholder: 'ENTER_9_DIGITS_SSN'}">
+                                <div ng-show="form.$submitted || form.social_security_number.$touched">
+                                    <span class="text-danger" ng-show="form.social_security_number.$error.required" translate="SOCIAL_SECURITY_NUMBER_IS_REQUIRED">Social security number is required.</span>
+                                    <span class="text-danger" ng-show="form.social_security_number.$error.pattern && !form.social_security_number.$error.required" translate="ENTER_ONLY_NUMBERS">Enter only numbers.</span> 
+                                </div>
+                                <span class="text-danger" id="socialSecurityExist" style="display:none" translate="SOCIAL_SECURITY_NUMBER_ALREADY_EXISTS">Social security number already exists.</span> 
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="secured-logo text-center">
+                    <img check-image ng-src="assets/images/secured-sectigo.png" class="center-block img-responsive" alt="secured-sectigo">
+                </div>
+            </div>
+            <div class="step-button signupBtn">
+                <button type="submit" class="btn  btn-success" ng-click="validateClinic()" ng-disabled="patientSaveBtn"> {{'SUBMIT'| translate}} <em ng-class="(patientSaveBtn == true) ? 'fa-spinner' : ''" class="fa fa-1 fa-spin"></em></button>&nbsp;&nbsp; 
+                <a class="btn btn-warning" data-ui-sref="root"> {{'CANCEL'| translate}} </a> 
+            </div>
+        </form>
+    </div>
+</main>
+<script>
+    function checkValidation(type) {
+        if (type === 'username') {
+            angular.element("#userNameExist").hide();
+        }
+        if (type === 'email') {
+            angular.element("#emailExist").hide();
+        }
+        if (type === 'clinic') {
+            angular.element("#invalidClinic").hide();
+        }
+        if (type === 'group') {
+            angular.element("#invalidGroup").hide();
+        }
+        if (type === 'phone') {
+            angular.element("#phoneNumberExist").hide();
+        }
+
+    }
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=341638689366170&ev=PageView&noscript=1" alt="facebook" /></noscript>

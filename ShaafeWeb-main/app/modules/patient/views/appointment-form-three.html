@@ -1,0 +1,1732 @@
+<form name="form['stepThree']" novalidate>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3><img src="assets/images/questionnair-heading.png" alt="questionnair"> {{'QUESTIONNAIRE'|translate}}</h3>
+        </div>
+        <div class="panel-body step-three">
+            <div class="alert alert-danger text-center mt-15 m-lr-15" ng-show="noQuestionnaireFound" translate='NO_QUESTIONNAIRE_FOUND'> No Questionnaire Found !</div>            
+            <div class="firstrow" ng-if="qestionnaire.questionRowOne.length">
+                <div class="subheading">
+                    <h2 translate='QUESTIONNAIRE'>QUESTIONNAIRE</h2>  
+                </div>               
+                <div class="innerbox">
+                    <div class="row">
+                        <div ng-repeat="(rowOneIndex, rowOneData) in qestionnaire.questionRowOne">
+                            <div class="col" ng-if="rowOneData.questionnaire_id === 1">
+                                <div class="form-group">
+                                    <label>{{rowOneData.name}}</label>
+                                    <input type="hidden" ng-model="qestionnaireForm[0]['doctor_questionnaire_id']" ng-init="qestionnaireForm[0]['doctor_questionnaire_id'] = rowOneData.id">
+                                    <select class="form-control select-picker" data-style="btn-ttc" data-size="5" ng-model="qestionnaireForm[0]['answer']['status']"> 
+                                        <option value="" translate='SELECT'></option>
+                                        <option value="Married" translate='MARRIED'> Married</option>
+                                        <option value="Unmarried" translate='UNMARRIED'> Unmarried</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col" ng-if="rowOneData.questionnaire_id === 2">
+                                <div class="form-group">
+                                    <label>{{rowOneData.name}}</label>
+                                    <input type="hidden" ng-model="qestionnaireForm[1]['doctor_questionnaire_id']" ng-init="qestionnaireForm[1]['doctor_questionnaire_id'] = rowOneData.id">
+                                    <input type="text" ng-model="qestionnaireForm[1]['answer']['referring']" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col"  ng-if="rowOneData.questionnaire_id === 3">
+                                <div class="form-group">
+                                    <label>{{rowOneData.name}}</label>
+                                    <input type="hidden" ng-model="qestionnaireForm[2]['doctor_questionnaire_id']" ng-init="qestionnaireForm[2]['doctor_questionnaire_id'] = rowOneData.id">
+                                    <div class="input-group datepic-box">
+                                        <input type="text" readonly="true" class="form-control" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" ng-model="qestionnaireForm[2]['answer']['date_of_physical_exam']" is-open="popup1.opened"  datepicker-options="questionnaireDateOptions" show-button-bar=false;   />
+                                        <span class="input-group-btn">
+                                            <button type="button" class="btn btn-default" ng-click="open1()"><img src="assets/images/icon-datepicker.png" alt="date-icon" /></button>
+                                        </span>
+                                    </div>                                   
+                                </div>
+                            </div>
+                        </div>    
+                    </div>
+                </div>
+            </div> 
+            <!-- end firstrow -->
+            <div class="secondrow" ng-if="qestionnaire.questionRowTwo.length"> 
+                <div class="subheading">
+                    <h2 translate='PERSONAL_HEALTH_HISTORY'>PERSONAL HEALTH HISTORY </h2>
+                </div>
+                <div class="innerbox">
+                    <div ng-repeat="(rowTwoIndex, rowTwoData) in qestionnaire.questionRowTwo" class="mt-20">
+                        <div class="one" ng-if="rowTwoData.questionnaire_id === 4">    
+                            <p class="innerheading">{{rowTwoData.name}}</p>
+                            <input type="hidden" ng-model="qestionnaireForm[3]['doctor_questionnaire_id']" ng-init="qestionnaireForm[3]['doctor_questionnaire_id'] = rowTwoData.id">
+                            <div class="new_custom_checkbox">
+                                <div class="checkbox-inline">
+                                    <label class="i-checks i-checks-sm">
+                                        <input type="checkbox" value="Measles" ng-model="qestionnaireForm[3]['answer']['measles']" id="01" name="Select"><em></em> {{'MEASLES'|translate}}
+                                    </label>
+                                </div>
+                                <div class="checkbox-inline">
+                                    <label class="i-checks i-checks-sm">
+                                        <input type="checkbox" value="Mumps" ng-model="qestionnaireForm[3]['answer']['mumps']" id="02" name="Select"><em></em> {{'MUMPS'|translate}}
+                                    </label>
+                                </div>
+                                <div class="checkbox-inline">
+                                    <label class="i-checks i-checks-sm">
+                                        <input type="checkbox" value="Rubella" ng-model="qestionnaireForm[3]['answer']['rubella']" id="03" name="Select" ><em></em> {{'RUBELLA'|translate}}
+                                    </label>
+                                </div>
+                                <div class="checkbox-inline">
+                                    <label class="i-checks i-checks-sm">
+                                        <input type="checkbox" value="Chickenpox" ng-model="qestionnaireForm[3]['answer']['chickenpox']" id="04" name="Select" ><em></em> {{'CHICKENPOX'|translate}}
+                                    </label>
+                                </div>
+                                <div class="checkbox-inline">
+                                    <label class="i-checks i-checks-sm">
+                                        <input type="checkbox" value="Rheumatic Fever" ng-model="qestionnaireForm[3]['answer']['rheumatic_fever']" id="05" name="Select"><em></em> {{'RHEUMATIC_FEVER'|translate}}
+                                    </label>
+                                </div>
+                                <div class="checkbox-inline">
+                                    <label class="i-checks i-checks-sm">
+                                        <input type="checkbox" value="Polio" ng-model="qestionnaireForm[3]['answer']['polio']" id="06" name="Select"><em></em> {{'POLIO'|translate}}
+                                    </label>
+                                </div>
+                            </div>                            
+                        </div>
+                       <div class="two" ng-if="rowTwoData.questionnaire_id === 5"> 
+                            <p class="innerheading">{{rowTwoData.name}}</p>
+                            <input type="hidden" ng-model="qestionnaireForm[4]['doctor_questionnaire_id']" ng-init="qestionnaireForm[4]['doctor_questionnaire_id'] = rowTwoData.id">
+                            <div class="new_custom_checkbox">
+                                <div class="row">
+                                    <div class="col-f"> 
+                                        <div class="form-group">
+                                            <div class="checkbox">
+                                                <label class="i-checks i-checks-sm">
+                                                    <input type="checkbox" value="Tetanus" id="chkTetanus" name="Select" ng-model="qestionnaireForm[4]['answer'][0]['tetanus']" ng-change="doQuestionnaireDateBlank(4,0,'tetanus')"><em></em> {{'TETANUS'|translate}}
+                                                </label>
+                                            </div>
+                                            <div class="input-group datepic-box">
+                                                <!--                                                <input type="text" readonly="true" uib-datepicker-popup class="form-control"  ng-model="qestionnaireForm[4]['answer'][0]['date']" is-open="opend[1]" datepicker-options="dateOptions"  show-button-bar=false; />-->
+                                                <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="qestionnaireForm[4]['answer'][0]['date']" name="user_dob" is-open="opend[1]" datepicker-options="questionnaireDateOptions" show-button-bar=false;  />
+                                                <span class="input-group-btn">
+                                                    <button type="button" class="btn btn-default" ng-disabled="!qestionnaireForm[4]['answer'][0]['tetanus']" ng-click="openCalendar(1)"><img src="assets/images/icon-datepicker.png" alt="date-icon" /></button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-f">
+                                        <div class="form-group">
+                                            <div class="checkbox">
+                                                <label class="i-checks i-checks-sm">
+                                                    <input type="checkbox" value="Pneumonia" id="chkPneumonia" name="Select" ng-model="qestionnaireForm[4]['answer'][1]['pneumonia']" ng-change="doQuestionnaireDateBlank(4,1,'pneumonia')"><em></em> {{'PNEUMONIA'|translate}}
+                                                </label>
+                                            </div>
+                                            <div class="input-group datepic-box">
+                                                <!--<input type="text" readonly="true" class="form-control" uib-datepicker-popup ng-model="qestionnaireForm[4]['answer'][1]['date']" is-open="opend[2]" datepicker-options="dateOptions"  show-button-bar=false;  />-->
+                                                <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="qestionnaireForm[4]['answer'][1]['date']" is-open="opend[2]" datepicker-options="questionnaireDateOptions" show-button-bar=false;  />
+                                                <span class="input-group-btn">
+                                                    <button type="button" class="btn btn-default" ng-disabled="!qestionnaireForm[4]['answer'][1]['pneumonia']" ng-click="openCalendar(2)"><img src="assets/images/icon-datepicker.png" alt="date-icon" /></button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-f">    
+                                        <div class="form-group">
+                                            <div class="checkbox">
+                                                <label class="i-checks i-checks-sm">
+                                                    <input type="checkbox" value="Hepatitis" id="chkHepatitis" name="Select"  ng-model="qestionnaireForm[4]['answer'][2]['hepatitis']" ng-change="doQuestionnaireDateBlank(4,2,'hepatitis')"><em></em> {{'HEPATITIS'|translate}}
+                                                </label>
+                                            </div>                                           
+                                            <div class="input-group datepic-box">
+                                                <!--<input type="text" readonly="true" class="form-control" uib-datepicker-popup ng-model="qestionnaireForm[4]['answer'][2]['date']" is-open="opend[3]" datepicker-options="dateOptions"  show-button-bar=false;  />-->
+                                                <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="qestionnaireForm[4]['answer'][2]['date']" is-open="opend[3]" datepicker-options="questionnaireDateOptions" show-button-bar=false;  />
+                                                <span class="input-group-btn">
+                                                    <button type="button" class="btn btn-default" ng-disabled="!qestionnaireForm[4]['answer'][2]['hepatitis']" ng-click="openCalendar(3)"><img src="assets/images/icon-datepicker.png" alt="date-icon" /></button>
+                                                </span>
+                                            </div>                                     
+                                        </div>
+                                    </div>
+                                    <div class="col-f">   
+                                        <div class="form-group">
+                                            <div class="checkbox">
+                                                <label class="i-checks i-checks-sm">
+                                                    <input type="checkbox" value="Influenza" id="chkInfluenza" name="Select" ng-model="qestionnaireForm[4]['answer'][3]['influenza']" ng-change="doQuestionnaireDateBlank(4,3,'influenza')"><em></em> {{'INFLUENZA'|translate}}
+                                                </label>
+                                            </div>                                            
+                                            <div class="input-group datepic-box">
+                                                <!--<input type="text" readonly="true" class="form-control" uib-datepicker-popup ng-model="qestionnaireForm[4]['answer'][3]['date']" is-open="opend[4]" datepicker-options="dateOptions" show-button-bar=false;  />-->
+                                                <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="qestionnaireForm[4]['answer'][3]['date']" is-open="opend[4]" datepicker-options="questionnaireDateOptions"  show-button-bar=false;  />
+                                                <span class="input-group-btn">
+                                                    <button type="button" class="btn btn-default" ng-disabled="!qestionnaireForm[4]['answer'][3]['influenza']" ng-click="openCalendar(4)"><img src="assets/images/icon-datepicker.png" alt="date-icon" /></button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-f">    
+                                        <div class="form-group">                                                                  
+                                            <div class="checkbox">
+                                                <label class="i-checks i-checks-sm">
+                                                    <input type="checkbox" value="Chickenpox " id="chkChickenpox" name="Select" ng-model="qestionnaireForm[4]['answer'][4]['chickenpox']" ng-change="doQuestionnaireDateBlank(4,4,'chickenpox')"><em></em> {{'CHICKENPOX'|translate}}
+                                                </label>
+                                            </div>
+                                            <div class="input-group datepic-box">
+                                                <!--<input type="text" readonly="true" class="form-control" uib-datepicker-popup ng-model="qestionnaireForm[4]['answer'][4]['date']" is-open="opend[5]" datepicker-options="dateOptions" show-button-bar=false;  />-->
+                                                <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="qestionnaireForm[4]['answer'][4]['date']" is-open="opend[5]" datepicker-options="questionnaireDateOptions"   show-button-bar=false;  />
+                                                <span class="input-group-btn">
+                                                    <button type="button" class="btn btn-default" ng-disabled="!qestionnaireForm[4]['answer'][4]['chickenpox']" ng-click="openCalendar(5)"><img src="assets/images/icon-datepicker.png" alt="date-icon" /></button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-f">    
+                                        <div class="form-group">
+                                            <div class="checkbox">
+                                                <label class="i-checks i-checks-sm">
+                                                    <input type="checkbox" value="MMR " id="chkMMR" name="Select" ng-model="qestionnaireForm[4]['answer'][5]['mmr']" ng-change="doQuestionnaireDateBlank(4,5,'chickenpox')"><em></em> {{'MMR'|translate}}
+                                                </label>
+                                            </div>
+                                            <div class="input-group datepic-box">
+                                                <!--<input type="text" readonly="true" class="form-control" uib-datepicker-popup ng-model="qestionnaireForm[4]['answer'][6]['date']" is-open="opend[6]" datepicker-options="dateOptions" show-button-bar=false;  />-->
+                                                <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="qestionnaireForm[4]['answer'][5]['date']" is-open="opend[6]" datepicker-options="questionnaireDateOptions"  show-button-bar=false;  />
+                                                <span class="input-group-btn">
+                                                    <button type="button" class="btn btn-default" ng-disabled="!qestionnaireForm[4]['answer'][5]['mmr']" ng-click="openCalendar(6)"><img src="assets/images/icon-datepicker.png" alt="date-icon" /></button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>  
+            <!--end secondrow -->            
+            <div class="thirdrow" ng-if="qestionnaire.questionRowThree.length">
+                <div class="innerbox" ng-repeat="(rowThreeIndex, rowThreeData)  in qestionnaire.questionRowThree">
+                    <div ng-if="rowThreeData.questionnaire_id === 6">
+                        <p class="innerheading">{{rowThreeData.name}}</p>                           
+                        <input type="hidden" ng-model="qestionnaireForm[5]['doctor_questionnaire_id']" ng-init="qestionnaireForm[5]['doctor_questionnaire_id'] = rowThreeData.id">
+                        <input type="text" ng-model="qestionnaireForm[5]['answer']" class="form-control" maxlength="500">
+                        <!--<input type="text" ng-model="qestionnaireForm[5]['answer']['other_problem_diagnose']" class="form-control">-->
+                    </div>
+                </div>
+            </div>
+            <!--end thirdrow -->            
+            <div class="fourthrow" ng-repeat="(rowFourIndex, rowFourData)  in qestionnaire.questionRowFour" ng-if="qestionnaire.questionRowFour.length">
+                <div class="innerbox" ng-if="rowFourData.questionnaire_id === 7">
+                    <p class="innerheading">{{rowFourData.name}}</p>  
+                    <input type="hidden" ng-model="qestionnaireForm[6]['doctor_questionnaire_id']" ng-init="qestionnaireForm[6]['doctor_questionnaire_id'] = rowFourData.id">
+                    <div class="table-responsive">   
+                        <table class="table">
+                            <thead>
+                            <th style="width: 200px;">{{'YEAR'|translate}}</th>
+                            <th>{{'REASON'|translate}}</th>
+                            <th>{{'HOSPITAL'|translate}}</th>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>  
+                                        <select  class="form-control select-picker selectpicker"  mobile-select data-size="5" data-style="btn-ttc" ng-model="qestionnaireForm[6]['answer'][0]['year']"> 
+                                            <option value="" translate='SELECT_YEAR'>Select Year</option> 
+                                            <option ng-repeat="year in yearOptions" ng-value="{{year}}">{{year}}</option> 
+                                        </select>
+                                         
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[6]['answer'][0]['reason']">
+                                          
+
+                                    </td>
+                                    <td> 
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[6]['answer'][0]['hospital']">
+                                         
+                                        
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td> 
+                                        <select class="form-control select-picker selectpicker"  mobile-select data-size="5" data-style="btn-ttc" ng-model="qestionnaireForm[6]['answer'][1]['year']"> 
+                                            <option value="" translate='SELECT_YEAR'>Select Year</option> 
+                                            <option  ng-repeat="year in yearOptions" ng-value="{{year}}">{{year}}</option> 
+                                        </select>
+                                         
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[6]['answer'][1]['reason']">
+                                         
+
+                                    </td>
+                                    <td> 
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[6]['answer'][1]['hospital']">
+                                         
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td> 
+                                        <select class="form-control select-picker selectpicker"  mobile-select data-size="5" data-style="btn-ttc" ng-model="qestionnaireForm[6]['answer'][2]['year']" > 
+                                            <option value="" translate='SELECT_YEAR'>Select Year</option> 
+                                            <option ng-repeat="year in yearOptions" ng-value="{{year}}">{{year}}</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[6]['answer'][2]['reason']">
+                                         
+                                    </td>
+                                    <td> 
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[6]['answer'][2]['hospital']">
+                                        
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div> 
+            <!--end fourthrow -->
+            
+            <div class="fifthrow" ng-if="qestionnaire.questionRowFive.length">
+                <div class="innerbox" ng-repeat="(rowFiveIndex, rowFiveData)  in qestionnaire.questionRowFive"  ng-if="rowFiveData.questionnaire_id === 8">                    
+                    <p class="innerheading">{{rowFiveData.name}}</p>  
+                    <input type="hidden" ng-model="qestionnaireForm[7]['doctor_questionnaire_id']" ng-init="qestionnaireForm[7]['doctor_questionnaire_id'] = rowFiveData.id">
+                    <div class="table-responsive">  
+                        <table class="table">
+                            <thead>
+                            <th style="width: 200px;">{{'YEAR'|translate}}</th>
+                            <th>{{'REASON'|translate}}</th>
+                            <th>{{'HOSPITAL'|translate}}</th>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td> 
+                                        <select  class="form-control select-picker selectpicker" mobile-select data-size="5" data-style="btn-ttc" ng-model="qestionnaireForm[7]['answer'][0]['year']"> 
+                                            <option value="" translate='SELECT_YEAR'>Select Year</option> 
+                                            <option  ng-repeat="year in yearOptions" ng-value="{{year}}">{{year}}</option>                                             
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[7]['answer'][0]['reason']">
+
+                                    </td>
+                                    <td> <input type="text" class="form-control" ng-model="qestionnaireForm[7]['answer'][0]['hospital']"></td>
+                                </tr>
+                                <tr>
+                                    <td> 
+                                        <select  class="form-control select-picker selectpicker" mobile-select data-size="5" data-style="btn-ttc" ng-model="qestionnaireForm[7]['answer'][1]['year']" > 
+                                            <option value="" translate='SELECT_YEAR'>Select Year</option> 
+                                            <option  ng-repeat="year in yearOptions" ng-value="{{year}}">{{year}}</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control"  ng-model="qestionnaireForm[7]['answer'][1]['reason']">
+
+                                    </td>
+                                    <td> <input type="text" class="form-control" ng-model="qestionnaireForm[7]['answer'][1]['hospital']"></td>
+                                </tr>
+                                <tr>
+                                    <td> 
+                                        <select  class="form-control select-picker selectpicker" mobile-select data-size="5" data-style="btn-ttc" ng-model="qestionnaireForm[7]['answer'][2]['year']"> 
+                                            <option value="" translate='SELECT_YEAR'>Select Year</option> 
+                                            <option  ng-repeat="year in yearOptions" ng-value="{{year}}">{{year}}</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control"  ng-model="qestionnaireForm[7]['answer'][2]['reason']">
+
+                                    </td>
+                                    <td> <input type="text" class="form-control" ng-model="qestionnaireForm[7]['answer'][2]['hospital']"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <label> {{'HAVE_YOU_EVER_HAD_A_BLOOD_TRANSFUSION'|translate}} </label>
+                    <div class="commoncheck-wrap">
+                        <div class="common-chk">
+                            <!--<input type="radio" name="transfusion" value="yes" id="fr1" ng-model="qestionnaireForm[7]['transfusion']"> <label for="fr1">Yes</label>-->
+                            <input type="radio" name="transfusion" value="yes" id="fr1" ng-model="qestionnaireForm[7]['answer'][3]['transfusion']"> <label for="fr1">{{'YES'|translate}}</label>
+                        </div>
+                        <div class="common-chk">
+                            <!--<input type="radio" name="transfusion" value="no" id="fr2" ng-model="qestionnaireForm[7]['transfusion']"> <label for="fr2">No</label>-->
+                            <input type="radio" name="transfusion" value="no" id="fr2" ng-model="qestionnaireForm[7]['answer'][3]['transfusion']"> <label for="fr2">{{'NO'|translate}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- end fifthrow -->            
+            <div class="sixthrow" ng-if="qestionnaire.questionRowSix.length">
+                <div class="innerbox" ng-repeat="(rowSixIndex, rowSixData)  in qestionnaire.questionRowSix"  ng-if="rowSixData.questionnaire_id === 9">                    
+                    <p class="innerheading">{{rowSixData.name}}</p>
+                    <input type="hidden" ng-model="qestionnaireForm[8]['doctor_questionnaire_id']" ng-init="qestionnaireForm[8]['doctor_questionnaire_id'] = rowSixData.id">
+                    <div class="table-responsive">  
+                       <table class="table">
+                            <thead>
+                            <th>{{'NAME_THE_DRUG'|translate}}</th>
+                            <th style="width: 200px;">{{'STRENGTH'|translate}}</th>
+                            <th style="width: 200px;">{{'FREQUENCY_TAKEN'|translate}}</th>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td> 
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[8]['answer'][0]['drug']">
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[8]['answer'][0]['strength']">                                    
+                                    </td>
+                                    <td> 
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[8]['answer'][0]['frequency']">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td> 
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[8]['answer'][1]['drug']">
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[8]['answer'][1]['strength']">                                    
+                                    </td>
+                                    <td> 
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[8]['answer'][1]['frequency']">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td> 
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[8]['answer'][2]['drug']">
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[8]['answer'][2]['strength']">                                    
+                                    </td>
+                                    <td> 
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[8]['answer'][2]['frequency']">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>                   
+                </div>
+            </div>
+            <!-- end sixthrow --> 
+
+            <div class="seventhrow" ng-if="qestionnaire.questionRowSeven.length">
+                <div class="innerbox" ng-repeat="(rowSevenIndex, rowSevenData)  in qestionnaire.questionRowSeven"  ng-if="rowSevenData.questionnaire_id === 10">                    
+                    <p class="innerheading">{{rowSevenData.name}}</p>
+                    <input type="hidden" ng-model="qestionnaireForm[9]['doctor_questionnaire_id']" ng-init="qestionnaireForm[9]['doctor_questionnaire_id'] = rowSevenData.id">
+                    <div class="table-responsive">  
+                        <table class="table">
+                            <thead>
+                            <th style="width: 200px;">{{'NAME_THE_DRUG'|translate}}</th>
+                            <th>{{'REACTION_YOU_HAD'|translate}}</th>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td> 
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[9]['answer'][0]['drug']">
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[9]['answer'][0]['reaction']">                                    
+                                    </td>                               
+                                </tr>
+                                <tr>
+                                    <td> 
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[9]['answer'][1]['drug']">
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[9]['answer'][1]['reaction']">                                    
+                                    </td>                               
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>           
+            <!-- end seventhrow -->
+            <div class="eightrow" ng-if="qestionnaire.questionRowEight.length">
+                <div class="innerbox" ng-repeat="(rowEightIndex, rowEightData)  in qestionnaire.questionRowEight"  ng-if="rowEightData.questionnaire_id === 11">    
+                    <div class="subheading">
+                        <h2>{{rowEightData.name}}</h2> 
+                        <input type="hidden" ng-model="qestionnaireForm[10]['doctor_questionnaire_id']" ng-init="qestionnaireForm[10]['doctor_questionnaire_id'] = rowEightData.id">
+                        <p class="innerheading">All questions contained in this questionnaire are optional and will be kept strictly confidential.</p>
+                    </div>     
+                    <div class="common-boxes exercise">
+                        <div class="yesno_choose">
+                            <label translate='EXERCISE'>Exercise</label>
+                            <div class="commoncheck-wrap">
+                                <div class="common-chk">
+                                    <input type="radio" id="fr3" value="yes" name="exercise" ng-model="qestionnaireForm[10]['answer']['exercise']"> <label for="fr3" translate='YES'>Yes</label>
+                                </div>
+                                <div class="common-chk">
+                                    <input type="radio" id="fr4" value="no" name="exercise" ng-model="qestionnaireForm[10]['answer']['exercise']"> <label for="fr4" translate='NO'>No</label>
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                    <div class="common-boxes">                           
+                        <p class="innerheading" translate='CAFFEINE'>Caffeine</p>
+                        <div class="new_custom_checkbox">
+                            <div class="checkbox-inline">
+                                <label class="i-checks i-checks-sm">
+                                    <input type="checkbox" name="Select" id="12" value="none" ng-model="qestionnaireForm[10]['answer']['none']"><em></em> {{'NONE'|translate}}
+                                </label>
+                            </div>
+                            <div class="checkbox-inline">
+                                <label class="i-checks i-checks-sm">
+                                    <input type="checkbox" name="Select" id="13" value="coffee" ng-model="qestionnaireForm[10]['answer']['coffee']"><em></em> {{'COFFEE'|translate}}
+                                </label>
+                            </div>
+                            <div class="checkbox-inline">
+                                <label class="i-checks i-checks-sm">
+                                    <input type="checkbox" name="Select" id="14" value="tea" ng-model="qestionnaireForm[10]['answer']['tea']"><em></em> {{'TEA'|translate}}
+                                </label>
+                            </div>
+                            <div class="checkbox-inline">
+                                <label class="i-checks i-checks-sm">
+                                    <input type="checkbox" name="Select" id="15" value="cola" ng-model="qestionnaireForm[10]['answer']['cola']"><em></em> {{'COLA'|translate}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="common-boxes alcohol-box">
+                        <p class="innerheading" translate='ALCOHOL'>Alcohol</p>
+                        <div class="yesno_choose">
+                            <label translate='DO_YOU_DRINK_ALCOHOL'>Do you drink alcohol?</label>
+                            <div class="commoncheck-wrap">
+                                <div class="common-chk">
+                                    <input type="radio" name="alcohol" id="fr5" value="yes" ng-model="qestionnaireForm[10]['answer']['alcohol']" ng-change="changeAlcohalValue('yes')"> <label for="fr5">{{'YES'|translate}}</label>
+                                </div>
+                                <div class="common-chk">
+                                    <input type="radio" name="alcohol" id="fr6"  value="no" ng-model="qestionnaireForm[10]['answer']['alcohol']" ng-change="changeAlcohalValue('no')"> <label for="fr6">{{'NO'|translate}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix">
+                            <div class="col"  >
+                                <div class="form-group">
+                                    <label translate='NO_OF_YEARS'> No of years </label>
+                                    <input type="text" class="form-control" ng-model="qestionnaireForm[10]['answer']['no_of_years']"  name="noOfYears" ng-pattern="/^[0-9]+$/" ng-disabled="(qestionnaireForm[10]['answer']['alcohol']=='no') ? true :false">    
+
+                                    <div ng-show="form['stepThree'].$submitted || form['stepThree'].noOfYears.$touched">
+                                        <span class="text-danger" ng-show="form['stepThree'].noOfYears.$error.pattern" translate='ENTER_ONLY_NUMBERS'>Enter only Numbers.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label translate='YEAR_QUIT'>Year quit  </label> 
+                                    <input type="text" class="form-control" ng-model="qestionnaireForm[10]['answer']['year_quit']"  name="quitYear" ng-pattern="/^[0-9]+$/" ng-disabled="(qestionnaireForm[10]['answer']['alcohol']=='no') ? true :false">
+                                    <div ng-show="form['stepThree'].$submitted || form['stepThree'].quitYear.$touched">
+                                        <span class="text-danger" ng-show="form['stepThree'].quitYear.$error.pattern" translate='ENTER_ONLY_NUMBERS'>Enter only Numbers.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="common-boxes alcohol-box">
+                        <p class="innerheading" translate='DRUGS'>Drugs</p>
+                        <div class="yesno_choose">
+                            <label translate='DO_YOU_CURRENTLY_USE_RECREATIONAL_OR_STREET_DRUGS'>Do you currently use recreational or street drugs?</label>
+                            <div class="commoncheck-wrap">
+                                <div class="common-chk">
+                                    <input type="radio" name="drugs" id="fr7" value="yes" ng-model="qestionnaireForm[10]['answer']['drugs']"> <label for="fr7">{{'YES'|translate}}</label>
+                                </div>
+                                <div class="common-chk">
+                                    <input type="radio" name="drugs" id="fr8" value="no" ng-model="qestionnaireForm[10]['answer']['drugs']"> <label for="fr8">{{'NO'|translate}}</label>
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>                    
+                    <div class="common-boxes">
+                        <p class="innerheading" translate='FATHER'>Father</p>
+                        <div class="row">
+                            <div class="col-age">
+                                <label translate='AGE'> Age </label>
+                                <input type="text" class="form-control"  ng-model="qestionnaireForm[10]['answer']['father_age']" name="father" ng-pattern="/^[0-9]+$/">
+                                <div ng-show="form['stepThree'].$submitted || form['stepThree'].father.$touched">
+                                    <span class="text-danger" ng-show="form['stepThree'].father.$error.pattern">Enter only Numbers.</span>
+                                </div>
+                            </div>
+                            <div class="col-health">
+                                <label translate='SIGNIFICANT_HEALTH_PROBLEMS'>Significant Health Problems</label>
+                                <input type="text" class="form-control" ng-model="qestionnaireForm[10]['answer']['father_health_problems']"> 
+                            </div> 
+                        </div>
+                    </div>
+                    <div class="common-boxes">
+                        <p class="innerheading" translate='MOTHER'>Mother</p>
+                        <div class="row">
+                            <div class="col-age">
+                                <label translate='AGE'> Age </label>
+                                <input type="text" class="form-control" ng-model="qestionnaireForm[10]['answer']['mother_age']" name="mother" ng-pattern="/^[0-9]+$/">
+                                <div ng-show="form['stepThree'].$submitted || form['stepThree'].mother.$touched">
+                                    <span class="text-danger" ng-show="form['stepThree'].mother.$error.pattern">Enter only Numbers.</span>
+                                </div>
+                            </div>
+                            <div class="col-health">
+                                <label translate='SIGNIFICANT_HEALTH_PROBLEMS'>Significant Health Problems</label>
+                                <input type="text" class="form-control" ng-model="qestionnaireForm[10]['answer']['mother_health_problems']"> 
+                            </div> 
+                        </div>
+                    </div>
+                    <div class="common-boxes sibling">
+                        <p class="innerheading" translate='SIBLING'>Sibling</p>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 120px;" translate='GENDER'>Gender</th>
+                                        <th translate='SIGNIFICANT_HEALTH_PROBLEMS'>Significant Health Problems</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" value="male" ng-model="qestionnaireForm[10]['answer']['father_gender']" id="fr9" name="father_gender"> <label for="fr9" translate='MALE'>Male</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" value="female" ng-model="qestionnaireForm[10]['answer']['father_gender']" id="fr10" name="father_gender"> <label for="fr10" translate='FEMALE'>Female</label>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control"  ng-model="qestionnaireForm[10]['answer']['father_gender_text']"> 
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" value="male" ng-model="qestionnaireForm[10]['answer']['mother_gender']" id="fr11" name="mother_gender"> <label for="fr11" translate='MALE'>Male</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" value="female" ng-model="qestionnaireForm[10]['answer']['mother_gender']" id="fr12" name="mother_gender"> <label for="fr12" translate='FEMALE'>Female</label>
+                                                </div>
+                                            </div>
+
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control" ng-model="qestionnaireForm[10]['answer']['mother_gender_text']"> 
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table> 
+                        </div>
+                    </div>                    
+                </div>
+            </div>   
+            <!-- end eightrow -->
+            <div class="ninthrow border-bottom" ng-if="qestionnaire.questionRowNine.length">
+                <div ng-repeat="(rowNineIndex, rowNineData)  in qestionnaire.questionRowNine"  ng-if="rowNineData.questionnaire_id === 12">
+                    <div class="subheading">
+                        <h2>{{rowNineData.name}}</h2>
+                        <input type="hidden" ng-model="qestionnaireForm[11]['doctor_questionnaire_id']" ng-init="qestionnaireForm[11]['doctor_questionnaire_id'] = rowNineData.id">
+                        <!--<p class="innerheading">Check if you have, or have had, any symptoms in the following areas to a significant degree and briefly explain.</p>-->
+                    </div>
+                    <div class="innerbox">                                                     
+                        <p class="innerheading" translate='LIST_YOUR_PRESCRIBED_DRUGS_AND_OVER_THE_COUNTER_DRUGS_SUCH_AS_VITAMINS_AND_INHALERS'>List your prescribed drugs and over-the-counter drugs, such as vitamins and inhalers?</p>
+                        <div class="row">
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="16" value="Skin" ng-model="qestionnaireForm[11]['answer'][0]['skin']" ng-change="qestionnaireForm[11]['answer'][0]['skin_text'] = ((!qestionnaireForm[11]['answer'][0]['skin']) ? '' : qestionnaireForm[11]['answer'][0]['skin_text'])"> <em></em> {{'SKIN'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng-disabled="!qestionnaireForm[11]['answer'][0]['skin']" ng-model="qestionnaireForm[11]['answer'][0]['skin_text']">
+                                </div>
+                            </div>                                   
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="17" value="Chest/Heart" ng-model="qestionnaireForm[11]['answer'][1]['chest_heart']" ng-change="qestionnaireForm[11]['answer'][1]['chest_heart_text'] = ((!qestionnaireForm[11]['answer'][1]['chest_heart']) ? '' : qestionnaireForm[11]['answer'][1]['chest_heart_text'])"> <em></em> {{'CHEST/HEART'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng-disabled="!qestionnaireForm[11]['answer'][1]['chest_heart']" ng-model="qestionnaireForm[11]['answer'][1]['chest_heart_text']">
+                                </div>
+                            </div>                                   
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="18" value="Recent changes in" ng-model="qestionnaireForm[11]['answer'][2]['recent_changes_in']" ng-change="qestionnaireForm[11]['answer'][2]['recent_changes_in_text'] = ((!qestionnaireForm[11]['answer'][2]['recent_changes_in']) ? '' : qestionnaireForm[11]['answer'][2]['recent_changes_in_text'])"> <em></em> {{'RECENT_CHANGES_IN'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng-disabled="!qestionnaireForm[11]['answer'][2]['recent_changes_in']" ng-model="qestionnaireForm[11]['answer'][2]['recent_changes_in_text']">
+                                </div>
+                            </div>                                   
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="19" value="Head/Neck" ng-model="qestionnaireForm[11]['answer'][3]['head_neck']" ng-change=" qestionnaireForm[11]['answer'][3]['head_neck_text'] = ((!qestionnaireForm[11]['answer'][3]['head_neck']) ? '' : qestionnaireForm[11]['answer'][3]['head_neck_text'])"> <em></em> {{'HEAD/NECK'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng-disabled="!qestionnaireForm[11]['answer'][3]['head_neck']" ng-model="qestionnaireForm[11]['answer'][3]['head_neck_text']">
+                                </div>
+                            </div>                                   
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="20" value="Back" ng-model="qestionnaireForm[11]['answer'][4]['back']" ng-change="qestionnaireForm[11]['answer'][4]['back_text'] = ((!qestionnaireForm[11]['answer'][4]['back']) ? '' : qestionnaireForm[11]['answer'][4]['back_text'])"> <em></em> {{'BACK'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng-disabled="!qestionnaireForm[11]['answer'][4]['back']" ng-model="qestionnaireForm[11]['answer'][4]['back_text']">
+                                </div>
+                            </div>
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="21" value="Weight" ng-model="qestionnaireForm[11]['answer'][5]['weight']" ng-change=" qestionnaireForm[11]['answer'][5]['weight_text'] = ((!qestionnaireForm[11]['answer'][5]['weight']) ? '' : qestionnaireForm[11]['answer'][5]['weight_text'])"> <em></em> {{'WEIGHT'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng-disabled="!qestionnaireForm[11]['answer'][5]['weight']" ng-model="qestionnaireForm[11]['answer'][5]['weight_text']">
+                                </div>
+                            </div>                           
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="22" value="Ears" ng-model="qestionnaireForm[11]['answer'][6]['ears']" ng-change="qestionnaireForm[11]['answer'][6]['ears_text'] = ((!qestionnaireForm[11]['answer'][6]['ears']) ? '' : qestionnaireForm[11]['answer'][6]['ears_text'])"> <em></em> {{'EARS'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng  -disabled="!qestionnaireForm[11]['answer'][6]['ears']" ng-model="qestionnaireForm[11]['answer'][6]['ears_text']">
+                                </div>
+                            </div>
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="23" value="Intestinal" ng-model="qestionnaireForm[11]['answer'][7]['intestinal']" ng-change="qestionnaireForm[11]['answer'][7]['intestinal_text'] = ((!qestionnaireForm[11]['answer'][7]['intestinal']) ? '' : qestionnaireForm[11]['answer'][7]['intestinal_text'])"> <em></em> {{'INTESTINAL'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control"  ng-disabled="!qestionnaireForm[11]['answer'][7]['intestinal']" ng-model="qestionnaireForm[11]['answer'][7]['intestinal_text']">
+                                </div>
+                            </div>
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="24" value="Energy level" ng-model="qestionnaireForm[11]['answer'][8]['energy_level']" ng-change=" qestionnaireForm[11]['answer'][8]['energy_level_text'] = ((!qestionnaireForm[11]['answer'][8]['energy_level']) ? '' : qestionnaireForm[11]['answer'][8]['energy_level_text'])"> <em></em> {{'ENERGY_LEVEL'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng-disabled="!qestionnaireForm[11]['answer'][8]['energy_level']" ng-model="qestionnaireForm[11]['answer'][8]['energy_level_text']">
+                                </div>
+                            </div>
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="25"  value="Nose" ng-model="qestionnaireForm[11]['answer'][9]['nose']" ng-change="qestionnaireForm[11]['answer'][9]['nose_text'] = ((!qestionnaireForm[11]['answer'][9]['nose']) ? '' : qestionnaireForm[11]['answer'][9]['nose_text'])"> <em></em> {{'NOSE'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng-disabled="!qestionnaireForm[11]['answer'][9]['nose']" ng-model="qestionnaireForm[11]['answer'][9]['nose_text']">
+                                </div>
+                            </div>
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="26"  value="Bladder" ng-model="qestionnaireForm[11]['answer'][10]['bladder']" ng-change="qestionnaireForm[11]['answer'][10]['bladder_text'] = ((!qestionnaireForm[11]['answer'][10]['bladder']) ? '' : qestionnaireForm[11]['answer'][10]['bladder_text'])"> <em></em> {{'BLADDER'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng-disabled="!qestionnaireForm[11]['answer'][10]['bladder']" ng-model="qestionnaireForm[11]['answer'][10]['bladder_text']">
+                                </div>
+                            </div>
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="27" value="Ability to sleep" ng-model="qestionnaireForm[11]['answer'][11]['ability_to_sleep']" ng-change=" qestionnaireForm[11]['answer'][11]['ability_to_sleep_text'] = ((!qestionnaireForm[11]['answer'][11]['ability_to_sleep']) ? '' : qestionnaireForm[11]['answer'][11]['ability_to_sleep_text'])"> <em></em> {{'ABILITY_TO_SLEEP'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng-disabled="!qestionnaireForm[11]['answer'][11]['ability_to_sleep']" ng-model="qestionnaireForm[11]['answer'][11]['ability_to_sleep_text']">
+                                </div>
+                            </div>
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="28" value="Throat" ng-model="qestionnaireForm[11]['answer'][12]['throat']" ng-change=" qestionnaireForm[11]['answer'][12]['throat_text'] = ((!qestionnaireForm[11]['answer'][12]['throat']) ? '' : qestionnaireForm[11]['answer'][12]['throat_text'])"> <em></em> {{'THROAT'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng-disabled="!qestionnaireForm[11]['answer'][12]['throat']" ng-model="qestionnaireForm[11]['answer'][12]['throat_text']">
+                                </div>
+                            </div>
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="29"  value="Bowel" ng-model="qestionnaireForm[11]['answer'][13]['bowel']" ng-change=" qestionnaireForm[11]['answer'][13]['bowel_text'] = ((!qestionnaireForm[11]['answer'][13]['bowel']) ? '' : qestionnaireForm[11]['answer'][13]['bowel_text'])"> <em></em> {{'BOWEL'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng-disabled="!qestionnaireForm[11]['answer'][13]['bowel']" ng-model="qestionnaireForm[11]['answer'][13]['bowel_text']">
+                                </div>
+                            </div>
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="30" value="Other pain/discomfort" ng-model="qestionnaireForm[11]['answer'][14]['other_pain_discomfort']" ng-change=" qestionnaireForm[11]['answer'][14]['other_pain_discomfort_text'] = ((!qestionnaireForm[11]['answer'][14]['other_pain_discomfort']) ? '' : qestionnaireForm[11]['answer'][14]['other_pain_discomfort_text'])"> <em></em> {{'OTHER_PAIN_DISCOMFORT'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control"  ng-disabled="!qestionnaireForm[11]['answer'][14]['other_pain_discomfort']" ng-model="qestionnaireForm[11]['answer'][14]['other_pain_discomfort_text']">
+                                </div>
+                            </div>
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="31" value="Lungs" ng-model="qestionnaireForm[11]['answer'][15]['lungs']" ng-change=" qestionnaireForm[11]['answer'][15]['lungs_text'] = ((!qestionnaireForm[11]['answer'][15]['lungs']) ? '' : qestionnaireForm[11]['answer'][15]['lungs_text'])"> <em></em> {{'LUNGS'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control"  ng-disabled="!qestionnaireForm[11]['answer'][15]['lungs']" ng-model="qestionnaireForm[11]['answer'][15]['lungs_text']">
+                                </div>
+                            </div>
+                            <div class="col-f"> 
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label class="i-checks i-checks-sm">
+                                            <input type="checkbox" name="Select" id="32" value="Circulation" ng-model="qestionnaireForm[11]['answer'][16]['circulation']" ng-change=" qestionnaireForm[11]['answer'][16]['circulation_text'] = ((!qestionnaireForm[11]['answer'][16]['circulation']) ? '' : qestionnaireForm[11]['answer'][16]['circulation_text'])"> <em></em> {{'CIRCULATION'|translate}}
+                                        </label>                                        
+                                    </div>
+                                    <input type="text" class="form-control" ng-disabled="!qestionnaireForm[11]['answer'][16]['circulation']" ng-model="qestionnaireForm[11]['answer'][16]['circulation_text']">
+                                </div>
+                            </div>                           
+                        </div>                           
+                    </div>                    
+                </div>
+            </div>
+            <!-- end ninth -->
+            <div class="tenthrow border-bottom" ng-if="qestionnaire.questionRowTen.length">
+                <div ng-repeat="(rowTenIndex, rowTenData)  in qestionnaire.questionRowTen"  ng-if="rowTenData.questionnaire_id === 13">
+                    <input type="hidden" ng-model="qestionnaireForm[12]['doctor_questionnaire_id']" ng-init="qestionnaireForm[12]['doctor_questionnaire_id'] = rowTenData.id">
+                <div class="subheading">
+                    <h2 class="font-md" translate='ARE_YOU_ONE_OF_MILLIONS_OF_MEN_WHO_SUFFER_FROM_SYMPTOMS_OF_LAW_TESTOSTERONE(LAW_T)'>Are you one of Millions of Men who suffer from symptoms of Low Testosterone (Low T)?</h2> 
+                    <p class="innerheading">{{'ARE_YOU_ONE_OF_MILLIONS_OF_MEN_SUBHEADING'|translate}}</p>
+                </div>
+                
+                <div class="innerbox">
+                    <div class="row">
+                        <div class="col-sm-6" >
+                            <div class="questdiv">
+                                <span class="counter">1.</span>
+                                <label class="quest" >{{'DO_YOU_HAVE_IN_DECREASE_IN_LIBIDO(SEX DRIVE)' |translate}}</label>
+                                <div class="commoncheck-wrap">
+                                    <div class="common-chk">
+                                        <input type="radio" name="decrease_in_libido" id="question13_1_1" value="yes" ng-model="qestionnaireForm[12]['answer'][0]['option']"> <label for="question13_1_1">{{'YES'|translate}}</label>
+                                    </div>
+                                    <div class="common-chk">
+                                        <input type="radio" name="decrease_in_libido" id="question13_1_2" value="no" ng-model="qestionnaireForm[12]['answer'][0]['option']"> <label for="question13_1_2">{{'NO'|translate}}</label>
+                                    </div>
+                                </div>                        
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="questdiv">
+                                <span class="counter">2.</span>
+                                <label class="quest">{{'DO_YOU_HAVE_A_LACK_OF_ANERGY?(ALL YOU WANT TO DO IS SIT ON THE SOFA,WATCH TV)' |translate}}</label>
+                                <div class="commoncheck-wrap">
+                                    <div class="common-chk">
+                                        <input type="radio" name="lack_of_anerg" id="question13_2_1" value="yes" ng-model="qestionnaireForm[12]['answer'][1]['option']"> <label for="question13_2_1">{{'YES'|translate}}</label>
+                                    </div>
+                                    <div class="common-chk">
+                                        <input type="radio" name="lack_of_anerg" id="question13_2_2" value="no" ng-model="qestionnaireForm[12]['answer'][1]['option']"> <label for="question13_2_2">{{'NO'|translate}}</label>
+                                    </div>
+                                </div>                        
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="questdiv">
+                                <span class="counter">3.</span>
+                                <label class="quest">{{'DO_YOU_HAVE_LOST_MUSCLE_MASS_LOST_STRENGTH_AND_ENDURANCE' |translate}}</label>
+                                <div class="commoncheck-wrap">
+                                    <div class="common-chk">
+                                        <input type="radio" name="lost_muscle_mass" id="question13_3_1" value="yes" ng-model="qestionnaireForm[12]['answer'][2]['option']"> <label for="question13_3_1">{{'YES'|translate}}</label>
+                                    </div>
+                                    <div class="common-chk">
+                                        <input type="radio" name="lost_muscle_mass" id="question13_3_2" value="no" ng-model="qestionnaireForm[12]['answer'][2]['option']"> <label for="question13_3_2">{{'NO'|translate}}</label>
+                                    </div>
+                                </div>                       
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="questdiv">
+                                <span class="counter">4.</span>
+                                <label class="quest">{{'DO_YOU_HAVE_LOST_HIGHT' |translate}}</label>
+                                <div class="commoncheck-wrap">
+                                    <div class="common-chk">
+                                        <input type="radio" name="lost_hight" id="question13_4_1" value="yes" ng-model="qestionnaireForm[12]['answer'][3]['option']"> <label for="question13_4_1">{{'YES'|translate}}</label>
+                                    </div>
+                                    <div class="common-chk">
+                                        <input type="radio" name="lost_hight" id="question13_4_2" value="no" ng-model="qestionnaireForm[12]['answer'][3]['option']"> <label for="question13_4_2">{{'NO'|translate}}</label>
+                                    </div>
+                                </div>                        
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="questdiv">
+                                <span class="counter">5.</span>
+                                <label class="quest">{{'HAVE_YOU_NOTICED_A_DECREASE_IN_ENJOYMENT_OF_LIFE' |translate}}</label>
+                                <div class="commoncheck-wrap">
+                                    <div class="common-chk">
+                                        <input type="radio" name="decrease_in_enjoyment" id="question13_5_1" value="yes" ng-model="qestionnaireForm[12]['answer'][4]['option']"> <label for="question13_5_1">{{'YES'|translate}}</label>
+                                    </div>
+                                    <div class="common-chk">
+                                        <input type="radio" name="decrease_in_enjoyment" id="question13_5_2" value="no" ng-model="qestionnaireForm[12]['answer'][4]['option']"> <label for="question13_5_2">{{'NO'|translate}}</label>
+                                    </div>
+                                </div>                      
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="questdiv">
+                                <span class="counter">6.</span>
+                                <label class="quest">{{'HAVE_YOU_SAD_AND_GRUMPY' |translate}}</label>
+                                <div class="commoncheck-wrap">
+                                    <div class="common-chk">
+                                        <input type="radio" name="sad_and_grumpy" id="question13_6_1" value="yes" ng-model="qestionnaireForm[12]['answer'][5]['option']"> <label for="question13_6_1">{{'YES'|translate}}</label>
+                                    </div>
+                                    <div class="common-chk">
+                                        <input type="radio" name="sad_and_grumpy" id="question13_6_2" value="no" ng-model="qestionnaireForm[12]['answer'][5]['option']"> <label for="question13_6_2">{{'NO'|translate}}</label>
+                                    </div>
+                                </div>                       
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="questdiv">
+                                <span class="counter">7.</span>
+                                <label class="quest">{{'ARE_YOUR_ERECTIONS_LESS_STRONG' |translate}}</label>
+                                <div class="commoncheck-wrap">
+                                    <div class="common-chk">
+                                        <input type="radio" name="erections_less" id="question13_7_1" value="yes" ng-model="qestionnaireForm[12]['answer'][6]['option']"> <label for="question13_7_1">{{'YES'|translate}}</label>
+                                    </div>
+                                    <div class="common-chk">
+                                        <input type="radio" name="erections_less" id="question13_7_2" value="no" ng-model="qestionnaireForm[12]['answer'][6]['option']"> <label for="question13_7_2">{{'NO'|translate}}</label>
+                                    </div>
+                                </div>                      
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="questdiv">
+                                <span class="counter">8.</span>
+                                <label class="quest">{{'HAVE_YOU_NOTICED_A_RECENT_DETERIORATION_IN_YOUR_ABILITY_TO_PLAY_SPORTS' |translate}}</label>
+                                <div class="commoncheck-wrap">
+                                    <div class="common-chk">
+                                        <input type="radio" name="play_sports" id="question13_8_1" value="yes" ng-model="qestionnaireForm[12]['answer'][7]['option']"> <label for="question13_8_1">{{'YES'|translate}}</label>
+                                    </div>
+                                    <div class="common-chk">
+                                        <input type="radio" name="play_sports" id="question13_8_2" value="no" ng-model="qestionnaireForm[12]['answer'][7]['option']"> <label for="question13_8_2">{{'NO'|translate}}</label>
+                                    </div>
+                                </div>                      
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="questdiv">
+                                <span class="counter">9.</span>
+                                <label class="quest">{{'DO_YOU_ALWAYS_FEEL_LIKE_YOU_NEED_TO_TAKE_A_NAP' |translate}}</label>
+                                <div class="commoncheck-wrap">
+                                    <div class="common-chk">
+                                        <input type="radio" name="take_a_nap" id="question13_9_1" value="yes" ng-model="qestionnaireForm[12]['answer'][8]['option']"> <label for="question13_9_1">{{'YES'|translate}}</label>
+                                    </div>
+                                    <div class="common-chk">
+                                        <input type="radio" name="take_a_nap" id="question13_9_2" value="no" ng-model="qestionnaireForm[12]['answer'][8]['option']"> <label for="question13_9_2">{{'NO'|translate}}</label>
+                                    </div>
+                                </div>                       
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="questdiv">
+                                <span class="counter">10.</span>
+                                <label class="quest">{{'IT_IS_HARD_TO_CONCENTRATE_AT_WORK_DO_THINK_YOUR_THINKING_IS_CLOUDY' |translate}}</label>
+                                <div class="commoncheck-wrap">
+                                    <div class="common-chk">
+                                        <input type="radio" name="concentrate_at_work" id="question13_10_1" value="yes" ng-model="qestionnaireForm[12]['answer'][9]['option']"> <label for="question13_10_1">{{'YES'|translate}}</label>
+                                    </div>
+                                    <div class="common-chk">
+                                        <input type="radio" name="concentrate_at_work" id="question13_10_2" value="no" ng-model="qestionnaireForm[12]['answer'][9]['option']"> <label for="question13_10_2">{{'NO'|translate}}</label>
+                                    </div>
+                                </div>                       
+                            </div>
+                        </div>
+                    </div>                    
+                </div>
+            </div>
+            </div>
+            <!-- end tenth -->
+           <div class="eleventhrow border-bottom" ng-if="qestionnaire.questionRowEleven.length">                
+                <div class="innerbox">
+                    <p class="innerheading" translate="DO_YOU_EXPERIENCE_ANY_OF_THE_FOLLOWING_SYMPTOMS_IN_YOUR_LEGS"></p>
+                    <div class="table-responsive" ng-repeat="(rowTenIndex, rowElevenData)  in qestionnaire.questionRowEleven"  ng-if="rowElevenData.questionnaire_id === 14">  
+                        <input type="hidden" ng-model="qestionnaireForm[13]['doctor_questionnaire_id']" ng-init="qestionnaireForm[13]['doctor_questionnaire_id'] = rowElevenData.id">
+                        <table class="table">
+                            <thead>
+                            <th width="5%" class="text-nowrap" translate="SR_NO">Sr. no</th>
+                            <th width="20%" translate="QUESTION">Question</th>
+                            <th width="25%"></th>
+                            <th width="50%"translate="COMMENT">Comment</th>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1.</td>
+                                    <td>{{'ACHING_PAIN' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="aching_pain" id="aching_pain1" value="yes" ng-model="qestionnaireForm[13]['answer'][0]['option']"> <label for="aching_pain1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="aching_pain" id="aching_pain2"  value="no" ng-model="qestionnaireForm[13]['answer'][0]['option']" ng-change="changeQuestionnaireChkValue(13,0)"> <label for="aching_pain2">{{'NO'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-disabled="(qestionnaireForm[13]['answer'][0]['option']=='no') ? true :false " ng-model="qestionnaireForm[13]['answer'][0]['left']"><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-model="qestionnaireForm[13]['answer'][0]['right']" ng-disabled="(qestionnaireForm[13]['answer'][0]['option']=='no') ? true :false "><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>                                    
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[13]['answer'][0]['comment']" ng-disabled="(qestionnaireForm[13]['answer'][0]['option']=='no') ? true :false ">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2.</td>
+                                    <td>{{'HEAVINESS' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="heaviness" id="heaviness1" value="yes" ng-model="qestionnaireForm[13]['answer'][1]['option']"> <label for="heaviness1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="heaviness" id="heaviness2"  value="no" ng-model="qestionnaireForm[13]['answer'][1]['option']" ng-change="changeQuestionnaireChkValue(13,1)"> <label for="heaviness2">{{'NO'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-model="qestionnaireForm[13]['answer'][1]['left']" ng-disabled="(qestionnaireForm[13]['answer'][1]['option']=='no') ? true :false "><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-model="qestionnaireForm[13]['answer'][1]['right']" ng-disabled="(qestionnaireForm[13]['answer'][1]['option']=='no') ? true :false "><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>                                    
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[13]['answer'][1]['comment']" ng-disabled="(qestionnaireForm[13]['answer'][1]['option']=='no') ? true :false ">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3.</td>
+                                    <td>{{'TIREDNESS_FATIGUE' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="tiredness_fatigue" id="tiredness_fatigue1" value="yes" ng-model="qestionnaireForm[13]['answer'][2]['option']"> <label for="tiredness_fatigue1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="tiredness_fatigue" id="tiredness_fatigue2"  value="no" ng-model="qestionnaireForm[13]['answer'][2]['option']" ng-change="changeQuestionnaireChkValue(13,2)"> <label for="tiredness_fatigue2">{{'NO'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-model="qestionnaireForm[13]['answer'][2]['left']" ng-disabled="(qestionnaireForm[13]['answer'][2]['option']=='no') ? true :false "><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-model="qestionnaireForm[13]['answer'][2]['right']" ng-disabled="(qestionnaireForm[13]['answer'][2]['option']=='no') ? true :false "><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>  
+                                    </td>                                    
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[13]['answer'][2]['comment']" ng-disabled="(qestionnaireForm[13]['answer'][2]['option']=='no') ? true :false ">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4.</td>
+                                    <td>{{'ITCHING_BURNING' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="itching_burning" id="itching_burning1" value="yes" ng-model="qestionnaireForm[13]['answer'][3]['option']"> <label for="itching_burning1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="itching_burning" id="itching_burning2"  value="no" ng-model="qestionnaireForm[13]['answer'][3]['option']" ng-change="changeQuestionnaireChkValue(13,3)"> <label for="itching_burning2">{{'NO'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-model="qestionnaireForm[13]['answer'][3]['left']" ng-disabled="(qestionnaireForm[13]['answer'][3]['option']=='no') ? true :false "><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-model="qestionnaireForm[13]['answer'][3]['right']" ng-disabled="(qestionnaireForm[13]['answer'][3]['option']=='no') ? true :false "><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>  
+                                    </td>                                    
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[13]['answer'][3]['comment']" ng-disabled="(qestionnaireForm[13]['answer'][3]['option']=='no') ? true :false ">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>{{'SWOLLEN_ANKLES' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="swollen_ankles" id="swollen_ankles1" value="yes" ng-model="qestionnaireForm[13]['answer'][4]['option']"> <label for="swollen_ankles1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="swollen_ankles" id="swollen_ankles2"  value="no" ng-model="qestionnaireForm[13]['answer'][4]['option']" ng-change="changeQuestionnaireChkValue(13,4)"> <label for="swollen_ankles2">{{'NO'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-model="qestionnaireForm[13]['answer'][4]['left']" ng-disabled="(qestionnaireForm[13]['answer'][4]['option']=='no') ? true :false "><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-model="qestionnaireForm[13]['answer'][4]['right']" ng-disabled="(qestionnaireForm[13]['answer'][4]['option']=='no') ? true :false "><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>  
+                                    </td>                                    
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[13]['answer'][4]['comment']" ng-disabled="(qestionnaireForm[13]['answer'][4]['option']=='no') ? true :false ">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>6.</td>
+                                    <td>{{'LEG_CRAMPS' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="leg_cramps" id="leg_cramps1" value="yes" ng-model="qestionnaireForm[13]['answer'][5]['option']"> <label for="leg_cramps1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="leg_cramps" id="leg_cramps2"  value="no" ng-model="qestionnaireForm[13]['answer'][5]['option']" ng-change="changeQuestionnaireChkValue(13,5)"> <label for="leg_cramps2">{{'NO'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-model="qestionnaireForm[13]['answer'][5]['left']" ng-disabled="(qestionnaireForm[13]['answer'][5]['option']=='no') ? true :false "><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-model="qestionnaireForm[13]['answer'][5]['right']" ng-disabled="(qestionnaireForm[13]['answer'][5]['option']=='no') ? true :false "><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>  
+                                    </td>                                    
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[13]['answer'][5]['comment']" ng-disabled="(qestionnaireForm[13]['answer'][5]['option']=='no') ? true :false ">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>7.</td>
+                                    <td>{{'RESTLESS_LEGS' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="restless_legs" id="restless_legs1" value="yes" ng-model="qestionnaireForm[13]['answer'][6]['option']"> <label for="restless_legs1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="restless_legs" id="restless_legs2"  value="no" ng-model="qestionnaireForm[13]['answer'][6]['option']" ng-change="changeQuestionnaireChkValue(13,6)"> <label for="restless_legs2">{{'NO'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-model="qestionnaireForm[13]['answer'][6]['left']" ng-disabled="(qestionnaireForm[13]['answer'][6]['option']=='no') ? true :false "><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-model="qestionnaireForm[13]['answer'][6]['right']" ng-disabled="(qestionnaireForm[13]['answer'][6]['option']=='no') ? true :false "><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>  
+                                    </td>                                    
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[13]['answer'][6]['comment']" ng-disabled="(qestionnaireForm[13]['answer'][6]['option']=='no') ? true :false ">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>8.</td>
+                                    <td>{{'THROBBING' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="throbbing" id="throbbing1" value="yes" ng-model="qestionnaireForm[13]['answer'][7]['option']"> <label for="throbbing1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="throbbing" id="throbbing2"  value="no" ng-model="qestionnaireForm[13]['answer'][7]['option']" ng-change="changeQuestionnaireChkValue(13,7)"> <label for="throbbing2">{{'No'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-model="qestionnaireForm[13]['answer'][7]['left']" ng-disabled="(qestionnaireForm[13]['answer'][7]['option']=='no') ? true :false "><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-model="qestionnaireForm[13]['answer'][7]['right']" ng-disabled="(qestionnaireForm[13]['answer'][7]['option']=='no') ? true :false "><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div> 
+                                    </td>                                    
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[13]['answer'][7]['comment']" ng-disabled="(qestionnaireForm[13]['answer'][7]['option']=='no') ? true :false ">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>9.</td>
+                                    <td>{{'OTHERS' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="others" id="others1" value="yes" ng-model="qestionnaireForm[13]['answer'][8]['option']"> <label for="others1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="others" id="others2"  value="no" ng-model="qestionnaireForm[13]['answer'][8]['option']" ng-change="changeQuestionnaireChkValue(13,8)"> <label for="others2">{{'NO'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-model="qestionnaireForm[13]['answer'][8]['left']" ng-disabled="(qestionnaireForm[13]['answer'][8]['option']=='no') ? true :false "><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-model="qestionnaireForm[13]['answer'][8]['right']" ng-disabled="(qestionnaireForm[13]['answer'][8]['option']=='no') ? true :false "><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>  
+                                    </td>                                    
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[13]['answer'][8]['comment']" ng-disabled="(qestionnaireForm[13]['answer'][8]['option']=='no') ? true :false ">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- end 11th -->
+            <div class="twelvethrow border-bottom" ng-if="qestionnaire.questionRowTwelve.length">                
+                <div class="innerbox" ng-repeat="(rowTenIndex, rowTwelveData)  in qestionnaire.questionRowTwelve"  ng-if="rowTwelveData.questionnaire_id === 15">
+                    <input type="hidden" ng-model="qestionnaireForm[14]['doctor_questionnaire_id']" ng-init="qestionnaireForm[14]['doctor_questionnaire_id'] = rowTwelveData.id">
+                    <p class="innerheading">{{'HAVE_YOU_EVER_HAD_ANY_OF_THE_FOLLOWING' |translate}}</p>
+                    <div class="table-responsive">  
+                        <table class="table">
+                            <thead>
+                            <th width="5%"  class="text-nowrap">{{'SR_NO' |translate}}</th>
+                            <th width="15%">{{'QUESTION' |translate}}</th>
+                            <th width="25%"></th>
+                            <th width="10%">{{'DATE' |translate}}</th>
+                            <th width="35%">{{'COMMENT' |translate}}</th>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1.</td>
+                                    <td>{{'VEIN_STRIPPING' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="vein_stripping" id="vein_stripping1" value="yes" ng-model="qestionnaireForm[14]['answer'][0]['option']"> <label for="vein_stripping1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="vein_stripping" id="vein_stripping2" ng-change="changeQuestionnaireChkValue(14,0)" value="no" ng-model="qestionnaireForm[14]['answer'][0]['option']"  > <label for="vein_stripping2">{{'NO'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-model="qestionnaireForm[14]['answer'][0]['left']" ng-disabled="(qestionnaireForm[14]['answer'][0]['option']=='no') ? true :false "><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-model="qestionnaireForm[14]['answer'][0]['right']" ng-disabled="(qestionnaireForm[14]['answer'][0]['option']=='no') ? true :false "><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>  
+                                    </td>                                    
+                                    <td>
+                                        <div class="input-group datepic-box">
+                                             <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" ng-model="qestionnaireForm[14]['answer'][0]['date']" is-open="opend[7]" datepicker-options="questionnaireDateOptions"  show-button-bar=false;  />
+                                            <span class="input-group-btn">
+                                                <button type="button" class="btn btn-default" ng-disabled="(qestionnaireForm[14]['answer'][0]['option']=='no') ? true : false" ng-click="openCalendar(7)"><img src="assets/images/icon-datepicker.png" alt="date-icon" /></button>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-model="qestionnaireForm[14]['answer'][0]['comment']" ng-disabled="(qestionnaireForm[14]['answer'][0]['option']=='no') ? true :false ">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2.</td>
+                                    <td>{{'VEIN_INJECTIONS' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="vein_injections" id="vein_injections1" value="yes" ng-model="qestionnaireForm[14]['answer'][1]['option']"> <label for="vein_injections1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="vein_injections" id="vein_injections2"  value="no" ng-model="qestionnaireForm[14]['answer'][1]['option']" ng-change="changeQuestionnaireChkValue(14,1)"> <label for="vein_injections2">{{'No'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-model="qestionnaireForm[14]['answer'][1]['left']" ng-disabled="(qestionnaireForm[14]['answer'][1]['option']=='no') ? true :false "><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-model="qestionnaireForm[14]['answer'][1]['right']" ng-disabled="(qestionnaireForm[14]['answer'][1]['option']=='no') ? true :false "><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>  
+                                    </td>  
+                                    <td>
+                                        <div class="input-group datepic-box">
+                                            <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="qestionnaireForm[14]['answer'][1]['date']" is-open="opend[8]" datepicker-options="questionnaireDateOptions"  show-button-bar=false;  />
+                                            <span class="input-group-btn">
+                                                <button type="button" class="btn btn-default" ng-disabled="(qestionnaireForm[14]['answer'][1]['option']=='no') ? true : false " ng-click="openCalendar(8)"><img src="assets/images/icon-datepicker.png" alt="date-icon" /></button>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-disabled="(qestionnaireForm[14]['answer'][1]['option']=='no') ? true :false " ng-model="qestionnaireForm[14]['answer'][1]['comment']">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3.</td>
+                                    <td>{{'LEG_ULCERATIONS' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="leg_ulcerations" id="leg_ulcerations1" value="yes" ng-model="qestionnaireForm[14]['answer'][2]['option']"> <label for="leg_ulcerations1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="leg_ulcerations" id="leg_ulcerations2"  value="no" ng-model="qestionnaireForm[14]['answer'][2]['option']" ng-change="changeQuestionnaireChkValue(14,2)"> <label for="leg_ulcerations2">{{'NO'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-model="qestionnaireForm[14]['answer'][2]['left']" ng-disabled="(qestionnaireForm[14]['answer'][2]['option']=='no') ? true :false "><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-model="qestionnaireForm[14]['answer'][2]['right']" ng-disabled="(qestionnaireForm[14]['answer'][2]['option']=='no') ? true :false "><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>  
+                                    </td> 
+                                    <td>
+                                        <div class="input-group datepic-box">
+                                             <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="qestionnaireForm[14]['answer'][2]['date']" is-open="opend[9]" datepicker-options="questionnaireDateOptions"  show-button-bar=false;  />
+                                            <span class="input-group-btn">
+                                                <button type="button" class="btn btn-default" ng-disabled="(qestionnaireForm[14]['answer'][2]['option']=='no') ? true : false" ng-click="openCalendar(9)"><img src="assets/images/icon-datepicker.png" alt="date-icon" /></button>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-disabled="(qestionnaireForm[14]['answer'][2]['option']=='no') ? true :false " ng-model="qestionnaireForm[14]['answer'][2]['comment']">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4.</td>
+                                    <td>{{'BLOOD_CLOTS' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="blood_clots" id="blood_clots1" value="yes" ng-model="qestionnaireForm[14]['answer'][3]['option']"> <label for="blood_clots1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="blood_clots" id="blood_clots2"  value="no" ng-model="qestionnaireForm[14]['answer'][3]['option']" ng-change="changeQuestionnaireChkValue(14,3)"> <label for="blood_clots2">{{'NO'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-model="qestionnaireForm[14]['answer'][3]['left']" ng-disabled="(qestionnaireForm[14]['answer'][3]['option']=='no') ? true :false "><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-model="qestionnaireForm[14]['answer'][3]['right']" ng-disabled="(qestionnaireForm[14]['answer'][3]['option']=='no') ? true :false "><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>  
+                                    </td>  
+                                    <td>
+                                        <div class="input-group datepic-box">
+                                             <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="qestionnaireForm[14]['answer'][3]['date']" is-open="opend[10]" datepicker-options="questionnaireDateOptions"  show-button-bar=false;  />
+                                            <span class="input-group-btn">
+                                                <button type="button" class="btn btn-default" ng-disabled="(qestionnaireForm[14]['answer'][3]['option']=='no') ? true : false" ng-click="openCalendar(10)"><img src="assets/images/icon-datepicker.png" alt="date-icon" /></button>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-disabled="(qestionnaireForm[14]['answer'][3]['option']=='no') ? true :false " ng-model="qestionnaireForm[14]['answer'][3]['comment']">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>{{'PHLEBITIS' |translate}}</td>
+                                    <td>
+                                        <div class="onediv">
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" name="phlebitis" id="phlebitis1" value="yes" ng-model="qestionnaireForm[14]['answer'][4]['option']"> <label for="phlebitis1">{{'YES'|translate}}</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" name="phlebitis" id="phlebitis2"  value="no" ng-model="qestionnaireForm[14]['answer'][4]['option']" ng-change="changeQuestionnaireChkValue(14,4)"> <label for="phlebitis2">{{'NO'|translate}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="new_custom_checkbox">
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="01" name="Select" ng-disabled="(qestionnaireForm[14]['answer'][4]['option']=='no') ? true :false " ng-model="qestionnaireForm[14]['answer'][4]['left']"><em></em> {{'LEFT' |translate}}
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox-inline">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" value="s" id="02" name="Select" ng-disabled="(qestionnaireForm[14]['answer'][4]['option']=='no') ? true :false " ng-model="qestionnaireForm[14]['answer'][4]['right']"><em></em> {{'RIGHT' |translate}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>  
+                                    </td> 
+                                    <td>
+                                        <div class="input-group datepic-box">
+                                            <input type="text" class="form-control" ng-readonly="true" placeholder="MM/DD/YYYY" uib-datepicker-popup="{{format}}" data-ng-model="qestionnaireForm[14]['answer'][4]['date']" is-open="opend[11]" datepicker-options="questionnaireDateOptions"  show-button-bar=false;  />
+                                            <span class="input-group-btn">
+                                                <button type="button" class="btn btn-default" ng-disabled="(qestionnaireForm[14]['answer'][4]['option']=='no') ? true : false" ng-click="openCalendar(11)"><img src="assets/images/icon-datepicker.png" alt="date-icon" /></button>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" ng-disabled="(qestionnaireForm[14]['answer'][4]['option']=='no') ? true :false " ng-model="qestionnaireForm[14]['answer'][4]['comment']">
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- end 12th -->
+            <div class="thirteenrow border-bottom" ng-if="qestionnaire.questionRowThirteen.length">
+                <div class="innerbox" ng-repeat="(rowTenIndex, rowThirteenData)  in qestionnaire.questionRowThirteen"  ng-if="rowThirteenData.questionnaire_id === 16">
+                     <p class="innerheading">{{'OTHER_GENERIC_QUESTION_REGARDING_PAIN_IN_LEGS' |translate}}</p>
+                    <input type="hidden" ng-model="qestionnaireForm[15]['doctor_questionnaire_id']" ng-init="qestionnaireForm[15]['doctor_questionnaire_id'] = rowThirteenData.id">
+                    <div class="table-responsive">  
+                        <table class="table">
+                            <thead>
+                            <th width="5%"  class="text-nowrap">{{'SR_NO' |translate}}</th>
+                            <th width="30%">{{'QUESTION' |translate}}</th>
+                            <th width="14%"></th>
+                            <th width="35%"></th>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1.</td>
+                                    <td>{{'DO_YOU_HAVE_A_FAMILY_HISTORY_OF_VARICOSE_VEIN' |translate}}</td>
+                                    <td>
+                                        <div class="commoncheck-wrap">
+                                            <div class="common-chk">
+                                                <input type="radio" name="family_history_of_varicose" id="family_history_of_varicose1" value="yes" ng-model="qestionnaireForm[15]['answer'][0]['option']"> <label for="family_history_of_varicose1">{{'YES'|translate}}</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" name="family_history_of_varicose" id="family_history_of_varicose2"  value="no" ng-model="qestionnaireForm[15]['answer'][0]['option']" ng-change="qestionnaireForm[15]['answer'][0]['comment'] = ((qestionnaireForm[15]['answer'][0]['option']=='no') ? '' : qestionnaireForm[15]['answer'][0]['comment'])"> <label for="family_history_of_varicose2">{{'NO'|translate}}</label>
+                                            </div>
+                                        </div>                                        
+                                    </td>
+                                    <td>
+                                        <div class="input-group inputnew">
+                                            <span class="input-group-addon">{{'WHO' |translate}}</span>
+                                            <input type="text" class="form-control" ng-model="qestionnaireForm[15]['answer'][0]['comment']" ng-disabled="(qestionnaireForm[15]['answer'][0]['option']=='no') ? true : false ">
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2.</td>
+                                    <td>{{'HAVE_YOUR_SYMPTOMS_WORSENED_IN_RECENT_MONTHS' |translate}}</td>
+                                    <td>
+                                        <div class="commoncheck-wrap">
+                                            <div class="common-chk">
+                                                <input type="radio" name="worsened_in_recent_months" id="worsened_in_recent_months1" value="yes" ng-model="qestionnaireForm[15]['answer'][1]['option']"> <label for="worsened_in_recent_months1">{{'YES'|translate}}</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" name="worsened_in_recent_months" id="worsened_in_recent_months2"  value="no" ng-model="qestionnaireForm[15]['answer'][1]['option']"> <label for="worsened_in_recent_months2">{{'NO'|translate}}</label>
+                                            </div>
+                                        </div>                                        
+                                    </td>
+                                    <td>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3.</td>
+                                    <td>{{'DO_YOU_TAKE_ANY_MEDICATION_FOR_PAIN_IN_YOUR_LEGS' |translate}}</td>
+                                    <td>
+                                        <div class="commoncheck-wrap">
+                                            <div class="common-chk">
+                                                <input type="radio" name="medication_for_pain" id="medication_for_pain1" value="yes" ng-model="qestionnaireForm[15]['answer'][2]['option']"> <label for="medication_for_pain1">{{'YES'|translate}}</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" name="medication_for_pain" id="medication_for_pain2"  value="no" ng-model="qestionnaireForm[15]['answer'][2]['option']"> <label for="medication_for_pain2">{{'NO'|translate}}</label>
+                                            </div>
+                                        </div>                                        
+                                    </td>
+                                    <td>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4.</td>
+                                    <td>{{'DO_YOU_ELEVATE_YOUR_LEGS_FOR_DISCOMFORT' |translate}}</td>
+                                    <td>
+                                        <div class="commoncheck-wrap">
+                                            <div class="common-chk">
+                                                <input type="radio" name="elevate_your_legs" id="elevate_your_legs1" value="yes" ng-model="qestionnaireForm[15]['answer'][3]['option']"> <label for="elevate_your_legs1">{{'YES'|translate}}</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" name="elevate_your_legs" id="elevate_your_legs2"  value="no" ng-model="qestionnaireForm[15]['answer'][3]['option']" ng-change="qestionnaireForm[15]['answer'][3]['comment'] = ((qestionnaireForm[15]['answer'][3]['option']=='no') ? '' : qestionnaireForm[15]['answer'][3]['comment'])"> <label for="elevate_your_legs2" >{{'NO'|translate}}</label>
+                                            </div>
+                                        </div>                                        
+                                    </td>
+                                    <td>
+                                        <div class="input-group inputnew">
+                                            <span class="input-group-addon">{{'HOW_LONG' |translate}}</span>
+                                            <input type="text" class="form-control" ng-model="qestionnaireForm[15]['answer'][3]['comment']" ng-disabled="(qestionnaireForm[15]['answer'][3]['option']=='no') ? true :false ">
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5.</td>
+                                    <td>{{'DO_YOU_EXERCISE' |translate}}</td>
+                                    <td>
+                                        <div class="commoncheck-wrap">
+                                            <div class="common-chk">
+                                                <input type="radio" name="do_you_exercise" id="do_you_exercise1" value="yes" ng-model="qestionnaireForm[15]['answer'][4]['option']"> <label for="do_you_exercise1">{{'YES'|translate}}</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" name="do_you_exercise" id="do_you_exercise2"  value="no" ng-model="qestionnaireForm[15]['answer'][4]['option']" ng-change="qestionnaireForm[15]['answer'][4]['comment'] = ((qestionnaireForm[15]['answer'][4]['option']=='no') ? '' : qestionnaireForm[15]['answer'][4]['comment'])"> <label for="do_you_exercise2">{{'NO'|translate}}</label>
+                                            </div>
+                                        </div>                                        
+                                    </td>
+                                    <td>
+                                        <div class="input-group inputnew">
+                                            <span class="input-group-addon">{{'HOW_OFTEN' |translate}}</span>
+                                            <input type="text" class="form-control" ng-model="qestionnaireForm[15]['answer'][4]['comment']" ng-disabled="(qestionnaireForm[15]['answer'][4]['option']=='no') ? true :false ">
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>6.</td>
+                                    <td>{{'DO_YOU_WEAR_HAVE_YOU_WORM_COMPRESSION_STOCKINGS' |translate}}</td>
+                                    <td>
+                                        <div class="commoncheck-wrap">
+                                            <div class="common-chk">
+                                                <input type="radio" name="compression_stockings" id="compression_stockings1" value="yes" ng-model="qestionnaireForm[15]['answer'][5]['option']"> <label for="compression_stockings1">{{'YES'|translate}}</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" name="compression_stockings" id="compression_stockings2"  value="no" ng-model="qestionnaireForm[15]['answer'][5]['option']" ng-change="qestionnaireForm[15]['answer'][5]['comment'] = ((qestionnaireForm[15]['answer'][5]['option']=='no') ? '' : qestionnaireForm[15]['answer'][5]['comment'])"> <label for="compression_stockings2">{{'NO'|translate}}</label>
+                                            </div>
+                                        </div>                                        
+                                    </td>
+                                    <td>
+                                        <div class="input-group inputnew">
+                                            <span class="input-group-addon">{{'HOW_LONG' |translate}}</span>
+                                            <input type="text" class="form-control" ng-model="qestionnaireForm[15]['answer'][5]['comment']" ng-disabled="(qestionnaireForm[15]['answer'][5]['option']=='no') ? true :false ">
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>7.</td>
+                                    <td>{{'DO_YOU_HAVE_DIFFICULTY_WALKING' |translate}}</td>
+                                    <td>
+                                        <div class="commoncheck-wrap">
+                                            <div class="common-chk">
+                                                <input type="radio" name="difficulty_walking" id="difficulty_walking1" value="yes" ng-model="qestionnaireForm[15]['answer'][6]['option']"> <label for="difficulty_walking1">{{'YES'|translate}}</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" name="difficulty_walking" id="difficulty_walking2"  value="no" ng-model="qestionnaireForm[15]['answer'][6]['option']"> <label for="difficulty_walking2">{{'NO'|translate}}</label>
+                                            </div>
+                                        </div>                                        
+                                    </td>
+                                    <td>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>8.</td>
+                                    <td>{{'DOES_YOUR_OCCUPATION_REQUIRE_PROLONGED_STANDING' |translate}}</td>
+                                    <td>
+                                        <div class="commoncheck-wrap">
+                                            <div class="common-chk">
+                                                <input type="radio" name="require_prolonged_standing" id="require_prolonged_standing1" value="yes" ng-model="qestionnaireForm[15]['answer'][7]['option']"> <label for="require_prolonged_standing1">{{'YES'|translate}}</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" name="require_prolonged_standing" id="require_prolonged_standing2"  value="no" ng-model="qestionnaireForm[15]['answer'][7]['option']"> <label for="require_prolonged_standing2">{{'NO'|translate}}</label>
+                                            </div>
+                                        </div>                                        
+                                    </td>
+                                    <td>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>9.</td>
+                                    <td>{{'DOES_YOUR_OCCUPATION_REQUIRE_PROLONGED_SITTING' |translate}}</td>
+                                    <td>
+                                        <div class="commoncheck-wrap">
+                                            <div class="common-chk">
+                                                <input type="radio" name="require_prolonged_sitting" id="require_prolonged_sitting1" value="yes" ng-model="qestionnaireForm[15]['answer'][8]['option']"> <label for="require_prolonged_sitting1">{{'YES'|translate}}</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" name="require_prolonged_sitting" id="require_prolonged_sitting2"  value="no" ng-model="qestionnaireForm[15]['answer'][8]['option']"> <label for="require_prolonged_sitting2" >{{'NO'|translate}}</label>
+                                            </div>
+                                        </div>                                        
+                                    </td>
+                                    <td>
+
+                                    </td>
+                                </tr>
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- end thirteenrow -->
+            <div class="secondrow border-bottom" ng-if="qestionnaire.questionRowFourteen.length"> 
+<!--                <div class="subheading">
+                    <h2 translate='WHAT_IS_THE_PAIN_LEVEL_IN_YOUR_LEGS?(CIRCLE_ONE)'>PERSONAL HEALTH HISTORY </h2>
+                </div>-->
+                <div class="innerbox">
+                    <div ng-repeat="(rowFourteenIndex, rowFourteenData) in qestionnaire.questionRowFourteen" class="mt-20">
+                        <div class="one" ng-if="rowFourteenData.questionnaire_id === 17">    
+                            <p class="innerheading" translate='WHAT_IS_THE_PAIN_LEVEL_IN_YOUR_LEGS?(CIRCLE_ONE)'></p> 
+                            <input type="hidden" ng-model="qestionnaireForm[16]['doctor_questionnaire_id']" ng-init="qestionnaireForm[16]['doctor_questionnaire_id'] = rowFourteenData.id">
+                             <div class="yesno_choose">
+                            <label ></label>
+                            <div class="commoncheck-wrap">
+                                <div class="common-chk">
+                                    <input type="radio" id="pain_lavel0" value="0" name="pain_lavel" ng-model="qestionnaireForm[16]['answer']['pain_level']"> <label for="pain_lavel1">0 - {{'NO_PAIN' |translate}}</label>
+                                </div>
+                                <div class="common-chk">
+                                    <input type="radio" id="pain_lavel1" value="1" name="pain_lavel" ng-model="qestionnaireForm[16]['answer']['pain_level']"> <label for="pain_lavel2" >1</label>
+                                </div>
+                                <div class="common-chk">
+                                    <input type="radio" id="pain_lavel2" value="2" name="pain_lavel" ng-model="qestionnaireForm[16]['answer']['pain_level']"> <label for="pain_lavel2">2</label>
+                                </div>
+                                <div class="common-chk">
+                                    <input type="radio" id="pain_lavel3" value="3" name="pain_lavel" ng-model="qestionnaireForm[16]['answer']['pain_level']"> <label for="pain_lavel3" >3</label>
+                                </div>
+                                <div class="common-chk">
+                                    <input type="radio" id="pain_lavel4" value="4" name="pain_lavel" ng-model="qestionnaireForm[16]['answer']['pain_level']"> <label for="pain_lavel4">4</label>
+                                </div>
+                                <div class="common-chk">
+                                    <input type="radio" id="pain_lavel5" value="5" name="pain_lavel" ng-model="qestionnaireForm[16]['answer']['pain_level']"> <label for="pain_lavel5" >5 - {{'MODERATE_PAIN' |translate}}</label>
+                                </div>
+                                <div class="common-chk">
+                                    <input type="radio" id="pain_lavel6" value="6" name="pain_lavel" ng-model="qestionnaireForm[16]['answer']['pain_level']"> <label for="pain_lavel6">6</label>
+                                </div>
+                                <div class="common-chk">
+                                    <input type="radio" id="pain_lavel7" value="7" name="pain_lavel" ng-model="qestionnaireForm[16]['answer']['pain_level']"> <label for="pain_lavel7" >7</label>
+                                </div>
+                                <div class="common-chk">
+                                    <input type="radio" id="pain_lavel8" value="8" name="pain_lavel" ng-model="qestionnaireForm[16]['answer']['pain_level']"> <label for="pain_lavel8">8</label>
+                                </div>
+                                <div class="common-chk">
+                                    <input type="radio" id="pain_lavel9" value="9" name="pain_lavel" ng-model="qestionnaireForm[16]['answer']['pain_level']"> <label for="pain_lavel9" >9</label>
+                                </div>
+                                <div class="common-chk">
+                                    <input type="radio" id="pain_lavel10" value="10" name="pain_lavel" ng-model="qestionnaireForm[16]['answer']['pain_level']"> <label for="pain_lavel10" >10 - {{'WORST_PAIN' |translate}}</label>
+                                </div>
+                            </div>
+                        </div>                         
+                        </div>
+                    </div>
+                </div>
+            </div>  
+            <!--end fourteenrow --> 
+            
+        </div>            
+    </div>
+    <div class="btn-toolbar flexRow">                        
+        <div class="btn-group">
+            <button  type="submit" ng-click="nextStep('stepThree')" class="btn  btn-success" > {{'NEXT'| translate}}</button>           
+        </div>
+        <div class="btn-group">
+            <a ng-if="userRole === 'patient'" data-ui-sref="patient.doctorListing" class="btn btn-warning" >{{'CANCEL'| translate}}</a> 
+            <a ng-if="userRole === 'nurse'" data-ui-sref="nurse.appointment" class="btn btn-warning" >{{'CANCEL'| translate}}</a> 
+        </div>
+    </div>
+</form>
+<script type="text/javascript">
+    setTimeout(function () {
+        $('.select-picker').selectpicker();
+    }, 1000);
+</script>

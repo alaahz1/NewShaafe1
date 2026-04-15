@@ -1,0 +1,40 @@
+@import 'component/member-sidebarlist';
+@import 'component/member-chating';
+.videocalling-page{
+    @import 'component/webrtc-header';
+    padding-top:80px !important;
+    @import 'invitee-videocalling-page';    
+    .videocalling_section{
+        position:relative;padding-right:526px;
+        .leftsection{
+            position:relative;
+            @import 'component/mainvideo-section';
+            @import 'component/whiteboard-section';
+            @import 'component/inviteebox';
+        }
+        @import 'component/rightsection';             
+    }
+    @media(min-width:1401px)and(max-width:1599px){
+        .videocalling_section{
+            padding-right:407px;
+        }
+    }
+    @media(min-width:1200px)and(max-width:1400px){
+        padding-top:65px !important;        
+        .videocalling_section{
+            padding-right:329px;
+        }
+    }    
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+        padding-top:65px !important;       
+        .videocalling_section{
+            padding-right:330px;
+        }
+    }    
+    @media(max-width:$screen-xs-max){
+        padding-top:65px !important;              
+        .videocalling_section{
+            padding-right:0px;
+        }
+    }
+}

@@ -1,0 +1,134 @@
+<main class="main-content doctor-listing-page">    
+    <section class="searching">
+        <div class="container-fluid">
+            <h4 class="font-md">Find Doctors</h4>
+            <div class="inner">
+                <div class="row">
+                    <div class="common">
+                        <select selectpicker class="form-control input-lg speciality common-input selectpicker" mobile-select data-style="btn-ttc btn-lg" ng-model="speciality_id"  data-size="6">
+                            <option value="">{{'SELECT_SPECIALTY'|translate}}</option> 
+                            <option ng-repeat="speciality in specialities" value="{{speciality.id}}">{{speciality.name}}</option>
+                        </select> 
+                    </div>
+                    <div class="common">
+                        <select selectpicker class="form-control input-lg country common-input selectpicker select-picker" mobile-select data-style="btn-ttc btn-lg" ng-model="country_id" ng-change="stateDisable()" data-size="6" >
+                            <option value="">{{'SELECT_COUNTRY'|translate}}</option>
+                            <option ng-repeat="countryData in countries" value="{{countryData.country_id}}">{{countryData.country_name}}</option>
+                        </select> 
+                    </div>
+                    <div class="common">
+                        <select selectpicker class="form-control input-lg state common-input selectpicker disable-state" mobile-select  data-style="btn-ttc btn-lg" ng-model="state_id" data-size="6" ng-disabled="state_disable">
+                            <option value="">{{'SELECT_STATE'|translate}}</option> 
+                            <option ng-repeat="stateData in states" value="{{stateData.id}}">{{stateData.state_name}}</option>
+                        </select>
+                    </div>
+                                        
+                </div>
+                <div class="row">
+                   
+                    <div class="common">
+                        <select selectpicker class="form-control input-lg state common-input selectpicker " mobile-select  data-style="btn-ttc btn-lg" ng-model="gender" data-size="6">
+                            <option value="">{{'SELECT_GENDER' |translate}}</option> 
+                            <option value="M">{{'MALE' |translate}}</option>
+                            <option value="F">{{'FEMALE' |translate}}</option>
+                        </select>
+                    </div>
+                    <div class="common">
+                        <select selectpicker class="form-control input-lg country common-input selectpicker select-picker" mobile-select data-style="btn-ttc btn-lg" ng-model="language_id" data-size="6" >
+                            <option value="">{{'SELECT_LANGUAGE'|translate}}</option>
+                            <option value="{{language.id}}" ng-repeat="language in languageArray">{{language.name}}</option>
+                        </select> 
+                    </div>
+                    <div class="common">
+                        <select selectpicker class="form-control input-lg country common-input selectpicker select-picker" mobile-select data-style="btn-ttc btn-lg" ng-model="city_id" data-size="6" >
+                            <option value="">{{'SELECT_CITY'|translate}}</option>
+                            <option value="{{city.id}}" ng-repeat="city in cityArray">{{city.name}}</option>
+                        </select> 
+                    </div>
+                    <div class="common">
+                        <button type="submit" class="btn btn-info btn-block"  ng-disabled="searchBtn" ng-click="getDoctores(true)"><img src="assets/images/icon-search.png" alt="search-icon" /> {{'SEARCH'|translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="doctor-listing">
+        <div class="container-fluid">
+            <div class="searchbox clearfix">
+                <div class="input-group">
+                    <input type="text" data-ng-model="searchDoctorLastName" ng-keypress="($event.which === 13)?getDoctores(true):0"  class="form-control" placeholder="{{'SEARCH_BY_LAST_NAME'|translate}}">
+                    <span class="input-group-btn">
+                        <button class="btn btn-info btn-lg" ng-click="getDoctores(true)" type="button"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                    </span>
+                </div>
+            </div>
+            <div class="top clearfix">
+                <h4 class="heading font-md" translate="DOCTORS_AVAILABLE_FOR_YOU">Doctors available for you</h4>
+                <div class="rightbox">
+                    <div class="sort-by">
+                        <!--<label>Sort by</label>-->
+                        <select selectpicker class="form-control input-lg selectpicker" mobile-select ng-model="sort_by"  data-style="btn-ttc btn-lg" ng-change="getDoctores(true, true)">
+                            <option value="">{{'SORT_BY'|translate}} </option>
+                            <option value="low_to_high">{{'LOW_TO_HIGH'|translate}} </option>
+                            <option value="high_to_low">{{'HIGH_TO_LOW'|translate}} </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="doctor-boxes grid">
+                <div class="text-center mb-10" ng-show="listLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <div class="row">
+                    <div class="col col-md-4 col-lg-3 col-xs-6" ng-repeat="(gridIndex,doctor) in doctorList">
+                        <div class="gridbox">
+                            <div class="topdiv">
+                                <div class="top_infobox clearfix">
+                                    
+                                    <div ng-if="groupInfo.copay!='' && groupInfo.copay > 0">
+                                        <!--<div class="price text-center" ng-class="{'currency-logo': patientsClinicId === 'OMK' || patientsClinicId === 'Rose123'}" ng-bind-html="((groupInfo.copay) ? groupInfo.copay : 0) | ccCurrency:patientsClinicId" ></div>-->                                                                        
+                                    </div>
+                                    
+                                    <div ng-if="!groupInfo || groupInfo.copay == '' || groupInfo.copay == 0">
+                                        <div class="text-center" ng-if="doctor.payment_mode === 'free'"></div>  
+                                        <div class="price text-center" ng-if="doctor.payment_mode === 'paid' && (((doctor.user.fees) ? doctor.user.fees : ((myProfileDetail.patients[0].clinic_id.user_id.fees) ? myProfileDetail.patients[0].clinic_id.user_id.fees  : 0)) > 0)" ng-bind-html="((doctor.user.fees) ? doctor.user.fees : ((myProfileDetail.patients[0].clinic_id.user_id.fees) ? myProfileDetail.patients[0].clinic_id.user_id.fees  : 0)) | ccCurrency:patientsClinicId" ng-class="{'currency-logo': patientsClinicId === 'OMK' || patientsClinicId === 'Rose123'}"></div>                                                                        
+                                    </div>
+
+                                    <div class="fav-icon" ng-if="userRole === 'patient'">
+                                        <a href="javascript:void(0);" ng-click="ConfirmMakeUnfavourite(doctor.id);" ng-class="{ 'fav' : (doctor.favrorite_doctors[0].is_favorite === 1) }" id="is_favorite_{{doctor.id}}"><em class="fa fa-heart"></em></a>
+                                    </div>
+                                </div>
+                                <div class="image_box">
+                                    <div class="doctorpic">
+                                        <a data-ui-sref="patient.doctor({id:doctor.id})"><img check-profile-image ng-src="{{doctor.user.profile_picture}}" alt="doctor-image" class="img-circle center-block img-responsive"></a>
+                                        <span class="status text-uppercase" ng-show="{{doctor.is_online}}" translate="ONLINE">ONLINE</span>
+                                    </div>
+                                    <h4 class="name"> <a data-ui-sref="patient.doctor({id:doctor.id})">{{doctor.title}}. {{doctor.user.first_name}} {{doctor.user.last_name}} </a></h4>
+                                    <div class="post phoneNumber">{{doctor.degree_value}}</div>
+                                </div>
+                                <div class="des">
+                                    <ul class="list-unstyled mb-0">
+                                        <li><img src="assets/images/stethoscope-icon.svg" alt="stethoscope-icon" /> {{getSpecialityName(doctor.speciality)}}</li>
+                                    </ul>
+                                </div>
+                                <div class="btn-toolbar row">
+                                    <div class="buttons col-xs-6" ng-if="userRole === 'patient' && user.patients[0].clinic_id.allow_messaging">
+                                        <a class="btn btn-info btn-block" ng-click="startChatWithDoctor(doctor.id)" translate="MESSAGE">Message</a>
+                                    </div>
+                                    <div class="buttons" ng-class="(user.patients[0].clinic_id.allow_messaging) ? 'col-xs-6':'col-xs-12' " ng-if="clinicBookingPermissionObj.normal">
+                                        <a ng-if="userRole === 'patient'" class="btn btn-success btn-block" data-ui-sref="patient.bookAppointment({id:doctor.id})" translate="BOOK_NOW">Book Now</a>
+                                        <a ng-if="userRole === 'nurse'" class="btn btn-success btn-block" data-ui-sref="nurse.bookAppointment({id:doctor.id,patient:selectedPatient})" translate="BOOK_NOW">Book Now</a>
+                                    </div>
+                                </div>                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>            
+            <div class="common_loadmore" ng-show="showLoadMoreBtn && pagination.totalItems > 9">
+                <button  class="btn btn-default" ng-click="loadMore(page + 1)" ng-disabled="loadMoreBtn" translate="LOAD_MORE">Load More <em class="fa fa-spinner fa-spin  fa-fw" ng-show="loadMoreBtn"></em></button>
+            </div>
+            <div ng-show="noRecordFound" class="alert alert-danger text-center" translate="NO_DOCTOR_FOUND"> No Doctor Found !</div>
+        </div>
+    </section>
+</main>
+<patient-support></patient-support>
+<instant-message></instant-message>

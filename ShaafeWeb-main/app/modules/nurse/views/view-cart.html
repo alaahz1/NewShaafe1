@@ -1,0 +1,113 @@
+<main class="main-content cartprofile-view-page">
+    <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div class="container-fluid"> 
+        <h1 class="profile_name" translate="CART_VIEW">Cart View</h1>
+        <div class="cartprofile-view mt-0"> 
+            <a href='javascript:void(0)' ng-if="userRole == 'admin'" data-ui-sref="admin.editCart({id:cartViewDetail.cart.id})" class="edit"> <em class="fa fa-pencil"></em> {{'EDIT' | translate}}</a>
+            <a href='javascript:void(0)' ng-if="userRole == 'clinic' || userRole == 'clinic_admin'" data-ui-sref="clinic.editCart({id:cartViewDetail.cart.id})" class="edit"> <em class="fa fa-pencil"></em> {{'EDIT' | translate}}</a>
+            <div class="row">
+                <div class="common_section basic-profile">  
+                    <div class="timeline-centered">
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'CART_NAME' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind="cartViewDetail.cart.name | capitalize"></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'CLINIC' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind="cartViewDetail.clinic_name"></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'MAKE_PAYMENT_DURING_APPOINTMENT' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind="cartViewDetail.cart.payment_at_booking | capitalize"></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'SHOW_REASON_FOR_VISIT' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind="cartViewDetail.cart.reason_of_visit | capitalize"></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'SHOW_QUESTIONNAIRE' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind="cartViewDetail.cart.questionnaire | capitalize"></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'ADD_NOTE'}}:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind="cartViewDetail.cart.add_note | capitalize"></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="doctorincart">
+            <div class="searching_div clearfix">            
+                <div class="rightbox">                
+                    <div class="entries">
+                        <div class="inner_entries">                       
+                            <div class="col" >
+                                <label class="title font-md">{{'SELECTED_CLINIC' | translate}}</label>                         
+                                <select selectpicker class="form-control select-picker  selectpicker" mobile-select data-style="btn-ttc" data-ng-model="selectedClinicId" ng-change="getDoctors(1)"> 
+                                    <option value="{{clinic.id}}" ng-repeat="clinic in assignedClinic.selected"> {{clinic.clinic_name}}</option> 
+                                </select>
+                            </div>                        
+                        </div>
+                    </div>                
+                </div> 
+            </div>        
+            <div class="table-responsive common_table tabletbody-height">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>                        
+                            <th class="clinic_id"><div class="thdiv sortby">{{'DOCTOR_NAME' | translate}}</div></th>
+                            <th class="clinic_id"><div class="thdiv sortby">{{'USERNAME' | translate}}</div></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-show="listLoader"><td colspan="2"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                        <tr ng-repeat="(index, doctor) in slectedDoctors |orderBy:orderByField:reverseSort" id="list_{{index}}">
+                            <td ng-bind="doctor.name | capitalize"></td>
+                            <td ng-bind="doctor.username | capitalize"></td>
+
+                        </tr>
+                        <tr ng-show="noRecordFound"><td colspan="2"> <div class="alert alert-danger text-center mb-0" >{{'NO_CLINIC_FOUND' | translate}}</div></td></tr> 
+                    </tbody>
+                </table>
+            </div>
+            <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+                <div class="pull-left count">
+                    {{'PAGE' | translate}} {{currentPage}} - {{pagination.pageCount}} 
+                </div>
+                <div class="pull-right" >
+                    <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getDoctors(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                </div>
+            </nav>
+        </div>
+    </div>   
+</main>

@@ -1,0 +1,42 @@
+@import 'component/doctor_chatsidebar';
+.patientwaitingroom-page{
+    @media(min-width:1200px){
+        margin-right:70px;
+    }
+    &.open-doctorchat-sidebar{
+        @media(min-width:1200px){
+            margin-right:300px;
+            + .doctor-chatsidebar{
+                @include translate3d(0px,0,0);
+                .topheading{
+                    .arrow{
+                        @include rotate(0deg);
+                    }
+                }
+            }
+        }
+        @media(max-width:1199px){           
+            + .doctor-chatsidebar{
+                @include translate3d(0px,0,0);@include box-shadow(0, 13px, 20px, 0px, rgba(135, 161, 211, 0.45));
+                .topheading{
+                    .arrow{
+                        @include rotate(0deg);
+                    }
+                }
+            }
+        }
+    }    
+    .head{
+        .btn{
+            float:left !important;
+        }
+    }
+    .panel-group{
+        margin-bottom:0px;
+        .panel {
+            .panel-heading{
+                .collapse-icons{float:left;}
+            }
+        }        
+    }
+}

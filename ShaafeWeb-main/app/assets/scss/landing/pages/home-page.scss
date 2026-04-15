@@ -1,0 +1,460 @@
+&.homePage{
+    .bannerSection{
+        background-image: url('../images/banner-img.jpg'); background-size: cover; background-repeat: no-repeat;
+        &__mainBox{margin-left: auto;}
+        &__content{
+            padding: 40px 0; text-align: center;
+            h1{ font-size: 36px;font-family: 'GothamMedium';color: #555;background: #DBE8EB;border-radius: 15px;padding: 20px;
+                border: 1px solid color(50); margin-bottom:25px; display: inline-block;}
+            h4{font-size:25px;font-family: 'GothamMedium'; color:color(50); margin-bottom: 45px;}
+            &__feature{
+                color: #555;background: #DBE8EB; border-radius:15px; padding: 12px 20px 10px;overflow: hidden;
+                border: 1px solid color(50); text-align: left; width: 460px; display: inline-block;
+                &:not(:last-child){margin-bottom: 20px;}
+                h3{font-family: 'GothamMedium'; font-size:26px; line-height:25px;}
+                p{margin: 0; line-height:21px; font-size:15px;}
+                a{color: #555;
+                    &:hover{
+                        color:color(600);
+                    }
+                }
+            }
+            .btn{margin-top: 30px;}
+        }
+        .hippaLogo{left: 30px; bottom:30px;}
+        @media(min-width:1200px){
+            .container{
+                max-width:100%; padding: 0 100px;
+            }
+        }
+        @media (max-width:1440px){
+            &__content{
+                h1{font-size:28px; margin-bottom: 20px; padding: 15px;}
+                h4{font-size:20px; margin-bottom:30px;}
+                &__feature{
+                    width: 400px;
+                    h3{font-size:22px;}
+                    p{line-height:20px; font-size:14px;}
+                }
+                .btn{margin-top: 20px;}
+            }
+            .container{
+                padding: 0 40px;
+            }
+        }
+        @include media-breakpoint-down(lg) {
+            &__content{
+                h1{font-size:24px; margin-bottom: 15px;}
+                h4{margin-bottom: 15px; color: #000;}
+                &__feature{
+                    h3{font-size:18px; line-height:21px;}
+                }
+            }
+            .hippaLogo{max-width:200px;}
+            .container{
+                padding: 0 15px;
+            }
+        }
+        @include media-breakpoint-down(md) {
+            &__content{
+                padding: 30px 0;
+                h1{font-size:20px;}
+                h4{font-size:18px;}
+                &__feature{
+                    padding: 10px 20px;
+                    h3{font-size:16px;}
+                    &:after{width: 3px;}
+                    &:not(:last-child){margin-bottom: 15px;}
+                }
+                .btn{margin-top:15px;}
+            }
+        }
+        @include media-breakpoint-down(sm){
+            &__mainBox{margin: 0 auto;}
+            &__content{
+                padding: 20px 0;
+                 h1{font-size:18px;}
+                .btn{margin-top:5px;}
+            }
+            &__img{display:none;}
+        }
+        @include media-breakpoint-down(xs){
+            &__content{
+                h1{font-size:17px; margin-bottom: 10px;}
+                h4{font-size:16px; margin-bottom: 10px;}
+                &__feature{ width: 100%;
+                    padding: 10px 15px;
+                    h3{font-size:15px; margin-bottom:4px;}
+                    &:after{width: 1px;}
+                    &:not(:last-child){margin-bottom:10px;}
+                }
+            }
+            &__img{display:none;}
+        }
+    }
+
+    .commonHeading{
+        h2{font-size:35px; font-family: 'GothamMedium'; line-height:49px;}
+        @media (max-width:1440px){
+            h2{font-size:30px;line-height:40px;}
+        }
+        @include media-breakpoint-down(lg) {
+            h2{font-size:26px;line-height:37px;}
+        }
+        @include media-breakpoint-down(md) {
+            h2{font-size:23px;line-height:32px;}
+        }
+        @include media-breakpoint-down(sm) {
+            h2{font-size:18px;line-height:24px;}
+        }
+    }
+    .easySteps{
+        padding: 90px 0;
+        &__btn{margin: 10px 0 30px; text-align: right;}
+        &__box{background:color(50); @include box-shadow(0,0,50px,rgba(color(900),0.06)); padding: 45px 35px; position: relative; height: 100%;
+            &__img{margin-right: 20px;}
+            h4{font-family: 'GothamMedium'; font-size:22px; margin-bottom: 20px;}
+            p{margin: 0; font-size:18px;}
+            span{height: 60px; width: 60px; border-radius:50%; border:3px solid color(50); font-size:20px; font-family:'GothamMedium'; background:#DBF6FC;
+                @include align-center(all); position: absolute; left:50%; transform:translate(-50%,0);bottom:-30px;
+            }
+        }
+        // &:after{
+        //  content:""; position: absolute; left: 0; top: -75px; width: 245px; height: 150px;
+        //  background-image: url('../images/step-dot.png');
+        // }
+        @media (max-width:1890px){
+           &:after{
+                left: 0; top: -50px; width: 150px; height: 100px;
+            } 
+        }
+        @media (max-width:1440px){
+            padding: 70px 0;
+            &:after{
+                top: -35px; width: 100px; height: 70px;
+            } 
+            &__box{ padding: 35px 25px;
+                &__img{margin-right: 15px; img{
+                    max-width:55px;}
+                }
+                h4{ margin-bottom: 15px; font-size:20px;}
+                p{font-size:16px;}
+                span{height:50px;width:50px; font-size:18px; bottom:-25px;}
+            }
+        }
+        @include media-breakpoint-down(lg) {
+            padding: 50px 0;
+            &:after{display: none;}
+            &__box{ padding: 25px 15px 30px;
+                &__img{img{
+                    max-width:45px;}
+                }
+                h4{ margin-bottom: 10px; font-size:18px;}
+                p{font-size:15px; line-height: 20px;}
+                span{height: 44px;width: 44px; border-width:2px; font-size:16px;bottom:-22px;}
+            }
+        }
+        @include media-breakpoint-down(md) {
+            padding:35px 0;
+            &__box{ padding: 20px 15px 30px; margin-bottom: 35px; height:calc(100% - 35px);
+                &__img{margin-right: 0; margin-bottom: 15px;
+                }
+            }
+            &__btn{margin-bottom: 20px;}
+        }
+        @include media-breakpoint-down(sm) {
+            padding:25px 0 15px;
+            &__btn{text-align:center;}
+            &__box{ text-align:center;
+                h4{font-size:17px;}
+            }
+        }
+    }
+    .visitsSection{
+        padding: 50px 0 90px;
+        .commonHeading{margin-bottom: 30px;}
+        @media (max-width:1440px){
+            padding: 40px 0 70px;
+            .commonHeading{margin-bottom: 20px;}
+        }
+        @media(min-width:1200px) and (max-width:1439px) {
+            .row{
+                .col-md-6{
+                    &:first-child{
+                        max-width:45%; flex:0 0 45%;
+                    }
+                    + .col-md-6{max-width:55%; flex:0 0 55%;}
+                }
+            }
+        }
+        @include media-breakpoint-down(lg) {
+             padding: 40px 0 50px;
+             .commonHeading{margin-bottom:5px;}
+        }
+        @include media-breakpoint-down(md) {
+             padding: 20px 0 35px;
+        }
+        @include media-breakpoint-down(sm) {
+             padding: 10px 0 25px;
+             &__img{margin-bottom: 25px; text-align:center;
+                img{max-width:450px;}
+             }
+        }
+        @media (max-width:479px) {
+            &__img{
+                img{max-width:280px;}
+            }
+        }
+    }
+    .americanClinic{
+        padding: 90px 0;
+        &__content{
+            background:#C1D5B2;
+            &__left{
+                max-width:640px; padding: 30px 80px; height: 522px;
+                .commonHeading{margin-bottom: 20px;}
+                p{font-size:20px; line-height: 33px;
+                    @media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {  
+                       width: 100%;
+                    } 
+                }
+            }
+            &__img{margin-top: -144px;}
+        }
+        @media (max-width:1440px){
+            padding: 70px 0;
+            &__content{
+                &__left{
+                    padding: 30px 40px; height: auto;
+                    .commonHeading{margin-bottom: 15px;}
+                    p{font-size:18px; line-height: 31px;}
+                }
+                &__img{margin-top: -100px;}
+            }
+        }
+        @include media-breakpoint-down(lg) {
+            padding: 60px 0 50px;
+            &__content{
+                &__left{
+                    padding: 30px;
+                    .commonHeading{margin-bottom:5px;}
+                    p{font-size:17px; line-height: 26px;}
+                }
+                &__img{margin-top: -69px;}
+            }
+        }
+        @include media-breakpoint-down(md) {
+            padding: 20px 0 35px;
+            &__content{
+                &__left{
+                    padding:20px 25px;
+                    .commonHeading{margin-bottom:5px;}
+                    p{font-size:17px; line-height: 26px;}
+                }
+                &__img{margin-top: 0;}
+            }
+        }
+        @include media-breakpoint-down(sm) {
+            padding: 0px 0 25px;
+            &__content{
+                &__left{
+                    padding:15px;
+                    p{font-size:16px; line-height: 23px;}
+                }
+                &__img{display: none;}
+            }
+        }
+    }
+    .commonListing{
+        ul{
+            li{font-size:18px; position: relative; padding-left: 20px;
+                &:after{
+                    content:""; position: absolute; left: 0; background:color(500); top: 10px; height: 6px; width: 6px; border-radius:50%;
+                }
+                &:not(:last-child){margin-bottom:15px;}
+            }
+        }
+        @media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {  
+           width: 100%;
+           ul{width: 100%;}
+        } 
+        &--half{
+            ul{
+                li{flex:1 1 50%; max-width:50%; padding-right: 5px;}
+            }
+        }
+        @media (max-width:1439px) {
+            ul{
+                li{font-size:17px;}
+            }
+        }
+        @include media-breakpoint-down(lg) {
+            ul{
+               li{font-size:16px;
+                    &:not(:last-child){margin-bottom:10px;}
+                }
+            }
+        }
+        @include media-breakpoint-down(md) {
+            &--half{
+                ul{
+                    li{flex:1 1 100%; max-width:100%; padding-right: 0px;}
+                }
+            }
+        }
+        @include media-breakpoint-down(sm) {
+            ul{
+               li{font-size:15px; padding-left: 15px;
+                &:after{top: 10px; height: 4px; width: 4px;}
+                }
+            }
+        }
+    }
+    .urgentCare{ padding-bottom: 80px;
+        .commonHeading{
+            margin-bottom: 20px;
+            h2{margin-bottom: 15px;}
+            p{font-size:18px; line-height:30px; margin-bottom:10px;}
+        }
+        h4{font-size:20px; font-weight:500; margin-bottom: 15px;}
+        @media (max-width:1440px){
+            padding-bottom: 70px;
+            .commonHeading{
+                margin-bottom: 5px;
+                h2{margin-bottom: 10px;}
+                p{line-height:25px; }
+            }
+            h4{margin-bottom:10px;}
+        }
+        @include media-breakpoint-down(lg) {
+            padding-bottom: 50px;
+            .commonHeading{
+                p{line-height:23px; font-size:16px;}
+            }
+            h4{font-size:18px; }
+        }
+        @include media-breakpoint-down(md) {
+            padding-bottom: 35px;
+            .commonHeading{margin-bottom: 10px;
+                p{line-height:21px; }
+            }
+            h4{margin-bottom: 10px; }
+        }
+         @include media-breakpoint-down(sm) {
+            padding-bottom: 25px;
+            .commonHeading{
+                p{line-height:20px; font-size:15px;}
+            }
+            &__img{margin-top: 25px;}
+        }
+    }
+    .mobileApp{
+        padding-top: 30px;
+        &:after{
+            content: "";position: absolute;left: 0;height: 100%;background: #DBF6FC;width: 39%;top: 0;z-index: -1;border-radius: 0 60px 60px 0;
+        }
+        &__content{
+            .commonHeading{margin-bottom: 20px;}
+            p{font-size:20px; line-height:33px; margin-bottom: 35px;
+                @media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {  
+                   width: 100%;
+                } 
+            }
+            h4{font-size:20px; font-family: 'GothamMedium'; margin-bottom: 15px;}
+            .bootstrap-select{
+                width: 110px !important; padding: 0; margin-bottom: 0 !important;
+                .dropdown-toggle{padding-left: 9px; padding-right: 25px;border-radius:5px 0 0 5px;}
+                .dropdown-menu{border-radius:0;
+                    .inner li a{padding-left: 10px; padding-right: 10px;}
+                }
+            }
+            .btn-primary{box-shadow:none; display: flex; margin-left: -1px; border-radius:0 5px 5px 0; height: 100%;}
+            &__app{
+                margin-top: 40px;
+                a{
+                    +a{ margin-left: 20px;}
+                }
+            }
+        }
+        @include media-breakpoint-down(lg){
+            padding-top: 20px;
+            &__content{
+                .commonHeading{margin-bottom:10px;}
+                p{font-size:18px; line-height:29px; margin-bottom: 25px;}
+                h4{font-size:18px; margin-bottom: 15px;}                
+                &__app{
+                    margin-top: 30px;
+                }
+            }
+        }
+        @include media-breakpoint-down(md){
+            &__content{
+                .commonHeading{margin-bottom:0px;}
+                p{font-size:16px; line-height:26px; margin-bottom:15px;}
+                h4{margin-bottom: 10px;}                
+                &__app{
+                    margin-top: 20px;
+                    a{
+                        +a{ margin-left:15px;}
+                    }
+                }
+                .bootstrap-select{
+                    width:100px !important;
+                    .dropdown-toggle{ padding-left:7px; padding-right:20px;}
+                }
+                .btn-primary{padding-left: 7px; padding-right: 7px;}
+                input{
+                    &.form-control{padding-left: 10px; padding-right: 10px;}
+                }
+            }
+        }
+        @include media-breakpoint-down(sm){
+            padding-top: 0;
+            &:after{display: none;}
+            .row{flex-direction: column-reverse;}
+            &__content{
+                p{font-size:15px; line-height:23px; margin-bottom:10px;}
+                h4{font-size:16px;}
+                 &__app{
+                    img{max-width:130px;}
+                }
+            } 
+            &__left{margin-top: 20px; text-align:center;
+                img{max-width:450px;}
+            }      
+        }
+        @media(max-width:479px) {
+            &__content{
+                .btn-primary{padding-left:6px; padding-right:6px; font-size:14px;}
+            }
+            &__left{
+                img{max-width:270px;}
+            }   
+        }
+    }
+    .fivestar{
+        padding: 70px 0;
+        h4{font-size:20px; margin: 20px 0;}
+        .btn{margin-top: 20px;}
+        @include media-breakpoint-down(lg){
+            padding: 50px 0;
+            h4{font-size:18px; margin: 15px 0;}
+            .btn{margin-top: 15px;}
+        }
+        @include media-breakpoint-down(md){
+            padding: 35px 0;
+            h4{margin: 10px 0;}
+            .btn{margin-top:15px;}
+        }
+        @include media-breakpoint-down(sm){
+            padding: 25px 0;
+            h4{font-size:16px; margin: 5px 0;}
+            .btn{margin-top:5px;}
+        }
+        @include media-breakpoint-down(xs){
+            &__img{margin-top: 25px; text-align:center;
+                img{max-width:280px;}
+            }
+        }
+    }
+}

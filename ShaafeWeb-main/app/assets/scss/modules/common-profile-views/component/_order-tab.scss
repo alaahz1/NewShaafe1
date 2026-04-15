@@ -1,0 +1,155 @@
+.profileOrder{
+    padding: 50px; background:$color-white; margin-top: 25px; font-family: 'Gotham-Book';
+    h3{margin-top: 0; margin-bottom: 25px; font-size:30px; font-family: 'GothamMedium';}
+    .row{
+        @include flexbox(); @include flex-wrap(wrap);
+    }
+    .orderList{border:1px solid #C1C1C1; border-radius:3px; height:calc(100% - 20px); margin-bottom: 20px; position: relative; padding-bottom:42px;
+        &__top{padding: 25px 30px;
+            .doctorDetal{padding-left:85px;position: relative; @include flexbox();
+                @include justify-content(space-between); @include align-items(center); min-height:70px;
+                img{height: 70px; width: 70px; border-radius:50%; position: absolute; left: 0; top: 0;}
+                h4{margin-top: 0; color:$color-green; font-family: 'GothamMedium'; margin-bottom: 1px;}
+                span{color: #717171; font-size:14px; }
+                p{margin: 0;}
+                .detail{margin-right: 10px;}
+                .videoCall{@include flexbox(); height: 44px;width: 44px; min-width: 44px; border:1px solid #DEDEDE; background-color:#EFF0F8;
+                    border-radius:50%;@include justify-content(center); @include align-items(center);
+                    img{position:static; border-radius: 0;width: auto; height: 16px; margin: 0;}
+                }
+            }
+        }
+        .btn{background:rgba(5,183,236,0.2); border-radius:3px; color:#000; text-transform:uppercase;}
+        &__body{padding: 0 30px 20px;
+            h4{font-family: 'GothamMedium'; margin-top: 0; color:#000;}
+            ul{list-style: none; padding: 0; @include flexbox(); margin: 0;
+                li{flex:1 1 50%;max-width: 50%; padding-right: 5px; color:#737374;
+                    span{font-family: 'GothamMedium'; display: block; margin-bottom: 4px;}
+                }
+                &.priscriptionList{display: block; margin-bottom: 15px;
+                    li{padding-right: 0; max-width: 100%;
+                        span{display: inline-block; margin-bottom: 0;}
+                        &:not(:last-child){margin-bottom: 4px;}
+                    }
+                }
+            }
+            p{margin: 0;}
+        }
+        &__bottom{
+            padding: 10px 30px; border-top: 1px solid #C1C1C1; @include flexbox(); position: absolute; left: 0;bottom: 0; width: 100%;
+            @include justify-content(space-between); @include align-items(center);
+            span{font-family: 'GothamMedium';}
+        }
+    }
+    @media(max-width:1799px){
+        padding: 40px 25px;
+        .row{
+            margin: 0 -10px;
+            [class*="col-"]{
+                padding-left: 10px; padding-right: 10px;
+            }
+        }
+        h3{font-size:26px; margin-bottom: 20px;}
+        .orderList{
+            &__top{padding: 20px;
+                .doctorDetal{padding-left:65px; min-height:55px;
+                    img{height: 55px; width: 55px; }
+                    .btn{padding-left: 10px; padding-right: 10px;}
+                    h4{font-size:16px;}
+                }
+            }
+            &__body{padding: 0 20px 15px;}
+            &__bottom{padding: 10px 20px; font-size:14px;}
+        }
+    }
+    @media(max-width:1599px){
+        padding: 30px 20px;
+        h3{font-size:22px;}
+        .orderList{
+            &__top{padding: 20px 15px;
+                .doctorDetal{padding-left:60px; min-height:50px;
+                    img{height:50px; width:50px; }
+                }
+            }
+            .btn{font-size:13px;}
+            &__body{padding: 0 15px 15px;
+                h4{font-size:16px;}
+                ul{
+                    li{font-size:14px;}
+                }
+            }
+            &__bottom{padding: 10px 15px;}
+        }
+    }
+    @media(min-width:1200px)and(max-width:1499px){
+        .row{
+            [class*="col-"]{
+                width: 50%;
+            }
+        }
+    }
+    @media (max-width:$screen-md-max){
+        padding: 25px 20px; margin-top: 15px;
+        h3{font-size:20px; margin-bottom: 15px;}
+        .orderList{
+            &__top{padding:15px;
+                .doctorDetal{ padding-left: 55px; min-height: 45px;
+                    .btn{padding-left: 5px; padding-right: 5px;}
+                    img{height: 45px; width: 45px;}
+                    span{font-size:13px;}
+                    h4{font-size:15px;}
+                    .videoCall{height:40px; min-width:40px; width:40px;
+                        img{height: 15px;}
+                    }
+                }
+            }
+            &__body{
+                ul{
+                    li{font-size:13px;}
+                }
+            }
+        }
+    }
+    @media (max-width:$screen-xs-max){
+        padding:20px 15px 5px;
+        h3{font-size:18px;}
+        .row{display: block;}
+        .orderList{margin-bottom: 15px; height:calc(100% - 15px); padding-bottom: 0;
+            &__bottom{position: static;}
+        }
+    }
+    @media (max-width:479px){
+        .orderList{
+            &__top{ 
+                .doctorDetal{ padding-left:0px; flex-wrap: wrap; justify-content:initial; align-items: flex-start;
+                    img{height:40px; width:40px; margin-right: 7px; position:static;}
+                    .btn{margin-top: 10px; margin-left: 47px;}
+                    .videoCall{height:35px; width:35px; min-width:35px; margin-left: auto;
+                        img{height: 13px;}
+                    }
+                    .detail{width:calc(100% - 95px); margin-right: 0;
+                        &--full{width:calc(100% - 48px);}
+                    }
+                }
+            }
+            &__body{
+                ul{flex-wrap: wrap;
+                    li{flex:1 1 100%; max-width:100%; padding-right: 0;
+                        &:not(:last-child){margin-bottom: 10px;}
+                    }
+                }
+            }
+            &__top,&__body,&__bottom{padding-left: 10px; padding-right: 10px;}
+            &__bottom{flex-wrap: wrap;
+                .dateTime{&:not(:last-child){margin-bottom:5px;}}
+            }
+        }
+    }
+}
+#priscription{
+    .profileOrder{
+        .orderList{
+            padding-bottom: 0;
+        }
+    }
+}

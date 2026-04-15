@@ -1,0 +1,138 @@
+<main class="main-content adminclinic-grid-page">
+    <div class="container-fluid">
+        <div class="searching_div clinic clearfix">
+            <h3 class="font-md mb-0 mt-0" translate='CLINIC_LIST'>Clinic List</h3>
+            <div class="rightbox" ng-show="state === 'admin.clinicList'">
+                <div class="btn-toolbar">
+                    <div class="innerbtns">
+                        <div class="btn-group">
+                            <a data-ui-sref="admin.createClinic" class="btn btn-warning font-md btn-lg"><span class="ti-plus"></span> {{"ADD_CLINIC"|translate}}</a> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>        
+        <div class="sortby_alphabet">
+            <ul class="list-inline">
+                <li ng-repeat="(index,alphabet) in alphabets">
+                    <div class="radio">                    
+                        <input type="radio" data-ng-model="alphabetValue" id="alphabet_{{index}}" name="alphabetValue" value="{{alphabet}}" ng-click='searchByAlphabet(alphabet, index)'>
+                        <label for="alphabet_{{index}}" class="alphabet_{{alphabet}}">{{alphabet}}</label>
+                    </div>
+                </li>
+            </ul>
+            <button ng-click="resetAll()" class="btn btn-success" translate='RESET'>Reset</button>
+        </div>
+        <div class="entry-searchdiv clearfix">
+            <div class="inner_entries">
+                <label class="title font-md" translate='SHOW_ENTRIES'>Show Entries</label>
+                <select selectpicker class="form-control select-picker show-number selectpicker" mobile-select data-style="btn-ttc" data-ng-model="selectedPageSize" ng-change="getClinics(1)"> 
+                    <option value="{{pageLimit.id}}" ng-repeat="pageLimit in showPagination"> {{pageLimit.label}}</option> 
+                </select>
+            </div>
+            <div class="searchbox">
+                <div class="input-group">
+                    <input type="text" data-ng-model="searchUserName"  class="form-control" ng-keypress="($event.which === 13) ? getClinics() : 0" placeholder="{{'NAME'| translate}}, {{'USERNAME'| translate}}, {{'EMAIL'| translate}} & {{'PHONE_NUMBER'|translate}}">
+                    <span class="input-group-btn">
+                        <button class="btn btn-info" ng-click="getClinics()" type="button"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive common_table tabletbody-height">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                    <tr>
+                <th class="clinic_name" ><div class="thdiv sortby th_clinicname" ng-click="orderByField = 'clinic_name'; reverseSort = !reverseSort" ts-default translate = 'CLINIC_NAME'></div></th>
+                <th class="username" ><div class="thdiv sortby th_username" ng-click="orderByField = 'user.username'; reverseSort = !reverseSort" ts-default translate = 'USERNAME'></div></th>
+                <th class="clinic_id"><div class="thdiv sortby" translate = 'CLINIC_ID'></div></th>
+                <th class="date"><div class="thdiv sortby th_created" translate = 'DATE_CREATED'></div></th>
+                <!--<th class="date text-center"><div class="thdiv">No. of Group</div></th>-->
+                <th class="text-center" width="20%"><div class="thdiv" translate = 'ACTION'></div></th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="5"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="(index, clinic) in clinicList |orderBy:orderByField:reverseSort" id="list_{{index}}">
+                        <td ng-bind="(clinic.clinic_name) ? clinic.clinic_name : '- '"></td>
+                        <td ng-bind="(clinic.user.username) ? clinic.user.username : '- '"></td>
+                        <td ng-bind="(clinic.clinic_id) ? clinic.clinic_id : '- '"></td>
+                        <td ng-bind="clinic.created_at | listdatefilter"></td>   
+                        <!--<td class="text-center"><a href="#groupListmodal" data-toggle="modal" class="font-md link-blue no-txtdecoration">5</a></td>-->
+                        <td class="text-center">
+                            <ul class="list-inline">
+
+                                <li ng-if="state === 'admin.clinicList' && clinic.user.status == 'active'"><input type="checkbox" class="my-checkbox" name="my-checkbox" data-on-text="ACTIVE" checked data-on-color="success" data-size="small" data-off-text="INACTIVE" ng-init="ld = loadSwitch();" ng-model="status" data-id="{{clinic.id}}"></li>
+                                
+                                <li ng-if="state === 'admin.clinicList' && clinic.user.status == 'inactive'"><input type="checkbox" class="my-checkbox" name="my-checkbox" data-on-text="ACTIVE" data-on-color="success" data-size="small" data-off-text="INACTIVE" ng-init="ld = loadSwitch();" ng-model="status" data-id="{{clinic.id}}"></li>                                
+                                <li ng-show="state === 'admin.clinicList'"><a data-ui-sref="admin.clinicUpdatePassword({id:clinic.id})"> <img src="assets/images/key-icon.png" alt="key-icon" /> </a></li>
+                                <li><a data-ui-sref="admin.clinicProfile({id:{{clinic.id}}})"> <img src="assets/images/icon-view.png" alt="view-icon" /> </a></li>
+                                <li ng-show="state === 'admin.clinicList'"><a  data-ui-sref="admin.updateClinic({id:clinic.id})"> <img src="assets/images/icon-editsm.png" alt="edit-icon" /> </a></li>
+                                <li ng-show="state === 'admin.clinicList'"><a href="javascript:void(0);" ng-click="deleteClinic(index, clinic.id)"> <img src="assets/images/icon-remove.png" alt="remove-icon" /> </a></li>
+                                <li ng-if="state === 'admin.clinicList'" ><a href="javascript:void(0);" ng-click="remoteLogout(clinic.user_id)"><img src="assets/images/icon-logout.png" alt="logout-icon" /></a></li>                                
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr ng-show="noRecordFound"><td colspan="6"> <div class="alert alert-danger text-center mb-0" translate='NO_CLINIC_FOUND'> No Clinic Found !</div></td></tr> 
+                </tbody>
+            </table>
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE'|translate}} {{currentPage}} - {{pagination.pageCount}} 
+            </div>
+            <div class="pull-right" >
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getClinics(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>
+    </div>
+</main>
+<div class="modal fade" id="groupListmodal" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal modal-lg discharge-modal grouplist-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="assets/images/icon-cross.png" alt="close-icon" /></button>
+                <h4 class="modal-title">Test Clinic</h4>
+            </div>             
+            <div class="modal-body discharge-modal-body" discharge-height>
+                <div class="tophead clearfix">                    
+                    <div class="input-group input-group-lg">
+                        <input type="text" class="form-control" placeholder="Search Group">
+                        <span class="input-group-btn">
+                            <button class="btn btn-info" type="button">Search</button>
+                        </span>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div id="CntHeight">
+                    <div class="table-responsive front-table">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th class="file"><div class="thdiv">Group Name</div></th>                                    
+                                </tr>
+                            </thead>
+                            <tbody>                            
+                                <tr>
+                                    <td>Group01</td>                                    
+                                </tr>                                   
+                                <tr>
+                                    <td>Group02</td>                                    
+                                </tr>                                   
+                                <tr>
+                                    <td>Group03</td>                                    
+                                </tr>                                   
+                                <tr>
+                                    <td>Group04</td>                                    
+                                </tr>                                   
+                                <tr>
+                                    <td>Group05</td>                                    
+                                </tr>                                                                                                      
+                            </tbody>
+                        </table>            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

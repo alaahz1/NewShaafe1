@@ -1,0 +1,30 @@
+<form name="form['stepTwo']" novalidate>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3><img src="assets/images/resion.png" alt="resion">{{'REASON_FOR_VISIT'|translate}}</h3>
+        </div>
+        <div class="panel-body step-two">
+            <div class="text-center loader" ng-show="reasonListLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+            <select selectpicker class="form-control" data-style="btn-ttc" data-size="8"  name="reason_id" ng-model="appointmentForm.reason" ng-change="checkothervlaue()" required>
+                <option value="" translate='PLEASE_SELECT_REASON'>Please Select Reason...</option>
+                <option ng-repeat="reason in reasonOfVisitList" value="{{reason.locale_reason}}" ng-selected="appointmentForm.reason== ((reason.reason_of_visit_id) ? reason.reason_of_visit.reason : reason.reason)" >{{(reason.reason_of_visit_id) ? reason.reason_of_visit.reason : reason.reason}}</option>
+            </select>
+            <div ng-show="form['stepTwo'].$submitted || form['stepTwo']['reason_id'].$touched">
+                <span class="text-danger" ng-show="form['stepTwo']['reason_id'].$error.required" translate='REASON_IS_REQUIRED'>Reason is required.</span>
+            </div>
+            <div class="otherReason mt-15" style="display: none;">
+                <input type="text" data-ng-model="otherReasonOfVisit"  class="form-control ng-pristine ng-valid ng-touched" placeholder="Other Reason for visit" maxlength="56">
+            </div>
+        </div>  
+
+    </div>
+    <div class="btn-toolbar flexRow">        
+        <div class="btn-group">
+            <button  type="submit" class="btn btn-success" ng-click="(rescheduleBooking) ? nextStep('stepFour') : ((is_questionnaire == 1) ? nextStep('stepTwo') : nextStep('stepThree'));" ng-disabled="paymentBtn">{{'NEXT' | translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="paymentBtn"></em></button>           
+        </div>
+        <div class="btn-group">
+            <a ng-if="userRole==='patient'" data-ui-sref="patient.doctorListing" class="btn btn-warning" >{{'CANCEL' | translate}}</a> 
+            <a ng-if="userRole==='nurse'" data-ui-sref="nurse.appointment" class="btn btn-warning" >{{'CANCEL' | translate}}</a> 
+        </div>
+    </div>
+</form>

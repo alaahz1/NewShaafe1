@@ -1,0 +1,64 @@
+.auth-header{
+    width:100% !important;
+    .navbar-default{
+        margin-bottom:0px;background-color:$color-white;border-bottom:0px;box-shadow:0 1px 5px 0 rgba(135, 161, 211, 0.2);position:relative;
+        padding:8px 0;text-align:center;
+        @media(min-width:1200px){
+            min-height:76px;
+        }
+        .dropdown{
+            display:inline-block;position:absolute;right:15px;top:50%;margin-top:-17px;
+            .dropdown-toggle{
+                border:0px;
+                &:hover,&:focus,&:active{
+                    background-color:transparent;
+                }                
+            }
+            .dropdown-menu{
+                left:auto;right:0px;background:#F4F4F4;border:none;margin-top:14px;
+                &:after{
+                    position:absolute;top:-12px;right:15px;display: inline-block;
+                    border-right:12px solid transparent; border-bottom: 12px solid #F4F4F4;
+                    border-left: 12px solid transparent; content: '';
+                }
+                li{
+                    a,button{
+                        padding:5px 15px;color:$dark-gray;font-size:16px;text-decoration:none;display:block;text-align:left;
+                        width:100%;font-weight:bold;
+                        &:hover{
+                            background-color:$color-green;color:#fff;
+                        }
+                    }
+                }
+            }
+            &.open{
+                .dropdown-toggle{
+                    &:active,&:focus{
+                        background-color:transparent;
+                    }
+                }
+                .dropdown-menu{                                                         
+                    @include animation-duration(0.3s);@include animation-name(slide-up);@include animation-delay(0s);
+                    @include animation-timing-function(ease-out);
+                }
+            }
+        }
+        .logo{
+            display:inline-block;
+            img{max-height:50px;}
+        }
+        @media(max-width:$screen-xs-max){
+            padding:5px 0px 8px;
+            .dropdown{
+                margin-top:-23px;
+                .dropdown-toggle{padding-left: 0; padding-right: 0;}
+                .dropdown-menu{
+                    margin-top:3px; 
+                }
+            }
+            a.logo{
+                width:120px;float:left;
+            }
+        }
+    }
+}

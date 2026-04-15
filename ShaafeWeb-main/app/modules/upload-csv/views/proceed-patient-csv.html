@@ -1,0 +1,439 @@
+<main class="main-content uploadcsv-page">
+    <div class="container-fluid">
+        <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>        
+        <form name="form" novalidate ng-submit="submitForm('patient')">
+            <section class="top_section">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h4 class="mt-0 filename" ng-if="filename">File: <span>{{filename}}</span></h4>
+                        <div class="form-group mb-0" ng-if="(userRole == 'clinic' || userRole == 'patient') ? false : true">
+                            <label class="control-label font-md">{{'CLINIC' | translate}}</label>                    
+                            <!-- <select selectpicker mobile-select data-style="btn-ttc" ng-model="clinicId" data-container="body" data-size="5" name="column_name" class="form-control select-picker selectpicker">
+                                <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                <option  ng-repeat="clinic in clinicList" ng-value="clinic.id">{{clinic.clinic_name| capitalize}}</option>                                
+                            </select> -->
+
+                            <ui-select ng-model="csvFormClinic.selected" theme="bootstrap" name="clinic_id"  on-select="onClinicSelectForm($item, $model)" >
+                                <ui-select-match placeholder="{{'SELECT_CLINIC'|translate}}" allow-clear="true">{{$select.selected.clinic_name| capitalize}}</ui-select-match>
+                                <ui-select-choices 
+                                    refresh="getClinicListForm($select,false,$select.open)" 
+                                    refresh-delay="300"
+                                    repeat="c in clinicListForm | filter: $select.search ">
+                                    <span ng-bind-html="c.clinic_name | highlight: $select.search"></span>
+                                    <div ng-if="$index == clinicListForm.length - 1">             
+                                        <button
+                                            ng-if="clinicListFormpage < clinicFormTotalPage" 
+                                            class="btn btn-xs btn-danger"
+                                            ng-mouseover="getClinicListForm($select, $event, true);"
+                                            ng-click="getClinicListForm($select, $event, true);"
+                                            ng-disabled="loadingClinicForm">{{'CLICK_OR_HOVER_TO_LOAD_MORE'|translate}}
+                                        </button>                 
+                                    </div>
+                                </ui-select-choices>
+                            </ui-select>
+
+
+
+                            <p class="help-block note mb-0">
+                                <strong>Note:</strong> You can either select the clinic from the drop down list, all patients will be added to that clinic OR you can map the clinic id to CSV field (in the CSV the clinic id column should not be empty)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="table-responsive common_table tabletbody-height">            
+                <table class="table table-bordered" ts-wrapper>
+                    <thead>
+                        <tr>
+                            <th class="srno"><div class="thdiv">S.No.</div></th>
+                            <th class="dbtitle"><div class="thdiv">DB Title</div></th>
+                            <th class="csv"><div class="thdiv">CSV Columns Name</div></th>                
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-show="listLoader"><td colspan="5"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                        <tr>
+                            <td>1</td>
+                            <td>{{'USERNAME' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.username" data-container="body" data-size="5" name="username" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>                                
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.username" my-id="'username'" ></select-csv-header> -->
+
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>{{'FIRST_NAME' | translate}} <span class="red">*</span></td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.first_name" data-container="body" data-size="5" name="first_name" class="form-control select-picker selectpicker" required>
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.first_name" my-id="'first_name'" my-required="true" ></select-csv-header> -->
+
+
+                                </div>
+                                <div ng-show="form.$submitted || form.first_name.$touched">
+                                    <span class="text-danger" ng-show="form.first_name.$error.required">{{'FIRST_NAME_IS_REQUIRED' | translate}}</span> 
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>{{'LAST_NAME' | translate}} <span class="red">*</span></td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.last_name" data-container="body" data-size="5" name="last_name" class="form-control select-picker selectpicker" required>
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.last_name" my-id="'last_name'" my-required="true" ></select-csv-header> -->
+
+                                </div>
+                                <div ng-show="form.$submitted || form.last_name.$touched">
+                                    <span class="text-danger" ng-show="form.last_name.$error.required">{{'LAST_NAME_IS_REQUIRED' | translate}}</span> 
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>{{'EMAIL' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.email" data-container="body" data-size="5" name="email" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.email" my-id="'email'" ></select-csv-header> -->
+
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>{{'GENDER' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.gender" data-container="body" data-size="5" name="gender" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.gender" my-id="'gender'" ></select-csv-header> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>{{'COUNTRY_CODE' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.country_code" data-container="body" data-size="5" name="country_code" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.country_code" my-id="'country_code'" ></select-csv-header> -->
+
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>{{'PHONE_NUMBER' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.phone_number" data-container="body" data-size="5" name="phone_number" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.phone_number" my-id="'phone_number'" ></select-csv-header> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>{{'ALTERNATE_COUNTRY_CODE' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.alt_country_code" data-container="body" data-size="5" name="alt_country_code" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.alt_country_code" my-id="'alt_country_code'" ></select-csv-header> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>{{'ALTERNATE_NUMBER' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.alternate_number" data-container="body" data-size="5" name="alternate_number" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.alternate_number" my-id="'alternate_number'" ></select-csv-header> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>{{'DATE_OF_BIRTH' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" data-container="body" ng-model="csvPatientHeaderForm.date_of_birth" data-size="5" name="date_of_birth" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.date_of_birth" my-id="'date_of_birth'" ></select-csv-header> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>{{'CLINIC' | translate}} <span class="red">*</span></td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.clinic" data-container="body" data-size="5" name="clinic" class="form-control select-picker selectpicker" ng-disabled="clinicId" ng-required="!clinicId">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+                                </div>
+                                <div ng-show="form.$submitted || form.clinic.$touched">
+                                    <span class="text-danger" ng-show="form.clinic.$error.required">{{'CLINIC_IS_REQUIRED' | translate}}</span> 
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td>{{'FAX_COUNTRY_CODE' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.fax_country_code" data-container="body" data-size="5" name="fax_country_code" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.fax_country_code" my-id="'fax_country_code'" ></select-csv-header> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>13</td>
+                            <td>{{'FAX_NUMBER' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.fax_number" data-container="body" data-size="5" name="fax_number" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.fax_number" my-id="'fax_number'" ></select-csv-header> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>14</td>
+                            <td>{{'LANGUAGE' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.language" data-container="body" data-size="5" name="language" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.language" my-id="'language'" ></select-csv-header> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>15</td>
+                            <td>{{'STREET' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.street" data-container="body" data-size="5" name="street" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.street" my-id="'street'" ></select-csv-header> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>16</td>
+                            <td>{{'COUNTRY' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.country" data-container="body" data-size="5" name="country" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.country" my-id="'country'" ></select-csv-header> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>17</td>
+                            <td>{{'STATE' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.state" data-container="body" data-size="5" name="state" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.state" my-id="'state'" ></select-csv-header> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>18</td>
+                            <td>{{'CITY' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.city" data-container="body" data-size="5" name="city" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.city" my-id="'city'" ></select-csv-header> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>19</td>
+                            <td>{{'ZIP_CODE' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.zipcode" data-container="body" data-size="5" name="zipcode" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                    <!-- <select-csv-header headers="csvFileHeaders" my-model="csvPatientHeaderForm.zipcode" my-id="'zipcode'" ></select-csv-header> -->
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>20</td>
+                            <td>{{'POLICY_ID' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.subscriber_id" data-container="body" data-size="5" name="subscriber_id" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>21</td>
+                            <td>{{'INSURANCE_COMPANY' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.company_name" data-container="body" data-size="5" name="company_name" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>23</td>
+                            <td>{{'SUBSCRIBER_RELATIONSHIP' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.subscriber_relationship" data-container="body" data-size="5" name="subscriber_relationship" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>24</td>
+                            <td>{{'GROUP_NAME' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.group_name" data-container="body" data-size="5" name="group_name" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>25</td>
+                            <td>{{'SPONSOR' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.sponsor" data-container="body" data-size="5" name="sponsor" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>26</td>
+                            <td>{{'ACTIVATION_DATE' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.activation_date" data-container="body" data-size="5" name="activation_date" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>27</td>
+                            <td>{{'DEACTIVATION_DATE' | translate}}</td>                         
+                            <td class="drop_td">
+                                <div class="column_name">
+                                    <select selectpicker mobile-select data-style="btn-ttc" ng-model="csvPatientHeaderForm.termination_date" data-container="body" data-size="5" name="termination_date" class="form-control select-picker selectpicker">
+                                        <option value="">{{'PLEASE_SELECT' | translate}}</option>
+                                        <option value="{{header}}" ng-repeat="header in csvFileHeaders">{{header}}</option>
+                                    </select>
+                                </div>
+                            </td>
+                        </tr>
+
+
+                    </tbody>
+                </table>            
+            </div>
+            <div class="text-right">
+                <button type="submit" value="Submit"  class="btn btn-success btn-lg font-md" ng-disabled="csvBtn">{{'PROCEED' | translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="csvBtn"></em></button>
+            </div>
+        </form>
+    </div>    
+</main>

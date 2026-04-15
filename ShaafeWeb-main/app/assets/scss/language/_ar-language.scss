@@ -1,0 +1,64 @@
+body{
+    &.language-ar{
+		direction:rtl;
+        @import "ar-language/common/common";
+        @import "ar-language/components/leftbar";
+        @import "ar-language/components/header/_inner-commonheader";
+        @import "ar-language/components/header/auth-header";
+        @import "ar-language/components/custom-checkradiobox";
+        @import "ar-language/components/uibdatepicker";
+        @import "ar-language/components/common-table/common-table";
+        @import "ar-language/components/common-table/table-searching";
+        @import "ar-language/common/notification";
+        @import "ar-language/components/table-sort";
+        @import "ar-language/components/ui-select-bootstrap";
+        @import "ar-language/components/sortby/sortby-grid";
+        @import "ar-language/components/common-pagination.scss";
+        //modules
+        @import "ar-language/modules/signup/signup";
+        @import "ar-language/modules/patient/home-page";
+        @import "ar-language/modules/patient/patient-waiting";
+        @import "ar-language/modules/patient/appointments";
+        @import "ar-language/modules/patient/doctorprofile_view-page";
+        @import "ar-language/modules/patient/doctorprofile_rating-page";
+        @import "ar-language/modules/patient/book-appointments";
+        @import "ar-language/modules/patient/doctorlisting-page";
+        @import "ar-language/modules/popup/modal";
+        @import "ar-language/modules/message/message-page";
+        @import "ar-language/modules/common-profile-views/common-profileview-page";
+        @import "ar-language/modules/cart/cart_bookappointment-page";
+        @import "ar-language/modules/doctor/todayshedule-page";
+        @import "ar-language/modules/doctor/questionnairelist";
+        @import "ar-language/modules/doctor/waitingroom-page";
+        @import "ar-language/modules/doctor/allcartappointment-page";
+        @import "ar-language/modules/doctor/customshedule-page";
+        @import "ar-language/modules/tools/tool-page";
+        @import "ar-language/modules/doctor/reasonforvisit";
+        @import "ar-language/modules/admin/adminsurvey_add";
+        @import "ar-language/modules/discharge-summary/discharge-summary";
+        @import "ar-language/modules/daily-appointment/daily-appointment";
+        @import "ar-language/modules/clinic/clinicdoctor_grid";
+        @import "ar-language/modules/clinic/clinicpatient_grid";
+        @import "ar-language/modules/common-grid-listing/common-grid-listing";
+        @import "ar-language/modules/clinic/dashboardhome-page";
+        @import "ar-language/modules/scheduler/scheduler-calender";
+        @import "ar-language/modules/clinic/assignedclinic-grid-page";
+        @import "ar-language/modules/nurse/nursepatient-list-page";
+        @import "ar-language/modules/doctor/rating-review";
+        @import "ar-language/modules/webrtc/videocalling-page";
+        @import "ar-language/modules/admin/admindoctor_grid";
+        @import "ar-language/modules/admin/adminclinic_grid";
+        @import "ar-language/modules/admin/adminpatient_grid";
+        @import "ar-language/modules/admin/clicnicadminlist_grid";
+        @import "ar-language/modules/admin/superadminhome";
+        @import "ar-language/modules/common-create-profile/create-profile-page";
+        @import "ar-language/modules/cart/cartprofile-view-page";
+        @import "ar-language/modules/reports/appointment-reports";
+        @import "ar-language/modules/doctor/prescriptionView-page";
+        @import "ar-language/modules/staticpages/privacy-policy";
+        @import "ar-language/modules/staticpages/terms-condition";
+        .doctor-listing{
+        	@import "ar-language/modules/patient/component/doctor-boxes";
+        }
+    }
+}

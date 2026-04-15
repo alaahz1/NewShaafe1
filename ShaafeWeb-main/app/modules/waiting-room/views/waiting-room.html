@@ -1,0 +1,95 @@
+<main class="main-content waitingroom_page">
+    <div class="container-fluid">
+
+        <label class="note font-md" >{{'UPLOAD_TYPES'|translate}}: pdf, doc, avi, mp4 and mp3</label>
+        <div class="file-upload clearfix">
+            <div class="ordiv"><span translate='OR'>OR</span></div>
+            <div class="drag-file"> 
+                <div id="drop_zone">
+                    <div class="overlay" ng-show="loaderBrs"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                    <span class="drag-text">{{'DRAG_FILE_HERE'|translate}} <strong>{{'BROWSE'|translate}}</strong> {{'TO_UPLOAD'|translate}}  <strong><em class="fa fa-cloud-upload" aria-hidden="true"></em></strong></span> <input type="file" ng-disabled="loaderBrs" id="browseFile" onchange="angular.element(this).scope().uploadPdf(this, 'browse')" ng-model="pdfFile" name="Browse" onClick="this.value = null">
+                    <output id="list"></output>       
+                </div>
+            </div> 
+            <div class="embedurl" ng-form name="urlForm" novalidate>                
+                <div class="input-group" >
+                    <input type="text" class="form-control" ng-model="embed_url" name="embed_url" placeholder="{{'EMBED_YOUTUBE_URL'|translate}}" required>
+                    <span class="input-group-btn">
+                        <button  type="submit" class="btn btn-info" ng-click="saveEmbedUrl();" ng-disabled="saveButton">{{'SAVE'|translate}}<em class="fa fa-spinner fa-1x fa-spin" ng-show="loader"></em></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive front-table">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                    <tr>                        
+                        <th class="text-left"><div class="thdiv" translate='UPLOADED_FILE'>Uploaded File</div></th>
+                <th class="text-center" ><div class="sortby thdiv" ts-criteria="file_type" translate='FILE_TYPE'> File Type</div></th>
+                <th class="text-center" ><div class="sortby thdiv" ts-criteria="created_at" translate='DATE'> Date</div></th>
+                <th class="text-center"><div class="thdiv" translate='ACTION'>Action</div></th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="5"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="(index,wr) in wrList" ts-repeat>
+                        <!--                        <td class="text-center">{{wr.serial}} </td>-->
+                        <td class="text-left first" ng-show="wr.file_type == 'mp4' || wr.file_type == 'avi'"><div class="image"><img src="assets/images/video01.jpg" alt="video"> Video link - {{(wr.original_name) ? wr.original_name : wr.file_name}}</div></td>
+                        <td class="text-left first" ng-show="wr.file_type == 'mp3'"> <div class="image"><img src="assets/images/audio-icon.jpg" alt="audio"> Audio link - {{(wr.original_name) ? wr.original_name : wr.file_name}}</div></td>
+                        <td class="text-left first" ng-show="wr.file_type == 'Embed Url'"><div class="image"><img src="assets/images/video01.jpg" alt="video"> Video link - {{wr.file_embeded_name}}</div></td>
+                        <td class="text-left first" ng-show="wr.file_type == 'pdf'"><div class="image"><img src="assets/images/pdf-icon.jpg" alt="pdf-icon"> {{(wr.original_name) ? wr.original_name : wr.file_name}}</div></td>
+                        <td class="text-left first" ng-show="wr.file_type == 'docx' || wr.file_type == 'doc'"><div class="image"><img src="assets/images/doc.jpg" alt="doc-icon"> {{(wr.original_name) ? wr.original_name : wr.file_name}}</div></td>
+                        <td class="text-center"> {{wr.file_type}} </td>
+                        <td class="text-center"> {{wr.created_at| listdatefilter}}</td>
+                        <td class="text-center">
+                            <ul class="list-inline">
+                                <li ng-show="wr.file_type == 'mp4' || wr.file_type == 'avi'"><a  href="javascript:void(0);" ng-click="showNormalVedio(wr.file_path)"><img src="assets/images/icon-view.png" alt="icon-view" /></a></li>
+                                <li ng-show="wr.file_type == 'mp3'"><a  href="javascript:void(0);" ng-click="showAudio(wr.file_path)"><img src="assets/images/icon-view.png" alt="icon-view" /></a></li>
+                                <li ng-show="wr.file_type == 'Embed Url'"><a  href="javascript:void(0);" ng-click="showYoutubeVideo(wr.file_embeded_name)"><img src="assets/images/icon-view.png" alt="icon-view" /></a></li>
+                                <li ng-show="wr.file_type == 'pdf'"><a  href="javascript:void(0);" ng-click="download(wr)"><img src="assets/images/icon-view.png" alt="icon-view" /></a></li>
+                                <li ng-show="wr.file_type == 'docx' || wr.file_type == 'doc'"><a href="javascript:void(0);" ng-click="download(wr)"><img src="assets/images/icon-view.png" alt="icon-view" /></a></li>
+                                <li><a href="javascript:void(0);" ng-click="deleteWaitingRoomFile(index, wr.id)"><img src="assets/images/icon-remove.png" alt="icon-remove" /></a></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr ng-show="noRecordFound"><td colspan="5"> <div class="alert alert-danger text-center mb-0" translate='No_file_or_video_found'> No file or video found !</div></td></tr> 
+                </tbody>
+            </table>
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                PAGE {{currentPage}} - {{pagination.pageCount}} 
+            </div>
+
+            <div class="pull-right" >
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getWaitingRoomList(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage"  boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>
+
+    </div>
+
+    <button class="btn btn-info" data-toggle="modal" data-target="#showVideo" id="showYoutubeVideo" style="display:none;"></button>
+    <div class="modal fade" id="showVideo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  data-backdrop="static" data-keyboard="false" style="display: none;">
+        <div class="modal-dialog common-modal waitingroom-modal" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" ng-click="stopVideo()" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon-cross" /></button>
+                    <h4 class="modal-title" id="myModalLabel" translate='Youtube_Video'>Youtube Video</h4>
+                </div>
+                <div class="modal-body" ng-class="(showAudioPlayer) ? 'audio':''">
+                    <iframe ng-show="showYoutubePlayer" id="showYoutubeVideoIframe" frameborder="0" width="100%" height="360" allowfullscreen="1" title="YouTube video player" src=""></iframe>
+                    <audio controls autoplay="autoplay" ng-show="showAudioPlayer" id="showAudios" src="" width="100%">                       
+                        {{'Your_browser_does_not_support_the_audio_element'|translate}}
+                    </audio>
+                    <vjs-video-container vjs-ratio="4:3" ng-show="showVedioPlayer">
+                        <video class="video-js vjs-default-skin" autoplay="autoplay" id="showVedios" controls preload="auto" poster="poster.jpg" width="100%" height="auto">                            
+                        </video>
+                    </vjs-video-container>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+

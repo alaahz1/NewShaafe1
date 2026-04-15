@@ -1,0 +1,7 @@
+{
+    "FLUTTERWAVE":"Flutterwave",
+    "FLUTTERWAVE_PUBLIC_KEY_IS_REQUIRED":"Требуется открытый ключ Flutterwave.",
+    "FLUTTERWAVE_SECRET_KEY_IS_REQUIRED":"Требуется секретный ключ Flutterwave.",
+    "FLUTTERWAVE_PUBLIC_KEY":"Открытый ключ Flutterwave(Flutterwave)",
+    "FLUTTERWAVE_SECRET_KEY":"Секретный ключ порхающей волны(Flutterwave)"
+}

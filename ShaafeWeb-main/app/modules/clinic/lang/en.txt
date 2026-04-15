@@ -1,0 +1,7 @@
+{
+    "FLUTTERWAVE":"Flutterwave",
+    "FLUTTERWAVE_PUBLIC_KEY_IS_REQUIRED":"Flutterwave public key is required.",
+    "FLUTTERWAVE_SECRET_KEY_IS_REQUIRED":"Flutterwave secret key is required.",
+    "FLUTTERWAVE_PUBLIC_KEY":"Flutterwave Public Key",
+    "FLUTTERWAVE_SECRET_KEY":"Flutterwave Secret Key"
+}

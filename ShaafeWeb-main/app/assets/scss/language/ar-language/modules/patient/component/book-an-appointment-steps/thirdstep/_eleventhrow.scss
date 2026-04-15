@@ -1,0 +1,75 @@
+.eleventhrow{
+    .subheading{
+        padding:15px 20px;border-bottom:1px solid $border-color;
+        h2{
+            color:#393939;font-size:20px;margin-top:0px;margin-bottom:5px;line-height: 24px;
+        }
+        .innerheading{
+            font-size:16px;color:#666666;margin-bottom:15px;margin-bottom:0px;
+        }
+    }
+    .innerbox{
+        padding: 15px 20px;
+        .innerheading{
+            font-size: 15px;font-weight: bold;color: #393939;margin-bottom: 15px
+        }
+
+        .table-responsive{
+            .table{
+                thead{
+                    th{
+                        border:none;color: #666666;font-size: 12px;
+                    }
+                }
+                tbody{
+                    td{
+                        border:none;vertical-align: middle; 
+                    }
+                }
+            }
+            @media(min-width:1200px){
+                overflow:visible;
+            }
+        }
+        .form-control{
+            height:36px;
+            .btn-ttc{
+                height:36px;
+            }
+        }
+        .onediv{
+            overflow: hidden;width:366px;padding-left: 5px;
+        }
+        .new_custom_checkbox{
+            margin-top:6px;float: left;width: 146px;
+        }
+        .commoncheck-wrap {
+            display:inline-block; width:180px; vertical-align: middle;float: left;
+            margin-right: 14px;
+            .common-chk{
+                display: block; width: 50%; float:left; margin-left: -1px;     
+                input[type=radio] {display: none;}
+                label{    margin-bottom: 0;
+                          border:solid 1px $border-color; width:100%; padding:8px 12px; background:#FFF; color:#666666;font-size:11px;text-align: center; cursor:pointer;
+                          &:before { content:"";display: inline-block; position:  absolute;left: 0; background-color:#FFF;}                 
+                }
+                input[type=radio]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;}                
+                input[type=checkbox] {display: none;}                
+                input[type=checkbox]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;} 
+            }
+        }
+    }
+    @media(max-width:1399px){
+        .innerbox .table-responsive .table tbody td{
+            font-size: 13px;
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .innerbox{
+            padding:15px;
+            .innerheading{
+                font-size: 13px;
+            }
+        }
+    }
+}

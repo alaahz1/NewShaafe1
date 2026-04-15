@@ -1,0 +1,18 @@
+<header hl-sticky class="auth-header" id="topHeader" ng-if="((source == 'myoncallmd' || source == 'plessen' || source == 'telemed' || source == 'vetnow') && (state != 'root' && state != 'root.login')) || (source != 'myoncallmd' && source != 'plessen' && source != 'telemed' && source != 'vetnow')">
+    <nav class="navbar navbar-default navbar-static-top">
+        <div class="container-fluid">            
+            <a href="javascript:void(0);" data-ui-sref="root" class="logo">
+                <img check-image ng-src="assets/images/front-logo.png" alt="shaafe" class="center-block img-responsive">
+            </a>
+        </div>
+
+         <div class="dropdown" ng-if="state !='auth.adminLogin'">
+           <a class="btn btn-default dropdown-toggle" href="javascript:void(0);" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                {{selectedLanguage}} <span class="caret"></span>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+                <li ng-repeat="lang in languageList"><a href="javascript:void(0)" ng-click="changeLanguage(lang.abbreviation)">{{ lang.locale }}</a></li>
+            </ul>
+        </div> 
+    </nav>
+</header>

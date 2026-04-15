@@ -1,0 +1,30 @@
+<?php
+
+return [
+	'Doctor successfully created.'=>'Doctor creado con exito',	
+	'Doctor successfully updated.'=>'Doctor actualizado con exito',	
+	'Clinic successfully created.'=>'Clinica creada con exito',	
+	'Clinic successfully updated.'=>'Clinica actualizada con exito',	
+	'Patient successfully created.'=>'Paciente creado con exito',	
+	'Patient successfully updated.'=>'Paciente actualizado con exito',	
+	'Question successfully created.'=>'Pregunta creada con exito',	
+	'Question successfully updated.'=>'Pregunta actualizada con exito',	
+	'Patient successfully deleted.'=>'Paciente eliminado con exito',	
+	'Doctor successfully deleted.'=>'Doctor eliminado con exito',	
+	'Feedback successfully saved.'=>'Comentarios guardados con exito',	
+	'File successfully deleted.'=>'Archivo eliminado con exito',	
+	'Clinic not found.'=>'Clinica no encontrada',	
+	'Request successfully sent,Check your email for further instructions.'=>'Solicitud enviada con exito, consulte su correo electronico para obtener más instrucciones',	
+	'Password successfully sent to your registered phone number.'=>'Contraseña enviada correctamente a su numero de telefono registrado',	
+	'Review and rating successfully disabled.'=>'Revision y calificacion deshabilitadas con exito',	
+	'Review and rating successfully enabled.'=>'Revisión y calificacion habilitada con exito',	
+	'Message successfully save.'=>'Mensaje guardado con exito',	
+	'Dependent successfully created.'=>'Dependiente creado con exito',	
+	'Dependent successfully updated.'=>'Dependiente actualizado con exito',	
+	'Clinic Tool successfully created.'=>'Herramienta clínica creada con exito',	
+	'Clinic Tool successfully updated.'=>'Clinic Tool se actualizo con exito',	
+	'Version Detail successfully created.'=>'Detalle de la version creado con exito',	
+	'Version Detail successfully updated.'=>'Detalle de la version actualizado con exito',	
+	'Doctor Tool successfully created.'=>'Doctor Tool creado con exito',	
+	'Doctor Tool successfully updated.'=>'Doctor Tool actualizado con exito'	
+];

@@ -1,0 +1,19 @@
+.questionnaire-tab{
+    .panel-default{
+        .panel-body{
+            .tenthrow{
+                .innerbox{
+                    .row{
+                    	@media(min-width:$screen-xs-max){
+					        @include flexbox(); @include flex-wrap(wrap);
+					    }
+                    }
+                    .questdiv{
+                        padding-right: 25px; padding-left: 0;
+                        .counter{right: 0; left: auto;}
+                    }
+                }
+            }
+        }
+    }
+}

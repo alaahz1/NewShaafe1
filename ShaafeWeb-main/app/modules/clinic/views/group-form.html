@@ -1,0 +1,130 @@
+<main class="main-content create_profile_page">
+    <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div class="container-fluid">
+        <form name="groupForm" novalidate>
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3>{{ (state === 'clinic.createGroup'?'CREATE_GROUP':'UPDATE_GROUP') | translate}}</h3></div>
+                <div class="panel-body">
+                    <div class="row flexRow">
+                        <div class="col-lg-6 col-sm-6 col-xs-12">
+                            <div class="form-group">
+                                <label>{{'GROUP_NAME'|translate}}<span class="red">*</span></label>
+                                <input type="text" name="group_name" placeholder="{{'GROUP_NAME'|translate}}" class="form-control" ng-model="groupFormData.group_name" required>
+                                <div ng-show="groupForm.$submitted || groupForm.group_name.$touched">
+                                    <span class="text-danger" ng-show="groupForm.group_name.$error.required">{{'GROUP_NAME_IS_REQUIRED' | translate}}</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>{{'GROUP_COPAY'|translate}}<span class="red">*</span></label>
+                                <input type="text" name="copay" placeholder="{{'GROUP_COPAY'|translate}}" class="form-control" ng-model="groupFormData.copay"  ng-pattern="/^[0-9]+$/" required>
+                                <div ng-show="groupForm.$submitted || groupForm.copay.$touched">
+                                    <span class="text-danger" ng-show="groupForm.copay.$error.required">{{'GROUP_COPAY_IS_REQUIRED' | translate}}</span>
+                                    <span class="text-danger" ng-show="groupForm.copay.$error.pattern" translate="ENTER_ONLY_NUMBERS"></span> 
+                                </div>
+                            </div>                            
+                        </div>
+                        <div class="col-lg-6 col-sm-6 col-xs-12" ng-if="userRole !== 'clinic'">
+                            <div class="form-group selectclinic_div">
+                                <label>{{'SELECT_CLINIC'|translate}}<span class="red">* </span></label>
+                                <ui-select multiple ng-model="assignedClinic.selected" name="clinic_name" class="select-clinic" on-select="onSelectCallback($item, $model)" on-remove="onClinicRemoved($item, $model)" required>
+                                    <ui-select-match placeholder="{{'SELECT_CLINIC'|translate}}">{{$item.clinic_name|capitalize}}</ui-select-match>
+                                    <ui-select-choices refresh="allClinicsList($select)" refresh-delay="300" repeat="c in slectedClinics | filter: $select.search ">
+                                        <span ng-bind-html="c.clinic_name | highlight: $select.search"></span>
+                                        <div ng-if="$index == slectedClinics.length - 1">
+                                            <button ng-if="clinicListpage < clinicTotalPage" class="btn btn-xs btn-danger btn-block" ng-mouseover="allClinicsList($select, $event);" ng-click="allClinicsList($select, $event);" ng-disabled="loadingClinic">{{'CLICK_OR_HOVER_TO_LOAD_MORE' | translate}}
+                                            </button>
+                                        </div>
+                                    </ui-select-choices>
+                                </ui-select>
+                                <div ng-show="groupForm.$submitted || groupForm.clinic_name.$touched">
+                                    <span class="text-danger" ng-show="groupForm.clinic_name.$error.required" >{{'CLINIC_IS_REQUIRED' | translate}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="step-button btn-toolbar flexRow">
+                <div class="btn-group">
+                    <button type="submit" ng-if="state === 'clinic.createGroup'" class="btn btn-success text-uppercase" ng-click="saveGroup()" ng-disabled="cartBtn">{{'SUBMIT'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="btnSaveGroup"></em></button>
+                    <button type="submit" ng-if="state === 'clinic.editGroup'" class="btn btn-success text-uppercase" ng-click="updateGroup()" ng-disabled="cartBtn">{{'UPDATE'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="btnUpdateGroup"></em></button>
+                </div>
+                <div class="btn-group">
+                    <a href="javascript:void(0);" data-ui-sref="clinic.groupList" class="btn btn-warning text-uppercase"> {{'CANCEL'|translate}} </a>
+                </div>
+            </div>
+        </form>
+        <br>
+        <div class="clearfix"></div>
+        <div class="entry-searchdiv clearfix" ng-show="state === 'clinic.editGroup'">
+            <div class="inner_entries">
+                <label class="title font-md">{{'SHOW_ENTRIES' | translate}}</label>
+                <select selectpicker  class="form-control show-number " mobile-select data-style="btn-ttc" data-ng-model="selectedPageSize" ng-change="getGroupAndNoGroupPatientList()" class="enteris"> 
+                    <option value="{{pageLimit.id}}" ng-repeat="pageLimit in showPagination"> {{pageLimit.label}}</option> 
+                </select>
+            </div>
+            <div class="searchbox">
+                <div class="input-group">
+                    <input type="text" data-ng-model="searchPatientName" ng-keypress="($event.which === 13) ? getGroupAndNoGroupPatientList() : 0"  class="form-control" placeholder="Search by patient name" translate-attr="{placeholder:'SEARCH_BY_PATIENT_NAME'}">
+                    <span class="input-group-btn">
+                        <button class="btn btn-info" ng-click="getGroupAndNoGroupPatientList()" type="button"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel panel-default " ng-if="state === 'clinic.editGroup'">
+            <div class="panel-heading">
+                <h3 class="text-uppercase">{{'ADD_PATIENT_INTO_GROUP' | translate}} </h3>
+            </div>
+            <div class="panel-body">
+                
+
+
+                <div class="table-responsive common_table tabletbody-height">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th class="clinic_id" width="30px">
+                                    <div class="thdiv sortby">
+                                        <input type="checkbox" id="chkSelectAll" ng-click="toggleAllPatient()" />
+                                    </div>
+                                </th>
+                                <th class="clinic_id">
+                                    <div class="thdiv sortby">{{'PATIENTS' | translate}}</div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-show="listLoader">
+                                <td colspan="2">
+                                    <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                                </td>
+                            </tr>
+                            <tr ng-repeat="(index, patient) in groupAndNoGroupPatientList" id="patient_{{index}}">
+                                <td>
+                                    <input type="checkbox"  value="{{patient.id}} " ng-checked="(patient.is_added_group) ? true : false" class="chkPatient" name="chkPatient" ng-click="togglePatient(patient.id)" id="chkPatient_{{patient.id}}" />
+                                </td>
+                                <td >{{titleCase (patient.first_name + ' ' + patient.last_name)}}</td>
+                            </tr>
+                            <tr ng-show="noPatientRecordFound">
+                                <td colspan="2">
+                                    <div class="alert alert-danger text-center mb-0"> {{'NO_PATIENT_FOUND' | translate}}</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+                    <div class="pull-left count">
+                        {{'PAGE'|translate}} {{currentPage}} - {{pagination.pageCount}}
+                    </div>
+                    <div class="pull-right">
+                        <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getGroupAndNoGroupPatientList(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+</main>

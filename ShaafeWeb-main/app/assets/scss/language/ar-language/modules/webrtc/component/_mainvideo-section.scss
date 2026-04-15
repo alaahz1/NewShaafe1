@@ -1,0 +1,31 @@
+.mainvideo_section{
+    #remote_video{
+        -webkit-transform: scaleX(1);transform: scaleX(1);
+    }
+    .call-time{
+        right:20px;left: auto;
+    }
+    .secondary_video{
+        right: 0; left: auto;
+    }
+    .commonbutton{
+        .innerbox{
+            ul.list-inline{ padding-left: 0; padding-right: 0;
+            }
+            .moreoptions{
+                left:0px;right: auto;
+                .plusicon{
+                    .dropup-menu{
+                        @include translate3d(-50px,0,0);
+                        ul{padding: 0;}
+                    }
+                    &.active{
+                        .dropup-menu{
+                            @include translate3d(0px,0,0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

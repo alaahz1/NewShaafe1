@@ -1,0 +1,11 @@
+<main class="main-content emr_page">
+    <div class="container">
+        <section class="emr_section">
+            <div class="text-center mb-10" ng-show="listLoader">
+                <em class="fa fa-spinner fa-2x fa-spin"></em>
+            </div>
+            <div class="alert alert-danger text-center" ng-show="errorEmr" translate="EMR_LINK_NOT_FOUND"> </div>
+            <iframe class="iframepage" title="EMR" style="width: 100%;height:700px;border: none;" ng-src="{{EMRUrl}}"></iframe>          
+        </section>
+    </div> 
+</main>

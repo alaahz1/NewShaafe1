@@ -1,0 +1,204 @@
+<main class="main-content" ng-class="(state === 'admin.patientList') ? 'adminpatient-grid-page' : '' || (state === 'nurse.patientList') ? 'nursepatient_list' : '' || (state === 'clinic.patientList') ? 'clinicpatient_grid_page scheduler_patientlist' : ''">
+    <div class="container-fluid">        
+        <div class="searching_div clearfix">
+            <h3 class="font-md mt-0 mb-0" translate = 'PATIENT_LIST'>Patient List</h3>
+            <div class="rightbox" ng-hide="state === 'nurse.patientList'">                
+                <div class="entries" ng-if="userRole === 'scheduler' || userRole === 'clinic_admin' || userRole === 'admin'">
+                    <div class="inner_entries">                       
+                        <div class="col" >
+                            <label class="title assign-text font-md" translate = 'ASSIGNED_TO'>Assigned To</label>                          
+                            <ui-select ng-model="assignedClinic.selected" theme="bootstrap" name="clinic_name" class="select-clinic" on-select="onSelectCallback($item, $model)" required>
+                                <ui-select-match placeholder="{{'SELECT_CLINIC'|translate}}" allow-clear="{{userRole === 'admin'?true:false}}">{{$select.selected.clinic_name| capitalize}}</ui-select-match>
+                                <ui-select-choices 
+                                    refresh="allClinicsList($select,false,$select.open)" 
+                                    refresh-delay="300"
+                                    repeat="c in slectedClinics | filter: $select.search ">
+                                    <span ng-bind-html="c.clinic_name | highlight: $select.search"></span>
+                                    <div ng-if="$index == slectedClinics.length - 1">             
+                                        <button
+                                            ng-if="clinicListpage < clinicTotalPage" 
+                                            class="btn btn-xs btn-danger"
+                                            ng-mouseover="allClinicsList($select, $event, true);"
+                                            ng-click="allClinicsList($select, $event, true);"
+                                            ng-disabled="loadingClinic">{{'CLICK_OR_HOVER_TO_LOAD_MORE'|translate}}
+                                        </button>                 
+                                    </div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>                        
+                    </div>
+                </div>
+                <div class="entries" ng-if="userRole === 'admin'">
+                    <div class="inner_entries">                       
+                        <div class="col">
+                            <label class="title assign-text font-md" translate = 'GROUP'>Assigned To</label>                          
+                            <ui-select ng-model="assignedGroup.selected" theme="bootstrap" name="group_name" class="select-clinic" on-select="onSelectGroup($item, $model)" required>
+                                <ui-select-match placeholder="{{'SELECT_GROUP'|translate}}" allow-clear="{{userRole === 'admin'?true:false}}">{{$select.selected.group_name| capitalize}}</ui-select-match>
+                                <ui-select-choices 
+                                    refresh="allGroupList($select,false,$select.open)" 
+                                    refresh-delay="300"
+                                    repeat="g in slectedGroup | filter: $select.search ">
+                                    <span ng-bind-html="g.group_name | highlight: $select.search"></span>
+                                    <div ng-if="$index == slectedGroup.length - 1">             
+                                        <button
+                                            ng-if="groupListpage < groupTotalPage" 
+                                            class="btn btn-xs btn-danger"
+                                            ng-mouseover="allGroupList($select, $event, true);"
+                                            ng-click="allGroupList($select, $event, true);"
+                                            ng-disabled="loadinggroup">{{'CLICK_OR_HOVER_TO_LOAD_MORE'|translate}}
+                                        </button>                 
+                                    </div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>                        
+                    </div>
+                </div>
+                <div class="btn-toolbar">
+                    <div class="innerbtns clearfix">
+                        <div ng-if="state === 'admin.patientList'" class="btn-group">
+                            <a data-ui-sref="admin.createPatientProfile" class="btn btn-success btn-lg font-md"><span class="ti-plus"></span> {{'ADD_USER'|translate}}</a>
+                        </div>
+                        <div ng-if="state === 'clinic.patientList'" class="btn-group">
+                            <a data-ui-sref="clinic.createPatientProfile" class="btn btn-success btn-lg font-md"><span class="ti-plus"></span> {{'ADD_USER'|translate}}</a>
+                        </div>                        
+                    </div>
+                </div>
+            </div> 
+        </div>
+        <div class="sortby_alphabet">
+            <ul class="list-inline">
+                <li ng-repeat="(index,alphabet) in alphabets">
+                    <div class="radio">                    
+                        <input type="radio" data-ng-model="alphabetValue" id="alphabet_{{index}}" name="alphabetValue" value="{{alphabet}}" ng-click='searchByAlphabet(alphabet, index)'>
+                        <label for="alphabet_{{index}}" class="alphabet_{{alphabet}}">{{alphabet}}</label>
+                    </div>
+                </li>
+            </ul>
+            <button ng-click="resetAll()" class="btn btn-success" translate='RESET'>Reset</button>
+        </div>
+        <div class="entry-searchdiv clearfix" ng-class="(state === 'admin.patientList')? 'newentry-searchdiv':''">
+            <div class="leftside">
+                <div class="inner_entries">
+                    <label class="title font-md" translate = 'SHOW_ENTRIES'>Show Entries</label>
+                    <select selectpicker  class="form-control show-number selectpicker" mobile-select data-style="btn-ttc" data-ng-model="selectedPageSize" ng-change="getPatients()" class="enteris"> 
+                        <option value="{{pageLimit.id}}" ng-repeat="pageLimit in showPagination"> {{pageLimit.label}}</option> 
+                    </select>
+                </div>
+                <div class="inner_entries" ng-show="userRole === 'admin'">
+                    <label class="title font-md" translate = 'SPONSOR'></label>
+                    <select selectpicker  class="form-control selectpicker" mobile-select data-style="btn-ttc" data-ng-model="isSponsor" ng-change="getPatients()" class="enteris"> 
+                        <option value="">{{'SELECT_SPONSOR' |translate}}</option> 
+                        <option value="1"> Yes</option> 
+                        <option value="0"> No</option> 
+                    </select>
+                </div> 
+            </div>
+            <div class="searchbox">
+                <div class="input-group">
+                    <input type="text" data-ng-model="searchUserName" ng-keypress="($event.which === 13) ? getPatients() : 0"  class="form-control" placeholder="{{'NAME'| translate}}, {{'USERNAME'| translate}}, {{'EMAIL'| translate}} & {{'PHONE_NUMBER'|translate}}">
+                    <span class="input-group-btn">
+                        <button class="btn btn-info" ng-click="getPatients()" type="button"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive common_table tabletbody-height">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                    <tr>
+                        <th class="th_username"><div class="thdiv th_patientname" ts-criteria="user.first_name|lowercase" ts-default translate = 'PATIENT_NAME'>Patient Name</div></th>
+                        <th><div class="thdiv" ts-criteria="user.username|lowercase" translate = 'USERNAME'>Username</div></th>
+                        <th ng-if="state === 'clinic.patientList' || state === 'nurse.patientList'"><div class="thdiv" translate = 'GENDER'>Gender</div></th>
+                        <th ng-if="state === 'clinic.patientList'"><div class="thdiv" ts-criteria="user.email|lowercase" translate = 'EMAIL'>Email</div></th>
+                        <th ng-if="state === 'clinic.patientList'"><div class="thdiv" translate = 'DOB'>DOB</div></th>  
+                         <th ng-if="(userRole == 'clinic') ? true : false" class="text-center"><div class="thdiv" translate = 'GROUP'>Group</div></th>   
+                        <th ng-if="state === 'admin.patientList'"><div class="thdiv th_assigned" ts-criteria="clinic.clinic_name|lowercase" translate = 'ASSIGNED_TO'>Assigned to</div></th>
+                        <th ng-if="state === 'admin.patientList'"><div class="thdiv" translate = 'DATE_CREATED'>Date Created</div></th>
+                        <th class="text-center" ng-if="state !== 'nurse.patientList'"><div class="thdiv" translate = 'ACTION'>Action</div></th>
+                        <th class="text-center" ng-if="state == 'nurse.patientList'"><div class="thdiv" translate = 'STATUS'>Status</div></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader"><td colspan="7"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                    <tr ng-repeat="(index,patient) in patiensList" ts-repeat>
+                        <td ng-bind="patient.user.first_name + ' ' + patient.user.last_name"></td>
+                        <td ng-bind="patient.user.username"></td>
+                        <td ng-if="state === 'clinic.patientList' || state === 'nurse.patientList'">{{((patient.user.gender!=='')?(patient.user.gender == 'M')?'MALE':'FEMALE':'-') |translate}}</td>
+                        <td ng-if="state === 'clinic.patientList'">{{(patient.user.email)?patient.user.email:'-'}}</td>
+                        <td ng-if="state === 'clinic.patientList'" ng-bind="dateFormate(patient.user.date_of_birth)"></td>
+                         <td ng-if="userRole == 'clinic' && !patient.group" class="text-center">
+                            <a href="javascript:void(0)" ng-click="openGroupListPopup(patient.id)" data-toggle="modal" class="btn btn-success">{{'ADD_TO_GROUP' | translate}}</a>
+                        </td> 
+                         <td ng-if="userRole == 'clinic' && patient.group" class="text-center">
+                            {{patient.group.group_name}}
+                        </td> 
+                        <td ng-if="state === 'admin.patientList'" ng-bind="(patient.clinic.clinic_name) ? patient.clinic.clinic_name : '- '"></td>
+                        <td ng-if="state === 'admin.patientList'" ng-bind="dateFormate(patient.created_at)"></td>   
+                        <td class="text-center" width="15%" ng-if="state !== 'nurse.patientList'">
+                            <ul class="list-inline" ng-class="(state === 'clinic.patientList') ? 'clinic-action' : ''">
+                                <li ng-if="state === 'clinic.patientList' && patient.user.status == 'active'"><input type="checkbox" class="my-checkbox" name="my-checkbox" data-on-text="ACTIVE" checked data-on-color="success" data-size="small" data-off-text="INACTIVE" ng-init="ld = loadSwitch();" ng-model="status" data-id="{{patient.id}}"></li>
+                                <li ng-if="state === 'clinic.patientList' && patient.user.status == 'inactive'"><input type="checkbox" class="my-checkbox" name="my-checkbox" data-on-text="ACTIVE" data-on-color="success" data-size="small" data-off-text="INACTIVE" ng-init="ld = loadSwitch();" ng-model="status" data-id="{{patient.id}}"></li>
+                                <li ng-if="state === 'admin.patientList'"><a  data-ui-sref="admin.patientUpdatePassword({id:patient.id})"> <img src="assets/images/key-icon.png" alt="key-icon" /></a></li>
+                                <li ng-if="state === 'clinic.patientList'"><a  data-ui-sref="clinic.patientUpdatePassword({id:patient.id})"> <img src="assets/images/key-icon.png" alt="key-icon" /></a></li>
+                                <li ng-if="state === 'admin.patientList'"><a  data-ui-sref="admin.patientProfile({id:patient.id})"><img src="assets/images/icon-view.png" alt="icon-view" /></a></li>
+                                <li ng-if="state === 'clinic.patientList'"><a  data-ui-sref="clinic.patientProfile({id:patient.id})"><img src="assets/images/icon-view.png" alt="icon-view" /></a></li>
+                                <li ng-if="state === 'admin.patientList'"><a  data-ui-sref="admin.updatePatientProfile({id:patient.id})"><img src="assets/images/icon-editsm.png" alt="edit-icon" /></a></li>
+                                <li ng-if="state === 'clinic.patientList'"><a  data-ui-sref="clinic.updatePatientProfile({id:patient.id})"><img src="assets/images/icon-editsm.png" alt="edit-icon" /></a></li>
+                                <li><a href="javascript:void(0);" ng-click="deletePatient(index, patient.id)"><img src="assets/images/icon-remove.png" alt="icon-remove" /></a></li>
+                                <li ng-if="state === 'admin.patientList'" ><a href="javascript:void(0);" ng-click="remoteLogout(patient.user_id)"><img src="assets/images/icon-logout.png" alt="icon-logout" /></a></li>
+                            </ul>
+                        </td>
+                        <td class="text-center" ng-if="state == 'nurse.patientList'" ng-bind="(patient.user.status) ? (patient.user.status | capitalize)  : '- '"></td>
+                    </tr>
+                    <tr ng-show="noRecordFound"><td colspan="7"> <div class="alert alert-danger text-center mb-0" translate = 'NO_PATIENT_FOUND'> No Patient Found !</div></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE'|translate}} {{currentPage}} - {{pagination.pageCount}} 
+            </div>
+            <div class="pull-right" >                      
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getPatients(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>
+
+    </div>
+</main>
+
+<div class="modal fade" id="groupModal" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal conference-modal group-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" ng-click="closeForm();" aria-label="Close"><img src="assets/images/icon-cross.png" alt="icon-cross" /></button>
+                <h4 class="modal-title">{{'SELECT_GROUP' |translate}}</h4>
+            </div>             
+            <div class="modal-body">
+                <form novalidate name="form" id="formName">                                       
+                    <div class="form-group">
+                        <label class="title assign-text font-md" translate = 'GROUP'>Assigned To</label>                          
+                            <ui-select ng-model="assignedGroup.selected" theme="bootstrap" name="group_name" on-select="onSelectGroup($item, $model)" required>
+                                <ui-select-match placeholder="{{'SELECT_GROUP'|translate}}" allow-clear="{{userRole === 'admin'?true:false}}">{{$select.selected.group_name| capitalize}}</ui-select-match>
+                                <ui-select-choices 
+                                    refresh="allGroupList($select,false,$select.open)" 
+                                    refresh-delay="300"
+                                    repeat="g in slectedGroup | filter: $select.search ">
+                                    <span ng-bind-html="g.group_name | highlight: $select.search"></span>
+                                    <div ng-if="$index == slectedGroup.length - 1">             
+                                        <button
+                                            ng-if="groupListpage < groupTotalPage" 
+                                            class="btn btn-xs btn-danger"
+                                            ng-mouseover="allGroupList($select, $event, true);"
+                                            ng-click="allGroupList($select, $event, true);"
+                                            ng-disabled="loadinggroup">{{'CLICK_OR_HOVER_TO_LOAD_MORE'|translate}}
+                                        </button>                 
+                                    </div>
+                                </ui-select-choices>
+                            </ui-select>
+                    </div>             
+                    <button type="button" class="btn btn-info btn-lg btn-block mt-10" ng-click="savePatientInGroup()" ng-disabled="addPatientGroupBtn">{{'SAVE' | translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="addPatientGroupBtn"></em></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

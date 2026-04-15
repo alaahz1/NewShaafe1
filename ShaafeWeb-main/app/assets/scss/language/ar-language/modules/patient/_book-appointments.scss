@@ -1,0 +1,64 @@
+.book_appoinment-page{    
+    .inner_section{
+        .head{
+            h3{
+                float:right;
+            }
+            #progressbar{
+               float:left;margin-left:-24px;margin-right: 0;
+                li{
+                    float: right;
+                    &:after{
+                         right: -50%;left: auto;
+                    }
+                }
+            }
+        }
+        .panel-default{
+            .panel-heading{
+                h3{
+                    img{
+                        margin-left:5px; margin-right: 0;
+                    }
+                }
+                .instant-booking{
+                    left:15px;right: auto;
+                    .btn{
+                        font-weight:bold;
+                    }
+                }                
+            }            
+            .panel-body{
+                @import 'component/book-an-appointment-steps/step-one';
+                @import 'component/book-an-appointment-steps/step-two';
+                @import 'component/book-an-appointment-steps/step-three';
+                @import 'component/book-an-appointment-steps/step-four';
+                @import 'component/book-an-appointment-steps/step-five';
+            }
+        }
+    }    
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        .inner_section{
+            .head{
+                h3 {
+                    float:none;
+                }
+                #progressbar{
+                   float:none;
+                }
+            } 
+        } 
+    }
+    @media(max-width:$screen-xs-max){
+        .inner_section{
+            .head{
+                h3 {
+                    float:none;
+                }
+                #progressbar{
+                   float:none;
+                }
+            }  
+        }
+    }
+}

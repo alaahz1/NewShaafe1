@@ -1,0 +1,107 @@
+.discharge-summary-page{
+    .searching_div{
+        margin-bottom:15px;
+        h3{
+            float:left;color:$nav-text;font-size:20px;margin:13px 0 0px;
+        }        
+        .rightbox{
+            float:right;display:flex;
+            .selectclincs{
+                margin-right:10px;
+                .innerbox{
+                    float:right;display:inline-block;width:350px;position:relative;padding-left:115px;
+                }
+                .lbl{
+                    position:absolute;top:15px;left:0px;
+                }
+                .bootstrap-select{
+                    height:48px;
+                    .dropdown-toggle{
+                        height:48px;
+                    }
+                }
+            }              
+            .searchbox{
+                display:inline-block;width:224px;
+            }
+            .input-group{
+                .form-control,.btn{
+                    height:48px;
+                }
+            }            
+        }
+    }
+    .file-upload-section{
+        margin:25px 0;
+        label{
+            color:#666666;font-weight:normal;
+        }
+        #drop_zone{
+            padding:47px 0px;position:relative;height:120px;border:2px dashed $border-color;background-color:#fff;
+
+            .drag-text{
+                font-size:16px;color:#999999;display:block;padding-top:0px;
+                font-weight:bold;
+                strong{
+                    color:$color-blue;
+                }
+            }
+            output{
+                display:block;text-align: center;
+            }
+            .overlay{
+                background:rgba(0, 0, 0, 0.5);color: #fff;height:100%;position:absolute;width:100%;z-index:1;top:0px;
+                .fa {
+                    margin-top:-16px;position:absolute;top:50%;left:49%;
+                }
+            }  
+        }
+    }    
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){       
+        .searching_div h3{
+            font-size:22px;
+        }
+    }
+    @media(max-width:$screen-xs-max){       
+        .searching_div {
+            h3{
+                font-size:17px;float: none;margin-top:0px;
+            }
+            .rightbox{
+                float:none;width:100%; margin-top: 15px;display:block;
+                .selectclincs{
+                    margin-bottom:10px;margin-right:0px;
+                    .innerbox{
+                        display: block;width: 100%;padding:0;
+                        .lbl{
+                            position:relative;top: 0;
+                        }
+                    }
+                    .bootstrap-select{
+                        height:40px;
+                        .dropdown-toggle{
+                            height:40px;
+                        }
+                    }
+                }
+                .searchbox{
+                    width:100%;
+                    .input-group{
+                        .form-control,.btn{
+                            height:40px;
+                        }
+                    }
+                }                
+            }
+        }
+        .file-upload-section{
+            margin:17px 0;
+            #drop_zone{
+                height: 88px;padding:24px 20px;
+                .drag-text {
+                    font-size:14px;
+                }    
+            } 
+        }        
+    }
+}

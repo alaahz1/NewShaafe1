@@ -1,0 +1,296 @@
+<main class="main-content todayshedule-page open-patientlist-sidebar" id="DoctorTodaySchedule">    
+    <div class="container-fluid">
+        <div class="calender">  
+            <div class="calender-wrap">
+                <div class="loader" ng-show="calendarLoder"> <em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <div ui-calendar="uiConfig.calendar" ng-model="eventSources" calendar="myCalendar">
+                </div>
+            </div>
+            <div class="past_appointment">
+                <div class="head clearfix">
+                    <h2 class="font-md text-capatilize" translate='PAST_APPOINTMENTS'></h2>
+                    <div class="rightbox">
+                        <div class="searching">
+                            <div class="date-picker">
+                                <div class="datesearch">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" ng-readonly="true" placeholder="{{'START_DATE'|translate}}" uib-datepicker-popup="{{format}}" data-ng-model="startDate" name="user_dob" is-open="popup2.opened" datepicker-options="fromDateOptions" ng-required="true"  show-button-bar=false;  ng-change="selectDate('from')"/>
+                                        <span class="input-group-btn">
+                                            <button type="button" class="btn btn-default" ng-click="open2()"><img src="assets/images/icon-date.png" alt="date-icon" /></button>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="datesearch">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" ng-readonly="true" placeholder="{{'END_DATE'|translate }}" uib-datepicker-popup="{{format}}" data-ng-model="endDate" name="user_dob" is-open="popup1.opened" datepicker-options="toDateOptions" ng-required="true"  show-button-bar=false;  ng-change="selectDate('to')"/>
+                                        <span class="input-group-btn">
+                                            <button type="button" class="btn btn-default" ng-click="open1()"><img src="assets/images/icon-date.png" alt="date-icon" /></button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="searchbyname">
+                                <input type="text" data-ng-model="searchByName" ng-keypress="($event.which === 13) ? searchUpcomingApntment() : 0"  class="form-control" placeholder="{{'SEARCH_BY_NAME'|translate}}">
+                            </div>
+                            <div class="btn-toolbar">
+                                <div class="btn-toolbar-inner">
+                                    <div class="btn-group"><button class="btn btn-info" ng-click="searchUpcomingApntment()" type="button" translate='SEARCH'>Search</button></div>
+                                    <div class="btn-group"><button class="btn btn-warning" ng-click="crearFilter()" type="button" translate='RESET'>Reset</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center" ng-show="pastListLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                <div class="listing">
+                    <div class="row">
+                        <div class="col col-xs-6" ng-repeat="pastAppointmentData in pastApppointmentList">
+                            <div class="content" >
+                                <div class="schedule">
+                                    <uib-dropdown on-toggle="toggled(open)">
+                                        <a href id="simple-dropdown" uib-dropdown-toggle>
+                                            <em class="icon-more-horizontal icomoon"></em>
+                                        </a>
+                                        <ul class="dropdown-menu" uib-dropdown-menu>
+                                            <li><button ng-disabled="(pastAppointmentData.status == 'completed') ? false : true" class="btn btn-link btn-block" ng-click="dischargeSummary(pastAppointmentData.id)">{{'DISCHARGE'|translate}} {{'SUMMARY'|translate}}</button></li>
+                                            <li><button type="button" class="btn btn-link btn-block" data-toggle="modal"  ng-click="showDisposition(pastAppointmentData.disposition)">{{'DISPOSITION'| translate}}</button></li>
+                                            <!--<li><button ng-disabled="((pastAppointmentData.status === 'completed' && pastAppointmentData.mode === 'video') || ((pastAppointmentData.status === 'completed' || pastAppointmentData.status === 'accept') && pastAppointmentData.mode !== 'video')) ? false : true" class="btn btn-link btn-block" ng-click="doEmr(pastAppointmentData.id, pastAppointmentData.mode)" id="emrBtn_{{pastAppointmentData.id}}" translate="EMR">EMR</button></li>-->
+                                            <!--<li><button type="button" class="btn btn-link btn-block" ng-disabled="!pastAppointmentData.patient.easy_script_id" ng-click="showRXNewWindow(pastAppointmentData.patient_id)">{{'NEW_RX'| translate}}</button></li>-->
+                                            <li><button type="button" class="btn btn-link btn-block" ng-click="openNotePopup(pastAppointmentData)">{{'VIEW_NOTE'|translate }}</button></li>
+                                            <li ng-if="pastAppointmentData.status === 'completed' || (pastAppointmentData.status == 'accept' && (pastAppointmentData.mode == 'clinic' || pastAppointmentData.mode == 'phone'))"><button type="button" class="btn btn-link btn-block" data-ui-sref="doctor.prescription({id:pastAppointmentData.id})">{{'ADD_PRESCRIPTION' |translate}}</button></li>
+                                            <li ng-if="pastAppointmentData.is_prescription"><button type="button" class="btn btn-link btn-block" data-ui-sref="doctor.viewPrescription({id:pastAppointmentData.id})">{{'VIEW_PRESCRIPTION' |translate}}</button></li>
+                                        </ul>
+                                    </uib-dropdown>                                    
+                                    <div class="image" ng-click="showprofilepage(pastAppointmentData.id, pastAppointmentData.patient.id)">
+                                        <img class="img-circle img-responsive" alt
+                                             ="doctor-image" check-profile-image  ng-src="{{pastAppointmentData.patient.user.profile_picture}}">                                        
+                                    </div>
+                                    <h2 ng-bind="pastAppointmentData.patient.user.first_name + ' ' + pastAppointmentData.patient.user.last_name" ng-click="showprofilepage(pastAppointmentData.id, pastAppointmentData.patient.id)" class="font-md"></h2>
+                                    <p><img src="assets/images/icon-watch.png" alt="watch" /> {{appointmentDate(pastAppointmentData.start_time)}}</p>                                                                                                            
+                                    <div class="statusdiv">
+                                        <p class="modestatus moc text-capitalize">
+                                            <img data-uib-tooltip="{{'IN_VIDEO'|translate}}" tooltip-placement="left" ng-if="pastAppointmentData.mode === 'video'" src="assets/images/video-camera.png" alt="icon" />
+                                            <img data-uib-tooltip="{{'IN_PERSON'|translate}}" tooltip-placement="left" ng-if="pastAppointmentData.mode === 'clinic'" src="assets/images/plus-icon.png" alt="icon" />
+                                            <img data-uib-tooltip="{{'IN_CALL'|translate}}" tooltip-placement="left" ng-if="pastAppointmentData.mode === 'phone'" src="assets/images/phone-icon.png" alt="icon" />                                    
+                                            {{pastAppointmentData.mode}}
+                                        </p>
+                                        <label class="label label-success" ng-if="pastAppointmentData.status == 'completed' || (pastAppointmentData.status == 'accept' && pastAppointmentData.mode == 'clinic')" translate="ATTENDED">Attended</label>
+                                        <label class="label label-success" ng-if="pastAppointmentData.status == 'accept' && pastAppointmentData.mode == 'phone'" translate="ATTENDED">Attended</label>
+                                        <label class="label label-default" ng-if="(pastAppointmentData.status == 'pending')" translate="NOT_APPROVED">Not approved</label>
+                                        <label class="label label-danger" ng-if="((pastAppointmentData.status == 'accept' && (pastAppointmentData.mode == 'video')) || pastAppointmentData.status == 'entered')" translate="NOT_ATTENDED">Not attended</label>                                        
+                                    </div>
+                                </div>
+                                <div class="summary">
+                                    <div class="innerdiv" >
+                                        <!--for singlediv add class in innerdiv (singlediv)-->
+                                        <div class="row">
+                                            <div class="column col-xs-6" ng-if="pastAppointmentData.reason_of_visit">
+                                                <div class="reason_div">
+                                                    <h4 class="font-md" translate='SUMMARY'>Summary</h4>
+                                                    <div class="reason">
+                                                        <p><span ng-bind="pastAppointmentData.reason_of_visit" tooltip-append-to-body="true" data-uib-tooltip="{{pastAppointmentData.reason_of_visit}}" tooltip-placement="top"></span></p>                                                    
+                                                    </div>                                    
+                                                </div>
+                                            </div>
+
+                                            <div class="column col-xs-6" ng-if="pastAppointmentData.cart != ''">
+                                                <div class="reason_div">
+                                                    <h4 class="font-md" translate='CART_NAME'>Cart Name</h4>
+                                                    <div class="reason">
+                                                        <p><span data-uib-tooltip="{{pastAppointmentData.cart.name| capitalize}}" tooltip-placement="top" tooltip-append-to-body="true">{{pastAppointmentData.cart.name| capitalize}}</span></p>                                                    
+                                                    </div>                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a ng-if="pastAppointmentData.link" href="javascript:void(0);" ng-click="redirectTolink(pastAppointmentData.link)" class="addlink text-overflow">{{pastAppointmentData.link}}</a>
+<!--                                        <span ng-if="!pastAppointmentData.link">&nbsp;</span> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                    
+                </div>
+                <div class="common_loadmore" ng-show="showPastListPagination">
+                    <a href="javascript:void(0);" class="btn btn-default" ng-click="loadMorePastList()" ng-disabled="pastLoadMoreBtn" translate='LOAD_MORE'>Load More <em class="fa fa-spinner fa-spin  fa-fw" ng-show="pastLoadMoreBtn"></em></a>
+                </div> 
+                <div ng-show="pastListNoRecordFound" class="alert alert-danger text-center" translate='NO_APPOINTMENT_FOUND'> No Appointment Found !</div>
+            </div>
+        </div>
+    </div>
+</main>
+<aside class="patientlist-sidebar" id="patientlist-sidebar">   
+    <header>
+        <a href="javascript:void(0);" class="arrow" close-patientlistdesktop><img src="assets/images/arrows.png" alt="icon" /></a>{{rightBarCurruentDate}}
+    </header>
+    <div class="panel-body">               
+        <ul class="list-unstyled">
+            <li ng-show="todayListLoader"> <div class="text-center" ><em class="fa fa-spinner fa-2x fa-spin"></em></div></li>
+            <li ng-repeat="todayAppointment in todayApppointmentList">
+                <div class="block">
+                    <div class="top clearfix">
+                        <div class="image">
+                            <a data-ui-sref="doctor.patientProfile({id:todayAppointment.patient_id,appointment_id:todayAppointment.id})"><img check-profile-image ng-src="{{todayAppointment.patient.user.profile_picture}}" alt="doctor-image" class="img-circle list-doctor img-responsive"></a>
+                        </div>
+                        <div class="m-div">
+                            <h4 ><a data-ui-sref="doctor.patientProfile({id:todayAppointment.patient_id,appointment_id:todayAppointment.id})" class="link-green" ng-bind="todayAppointment.patient.user.first_name + ' ' + todayAppointment.patient.user.last_name"></a></h4>
+                            <!--<p>{{todayAppointment.patient.user.gender + ' ' + calculateAge(todayAppointment.patient.user.date_of_birth)}}</p>-->
+                            <p class="time"><em class="icon-clock icons"></em> {{formateTime(todayAppointment.start_time)}}</p>
+                        </div>
+                        <div class="r-div">
+                            <img data-uib-tooltip="{{'IN_VIDEO'|translate}}" tooltip-placement="left" ng-if="todayAppointment.mode === 'video'" src="assets/images/video-camera.png" alt="icon" />
+                            <img data-uib-tooltip="{{'IN_PERSON'|translate}}" tooltip-placement="left" ng-if="todayAppointment.mode === 'clinic'" src="assets/images/plus-icon.png" alt="icon" />
+                            <img data-uib-tooltip="{{'IN_CALL'|translate}}" tooltip-placement="left" ng-if="todayAppointment.mode === 'phone'" src="assets/images/phone-icon.png" alt="icon" />                                    
+                            <a class="" data-toggle="collapse" href="javascript:void(0);" data-target="#{{todayAppointment.id}}" aria-expanded="false" aria-controls="1">  </a>
+                        </div>
+                    </div>
+                    <div class="collapse in expand" id="{{todayAppointment.id}}">
+                        <div class="btn-group">
+                            <a href="javascript:void(0);" class="btn text-capatilize" translate='MORE' ng-click="openNotePopup(todayAppointment);"></a>  
+                            <a ng-if="todayAppointment.mode === 'video'" data-ui-sref="calling({id:todayAppointment.code})" ng-click="admit(todayAppointment.id, todayAppointment.code, todayAppointment.mode)" ng-class="(todayAppointment.status != 'entered') ? 'link-disable' : ''"   class="btn  " id="admit_btn_{{todayAppointment.id}}" translate='ADMIT'>ADMIT</a>
+                            <a ng-if="todayAppointment.mode !== 'video'" ng-click="admit(todayAppointment.id, todayAppointment.code, todayAppointment.mode)" class="btn" id="emrBtn_{{todayAppointment.id}}" translate='EMR'>EMR</a>
+                            <!--                                    link-disable-->
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li ng-show="todayListNoRecordFound"> <div  class="alert alert-danger text-center" translate='NO_APPOINTMENT_FOUND'> No Appointment Found !</div></li>
+        </ul>                
+    </div>
+</aside>
+<div class="modal fade" id="upcominappoinment" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal upcominappoinment-popup modal-lg">
+        <div class="modal-content">
+            <div class="modal-header modal-header-sm">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title" id="myModalLabel">{{'APPOINTMENT'| translate}}</h4>
+                <p>{{'YOU_HAVE'| translate}} <label ng-model="appointCount">{{appointCount}}</label> {{((appointCount > 1) ? 'APPOINTMENTS' : 'APPOINTMENT') | translate}}</p>
+            </div>
+            <div class="modal-body">
+                <div ng-show="upcomingListLoader" class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>                
+                <ul class="list-unstyled">                   
+                    <li ng-repeat="upcomingData in upcomingApppointmentList" id="list_{{upcomingData.id}}">
+                        <div class="innerbox">
+                            <div class="img-box" ng-click="showprofilepage(upcomingData.id, upcomingData.patient.id)">
+                                <img class="img-responsive img-circle" check-profile-image ng-src="{{upcomingData.patient.user.profile_picture}}" alt="user-profile">
+                            </div>
+                            <div class="content" ng-class="(upcomingData.status== 'completed')?'full':''">
+                                <p>
+                                    <span class="name" ng-click="showprofilepage(upcomingData.id, upcomingData.patient.id)" ng-init="tmpVar.time = formateTime(upcomingData.start_time)">
+                                        {{upcomingData.patient.user.first_name + ' ' + upcomingData.patient.user.last_name}}
+                                    </span> 
+                                    <!-- {{(upcomingData.status == 'completed')? 'had':'has booked';}} an appointment at {{formateTime(upcomingData.start_time)}} -->
+                                    {{ ((upcomingData.status == 'completed') ? 'HAD_AN_APPOINTMENT_AT' : 'HAS_BOOKED_AN_APPOINTMENT_AT') | translate:tmpVar}}
+                                    <span class="reason"><strong> {{'VISIT_REASON' | translate}}</strong>: {{(upcomingData.reason_of_visit) ? upcomingData.reason_of_visit: '-'}}</span>
+                                    <a href="javascript:void(0);" ng-if="upcomingData.link" ng-click="redirectTolink(upcomingData.link)" class="addlink link-green text-overflow">{{upcomingData.link}}</a> 
+                                </p>
+
+                                <div class="commoncheck-wrap" ng-if="((upcomingData.end_time >= currentDateTime) && (upcomingData.status !== 'completed'))">
+
+                                    <div class="common-chk accept" id="acceptbtn_{{upcomingData.id}}" ng-class="(upcomingData.status === 'accept' || upcomingData.status === 'entered') ? 'accepted' : ''">
+                                        <input type="radio" id="accept_{{upcomingData.id}}" value="accept" name="rad{{upcomingData.id}}" ng-checked="(upcomingData.status === 'accept' || upcomingData.status === 'entered') ? true : false" ng-click="changeStatus('accept', upcomingData.id)" ng-disabled="(upcomingData.status === 'accept' || upcomingData.status === 'entered') ? true : false"> <label for="accept_{{upcomingData.id}}" >{{(upcomingData.status === 'accept'|| upcomingData.status === 'entered') ? ('ACCEPTED'|translate) : ('ACCEPT'|translate)}}</label>
+                                    </div>
+                                    <div class="common-chk reject reject_{{upcomingData.id}}" ng-hide="(upcomingData.status === 'accept' || upcomingData.status === 'entered') ? true : false">
+                                        <input type="radio" id="reject_{{upcomingData.id}}" value="reject" name="rad{{upcomingData.id}}" ng-checked="(upcomingData.status === 'reject') ? true : false" ng-click="changeStatus('reject', upcomingData.id)" ng-disabled="(upcomingData.status === 'reject') ? true : false"> <label for="reject_{{upcomingData.id}}" translate='REJECT'>{{'REJECT'|translate}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li ng-show="upcomingNoRecordFound"> <div  class="alert alert-danger text-center" translate='NO_APPOINTMENT_FOUND'> No Appointment Found !</div></li>
+                </ul>                
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="discharge-modal" tabindex="-1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal modal-lg discharge-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" ng-click="closeForm();" aria-label="Close"><img src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title" translate='DISCHARGE'>Discharge</h4>
+            </div>             
+            <div class="modal-body discharge-modal-body" discharge-height>
+                <div class="tophead clearfix">
+                    <div class="pdfupload">
+                        <input type="file" id ="browseFile" onchange="angular.element(this).scope().uploadDischargeSummary(this, 'browse')" ng-model="pdfFile" name="Browse" onClick="this.value = null" class="hidden">
+                        <button class="btn btn-success" trigger-upload type="button" ng-disabled="loderBtn">{{'BROWSE_PDF'|translate}}<em class="fa fa-spinner fa-1 fa-spin" ng-show="loderBtn"></em></button>
+                    </div>
+                    <div class="input-group input-group-lg">
+                        <input type="text" data-ng-model="searchByFileName" ng-keypress="($event.which === 13) ? searchDischargeSummery() : 0" class="form-control ng-pristine ng-valid ng-touched" placeholder="{{'SEARCH_BY_NAME'|translate}}">
+                        <span class="input-group-btn">
+                            <button class="btn btn-info" ng-click="searchDischargeSummery()" type="button" translate='SEARCH'>Search</button>
+                        </span>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div id="CntHeight">
+                    <div class="table-responsive front-table">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th class="file"><div class="thdiv" translate='DISCHARGE_FILE'>Discharge File</div></th>
+                                    <th class="text-center"><div class="thdiv" translate='ACTION'>Action</div></th>
+                                </tr>
+                            </thead>
+                            <tbody>                            
+                                <tr ng-repeat="summary in dischargeSummaryDetail">
+                                    <td class="file"><div class="image"><a href="{{summary.file_path}}"><img src="assets/images/pdf01.png" alt="pdf">  {{summary.original_name}}</a></div></td>
+                                    <td class="text-center">
+                                        <a class="btn btn-sm" ng-class="(summary.status == 'send') ? 'btn-success disabled' : 'btn_info'" status="{{summary.status}}" id="send_{{summary.id}}" ng-click="sendDischargeSummery(summary.id)">{{(summary.status == 'send') ? ('SENT' | translate) : ('SEND' | translate);}} </a>                                        
+                                    </td>
+                                </tr>   
+                                <tr ng-show="noRecordFound"><td colspan="2"> <div class="alert alert-danger text-center mb-0" translate='NO_DISCHARGE_SUMMARY_FOUND'> No Discharge Summary Found !</div></td></tr> 
+                            </tbody>
+                        </table>            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="dispositionModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal disposition-des-modal">
+        <div class="modal-content">
+            <div class="modal-header modal-header-sm">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title text-capitalize">{{'DISPOSITION'|translate}}</h4>               
+            </div>
+            <div class="modal-body">
+                <p ng-bind-html="dispositionContent | htmlSafe" class="mb-0"></p>
+                <div ng-show="!dispositionContent" class="alert alert-danger text-center mb-0"> {{'NO_DISPOSITION_FOUND'| translate}}</div>
+            </div>ss
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="noteModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal note-des-modal">
+        <div class="modal-content">
+            <div class="modal-header modal-header-sm">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title text-capitalize">{{'NOTE_&_REASON_FOR_VISIT'|translate}}</h4>               
+            </div>
+            <div class="modal-body" ng-if="appointmentReason || appointmentNote">
+                <div class="form-group" ng-if="appointmentReason">
+                    <label><span>{{'REASON'|translate}}<em>:</em></span></label>
+                    <p class="form-control-static">
+                        {{(appointmentReason) ? appointmentReason:'-'}}
+                    </p>
+                </div>
+                <div class="form-group mb-0" ng-if="appointmentNote">
+                    <label><span>{{'NOTE'|translate}}<em>:</em></span></label>
+                    <p class="form-control-static">
+                        {{(appointmentNote) ? appointmentNote : '-'}}
+                    </p>
+                </div>               
+            </div>
+            <div class="modal-body" ng-if="!appointmentReason && !appointmentNote">
+                <div class="">
+                    <div class="alert alert-danger text-center mb-0"> No Information Found !</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+.doctor-boxes{    
+    .col{
+        .gridbox .topdiv .btn-toolbar .btn{
+            padding:6px 6px;font-size:14px;
+        }
+        @media(min-width:1200px) and (max-width:1441px){
+            width:33.333333%;
+
+        }
+        @media(max-width:$screen-xs-max){ 
+            width:100%;
+            .gridbox .topdiv .btn-toolbar .btn{
+                font-size:13px;
+            }
+        }
+    }    
+}

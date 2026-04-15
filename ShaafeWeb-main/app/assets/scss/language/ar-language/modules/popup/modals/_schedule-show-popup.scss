@@ -1,0 +1,39 @@
+.schedule-show-popup{
+    .modal-body{
+        .times_slot{            
+            h3{
+                float: right;
+            }                  
+            .table{
+                direction: rtl;
+                thead{
+                    >tr{
+                        > th{
+                           text-align: right;
+                            &.action-th{
+                               text-align: center;
+                            }
+                        }    
+                    }
+                }
+                tbody{
+                    tr{
+                        td{
+                            text-align: right;
+                            &.action{
+                                ul{
+                                    padding: 0;
+                                    li{
+                                        &.edit,&.save{
+                                            padding-left:10px; padding-right: 0;
+                                        }
+                                    }                                        
+                                }
+                            }                                    
+                        }                                
+                    }
+                }
+            }
+        }
+    }
+}

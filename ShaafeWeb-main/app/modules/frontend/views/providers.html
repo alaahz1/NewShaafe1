@@ -1,0 +1,73 @@
+ 
+<!-- header end -->
+<main class="main-content doctorUp frontMain">
+    <section class="innerBanner bgFull" style="background-image: url('assets/images/doctor-up/banner.jpg');">
+        <div class="container d-flex flex-column justify-content-center h-100">
+            <div class="headingWrap d-flex align-items-end justify-content-center ">
+                <h1 class="heading" translate="DOCTOR_SIGN_UP">Doctor Sign up</h1>
+            </div>
+        </div>  
+    </section>
+    <section class="videoSection commonSection">
+        <div class="container">
+            <div class="content">
+                <video width="90%"  id="video" playsinline> 
+                    <source src="assets/video/dr.signup.mp4" type="video/mp4"> 
+                </video> 
+                <div class="playpause" id="play_button"></div>
+            </div>
+        </div>
+    </section>
+    <section class="detailSection commonSection">
+        <div class="container">
+            <div class="detailSection__box">
+                <h2 translate="DO_YOU_WANT_TO_BE_PART_OF_THE_FUTURE">Do you want to be part of the future?</h2>
+                <p translate="HEALTHCARE_IS_EVOLVING_JUST_LIKE_ONLINE_SHOPPING_AND_BANKING_HAVE_GROWN_IN_THE_RECENT_YEARS">Healthcare is evolving. Just like online shopping and banking have grown in the recent years, online doctor visits are now growing at staggering rates, and you can be part of this evolution</p>
+                <a href="javascript:void(0);" class="btn btn-outline active ripple-effect" data-ui-sref="auth.doctorSignup" translate="JOIN_US">Join Us</a>
+                <a href="javascript:void(0);" onclick="showcontactUs()" class="btn btn-outline ripple-effect" translate="ASK_QUESTION">Ask Question</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+
+
+<script>
+     
+    var playButton = document.getElementById("play_button");
+    // Event listener for the play/pause button
+    playButton.addEventListener("click", function () {
+        if (video.paused == true) {
+            // Play the video
+            document.getElementById("play_button").style.display = "none";
+            video.play();
+        } else {
+            // Pause the video
+            video.pause();
+            document.getElementById("play_button").style.display = "block";
+        }
+    });
+    //label effect
+
+    function checkForInput(element) {
+        const $label = $(element).parent('.focusField');
+        if ($(element).val().length > 0) {
+            $label.addClass('hash-value');
+        } else {
+            $label.removeClass('hash-value');
+        }
+    }
+    $('.focusField .form-control').on('change keyup', function () {
+        checkForInput(this);
+    });
+    $('.focusField .form-control').each(function () {
+        checkForInput(this);
+    });
+
+    if ($(window).width() >= 992) {
+        $('html, body').stop().animate({
+            scrollTop: 200
+        }, 600);
+    };
+
+</script>

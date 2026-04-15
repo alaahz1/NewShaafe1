@@ -1,0 +1,11 @@
+&.doctorform-control{
+    .toprow{
+        display: flex;        
+        .columns{
+           padding:0 15px; 
+        }
+        @media(max-width:$screen-xs-max){
+            display:block
+        }
+    }
+}

@@ -1,0 +1,11 @@
+.appointment-report-page { 
+    .filter_section {
+        .btn-toolbar{
+            .btn-group {               
+                &+.btn-group{
+                    margin-right:10px; margin-left: 0;
+                }
+            }
+        }
+    }
+}

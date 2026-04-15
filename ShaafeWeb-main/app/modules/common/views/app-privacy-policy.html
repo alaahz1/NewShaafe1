@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Shaafe</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+<style>
+	body{
+		margin:0px;padding:0px;
+		font-family: 'Roboto', sans-serif;
+	}
+	body .all-delivery{
+		padding: 15px;
+	}
+	h1{
+		font-size: 22px;
+		margin-top: 10px;
+	}
+	h2{
+		font-size: 18px;
+	}
+	span{
+		margin-left: 10px;
+	}
+	.language-ar *{
+		text-align:right;
+		direction: rtl;
+	}
+	pre{
+		background:transparent; border: 0; white-space: normal;
+	}
+	.language-ar h1{
+		direction: rtl;
+	}
+</style>
+</head>
+<body>
+<div class="all-delivery">
+	<h1 dir="{{privacyData.language_key== 6 ? 'rtl':''}}">{{privacyData.title}}</h1>
+	<p ng-bind-html="privacyData.content | htmlSafe"></p> 
+</div>
+
+</body>
+</html>

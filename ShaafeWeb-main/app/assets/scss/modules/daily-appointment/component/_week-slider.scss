@@ -1,0 +1,45 @@
+.weekslider{
+    border:1px solid #E5E5E5;margin-top:-1px;margin-bottom:30px;padding:0 22px;position:relative;height:60px;
+    .arrow{
+        position:absolute;height:100%;width:23px;background-color:#F6F6F6;z-index:1;top:0px;display: flex;
+        align-items: center;justify-content: center;color:$color-blue;font-size:27px;
+        &.weeknext{
+            right:0px;border-left:1px solid #E5E5E5;
+        }
+        &.weekprev{
+            left:0px;border-right:1px solid #E5E5E5;
+        }
+    }
+    .item{
+        text-align:center;
+        &:focus{
+            @include no-outline();
+        }
+        a{
+            font-size:16px;text-transform:capitalize;display:block;padding:7px 15px;
+            color:#515151;border-right:1px solid #E5E5E5;
+        }
+        &.active{
+            background-color:$color-blue;
+            a{
+                color:#fff;
+            }
+        }
+    }
+    @media(max-width:1399px){
+        height:56px;
+        .item{
+            a{
+                font-size:14px;
+            }
+        }
+    }
+    @media(max-width:$screen-sm-max){
+        margin-bottom:10px;height:52px;
+        .item{
+            a{
+                font-size:13px;padding:7px 5px;
+            }
+        }
+    }
+}

@@ -1,0 +1,107 @@
+.patientlist-sidebar{
+   left:0px;right: auto;
+   @include translate3d(-246px,0,0);
+    header{
+        .arrow{
+           left: auto; right: 10px;
+            &.active{
+                img{
+                    @include rotate(180deg);
+                }                 
+            }
+        }        
+    }
+    .panel-body{
+        ul{ padding: 0;     
+            li{
+                .block{
+                    .top{
+                       padding-left:67px;padding-right:40px; text-align: left;
+                        .image{
+                           left:0px;
+                        }
+                        .m-div{
+                        }
+                        .r-div{
+                            right:10px;                          
+                            .video-camera {
+                                background:url('#{$imageurl}/video-camera.png') no-repeat;
+                            }
+                            a{
+                                background-image:url('#{$imageurl}/arrow-up-down.png');background-position:top center;
+                                &.collapsed{                                   
+                                    background-position:bottom center;
+                                }
+                            }
+                        }                        
+                    }
+                    .expand,.collapse{
+                        padding:5px;
+                    }
+                }
+            }
+        }
+    }
+    @media(min-width:1200px)and(max-width:1699px){
+        @include translate3d(-175px,0,0);        
+        header{
+            font-size:16px;padding:15px 20px;
+        }
+        .panel-body{
+            ul{
+                li{
+                    .block{
+                        .top{
+                            padding-left: 60px;padding-right:35px;
+                            .m-div{
+                                h4{width:100%;}
+                            }
+                        }        
+                    } 
+                } 
+            } 
+        } 
+    }    
+    @media(max-width:$screen-md-max){
+        @include translate3d(-246px,0,0);
+        header{
+            .arrow{
+                img{
+                    @include rotate(180deg);
+                }
+            }
+        }        
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){       
+        .panel-body{
+            ul{
+                li{
+                    .block{
+                        .top{
+                            padding-left: 60px;padding-right:35px;
+                            .m-div{
+                                h4{width:100%;}
+                            }
+                        }
+                    } 
+                } 
+            } 
+        } 
+    }
+    @media(max-width:$screen-xs-max){
+        .panel-body{
+            ul{
+                li{
+                    .block{
+                        .top{
+                            padding-left:60px;padding-right:35px;
+                            .m-div{
+                                h4{width:100%;}
+                            }
+                        }
+                    } 
+                } 
+            } 
+        }         
+    }
+}

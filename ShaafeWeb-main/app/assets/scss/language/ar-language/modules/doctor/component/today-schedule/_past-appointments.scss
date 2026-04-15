@@ -1,0 +1,75 @@
+.past_appointment{
+    .head{
+        .rightbox{
+            float:left;
+        }
+    }        
+    .listing{            
+        .content{ 
+            uib-dropdown{
+               left: 0; right: auto;
+                .dropdown-menu{
+                    left: 0; right: auto;
+                    &:after{
+                        left: 6px; right: auto;margin-right:-10px; margin-left: 0;
+                    }
+                }
+            }
+            .schedule{ 
+               padding-right:60px;padding-left: 0;
+                .image{
+                   right: 0; left: auto;               
+                }
+                h2{
+                    padding-left: 45px; padding-right: 0;
+                }
+                p{
+                   padding-right: 19px; padding-left: 0;
+                    img{
+                        right: 0;left: auto;
+                    }
+                    &.moc{
+                        padding: 0; margin-left: auto; margin-right: 0;
+                        img{
+                            margin-left:7px; margin-right: 0;
+                        }
+                    }
+                }
+            }
+        }  
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-md-max){
+        .head{
+            .rightbox{
+                float:none;
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .listing{
+            .content{
+                text-align:center;padding:10px;
+                .schedule{
+                    padding:0px;
+
+                    h2{
+                       padding-left: 0; padding-right: 0;
+                    }
+
+                    p{
+                        padding-left:0px; padding-right: 0;
+                        img{
+                            margin-left: 5px; margin-right: 0;
+                        }
+                    }
+                }
+                .summary{                   
+                    text-align: right;
+                    h4{
+                        font-size:13px;
+                    }
+                }
+            }
+        }
+    }
+}

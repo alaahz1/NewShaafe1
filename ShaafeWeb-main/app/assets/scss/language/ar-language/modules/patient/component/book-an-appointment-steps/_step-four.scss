@@ -1,0 +1,31 @@
+&.fourthstep_new{
+    .card-tab{
+        .card-mainbox{
+            .card-box{
+                .top{
+                    padding-right: 0; padding-left:114px;
+                    .pay_option{
+                        left: 0; right: auto;
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-sm-max){
+        .card-tab{
+            .card-mainbox{
+                .card-box{
+                    .top{
+                        padding-right:0; padding-left: 0;
+                        .cardno{
+                            padding-left:37px; padding-right: 0;
+                        }
+                        .pay_option{
+                            width:25px;
+                        }
+                    }
+                } 
+            }
+        }
+    }
+}  

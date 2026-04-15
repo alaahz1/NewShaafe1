@@ -1,0 +1,40 @@
+.termsandcondition-modal{
+    .modal-header{
+        padding:16px 30px;
+        .close{
+            margin-top:0px;
+        }
+    }
+    .modal-body{
+        font-size:15px;
+        p{
+            line-height:25px
+        }
+        h2,h1{
+            margin: 10px 0; color:#000; font-weight:bold;
+            font-size: 18px;
+            line-height: 32px;
+        }
+    }
+    @media(max-width:$screen-md-max){
+        .modal-body{ 
+            h2,h1{
+                line-height:27px;
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .modal-header{
+            padding:15px 12px;
+        }
+        .modal-body{ 
+            font-size:14px;
+            p{
+                line-height:22px
+            }
+            h2,h1{
+                font-size:16px;line-height:25px;
+            }
+        }
+    }
+}

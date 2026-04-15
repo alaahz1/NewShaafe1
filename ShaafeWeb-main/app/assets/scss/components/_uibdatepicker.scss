@@ -1,0 +1,110 @@
+.uib-datepicker-popup{
+    padding:0px;
+    &:focus{
+        @include no-outline();
+    }
+    .uib-daypicker{
+        thead{
+            tr{
+                th{
+                    vertical-align:center;font-weight:normal;border:1px solid $border-color;
+                    strong{
+                        font-weight:normal;
+                    }
+                    .btn-default{
+                        border:0px;height:40px;
+                        &.pull-left,&.pull-right{
+                            padding:13px 15px;
+                        }
+                        &.pull-left{
+                            border-right:0px;
+                        }
+                        &.pull-right{
+                            border-left:0px;
+                        }
+                        &.uib-title{
+                            padding:10px 15px;
+                        }
+                    }
+                }
+                &:last-child{                    
+                    th{
+                        padding:5px 5px;                            
+                    }
+                }
+            }
+        }
+        tbody{
+            tr{
+                td{
+                    border:1px solid $border-color;
+                    .btn-default{
+                        border:0px;box-shadow:none;border-radius:0px;padding:8px 12px;
+                        @media(max-width:$screen-xs-max){
+                            font-size: 12px;padding: 7px 8px;
+                        }
+                        .text-info{
+                            color:#333;
+                        }
+                        &.active{
+                            background-color:$color-blue;color:#fff;box-shadow:none;
+                            .text-info{
+                                color:#fff;
+                            }
+                        }
+                    }
+                }
+            }
+        }        
+    }
+    .uib-monthpicker{
+        thead{
+            tr{
+                th{
+                    vertical-align:center;font-weight:normal;border:1px solid $border-color;
+                    .btn-default{
+                        border:0px;padding:9px 15px;height:40px;
+                    }
+                }
+            }
+        }
+        tbody{
+            tr{
+                td{
+                    border:1px solid $border-color;
+                    .btn-default{
+                        border:0px;
+                        @media(max-width:$screen-xs-max){
+                            font-size: 12px;padding: 8px 13px;
+                        }
+                    }
+                }
+            }
+        } 
+    }
+    .uib-yearpicker{
+        thead{
+            tr{
+                th{
+                    vertical-align:center;font-weight:normal;border:1px solid $border-color;
+                    .btn-default{
+                        border:0px;padding:9px 15px;height:40px;
+                    }
+                }
+            }
+        }
+        tbody{
+            tr{
+                td{
+                    border:1px solid $border-color;
+                    .btn-default{
+                        border:0px;
+                        @media(max-width:$screen-xs-max){
+                            font-size: 12px;padding: 8px 13px;
+                        }
+                    }
+                }
+            }
+        } 
+    }
+}

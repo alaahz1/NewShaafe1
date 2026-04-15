@@ -1,0 +1,123 @@
+<main class="main-content common-profileview-page">
+    <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div class="container-fluid"> 
+        <h1 class="profile_name" translate="NURSE_VIEW">Nurse View</h1>
+        <div class="profileview mt-0 nurseprofile-view"> 
+            <a href='javascript:void(0)' data-ui-sref="admin.updateNurse({id:nurseDtail.nurse_id.id})" class="edit"> <em class="fa fa-pencil"></em> {{'EDIT' | translate}}</a>
+            <!-- <a id='unblock_user' ng-if="nurseDtail.is_blocked" ng-click="unblockUser(nurseDtail.nurse_id.id)" >{{'UNBLOCK_USER'| translate}}</a> -->
+            <div class="row flexRow">
+                <div class="common_section basic-profile">  
+                     <h2 class="heading text-uppercase"><img alt="profile" src="assets/images/profile-icon.png"> {{'PROFILE_DETAIL' | translate}}</h2>
+                    <div class="timeline-centered">
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'USERNAME' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind='nurseDtail.nurse_id.username'></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'FIRST_NAME' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind='nurseDtail.nurse_id.first_name |capitalize'></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                         <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'LAST_NAME' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind='nurseDtail.nurse_id.last_name |capitalize'></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'EMAIL' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind='nurseDtail.nurse_id.email'></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'ASSIGNED_CLINIC' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p ng-bind='nurseDtail.clinic_id.clinic_name |capitalize'></p> </div>
+                                </div>
+                            </div>
+                        </article>
+                    
+                     
+                    </div>
+                </div>
+                <div class="common_section basic-profile">
+                    <h2 class="heading"><img alt="contact" src="assets/images/outher-detail.png"> {{'CONTACT_DETAILS' | translate}}</h2>
+                    <div class="timeline-centered">
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'PHONE_NUMBER' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{(nurseDtail.nurse_id.phone_number) ? nurseDtail.nurse_id.phone_number : '-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'STREET' | translate}}:  </label> 
+                                    <div class="timeline-value split-text"><p>{{(nurseDtail.address[0].street) ? nurseDtail.address[0].street : '-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'COUNTRY' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{(nurseDtail.address[0].country_id) ? nurseDtail.address[0].country_id.country_name : '-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'STATE' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{(nurseDtail.address[0].state_id) ? nurseDtail.address[0].state_id.state_name : '-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'CITY' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{(nurseDtail.address[0].city) ? nurseDtail.address[0].city : '-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">  </div>
+                                <div class="timeline-label">
+                                    <label>{{'ZIP_CODE' | translate}}:</label> 
+                                    <div class="timeline-value split-text"><p>{{(nurseDtail.address[0].zipcode) ? nurseDtail.address[0].zipcode : '-'}}</p> </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>   
+</main>

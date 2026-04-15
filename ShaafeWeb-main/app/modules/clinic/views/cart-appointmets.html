@@ -1,0 +1,96 @@
+<main class="main-content allcartappointment-page" ng-class="{'clinic_scheduler': (userRole == 'clinic_admin' || 'scheduler')}">    
+    <div class="container-fluid">
+        <div class="head clearfix">
+            <h3 class="font-md" translate='CART_APPOINTMENTS'>Cart Appointments</h3>
+            <div class="rightbox" ng-if="userRole == 'clinic_admin' || userRole == 'scheduler'">
+                <div class="entries">
+                    <div class="inner_entries">                       
+                        <div class="col" >
+                            <label class="title assign-text font-md" translate="SELECT_CLINIC"></label>                          
+                            <ui-select ng-model="schClinic.selected" theme="bootstrap" name="sch_clinic" class="select-clinic" on-select="onSchClinicSelect($item, $model)">
+                                <ui-select-match placeholder="{{'SELECT_CLINIC'| translate}}" >{{ $select.selected.clinic_name | titleCaseFilter }} </ui-select-match>
+                                <ui-select-choices 
+                                    refresh="getSchedulerClinics($select,false,$select.open)" 
+                                    refresh-delay="300" 
+                                    repeat="clinic in schedulerClinics | filter: $select.search ">
+                                    <span ng-bind-html=" titleCase(clinic.clinic_name) | highlight: $select.search"></span>
+
+                                    <div ng-if="$index == schedulerClinics.length - 1">             
+                                        <button
+                                            ng-if="schClinicPage < totalSchClinicPage" 
+                                            class="btn btn-xs btn-primary btn-block"                                       
+                                            ng-mouseover="getSchedulerClinics($select, $event, true);"
+                                            ng-click="getSchedulerClinics($select, $event, true);"
+                                            ng-disabled="loadingSchClinic">
+                                            {{'CLICK_OR_HOVER_TO_LOAD_MORE'| translate}}
+                                        </button>                 
+                                    </div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>                        
+                    </div>
+                </div>                
+
+            </div>
+        </div>        
+        <div class="listing">
+            <div class="text-center mb-10" ng-show="listLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+            <div class="row">
+                <div class="col col-xs-6"  ng-repeat="(index ,cartApmt) in cartAppointment">
+                    <div class="content" >
+                        <div class="schedule">
+                            <div class="image">
+                                <img class="img-circle img-responsive" alt="doctor-image" check-profile-image ng-src="{{cartApmt.patient_id.profile_picture}}">                                        
+                            </div>
+                            <h2 ng-click="showprofilepage(cartApmt)" class="font-md" ng-if="cartApmt.patient_id.first_name || cartApmt.patient_id.last_name">{{(cartApmt.patient_id.first_name| capitalize) + ' ' + (cartApmt.patient_id.last_name | capitalize)}}</h2>
+                            <h2 ng-click="showprofilepage(cartApmt)" class="font-md" ng-if="!cartApmt.patient_id.first_name && !cartApmt.patient_id.last_name">-</h2>
+                            <p><img src="assets/images/icon-watch.png" alt="watch" />{{cartApmt.date}}</p>                                    
+                            <p><img data-uib-tooltip="In Video" tooltip-placement="left" src="assets/images/video-camera.png" alt="icon" /> {{'VIDEO'|translate}}</p>
+                        </div>
+                        <div class="summary">
+                            <div ng-if="cartApmt.reason_of_visit" class="reason_div">
+                                <h4 class="font-md" translate='SUMMARY'>Summary</h4>
+                                <div class="reason">
+                                    <p>{{cartApmt.reason_of_visit}}</p>
+                                </div>                                
+                            </div>                                    
+                            <div class="row buttons">                              
+                                <div class="col-xs-12 cols">
+                                    <button class="btn btn-info btn-block font-md" ng-click="openNotePopup(cartApmt)">{{ 'VIEW_NOTE' |translate}}</button>                                    
+                                </div>
+                            </div>                                    
+                        </div>
+                    </div>                    
+                </div>
+            </div>                    
+        </div>
+        <div class="common_loadmore" ng-show="showLoadMoreBtn">
+            <button href="javascript:void(0);" class="btn btn-default" ng-click="loadMoreAppointment(page + 1)" ng-disabled="loadMoreBtn">{{'LOAD_MORE'|translate}} <em class="fa fa-spinner fa-spin  fa-fw" ng-show="loadMoreBtn"></em></button>
+        </div> 
+        <div ng-show="noRecordFound" class="alert alert-danger text-center" translate='NO_APPOINTMENT_FOUND'> No Appointment Found !</div>               
+    </div>
+</main>
+<div class="modal fade" id="noteModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal note-des-modal">
+        <div class="modal-content">
+            <div class="modal-header modal-header-sm">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title text-capitalize">{{'NOTE_&_REASON_FOR_VISIT'|translate}}</h4>               
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label><span>Reason<em>:</em></span></label>
+                    <p class="form-control-static">
+                        {{appointmentReason}}
+                    </p>
+                </div>
+                <div class="form-group mb-0">
+                    <label><span>Note<em>:</em></span></label>
+                    <p class="form-control-static">
+                        {{appointmentNote}}
+                    </p>
+                </div>               
+            </div>
+        </div>
+    </div>
+</div>

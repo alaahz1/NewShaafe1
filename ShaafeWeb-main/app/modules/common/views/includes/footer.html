@@ -1,0 +1,24 @@
+<div class="footer" id="footer">
+    <div class="container">
+        <ul class="list-inline">
+            <li ng-if="(!user && !(hostDomain=='anywhere.doctortouch.com') )"> <a href="javascript:void(0);" data-ui-sref="auth.faq" translate="FAQ">FAQ </a> </li>
+            <li ng-if="(!user && hostDomain=='anywhere.doctortouch.com' )"> <a target="_blank" href="https://help.doctortouch.com" translate="FAQ">FAQ </a> </li>
+
+            <li ng-if="(!user && !(hostDomain=='anywhere.doctortouch.com') )"> <a href="javascript:void(0);" data-ui-sref="auth.terms-and-conditions" translate="TERMS_&_CONDITIONS"> Terms & Conditions </a> </li>
+            <!-- <li ng-if="(!user && !(hostDomain=='anywhere.doctortouch.com') )"> <a href="javascript:void(0);"  translate="TERMS_&_CONDITIONS"> Terms & Conditions </a> </li> -->
+            <li ng-if="(!user && hostDomain=='anywhere.doctortouch.com' )"> <a href="https://www.doctortouch.com/terms-of-use" target="_blank" translate="TERMS_&_CONDITIONS"> Terms & Conditions </a> </li>
+
+            <li ng-if="(!user && !(hostDomain=='anywhere.doctortouch.com') )">  <a href="javascript:void(0);" data-ui-sref="auth.privacy-policy" translate="PRIVACY_POLICY">Privacy Policy</a></li>
+            <!-- <li ng-if="(!user && !(hostDomain=='anywhere.doctortouch.com') )">  <a href="javascript:void(0);"  translate="PRIVACY_POLICY">Privacy Policy</a></li> -->
+            <li ng-if="(!user && hostDomain=='anywhere.doctortouch.com' )">  <a href="https://www.doctortouch.com/privacy-policy" target="_blank" translate="PRIVACY_POLICY">Privacy Policy</a></li>
+
+<!--            <li class="copyright"> {{'COPYRIGHT' |translate}} - {{CurrentDate | date:'yyyy'}} CareClix</li>-->
+        </ul>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $(window).scrollTop(0);
+    });    
+</script>

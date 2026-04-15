@@ -1,0 +1,110 @@
+&.homePage{
+    .bannerSection{
+        background-image: url('../images/banner-img-ar.jpg');
+    	&__content{
+    		&__feature{ text-align: right;
+    			&:after{right: 0; left: auto;}
+                 @include media-breakpoint-down(md) {
+                    h3{font-size:18px;}
+                 }
+    		}
+    	}
+    	.hippaLogo{
+    		left: auto; right: 30px;
+    	}
+        @include media-breakpoint-up(md) {
+            &__mainBox{margin-left: 0; margin-right: auto;}
+        }
+    }
+    .easySteps{
+    	&__box{text-align: right;
+    		&__img{margin-left: 20px; margin-right: 0;}
+    	}
+        &__btn{
+            &.text-right{text-align:left !important;}
+        }
+    	&:after{right: 0; left: auto;}
+        @media (max-width:1440px){
+            &__box{ 
+                &__img{margin-left: 15px; margin-right: 0;}
+            }
+        }
+        @include media-breakpoint-down(md) {
+            &__box{
+                &__img{margin-left: 0;
+                }
+            }
+        }
+    }
+    .visitsSection{
+    	&__content {text-align:right;}
+    }
+    .americanClinic{
+    	&__content{
+    		&__left{
+    			text-align: right;
+    		}
+    	}
+    }
+    .commonListing{
+    	ul{ padding-left: 0; padding-right: 0;
+    		li{padding-right: 20px; padding-left: 0; text-align: right;
+    			&:after{right: 0; left: auto; }
+    			&:not(:last-child){margin-bottom:15px;}
+    		}
+    	}
+    	&--half{
+    		ul{
+    			li{padding-right: 20px; padding-left: 5px;}
+    		}
+    	}
+        @include media-breakpoint-down(md) {
+            &--half{
+                ul{
+                    li{padding-left: 0;}
+                }
+            }
+        }
+        @include media-breakpoint-down(sm) {
+            ul{
+               li{padding-right: 15px; padding-left: 0;
+                }
+            }
+        }
+    }
+    .urgentCare{
+    	&__left{text-align: right;}
+    }
+    .mobileApp{
+    	&:after{
+    		right: 0;left: auto;z-index: -1;border-radius: 60px 0 0 60px;
+    	}
+    	&__content{ text-align: right;
+    		.bootstrap-select{
+    			.dropdown-toggle{border-radius:0 5px 5px 0; padding-left: 25px; padding-right: 9px;}
+    		}
+    		.btn-primary{border-radius:5px 0px 0 5px;margin-left: 0; margin-right: -1px;}
+    		&__app{
+    			a{
+    				+a{ margin-right: 20px; margin-left: 0;}
+    			}
+    		}
+    	}
+
+        @include media-breakpoint-down(md){
+            &__content{
+                .bootstrap-select{
+                    .dropdown-toggle{padding-left:20px; padding-right: 7px;}
+                }            
+                &__app{
+                    a{
+                        +a{ margin-right:15px; margin-left: 0;}
+                    }
+                }
+            }
+        }
+    }
+    .fivestar{
+    	&__left{text-align:right;}
+    }
+}

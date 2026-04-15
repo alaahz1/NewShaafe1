@@ -1,0 +1,23 @@
+&.doctor_cart_list{
+    li{
+        .cnt{
+            display:block;height:auto;position:relative;padding-right:135px;
+            .buttondiv{
+                position:absolute;right:0px;top:50%;width:128px;@include translate(0, -50%);
+                .btn{
+                    width:100%;font-size:12px;padding:6px 6px;white-space:normal;
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-sm-min){
+        li{
+            .cnt{
+                padding-right:0;
+                .buttondiv{
+                    position:relative;top:0px;@include translate(0,0);width:auto;margin-top:8px;
+                }
+            }
+        } 
+    }
+}

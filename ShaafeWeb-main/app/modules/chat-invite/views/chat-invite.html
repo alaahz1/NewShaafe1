@@ -1,0 +1,234 @@
+<main class="main-content messaging-page invitee-message-page" message-page>
+    <div class="container-fluid message-container">
+        <div class="head clearfix">
+            <h3 class="font-md" ng-class="{'enblemsg_btn': (userRole == 'patient' || userRole == 'clinic')}">Messages</h3>            
+            <a href="javascript:void(0);" ng-click="openNewMessageModal();" class="btn btn-success pull-right" ng-if="userRole == 'patient' || userRole == 'clinic'">New Message</a>
+        </div>
+        <section class="mainmessage_box" id="mainMessageBox">
+            <div class="row">
+                <div class="col-lg-4 leftsection">
+                    <div class="innerbox">
+                        <div class="topbox">
+                            <div class="searching">
+                                <form>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" ng-model="searchRoomString" placeholder="Search by name">
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-default"  type="submit"><em class="icon-magnifier icons"></em></button>
+                                        </span>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="heading clearfix">
+                                <h4>Chat</h4>
+                                <div class="btn-group" ng-hide="state === 'patient.message'">
+                                    <!--                                    <button type="button" class="btn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" >
+                                                                            {{selectedClinicName}} <span class="caret"></span>
+                                                                        </button>-->
+                                    <div class="dropdown-menu">
+                                        <ul class="list-unstyled mb-0">
+                                            <li  ng-if="userRole == 'doctor'"><a href="javascript:void(0);" ng-click="roomsByClinic('', '')">All Clinic</a></li>
+                                            <li ng-if="userRole == 'doctor'" ng-repeat="clinics in doctorClinics"><a href="javascript:void(0);" ng-click="roomsByClinic(clinics.user_id.id, clinics.clinic_name)">{{clinics.clinic_name|capitalize}}</a></li>
+                                            <li ng-if="userRole == 'clinic_admin' || userRole == 'scheduler'" ng-repeat="clinics in schedulerClinics"><a href="javascript:void(0);" ng-click="roomsByClinic(clinics.id, clinics.clinic_name)">{{clinics.clinic_name|capitalize}}</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <!--<div class="alert alert-danger mt-15 text-center mb-0" ng-if="!(chatRoomList.length > 0)"> No Chat Found !</div>-->
+                            </div>
+                        </div>
+
+                        <div class="userlisting" id="userListing">
+                            <!-- Room list -->
+                            <ul class="list-unstyled mb-0">
+                                <li ng-class="seletedRoom?(seletedRoom==room.id?'active':''):(roomKey==0?'active':'')" ng-repeat="(roomKey, room) in chatRoomList" ng-click="chooseRoomChat(room.id)">
+                                    <a href="javascript:void(0);" ><!-- ng-class="roomKey==0?'online':'offline'" -->
+                                        <div class="userpic">
+                                            <img ng-src="{{room.room_image_url}}" class="img-responsive img-circle" alt="user">
+                                        </div>
+                                        <div class="cnt">
+                                            <div class="inner_cnt">
+                                                <h4 class="name">{{(room.room_name|| room.reason) | capitalize}}</h4>
+                                                <p class="mb-0 clinic_name" ng-if="roomMemberList(roomMemberListDtl)">
+                                                    <em ng-bind="roomMemberList(roomMemberListDtl) | titlecase"></em>
+                                                </p>        
+                                            </div>
+                                        </div>
+                                        <span class="count">{{chatUnreadRooms['room_' + room.id]}}</span>                                        
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8 rightsection" id="rightSection">
+                    <div class="tophead">
+                        <div class="inner clearfix">
+                            <!-- group name  -->
+                            <div class="left">
+                                <div class="left-inner">
+                                    <div class="group-icon img-circle" tooltip-placement="top" data-uib-tooltip='Upload Image Size 150*150.' ng-show="seletedRoom">
+                                        <img ng-src="{{room_image}}" class="grp-image img-responsive img-circle" alt="upload" />                                     
+<!--                                        <label ng-if="seletedRoomDetails.chat_room.status === 'approved'" ng-show="!disabledChat">                                        
+                                            <em class="ti-upload" ></em>
+                                            <input type="file" id="file-upload" data-ng-model="updated_room_image" file-size="" file-model="updated_room_image" onchange="angular.element(this).scope().changeRoomIcon(event)" valid-file="" accept="image/x-png, image/jpeg" name="updated_room_image">
+                                        </label>-->
+                                    </div>
+                                    <div class="groupname" id="groupName">
+                                        <h3 id="groupText">{{(seletedRoomDetails.chat_room.room_name|| seletedRoomDetails.chat_room.reason) | capitalize }}</h3>
+                                        <div class="changegroupname" id="updateName" style="display:none;">
+                                            <input type="text" class="form-control" ng-model="roomName"/>  
+                                        </div>
+                                        <!--<a href="javascript:void(0);" class="edit" id="editName" ng-click="editName()" ng-show="seletedRoom && seletedRoomDetails.chat_room.status == 'approved'"><em class="icon-pencil icons" ng-show="!disabledChat"></em></a>-->
+<!--                                        <div class="closediv" id="closeDiv">
+                                            <a href="javascript:void(0);" ng-click="confirmName()"><em class="icon-check icons"></em></a>
+                                            <a href="javascript:void(0);" ng-click="closeName()"><em class="icon-close icons"></em></a>
+                                        </div>-->
+                                    </div>
+                                </div>
+                                <div class="addeduser" ng-if="seletedRoomDetails.chat_room_member.length > 0">
+                                    <div ng-repeat="(memberKey, roomMember) in seletedRoomDetails.chat_room_member" ng-if="(memberKey == 0 || memberKey == 1)" class="userimg ">
+                                        <a href="#" ng-if="userRole == 'clinic' && roomMember.status == 'join'" ><img src="assets/images/cross-icon.svg" class="img-responsive" alt="icon" /></a>
+                                        <img ng-if="roomMember.status == 'join'" ng-src="{{roomMember.user.profile_picture}}" class="img-responsive img-circle userpic" data-uib-tooltip="{{roomMember.user.first_name + ' ' + roomMember.user.last_name}}" tooltip-append-to-body="true" alt="user">
+                                    </div>
+                                    <div class="userimg moreusers" ng-if="seletedRoomDetails.chat_room_member.length > 2"><a href="javascript:void(0);" ng-click="showList()" class="img-circle">2+</a></div>                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contentbox">
+                        <div class="useradded_list" id="useraddedList">
+                            <div class="addeduser">
+                                <!-- total users in room -->
+                                <div ng-repeat="(memberKey, roomMember) in seletedRoomDetails.chat_room_member" class="userimg ">
+                                    <a href="#" ng-if="userRole == 'clinic' && roomMember.status == 'join' && memberKey > 1" ><img src="assets/images/cross-icon.svg" class="img-responsive" alt="icon" /></a>
+                                    <img ng-if="roomMember.status == 'join' && memberKey > 1" ng-src="{{roomMember.user.profile_picture}}" class="img-responsive img-circle userpic" data-uib-tooltip="{{(roomMember.user.user_role=='chat_guest') ? 'Guest': roomMember.user.first_name + ' ' + roomMember.user.last_name}}" tooltip-append-to-body="true" alt="user">
+                                </div>
+                            </div>
+                        </div>
+                        <!--  Accpet decline box start   -->
+                        <div class="requestchat text-center" ng-show="(userRole == 'clinic' || userRole == 'clinic_admin' || userRole == 'scheduler') && seletedRoomDetails.chat_room.status === 'pending'">
+                            <div class="table-row">
+                                <div class="table-cell">
+                                    <h1><a href="javascript:void(0);">{{seletedRoomDetails.chat_room.patient.user_id.first_name|capitalize }} {{seletedRoomDetails.chat_room.patient.user_id.last_name|capitalize}}</a> requested for <a href="javascript:void(0);">{{seletedRoomDetails.chat_room.main_doctor.title}} {{seletedRoomDetails.chat_room.main_doctor.user_id.first_name|capitalize}} {{seletedRoomDetails.chat_room.main_doctor.user_id.last_name|capitalize}}</a>.</h1>
+                                    <div class="btndiv">
+                                        <button type="button" class="btn btn-info btn-lg" ng-click="acceptChatRequest(seletedRoom)">Accept</button> 
+                                        <button type="button" class="btn warning-secondary-btn btn-lg" data-toggle="modal" data-target="#declineModal">Decline</button> 
+                                    </div>
+                                </div>
+                            </div> 
+                        </div>
+                        <!--  Accpet decline box end   -->
+                        <div class="innermessagebox" id="chatListing" >
+                            <div class="text-center mt-15" ng-if="loader.chatMessage"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                            <!--<div class="alert alert-danger mt-15 text-center mb-0 m-lr-15" ng-if="!(chatRoomList.length > 0)"> No Chat Found !</div>-->
+                            <div class="messages">
+                                <div class="text-center loadmore-chat" ng-dblclick="loadMoreChat()" title="Double click to load more." ng-show="(currentPage + 1) <= pageCount"><span>Load More... <em class="fa fa-spinner fa-1x fa-spin" ng-if="false"></em></span></div>
+                                <ul class="list-unstyled" id="messageContainer">
+                                    <!-- message list -->
+                                    <!-- <li class="chat-date">Jan 14, 2018</li> -->
+
+
+                                </ul>
+                                <div class="alert_rechat text-center mt-10" ng-if="isChatDecline && user.user_role == 'patient'"><span>Would you like to rechat with doctor? <a href="javascript:void(0);" ng-click="reCreateChatRoom();">Please click here.</a></span></div>
+                            </div>
+                        </div>
+                        <div class="commentbox">
+                            <div  class="typing-alert"></div>
+                            <div class="inner" >
+                                <form novalidate ng-submit="sendMessage();">
+                                    <input type="text" class="form-control  input-lg" ng-disabled="disabledChat" ng-model="message" placeholder="Write a message" ng-submit="sendMessage();" ng-keyup="keyup($event)" ng-keydown="keydown($event)">
+                                </form>
+                                <label data-uib-tooltip="Send Attachments"><input type="file" data-ng-model="updated_room_image" file-size="" file-model="chat_media" onchange="angular.element(this).scope().sendMedia(event)" valid-file="" name="chat_media"><em class="fa fa-paperclip" ng-hide="disabledChat" data-uib-tooltip="More"></em></label>
+                                <button type="button" class="btn btn-info"  ng-disabled="disabledChat" ng-click="sendMessage();" data-uib-tooltip="Send"><em class="icon-paper-plane icons"></em></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<div class="modal fade" id="declineModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog common-modal decline-modal">
+        <div class="modal-content">            
+            <div class="modal-body text-center">
+                <h4 class="mt-0">Are you sure you want to decline the request?</h4>
+                <form name="declineForm" novalidate>
+                    <div class="form-group">
+                        <input type="text" class="form-control" name="reason" data-ng-model="declinefieldForm.reason" placeholder="Enter reason to decline" required>
+                        <div ng-show="declineForm.$submitted || declineForm.reason.$touched" class="text-left">
+                            <span class="text-danger" ng-show="declineForm.reason.$error.required">Reason to decline is required.</span>                             
+                        </div>
+                    </div>
+                    <div class="btndiv">
+                        <button type="submit" class="btn btn-info btn-lg" ng-click="declineYes()" ng-disabled="!declinefieldForm.reason">Yes</button> 
+                        <button type="button" ng-click="declineNo()" class="btn warning-secondary-btn btn-lg">No</button> 
+                    </div>
+                </form>
+            </div>            
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="newMessageModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal newmessage-popup">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" ng-click="closeNewMessageModal()" aria-label="Close"><img src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title" id="title">Start New Message</h4>                
+            </div>
+            <div class="modal-body">
+                <form>                    
+                    <div class="form-group" ng-if="userRole === 'clinic' || userRole === 'clinic_admin' || userRole === 'patient'">
+                        <label>Select Doctor</label> 
+                        <select data-dropup-auto="false" title="Select Doctor" data-live-search="true" mobile-select data-style="btn-ttc" data-size="5" class="form-control select-picker selectpicker" ng-model="selected.doctor" >
+                            <option value="">Select Doctor</option>
+                            <option ng-repeat="(doctorKey, doctor) in doctorList" value="{{doctor.id}}">{{doctor.title}}. {{doctor.user.first_name| capitalize}} {{doctor.user.last_name| capitalize}}</option>
+                        </select>
+                    </div>                    
+                    <div class="form-group" ng-if="userRole === 'clinic' || userRole === 'clinic_admin'">
+                        <label>Select Patient</label> 
+                        <select data-dropup-auto="false" title="Select Patient" data-live-search="true" mobile-select data-style="btn-ttc" data-size="5" class="form-control select-picker selectpicker" ng-model="selected.patient">
+                            <option value="">Select Patient</option>
+                            <option ng-repeat="(patientKey, patient) in patientList" value="{{patient.id}}">{{patient.user.first_name| capitalize}} {{patient.user.last_name| capitalize}}</option>
+                        </select>
+                    </div>                    
+                    <div class="clearfix"></div>
+                    <div class="btn-box text-center">
+                        <button type="submit" class="btn btn-success btn-lg" ng-if="userRole === 'clinic' || userRole === 'clinic_admin'" ng-disabled="!selected.doctor || !selected.patient" ng-click="checkRoom(selected.doctor, selected.patient)" >START <em class="fa fa-spinner fa-1 fa-spin" style="display:none;"></em></button>
+
+                        <button type="submit" class="btn btn-success btn-lg" ng-if="userRole === 'patient'" ng-disabled="!selected.doctor" ng-click="checkRoom(selected.doctor)" >START <em class="fa fa-spinner fa-1 fa-spin" style="display:none;"></em></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>        
+</div>
+
+<!-- modal of reason form  -->
+<div class="modal fade" id="reasonModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog common-modal decline-modal">
+        <div class="modal-content">            
+            <div class="modal-body text-center">
+                <h4 class="mt-0">Enter reason?</h4>
+                <form name="acceptForm" novalidate>
+                    <div class="form-group">
+                        <input type="text" class="form-control" name="reason" data-ng-model="acceptfieldForm.reason" placeholder="Enter reason" required>
+                        <div ng-show="acceptForm.$submitted || acceptForm.reason.$touched" class="text-left">
+                            <span class="text-danger" ng-show="acceptForm.reason.$error.required">Reason is required.</span>                             
+                        </div>
+                    </div>
+                    <div class="btndiv">
+                        <button type="submit" class="btn btn-info btn-lg" ng-disabled="acceptForm.reason.$error.required" data-dismiss="modal" ng-click="createChatRoom()">Submit</button> 
+                        <button type="button" data-dismiss="modal" class="btn warning-secondary-btn btn-lg" ng-click="clearAcceptForm()">Cancel</button> 
+                    </div>
+                </form>
+            </div>            
+        </div>
+    </div>
+</div>
+
+<patient-support ng-show="state === 'patient.message'"></patient-support>
+
+

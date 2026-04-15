@@ -1,0 +1,18 @@
+@import "../component/common-table/common-table";
+
+.questionnairelist-page .check-wrap .common-chk label,
+.common-profileview-page .profileview .common_section .heading,
+.common-profileview-page .profileview .common_section .timeline-centered .timeline-entry .timeline-entry-inner .timeline-label label,
+.signup .signin-button .btn,.signup .signin-button .signup-link a,.signup .sign-upcontent .heading h3,.signup .step-button .btn,
+.terms_condition-page .panel-default .panel-heading h3,.create_profile_page .step-button .btn,
+.create_profile_page .panel-default .panel-heading h3,
+.discharge-summary-page .file-upload-section #drop_zone .drag-text,
+.common_table .table tbody tr td .image, .front-table .table tbody tr td .image,
+.customschedule-page .calender .calender-wrap .fc-month-view table .fc-body .fc-row .fc-content-skeleton .fc-event,
+.todayshedule-page .calender .calender-wrap .fc-month-view table .fc-body .fc-row .fc-content-skeleton .fc-event,
+.todayshedule-page .calender .calender-wrap .fc-month-view table,
+.todayshedule-page .calender .calender-wrap .fc-month-view table .fc-head th,
+.customschedule-page .calender .calender-wrap .fc-month-view table .fc-head th
+{
+    font-weight:normal;font-family:$avant-md;
+}

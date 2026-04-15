@@ -1,0 +1,288 @@
+.signup{
+    padding-bottom:30px;
+    @media(min-width:1200px) and (max-width:1400px){
+        .container{
+            max-width:1000px;
+        }
+    }
+    .sign-upcontent{
+        background: $color-white; border: solid 1px $border-color;margin-bottom:30px;
+        .choosediv{
+            .radiobox{
+                margin-bottom:15px; 
+            }
+        }        
+        .go-login{
+            font-size:14px;display:inline-block;
+        }
+        .heading{
+            border-bottom:solid 1px $border-color;padding:20px 15px;text-align:center;
+            h3{
+                color:$nav-text;font-size:20px;margin:0px;                
+                font-weight: bold;
+            }
+        }
+        .inner_div{
+            padding:30px;
+            &.signupRow{
+                h3{margin: 10px 0 15px; font-size:22px; font-family: 'GothamMedium'; color:#000;}
+            }
+        }
+        .form-group{
+            label{
+                color:#000; font-size: 14px;                
+            }
+            .input-group{
+                .input-group-btn{
+                    .btn-default{
+                        padding:12px 15px;height:50px;
+                    }
+                }
+            }
+            &.state-loader{
+                position:relative;
+                .fa{
+                    position:absolute;top:44px;right:50%;
+                    @media(max-width:$screen-xs-max){
+                        top:37px;
+                    }
+                }
+            }
+        }
+        &.doctorSignup{
+            font-family: 'Gotham-Book';
+            .heading{
+                h3{font-family: 'GothamMedium' !important; color:#000;}
+            }
+            .form-control{border-radius:5px;
+                @include placeholder($color:#666666);
+            }
+            .form-group{
+                .input-group{
+                    .input-group-btn{
+                        .btn{
+                            border-radius: 0 5px 5px 0;
+                            &.selectpicker{border-radius:5px 0 0 5px;}
+                        }
+                    }
+                    .input-group{
+                        .input-group-btn{
+                            .btn{
+                                border-radius:0;
+                            }
+                        }
+                    }
+                }
+                .check-wrap{
+                    .common-chk{
+                        &:first-child{
+                            label{
+                                border-radius: 5px 0 0 5px;
+                            }
+                        }
+                        &:last-child{
+                            label{
+                                border-radius: 0px 5px 5px 0;
+                            }
+                        }
+                    }
+                }
+            }
+            .bootstrap-select{
+                .btn{border-radius:5px;}
+                &.open{
+                    .btn{border-radius:5px 5px 0 0;}
+                }
+            }
+            .input-group{
+                .bootstrap-select{
+                    .btn{border-radius:5px 0 0 5px;}
+                    &.open{
+                        .btn{border-radius:5px 0 0 0;}
+                    }
+                }
+                .form-control{border-radius:0 5px 5px 0;
+                     &.datePicker{border-radius:5px 0 0 5px;}
+                }
+            }
+            .moreField{
+                .tags {
+                    display: inline-block;padding-right: 30px;position: relative;
+                    a{ position: absolute;right: 0;top: -1px;}
+                }
+            }
+            .col-sm-6[disabled="disabled"]{
+                .btn-group.bootstrap-select{
+                    .btn {
+                        opacity: 0.65;
+                        cursor: not-allowed;
+                    }
+                    &:after {
+                        content: "";
+                        position: absolute;
+                        left: 0;
+                        width: 100%;
+                        top: 0;
+                        height: 100%;
+                        background: transparent;
+                        z-index: 99; cursor: not-allowed;
+                    }
+                }
+            }
+        }
+    } 
+    .bootstrap-select { 
+        .btn {
+            height:50px;
+        }
+    }
+    .step-button{       
+        .btn{
+            width:160px;height:50px;border-radius:0px;font-size:16px;line-height:36px;font-weight:bold;text-transform:uppercase;
+        }
+        &.signupBtn{
+            .btn{border-radius: 5px;}
+        }
+    }
+    .check-wrap {
+        width: 100%;
+        .common-chk{
+            display: block; width: 50%; float:left; margin-left: -1px;     
+            input[type=radio] {
+                display: none;
+            }
+            label{
+                border:solid 1px $border-color; width:100%; padding:14px 12px;background:#FFF;
+                color:#666666;font-size: 14px; text-align: center; cursor:pointer;
+                &:before {
+                    content:"";display: inline-block; position:  absolute;left: 0; background-color:#FFF;
+                }                 
+            }
+            input[type=radio]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;}                
+            input[type=checkbox] {display: none;}                
+            input[type=checkbox]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;} 
+        }
+    } 
+
+    .remember {        
+        label{
+            font-weight:normal;font-size: 15px;color:#6C6C6C;cursor:pointer;
+        }
+    }
+    .forgot-link {
+        text-align:right;        
+        a{
+            font-size:15px;color:#6C6C6C;
+            &:hover{
+                color:$color-green;
+            }
+        }
+    }
+    .signin-button{
+        text-align: center;
+        .btn{
+            height:50px;min-width:160px;border-radius: 0px; font-size: 16px;line-height:36px;padding:6px 25px;
+            font-weight:bold;text-transform:uppercase;
+        }
+        .signup-link{
+            text-align: center;margin-top:15px;
+            a{
+                color:#38B7EA;font-size:15px;
+                font-weight: bold;
+                &:hover {
+                    color:#1598CA;
+                }
+            }
+        }
+    }
+    .note {
+        color:#6C6C6C;font-size: 14px;text-align: center;
+        font-weight: bold;
+    }
+    .reset-button{
+        text-align: center;
+        .btn{
+            min-width: 220px;height:50px;border-radius: 0px;font-size: 16px;
+            line-height: 36px;text-transform: uppercase;font-weight:bold;
+        }
+    }
+    @media(max-width:$screen-sm-max){
+        .sign-upcontent{
+            .inner_div{
+                &.signupRow{
+                    h3{font-size:20px;}
+                }
+            }
+        }
+    }
+    // @media(max-width:$screen-md-max){
+    //     .sign-upcontent{
+    //         .inner_div{
+    //             .form-group .input-group .input-group-btn .btn-default {
+    //                 padding:7px 15px;height:45px;
+    //             }
+    //         }
+    //     }
+    // }
+    @media(max-width:$screen-xs-max){        
+        .forgot-link{
+            padding-left:0px;
+            a{
+                font-size:13px;   
+            }
+        } 
+        .bootstrap-select .btn {
+            height:40px;
+        }
+        .sign-upcontent{
+            margin-bottom:15px;
+            .heading{
+                padding:10px 15px;
+                h3{
+                    font-size:16px;line-height:22px;
+                }
+            }
+            .inner_div{
+                padding:15px;
+                &.signupRow{
+                    h3{margin:5px 0 15px; font-size:18px;}
+                }
+                .form-group .input-group .input-group-btn .btn-default {
+                    padding:7px 15px;height:40px;
+                }
+                .check-wrap .common-chk label {
+                    padding:10px 12px;
+                }
+            }
+        }
+        .step-button{            
+            .btn{
+                width:47.333%;height:38px;line-height:29px;font-size:14px;
+            }
+        }
+        .signin-button{            
+            .btn{
+                width:100%;height:38px;line-height:29px;font-size:14px;
+            }
+        }
+        .reset-button{
+            padding:0;
+            .btn{
+                width:100%;height:38px;line-height:29px;font-size:14px;
+            }
+        }
+        .remember{
+            padding-right:0px;
+            label{
+                font-size:14px;
+            }
+        }
+    }
+    @media(max-width:359px){
+        .forgot-link a{
+            font-size:13px;
+        }        
+    }
+    .secured-logo{margin-top: 10px;}
+}
+

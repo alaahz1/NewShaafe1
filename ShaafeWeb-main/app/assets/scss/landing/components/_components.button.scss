@@ -1,0 +1,88 @@
+.btn {
+    font-family: 'Gotham-Book';
+    font-size: 18px;
+    padding:11px 30px 10px;
+    border-radius: 5px;
+    @include transition(all 0.5s);
+    &:hover,
+    &:focus,
+    &:active,
+    &:not(:disabled):not(.disabled):active {
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    &.btn-primary {
+        border-color: color(500);
+        color: color(50);
+        background-color: color(500);box-shadow:0px 15px 12px -6px rgba(color(500),0.36);
+        &:hover,
+        &:focus,
+        &:active,
+        &:not(:disabled):not(.disabled):active {
+            border-color: darken(color(500), 8%);
+            box-shadow: none;
+            background: darken(color(500), 8%);
+            color: color(50);
+        }
+    }
+    &-secondary{
+        border-color: #888;
+        color: color(50);
+        background-color: #888; box-shadow:0px 15px 12px -6px rgba(#888,0.36);
+        &:hover,
+        &:focus,
+        &:active,
+        &:not(:disabled):not(.disabled):active {
+            border-color: darken(#888, 8%);
+            box-shadow: none;
+            background: darken(#888, 8%);
+            color: color(50);
+        }
+    }
+
+    &.btn-outline{
+        background-color: transparent;
+        border-color: color(50);
+        color: color(50);
+        &:hover,
+        &:focus,
+        &:active,
+        &:not(:disabled):not(.disabled):active {
+            background-color: color(50);
+            border-color: color(50);
+            color: color(900);
+        }
+        &-primary{
+            border-color: color(500);
+            color: color(500);
+            &:hover,
+            &:focus,
+            &:active,
+            &:not(:disabled):not(.disabled):active {
+                background-color: color(500);
+                border-color: color(500);
+                color: color(50);
+            }
+        }
+        &-secondary{
+           border-color: color(400);
+            color: color(400);
+            &:hover,
+            &:focus,
+            &:active,
+            &:not(:disabled):not(.disabled):active {
+                background-color: color(400);
+                border-color: color(400);
+                color: color(50);
+            } 
+        }
+    }
+
+    @include media-breakpoint-down(lg) {
+        font-size:16px; padding:9px 20px;
+    }
+    @include media-breakpoint-down(sm) {
+        font-size:15px; padding:8px 20px;
+    }
+}

@@ -1,0 +1,20 @@
+<main class="main-content alluser-page pt-0">
+    <div class="tab-wrap">         
+        <div class="container-fluid">
+            <ul class="nav nav-tabs" role="tablist" ng-if="showAdminTab">
+                <li role="presentation" ng-class="(currentStateName === 'admin.allUsers') ? 'active' : ''"><a data-ui-sref="admin.allUsers" aria-controls="home"> {{'PATIENT_INFORMATION' | translate}} </a></li>
+                <li role="presentation" ng-class="(currentStateName === 'admin.allDoctors') ? 'active' : ''"><a data-ui-sref="admin.allDoctors" aria-controls="home1"> {{'DOCTORS_INFORMATION' | translate}} </a></li>
+                <li role="presentation" ng-class="(currentStateName === 'admin.allClinics') ? 'active' : ''" ><a data-ui-sref="admin.allClinics" aria-controls="home2"> Clinics information </a></li>
+            </ul>
+            <ul class="nav nav-tabs" role="tablist" ng-if="showClinicTab">
+                <li role="presentation" ng-class="(currentStateName === 'clinic.allUsers') ? 'active' : ''"><a data-ui-sref="clinic.allUsers" aria-controls="home"> {{'PATIENT_INFORMATION' | translate}} </a></li>
+                <li role="presentation" ng-class="(currentStateName === 'clinic.allDoctors') ? 'active' : ''"><a data-ui-sref="clinic.allDoctors" aria-controls="home1"> {{'DOCTORS_INFORMATION' | translate}} </a></li>
+            </ul>
+        </div>  
+    </div>
+    <div class="container-fluid"> 
+        <div class="tab-content">
+            <div role="tabpanel" class="tab-pane active" id="home" data-ui-view="@Dtab"></div>
+        </div>
+    </div>
+</main>

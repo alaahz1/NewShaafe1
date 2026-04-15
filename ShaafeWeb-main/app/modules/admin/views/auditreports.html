@@ -1,0 +1,49 @@
+<main class="main-content adminauditreports-page">
+    <div class="container-fluid">
+        <div class="searching_div clearfix">
+            <h3 class="font-md mt-0" translate='AUDIT_REPORT'>Audit Report</h3>            
+        </div>
+        <div class="entry-searchdiv clearfix">
+            <div class="inner_entries">
+                <label class="title font-md" translate='SHOW_ENTRIES'>Show Entries</label>
+                <select selectpicker class="form-control select-picker show-number selectpicker" mobile-select data-style="btn-ttc" data-ng-model="selectedPageSize" ng-change="getAuditReport()">
+                    <option value="{{pageLimit.id}}" ng-repeat="pageLimit in showPagination"> {{pageLimit.label}}</option> 
+                </select>
+            </div>
+            <div class="searchbox">
+                <div class="input-group search-input">
+                    <input type="text" data-ng-model="searchUserName" ng-keypress="($event.which === 13)?getAuditReport():0" class="form-control" placeholder="{{'SEARCH'|translate}}">
+                    <span class="input-group-btn">
+                        <button class="btn btn-info" type="button" ng-click="getAuditReport()"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive common_table">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                <th class="username"><div class="thdiv sortby" ts-criteria="user.username|lowercase" ts-default translate='USERNAME'>Username</div></th>   
+                <th class="name"><div class="thdiv sortby" ts-criteria="user.first_name|lowercase" translate='NAME'>Name</div></th>
+                <th class="type"><div class="thdiv sortby" ts-criteria="user.user_role|lowercase" translate='User_Type'>User Type</div></th>
+                <th class="time"><div class="thdiv sortby" ts-criteria="created_at" translate='Access_Date_Time'>Access Date & Time</div></th>
+                </thead>
+                <tr ng-show="listLoader"><td colspan="5"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                <tr ng-repeat="log in auditList" ts-repeat>
+                    <td> {{log.user.username}}</td>
+                    <td>{{(log.user.first_name|| log.user.last_name) ? (log.user.first_name+' '+log.user.last_name) : log.user.clinics[0].clinic_name}}</td>
+                    <td>{{log.user.user_role}}</td>
+                    <td> {{log.created_at.replace(" ", "T") | date : 'dd/MM/yyyy, h:mma'}}</td>  
+                </tr>
+                <tr ng-show="noRecordFound"><td colspan="5"> <div class="alert alert-danger text-center mb-0" translate='NO_AUDIT_REPORT_FOUND'> No Audit Report Found !</div></td></tr> 
+            </table>
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE'|translate}} {{currentPage}} - {{pagination.pageCount}} 
+            </div>
+            <div class="pull-right" >
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getAuditReport(currentPage)" max-size="pagination.maxSize"  boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;" items-per-page="pagination.numPerPage"></ul>
+            </div>
+        </nav>
+    </div>
+</main>

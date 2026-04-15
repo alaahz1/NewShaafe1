@@ -1,0 +1,7 @@
+{
+    "FLUTTERWAVE":"Flutterwave",
+    "FLUTTERWAVE_PUBLIC_KEY_IS_REQUIRED":"स्पंदनवाहक सार्वजनिक कुंजी की आवश्यकता है।",
+    "FLUTTERWAVE_SECRET_KEY_IS_REQUIRED":"फ्लटरवेव गुप्त कुंजी की आवश्यकता है।",
+    "FLUTTERWAVE_PUBLIC_KEY":"फ्लटरवेव पब्लिक की",
+    "FLUTTERWAVE_SECRET_KEY":"फ्लटरवेट सीक्रेट की"
+}

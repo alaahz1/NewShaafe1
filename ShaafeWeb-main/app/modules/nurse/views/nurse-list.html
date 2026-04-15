@@ -1,0 +1,137 @@
+<main class="main-content admindoctor-grid-page">
+    <div class="container-fluid">
+        <div class="searching_div clearfix">
+            <h3 class="font-md mt-0 mb-0">{{'NURSE_LIST' | translate}}</h3>
+            <div class="rightbox doctor">
+                <div class="entries">
+                    <div class="inner_entries clearfix">
+                        <div class="col" >
+                            <label class="title assign-text font-md">{{'ASSIGNED_TO' | translate}}</label> 
+                            <ui-select ng-model="assignedClinic.selected" theme="bootstrap" name="clinic_name" class="select-clinic" on-select="onSelectCallback($item, $model)" required>
+                                <ui-select-match placeholder="{{'SELECT_CLINIC'|translate}}" translate-attr="{placeholder: 'SELECT_CLINIC'}">{{$select.selected.clinic_name| capitalize}}</ui-select-match>
+                                <ui-select-choices 
+                                    refresh="allClinicsList($select)" 
+                                    refresh-delay="300"
+                                    repeat="c in slectedClinics | filter: $select.search ">
+                                    <span ng-bind-html="c.clinic_name | highlight: $select.search"></span>
+                                    <div ng-if="$index == slectedClinics.length - 1">             
+                                        <button
+                                            ng-if="clinicListpage < clinicTotalPage" 
+                                            class="btn btn-xs btn-danger"                                       
+                                            ng-mouseover="allClinicsList($select, $event);"
+                                            ng-click="allClinicsList($select, $event);"
+                                            ng-disabled="loadingClinic">{{'click_or_hover_to_load_more' | translate}}
+                                        </button>                 
+                                    </div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>                        
+                    </div>
+                </div>
+                <div class="btn-toolbar">
+                    <div class="innerbtns clearfix">
+                        <div class="btn-group">
+                            <a href="javascript:void(0)" data-ui-sref="admin.createNurse" class="btn btn-info font-md btn-lg">
+                                <span class="ti-plus"></span> 
+                                {{'CREATE_NURSE' | translate}}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+         <div class="sortby_alphabet">
+             
+            <ul class="list-inline">
+                <li ng-repeat="(index,alphabet) in alphabets">
+                    <div class="radio">                    
+                        <input type="radio" data-ng-model="alphabetValue" id="alphabet_{{index}}" name="alphabetValue" value="{{alphabet}}" ng-click='searchByAlphabet(alphabet, index)'>
+                        <label for="alphabet_{{index}}" class="alphabet_{{alphabet}}">{{alphabet}}</label>
+                    </div>
+                </li>
+            </ul>
+            <button ng-click="resetAll()" class="btn btn-success">{{'RESET' | translate}}</button>
+        </div>
+        <div class="entry-searchdiv clearfix">
+            <div class="inner_entries">
+                <label class="title font-md">{{'SHOW_ENTRIES' | translate}}</label>
+                <select selectpicker class="form-control select-picker show-number selectpicker" mobile-select data-style="btn-ttc" data-ng-model="selectedPageSize" ng-change="getDoctors()">
+                    <option value="{{pageLimit.id}}" ng-repeat="pageLimit in showPagination"> {{pageLimit.label}}</option>
+                </select>
+            </div>
+            <div class="searchbox">
+                <div class="input-group">
+                    <input type="text" data-ng-model="searchUserName" ng-keypress="($event.which === 13)?getNurses():0" class="form-control" placeholder="Name, Username" translate-attr="{placeholder: 'NAME_USERNAME'}">
+                    <span class="input-group-btn">
+                        <button class="btn btn-info" type="button" ng-click="getNurses()"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive common_table tabletbody-height">
+            <table class="table table-bordered" ts-wrapper>
+                <thead>
+                    <tr>
+                        
+                        <th>
+                            <div class="thdiv">{{'USERNAME' | translate}}</div>
+                        </th>
+                        <th>
+                            <div class="thdiv">{{'NAME' | translate}}</div>
+                        </th>
+                        <th>
+                            <div class="thdiv">{{'EMAIL' | translate}}</div>
+                        </th>
+                        <th>
+                            <div class="thdiv">{{'PHONE_NUMBER' | translate}}</div>
+                        </th>
+                        <th>
+                            <div class="thdiv">{{'ASSIGNED_CLINIC' | translate}}</div>
+                        </th>
+                        <th class="text-center" width="15%">
+                            <div class="thdiv">{{'ACTION' | translate}}</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-show="listLoader">
+                        <td colspan="6">
+                            <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                        </td>
+                    </tr>
+                    <tr ng-repeat="nurse in nurseList">
+                        <td ng-bind="nurse.nurse_id.username"></td>
+                        <td>{{nurse.nurse_id.first_name | capitalize}} {{nurse.nurse_id.last_name | capitalize}}</td>
+                        <td>{{nurse.nurse_id.email}}</td>
+                        <td>{{nurse.nurse_id.phone_number}}</td>
+                        <td>{{nurse.clinic_id.clinic_name |capitalize}}</td>
+                        <td class="text-center">
+                            <ul class="list-inline">
+                                <li><a data-ui-sref="admin.nurseUpdatePassword({id:nurse.nurse_id.id})"> <img src="assets/images/key-icon.png" alt="key-icon" /> </a></li>
+                                <li><a data-ui-sref="admin.viewNurse({id:nurse.nurse_id.id})" href="javascript:void(0);"><img src="assets/images/icon-view.png" alt="icon-view" /> </a></li>
+                                <li><a href="javascript:void(0);" data-ui-sref="admin.updateNurse({id:nurse.nurse_id.id})"><img src="assets/images/icon-editsm.png" alt="edit-icon" /></a></li>
+                                <li><a href="javascript:void(0);" ng-click="deleteNurse(nurse.nurse_id.id)"><img src="assets/images/icon-remove.png" alt="icon-remove" /></a></li>
+                                <li ng-if="state === 'admin.nurseList'" ><a href="javascript:void(0);" ng-click="remoteLogout(nurse.nurse_id.id)"><img src="assets/images/icon-logout.png" alt="icon-logout" /></a></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    
+                  
+                    <tr ng-show="noRecordFound">
+                        <td colspan="7">
+                            <div class="alert alert-danger text-center mb-0"> {{'NO_NURSE_FOUND' | translate}}</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+            <div class="pull-left count">
+                {{'PAGE' | translate}} {{currentPage}} - {{pagination.pageCount}}
+            </div>
+            <div class="pull-right">
+                <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getDoctors(currentPage)" max-size="pagination.maxSize" items-per-page="pagination.numPerPage" boundary-links="true" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+            </div>
+        </nav>
+    </div>
+</main>

@@ -1,0 +1,41 @@
+.upcominappoinment-popup{
+    .modal-content {
+        .modal-header{
+            .close{
+                left: 20px; right: auto;
+            }            
+        }
+        .modal-body{          
+            ul{padding-left: 0; padding-right: 0;
+                li{
+                    .innerbox{
+                        padding-right:100px;padding-left: 0;
+                        .img-box{ 
+                            right: 0; left: auto;
+                        }
+                        .content{                          
+                            p{
+                                padding-left:20px;padding-right: 0; text-align:right;
+                                span{
+                                    &.reason{display: flex;}
+                                    &.name{float:right; margin-left: 3px;}                       
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        @media(max-width:$screen-xs-max){
+            .modal-body{
+                ul{
+                    li{
+                        .innerbox{
+                            padding-right:67px;padding-left: 0;                           
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

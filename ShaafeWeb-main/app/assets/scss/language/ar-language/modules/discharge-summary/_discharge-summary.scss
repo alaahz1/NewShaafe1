@@ -1,0 +1,35 @@
+.discharge-summary-page{
+    .searching_div{
+        h3{
+            float:right;
+        }        
+        .rightbox{
+            float: left;
+            .selectclincs{
+                margin-right:0; margin-left: 10px;
+                .innerbox{
+                    padding-right:115px; padding-left: 0;
+                }
+                .lbl{
+                    right: 0; left: auto;
+                }
+            }                        
+        }
+    }   
+    @media(max-width:$screen-xs-max){       
+        .searching_div {
+            h3{
+                float: none;
+            }
+            .rightbox{
+                float:none;
+                .selectclincs{
+                    margin-left: 0px;
+                    .innerbox{
+                        padding-right:0;
+                    }
+                }    
+            }
+        }       
+    }
+}

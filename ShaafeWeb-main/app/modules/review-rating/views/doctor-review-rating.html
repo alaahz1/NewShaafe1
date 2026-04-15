@@ -1,0 +1,53 @@
+<main class="main-content doctorprofile_rating-page">
+    <div class="text-center m-t-15" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div ng-show="detailDiv">
+        <div class="profileview">
+            <div class="container-fluid">
+                <div class="inner">
+                    <div class="image">
+                        <img check-profile-image  ng-src="{{doctorProfile.user.profile_picture}}" class="img-responsive img-circle center-block" alt="profile-image" />
+                    </div>
+                    <h2 class="font-md">{{doctorProfile.title + ' ' + doctorProfile.user.first_name + ' ' + doctorProfile.user.last_name}}</h2>
+                    <p>{{doctorProfile.degree}} ({{getSpecialities(doctorProfile.speciality)}})</p>
+                    <div class="rating"> 
+                        <span uib-rating ng-model="doctorProfile.doctorreviews.avg" max="max" read-only="true"   aria-labelledby="default-rating"></span>
+                        {{doctorProfile.doctorreviews.avg}} </div>
+                    <div class="review"><a href="javascript:void(0);">{{doctorProfile.doctorreviews.total_reviews}} {{'REVIEW'|translate}}</a></div>
+                </div>
+            </div>
+        </div>
+        <section class="map_section" id="googleMap" google-map></section>
+        <div class="container-fluid">            
+            <section class="inner_section">      
+                <div class="user-heading clearfix">                
+                    <h3 translate='USERS_RATINGS_&_REVIEWS'>Users Ratings & Reviews </h3>
+                    <a href="javascript:void(0);" class="btn btn-success btn-lg" ng-hide="reviewRatingBtn" data-toggle="modal" data-target="#review-modal" translate='WRITE_A_REVIEW'> WRITE A REVIEW</a>                
+                </div>
+                <div class="innerdiv">
+                <div class="text-center" ng-show="listLoader"><em class="fa fa-spinner fa-3x fa-spin"></em></div>
+                <div class="media" ng-repeat="(index, reviewData) in doctorReviewRatings">
+                    <div class="media-left">
+                        <img class="media-object img-responsive img-circle center-block" check-profile-image ng-src="{{reviewData.patient.user.profile_picture}}" alt="image">
+                        <div class="name hidden-xs" ng-bind="reviewData.patient.user.first_name + ' ' + reviewData.patient.user.last_name"></div>  
+                    </div>
+                    <div class="media-body">
+                        <div class="name visible-xs" ng-bind="reviewData.patient.user.first_name + ' ' + reviewData.patient.user.last_name"></div>
+                        <div class="media-top">
+                            <span uib-rating ng-model="reviewData.rating" max="max" read-only="true"   aria-labelledby="default-rating"></span>
+                            <div class="time">{{reviewData.created_at| datefilter}}</div>
+                        </div>
+                        <p ng-bind="reviewData.review"></p> 
+                    </div>
+                </div>
+                <div class="common_loadmore" ng-show="showListPagination">
+                    <a href="javascript:void(0);" class="btn btn-default" ng-click="loadMorePastList()" ng-disabled="loadMoreBtn" translate='LOAD_MORE'>Load More <em class="fa fa-spinner fa-spin  fa-fw" ng-show="loadMoreBtn"></em></a>
+                </div> 
+                <div ng-show="noRecordFound" class="alert alert-danger text-center mb-0" translate='NO_REVIEW_FOUND'> No Review Found !</div>  
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+<review-rating></review-rating>
+
+

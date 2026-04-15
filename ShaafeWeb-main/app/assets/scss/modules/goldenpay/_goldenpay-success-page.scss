@@ -1,0 +1,199 @@
+.goldenpay-success-page{
+    .panel-default{
+        box-shadow:none;border-radius:0px;border-color:$border-color;
+        .panel-heading{
+            background-color:transparent;border-radius:0px;border-bottom:solid 1px $border-color; padding:20px 15px;text-align: center;position:relative;
+            h3{
+                color:#6C6C6C;font-size:22px;font-weight:bold;margin: 0px;
+                img{
+                    margin-right:10px;
+                }
+            }                              
+        }            
+        .panel-body{
+            padding:15px;min-height:300px;
+            .selectdate{
+                padding-top: 17px;
+            }
+            .datesearch{ 
+                max-width:218px;margin:0 auto;
+                .input-group{
+                    .btn{
+                        height: 50px;
+                    }
+                }
+            }
+            &.if-success{
+                padding:40px 15px;
+                .img-responsive{
+                    margin:0px auto 30px;
+                }
+                h1{
+                    font-size:30px;font-weight:bold;
+                }
+                h3{
+                    color:#777777;font-weight:bold;margin-top:22px;margin-bottom:38px;font-size:18px; 
+                    span{
+                        color:$color-green;
+                    }
+                }
+                .btn{
+                    font-weight:bold;font-size:16px;padding:10px 50px;margin-bottom:0px;
+                }
+            }
+            &.if-error{
+                padding:40px 15px;
+                h3{
+                    font-size: 24px;margin-bottom: 30px;line-height: 34px;font-weight:bold;
+                }                
+                .btn{
+                    font-weight:bold;font-size:16px;padding:10px 50px;margin-bottom:0px;
+                }
+            }
+            .clinic_name{
+                color:#333333;font-weight:bold;font-size: 18px;text-align:center;margin-top:3px;
+                text-transform:capitalize;
+            }
+            .current_date{
+                font-size:13px;color:#6c6c6c;
+            }
+            .slot-timewrap{
+                padding-top:24px;
+                .mCSB_outside+.mCS-minimal-dark.mCSB_scrollTools_vertical, .mCSB_outside+.mCS-minimal.mCSB_scrollTools_vertical{
+                     right: -15px;
+                }
+                .slottime{
+                    height:272px;
+                    .row{
+                        margin:0 -5px;
+                        .col-lg-12{
+                            padding-left:5px;
+                        }
+                        .innerbox{
+                            margin-bottom:15px;
+                            h3{
+                                color:#777777;font-weight:bold;font-size:15px;margin-top:0px;margin-bottom:5px;
+                            }
+                            .col{
+                                @include make-xs-column(4);@include make-sm-column(3);@include make-lg-column(2);padding:0 5px;
+                                a{
+                                    display:block;margin:5px 0;background:#E2E9F1;font-weight:bold;font-size:14px;color:#545454;text-align:center;line-height:55px;
+                                    &.current{
+                                        background:  $color-green; color:$color-white;
+                                    } 
+                                    &.booked{
+                                        background:#F9F9F9; cursor: default; pointer-events: none; color: #AAB7B9;
+                                    }
+                                }
+                            }
+                        }
+                    }                    
+                }
+            }
+        }
+    }
+    .btn-toolbar{
+        margin-left:-10px;text-align:right;margin-top:10px;
+        .btn-group{
+            margin-left:10px;float:right;
+            .btn{
+                border-radius:0;font-weight:bold;font-size:16px;line-height:38px;padding:6px 15px;width:160px;
+            }
+        }            
+    }
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        .panel-default{
+            .panel-heading{
+                padding:15px;
+                h3{
+                    font-size:20px;
+                    img{
+                        max-width: 27px;margin-top: -4px;
+                    }
+                }
+                .instant-booking{
+                    top:10px;
+                }
+            }
+            .panel-body{
+                padding:30px 20px;
+                .slot-timewrap{
+                    padding-top:13px;                    
+                    .slottime{
+                        height:229px;
+                        .row{
+                            .innerbox{
+                                .col{
+                                    a{
+                                        font-size: 13px;line-height: 39px;
+                                    }
+                                } 
+                            } 
+                        } 
+                    } 
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){                 
+        .panel-default{
+            .panel-heading{
+                padding:13px 15px;
+                h3{
+                    font-size:16px;                    
+                }
+            }
+            .panel-body{
+                min-height:0px;
+                &.if-success{                     
+                    padding:15px;
+                    .img-responsive{
+                        margin:0px auto 10px;max-width:80px;
+                    }
+                    h1{
+                        font-size:22px;
+                    }
+                    h3{
+                        margin-bottom:27px;font-size: 16px;margin-top:10px;
+                    }
+                    .btn{
+                        font-size:13px;
+                    }
+                }
+                &.if-error{
+                    padding:15px;
+                    h3{
+                        font-size: 16px;margin-bottom:18px;line-height:24px;margin-top:0px;
+                    }                
+                    .btn{
+                        font-size:13px;
+                    }
+                }
+                .slot-timewrap{
+                    padding-top:13px;                    
+                    .slottime{
+                        height: auto;max-height: 245px;
+                        .row{
+                            .innerbox{
+                                .col{
+                                    a{
+                                        font-size:12px;line-height:35px;
+                                    }
+                                } 
+                            } 
+                        } 
+                    }
+                }
+            }
+        }
+        .btn-toolbar{
+            text-align:center;margin-left:-5px;margin-right:-5px;margin-top:0px;
+            .btn-group{
+                width:50%;padding:0 5px;margin-left:0px;
+                .btn{
+                    width:100%; font-size: 14px;line-height: 30px;
+                }    
+            } 
+        }         
+    }
+}

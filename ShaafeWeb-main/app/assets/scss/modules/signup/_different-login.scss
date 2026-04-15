@@ -1,0 +1,18 @@
+body{
+    &.clinic-login{
+        padding-top:0px;
+        .signup{
+            .plessen-logo{
+                margin-bottom:30px;
+            }
+            .myoncallmd-logo{
+                margin-bottom:-54px;
+            }
+            @media(max-width:$screen-xs-max){
+                .myoncallmd-logo{
+                      margin-bottom: 9px;
+                }
+            }
+        }
+    }
+}

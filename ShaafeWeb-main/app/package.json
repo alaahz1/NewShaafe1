@@ -1,0 +1,25 @@
+{
+  "name": "Careclixapp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bower": "^1.7.9",
+    "grunt": "^1.0.3",
+    "node-sass": "^4.14.1",
+    "npm": "^6.1.0"
+  },
+  "devDependencies": {
+    "angular-translate": "^2.18.1",
+    "grunt-contrib-concat": "^1.0.1",
+    "grunt-contrib-cssmin": "^2.2.1",
+    "grunt-contrib-uglify": "^2.3.0",
+    "grunt-contrib-watch": "^1.0.0",
+    "grunt-sass": "^2.1.0"
+  }
+}

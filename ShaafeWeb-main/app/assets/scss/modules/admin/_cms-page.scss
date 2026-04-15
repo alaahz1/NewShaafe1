@@ -1,0 +1,46 @@
+ .cmsPages{
+     .nav-tabs{
+        margin-bottom:15px;border-bottom:none;
+        li {
+            margin-right:15px;
+            a{
+                background:#E2E9F1;padding:14px 16px;color:#333333;border:none;border-radius:3px;width:250px;text-align:center;
+                text-transform:uppercase;
+                &.link-disable{
+                    color:#fff !important;;
+                }
+            }
+            &.active{
+                a{
+                    background:$color-green;color:$color-white;border:none;  
+                }
+            }
+        }
+    }
+    .common_table{
+        table{
+            tr{
+                th,td{padding:10px 15px;}
+                td{
+                    a{color: $color-lightgreen; 
+                        &:hover{color: darken($color-lightgreen, 7);}
+                    }
+                }
+            }
+        }
+    }
+    .arabicTab{direction:rtl;
+        table{
+            td,th{text-align: right;}
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .nav-tabs{
+            li {
+                margin-right:15px;
+                a{
+                   padding:10px 20px;width:auto;}
+            }
+        }
+    }
+}

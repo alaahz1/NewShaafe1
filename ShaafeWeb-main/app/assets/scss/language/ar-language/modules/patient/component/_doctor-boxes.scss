@@ -1,0 +1,32 @@
+.doctor-boxes{    
+    .col{
+        .gridbox{               
+            .topdiv{
+                .top_infobox{
+                    .price{
+                        float:right;                     
+                    }
+                    .fav-icon{
+                        float:left;
+                    }
+                }
+                .image_box{
+                   padding-right:86px;padding-left: 0;
+                    .doctorpic{
+                        right: 0; left:auto;
+                    }
+                }
+                .des{
+                    ul{padding: 0;                             
+                        li{
+                            img{
+                                margin-left:5px;margin-right:0;
+                            }
+                        }
+                    }
+                } 
+            }
+
+        }
+    }
+} 

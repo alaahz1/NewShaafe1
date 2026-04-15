@@ -1,0 +1,5 @@
+body{
+    &.language-es{       
+       @import 'es-language/patient/doctorlisting-page';
+    }
+}

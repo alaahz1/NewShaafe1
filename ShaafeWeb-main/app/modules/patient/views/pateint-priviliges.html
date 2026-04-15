@@ -1,0 +1,10 @@
+<ul class="nav navbar-nav">
+    <li ng-repeat="(index,clinicPriviliges) in user.patients[0].clinic_id.privileges" ng-if="(clinicPriviliges.privilege_id.type == 'patient' && clinicPriviliges.privilege_id.name === 'University-Weight Loss')" ><a href="javascript:void(0)" ng-click="myprevention()" >{{clinicPriviliges.privilege_id.name}}</a></li>
+    <!-- <li ng-repeat="(index,clinicPriviliges) in user.patients[0].clinic_id.privileges" ng-if="(clinicPriviliges.privilege_id.type == 'patient' && clinicPriviliges.privilege_id.name === 'CC Home')" ><a href="javascript:void(0)" ng-click="showPrivilegeDetail('CC_Home')" translate="CC_HOME">{{clinicPriviliges.privilege_id.name}}</a></li> -->
+    <li class="dropdown" ng-controller="ClinicToolsController" ng-show="clinicToolList.length > 0"><a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false" translate="CLINIC_TOOLS">Clinic Tools <span class="caret"></span></a>
+        <ul class="dropdown-menu common-dropdown"> 
+            <li ng-repeat="(index,clinicTool) in clinicToolList | orderBy:'name'"><a href="{{clinicTool['link']}}" target="_blank" >{{clinicTool['name']}}</a></li>
+            <!-- <li ng-repeat="(index,clinicTool) in clinicToolList | orderBy:'name'"><a href="javascript:void(0);" ng-click="myprevention()" >{{clinicTool['name']}}</a></li> -->
+        </ul>
+    </li>
+</ul>

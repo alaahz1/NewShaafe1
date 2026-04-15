@@ -1,0 +1,88 @@
+<main class="main-content allcartappointment-page">    
+    <div class="container-fluid">
+        <div class="head clearfix">
+            <h3 class="font-md" translate='CART_APPOINTMENTS'>Cart Appointments</h3>
+        </div>        
+        <div class="listing">
+            <div class="text-center mb-10" ng-show="listLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+            <div class="row">
+                <div class="col col-xs-6"  ng-repeat="(index ,cartApmt) in cartAppointment">
+                    <div class="content" >
+                        <div class="schedule">
+                            <div class="image">
+                                <img class="img-circle img-responsive" alt="doctor-image" check-profile-image ng-src="{{cartApmt.patient_id.profile_picture}}">                                        
+                            </div>
+                            <h2 ng-click="showprofilepage(cartApmt)" class="font-md" ng-if="cartApmt.patient_id.first_name || cartApmt.patient_id.last_name">{{(cartApmt.patient_id.first_name| capitalize) + ' ' + (cartApmt.patient_id.last_name | capitalize)}}</h2>
+                            <h2 ng-click="showprofilepage(cartApmt)" class="font-md" ng-if="!cartApmt.patient_id.first_name && !cartApmt.patient_id.last_name">-</h2>
+                            <p><img src="assets/images/icon-watch.png" alt="watch" />{{cartApmt.date}}</p>                                    
+                            <p><img data-uib-tooltip="In Video" tooltip-placement="left" src="assets/images/video-camera.png" alt="icon" /> {{'VIDEO' |translate}}</p>
+                        </div>
+                        <div class="summary">
+                            <div ng-if="cartApmt.reason_of_visit" class="reason_div">
+                                <h4 class="font-md" translate='SUMMARY'>Summary</h4>
+                                <div class="reason">
+                                    <p>{{cartApmt.reason_of_visit}}</p>
+                                </div>
+                                <!-- <a href="javascript:void(0);" data-toggle="modal" data-target="#summary-modal{{pastAppointmentData.id}}" class="link-blue">ReadMore</a> -->
+                            </div>                                    
+                            <div class="row buttons">
+                                <div class="col-xs-6 cols">
+                                    <button ng-if="cartApmt.status === 'pending'" class="btn btn-success btn-block font-md" ng-click="acceptCartRequest(cartApmt.id, cartApmt.code)" id="acceptBtn_{{cartApmt.id}}" >{{'ACCEPT' |translate}} <em style="display: none" id="acceptBtnLoader_{{cartApmt.id}}" class="fa fa-spinner fa-1x fa-spin"></em></button>
+                                    <button ng-if="cartApmt.status !== 'pending'" class="btn btn-success btn-block font-md" disabled="true">
+                                        {{(user.doctors[0].id == cartApmt.doctor_id) ? ('ACCEPTED' | translate ) :('ACCEPTED_BY_ANOTHER_DOCTOR' | translate) }}    
+                                    </button>
+                                </div>
+                                <div class="col-xs-6 cols">
+                                    <button class="btn btn-info btn-block font-md" ng-click="openNotePopup(cartApmt)">{{ 'VIEW_NOTE' |translate}}</button>
+                                    
+                                </div>
+                            </div>                                    
+                        </div>
+                    </div>
+                    <!-- <div class="modal fade" id="summary-modal{{pastAppointmentData.id}}" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content common-modal confirmation-modal summary-modal">
+                                <div class="modal-header"> 
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="assets/images/icon-cross.png" alt="icon" /></button> 
+                                    <h4 class="modal-title">SUMMARY</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="text-center" ng-show="cancelBtn"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                                    <p ng-bind="pastAppointmentData.reason_of_visit"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>                    
+        </div>
+        <div class="common_loadmore" ng-show="showLoadMoreBtn">
+            <button href="javascript:void(0);" class="btn btn-default" ng-click="loadMoreAppointment(page + 1)" ng-disabled="loadMoreBtn">{{'LOAD_MORE'|translate}} <em class="fa fa-spinner fa-spin  fa-fw" ng-show="loadMoreBtn"></em></button>
+        </div> 
+        <div ng-show="noRecordFound" class="alert alert-danger text-center" translate='NO_APPOINTMENT_FOUND'> No Appointment Found !</div>               
+    </div>
+</main>
+<div class="modal fade" id="noteModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog common-modal note-des-modal">
+        <div class="modal-content">
+            <div class="modal-header modal-header-sm">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon" /></button>
+                <h4 class="modal-title text-capitalize">{{'NOTE_&_REASON_FOR_VISIT'|translate}}</h4>               
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label><span>Reason<em>:</em></span></label>
+                    <p class="form-control-static">
+                        {{appointmentReason}}
+                    </p>
+                </div>
+                <div class="form-group mb-0">
+                    <label><span>Note<em>:</em></span></label>
+                    <p class="form-control-static">
+                        {{appointmentNote}}
+                    </p>
+                </div>               
+            </div>
+        </div>
+    </div>
+</div>

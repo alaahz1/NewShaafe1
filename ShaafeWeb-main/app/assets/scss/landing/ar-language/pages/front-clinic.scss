@@ -1,0 +1,169 @@
+&.frontClinic{
+
+  .clinicFilter{
+    &__inner{
+      .form-group{
+        &.form-icon{
+          .bootstrap-select{
+            .dropdown-toggle{ padding-right: 35px; padding-left: 25px;
+              &:before{ right: 10px; left: auto;}
+            }
+          }
+        }
+        &:not(:first-child){margin-right: -1px; margin-left:0;}
+      }
+    }
+  }
+  .dateSlide{
+    .icon-left-icon{
+      &:before{
+        content:"\e90f";
+      }
+    }
+    .icon-right-icon{
+      &:before{
+        content:"\e90b";
+      }
+    }
+  }
+  .doctorList{
+    padding: 25px 260px 25px 30px; 
+    .doctorImg{left: auto; right: 30px;}
+    &__left{
+      .address{
+        [class*="icon-"]{margin-left: 5px; margin-right: 0;}
+      }
+      .listTag{
+        &:not(:last-child){margin-left: 12px; margin-right: 0;}
+      }
+    }
+    &__right{
+      text-align: left;
+      .visitType{
+        li{
+          &:not(:last-child){margin-left: 15px; margin-right: 0;}
+        }
+      }
+      .dropdown{
+        .btn{
+          &.btn-primary{ @include flexbox(); align-items: center;
+            &:after{margin-right: 5px; margin-left: 0;}
+          }
+        }
+      }
+    }
+  }
+  .doctorDetail{
+    &__list{
+      ul{padding: 0;
+        li{
+          &:not(:last-child){margin-left: 25px; margin-right: 0;}
+        }
+      }
+      .language{
+        &:before{ margin-left: 10px; margin-right: 0;}
+        &:not(:last-child){margin-left: 30px; margin-right: 0;}
+      }
+    }
+    .listTag{
+      &:not(:last-child){margin-right:0px; margin-left: 10px;}
+    }
+  }
+  @media(max-width:1439px){
+    .doctorList{
+      padding: 20px 220px 20px 20px;
+      .doctorImg{right:20px; left: auto; }
+      &__left{
+        .listTag{
+          &:not(:last-child){margin-left: 10px; margin-right: 0;}
+        }
+      }
+      &__right{
+        .visitType{
+          li{
+            &:not(:last-child){margin-left: 10px; margin-right: 0;}
+          }
+        }
+      }
+    }
+    .doctorDetail{
+      &__list{
+        ul{
+          li{
+            &:not(:last-child){margin-left: 15px; margin-right: 0;}
+          }
+        }
+      }
+    }
+  }
+  @include media-breakpoint-down(lg) {
+
+    .clinicFilter{
+      &__inner{ 
+        .form-group{
+          &.form-icon{
+            .bootstrap-select{
+              .dropdown-toggle{ padding-right: 30px; padding-left: 22px;
+              }
+            }
+          }
+          &:not(:first-child){margin-left: 0px; margin-right: 0;}
+        }
+        .btn{
+          &.btn-primary{margin-right: 5px; margin-left: 0;}
+        }
+      }
+    }
+
+    .doctorList{
+      padding-right:190px; padding-left: 20px;
+    }
+    .doctorDetail{
+      &__list{
+
+        .language{
+          &:before{margin-left: 5px; margin-right: 0;}
+          &:not(:last-child){margin-left: 15px; margin-right: 0;}
+        }
+      }
+      .listTag{
+        &:not(:last-child){margin-left: 10px; margin-right: 0;}
+      }
+    }
+  }
+  @include media-breakpoint-down(md) {
+    .doctorList{
+      padding:15px 160px 15px 15px;
+      .doctorImg{right: 15px;left:auto;}
+      &__left{
+        .listTag{
+          &:not(:last-child){margin-left:4px; margin-right: 0;}
+        }
+      }
+      &__right{
+        .visitType{
+          li{
+            &:not(:last-child){margin-left: 7px; margin-right: 0;}
+          }
+        }
+      }
+    }
+  }
+  @include media-breakpoint-down(sm) {
+    .doctorList{
+      padding:15px;
+    }
+  }
+  @include media-breakpoint-down(xs) {
+    .doctorList{
+      &__right{text-align: right;
+        .fees{margin-left: 0; margin-right: 5px;}
+      }
+    }
+    .doctorDetail{
+      .listTag{
+        &:not(:last-child){margin-left:5px; margin-right: 0;}
+      }
+    }
+  }
+}

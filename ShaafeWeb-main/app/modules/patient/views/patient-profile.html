@@ -1,0 +1,1455 @@
+<main class="main-content common-profileview-page">
+    <div class="text-center" ng-show="pageLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div class="container-fluid" ng-show="detailDiv">
+        <h1 class="profile_name">{{'PATIENT_PROFILE'|translate}}</h1>
+        <div class="profiletop_view" ng-class="(state === 'admin.patientProfile') ? 'doctor' : '' || (state === 'doctor.patientProfile') ? 'doctor_patient_profiletop - view' : '' || (state === 'clinic.patientProfile') ? 'clinic_patient_profiletop-view' : ''">
+            <div class="user-pic">
+                <div class="image">
+                    <img check-profile-image ng-src="{{detail.user.profile_picture}}" class="img-responsive img-circle center-block" alt="profile-image">  
+                    <!--<span class="age">{{detail.user.gender + ' ' + age}}  </span>-->
+                </div>
+            </div>
+            <h2 ng-bind="detail.user.first_name + ' ' + detail.user.last_name"></h2>
+            <p ng-bind="(detail.user.email) ? detail.user.email : '- '"></p>
+            <ul class="mb-0 list-inline">
+                <li ng-if="detail.cc_emr_mr_no"><img src="assets/images/emr-icon.png" alt="emr"></li>                
+                <li ng-if="detail.easy_script_id"><img src="assets/images/easyscript-icon.png" alt="easyscript"></li>                
+            </ul>
+            <!-- <a id='unblock_user' ng-if="detail.user.is_blocked" ng-click="unblockUser(detail.user.id)" >{{'UNBLOCK_USER'| translate}}</a> -->
+            <div class="clearfix"></div>
+            <ul class="nav nav-tabs" role="tablist" ng-if="state === 'clinic.patientProfile' || state === 'doctor.patientProfile'">
+                <li role="presentation" data-ui-sref-active="active" class="active"><a href="javascript:void(0);" data-target="#profile" aria-controls="home" role="tab" data-toggle="tab">{{'PROFILE'|translate}}</a></li>
+                <!--<li ng-if="state === 'clinic.patientProfile'" role="presentation" data-ui-sref-active="active"><a href="javascript:void(0);" data-target="#survey" aria-controls="survey" role="tab" data-toggle="tab" ng-click="patientSurveyFeedBack()">SURVEY</a></li>-->
+                <li ng-if="state === 'doctor.patientProfile' && questionnaireDoc" role="presentation" data-ui-sref-active="active"><a href="javascript:void(0);" data-target="#questionnaire" aria-controls="questionnaire" role="tab" data-toggle="tab" ng-click="getQuestionnaireAnswers()">{{'QUESTIONNAIRE'|translate}}</a></li>
+                <!--<li role="presentation" data-ui-sref-active="active"><a href="javascript:void(0);" data-target="#patientportal"  aria-controls="profile" role="tab" data-toggle="tab">PATIENT PORTAL</a></li>-->
+                <li role="presentation" data-ui-sref-active="active"><a href="javascript:void(0);" data-target="#fileupload"  aria-controls="messages" role="tab" data-toggle="tab" ng-click="getPatientFiles()">{{'MEDICAL_RECORDS'|translate}}</a></li>
+                <li role="presentation" data-ui-sref-active="active"><a href="javascript:void(0);" data-target="#DoctorRadiology" aria-controls="DoctorRadiology" role="tab" data-toggle="tab" ng-click="getPatientRadiology()">{{'MEDICAL_IMAGES'|translate}}</a></li>
+                <li data-ui-sref-active="active" ng-if="(userRole == 'scheduler' || userRole == 'doctor') && isExistEasyScript > 0"><a href="javascript:void(0);" data-target="#preferredpharmacy" aria-controls="pharmacy" role="tab" data-toggle="tab" ng-click="getPreferredPharmacy()">{{'PREFERRED_PHARMACY'| translate}}</a></li>                
+            </ul>
+        </div>
+        <div class="tab-content">
+            <div role="tabpanel" class="tab-pane active" id="profile">      
+                <div class="profileview clinicprofileview">  
+                    <a data-ui-sref="admin.updatePatientProfile({id:detail.id})" class="edit" ng-if="state === 'admin.patientProfile'"> <em class="fa fa-pencil"></em> {{'EDIT'|translate}}</a>
+                    <a data-ui-sref="clinic.updatePatientProfile({id:detail.id})" class="edit" ng-if="state === 'clinic.patientProfile'"> <em class="fa fa-pencil"></em> {{'EDIT'|translate}}</a>
+                    <div class="row flexRow">
+                        <div class="common_section basic-profile">
+                            <h2 class="heading"><img alt="profile-icon" src="assets/images/profile-icon.png" alt="profile-icon"> {{'PROFILE'|translate}} </h2>
+                            <div class="timeline-centered">
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <label>{{'USERNAME'|translate}}:</label> 
+                                            <div class="timeline-value split-text"><p ng-bind="detail.user.username"></p></div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"></div>
+                                        <div class="timeline-label">
+                                            <label>{{'EMAIL'|translate}}:</label> 
+                                            <div class="timeline-value split-text"><p ng-bind="(detail.user.email) ? detail.user.email : '- '"> </p></div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"></div>
+                                        <div class="timeline-label">
+                                            <label>{{'FIRST_NAME'|translate}}:</label> 
+                                            <div class="timeline-value text-capitalize"><p ng-bind="(detail.user.first_name) ? detail.user.first_name : '- '"></p></div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"></div>
+                                        <div class="timeline-label">
+                                            <label>{{'LAST_NAME'|translate}}:</label> 
+                                            <div class="timeline-value text-capitalize"><p ng-bind="(detail.user.last_name) ? detail.user.last_name : '- '"></p></div>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"></div>
+                                        <div class="timeline-label">
+                                            <label>{{'GENDER'|translate}}:</label> 
+                                            <div class="timeline-value text-capitalize"><p> {{(detail.user.gender === 'M') ? ('MALE' | translate) : ((detail.user.gender === 'F') ? ('FEMALE' | translate) : '- ')}} </p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"></div>
+                                        <div class="timeline-label">
+                                            <label>{{'DATE_OF_BIRTH'|translate}}:</label> 
+                                            <div class="timeline-value"><p ng-bind="dateFormate(detail.user.date_of_birth)"></p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"></div>
+                                        <div class="timeline-label">
+                                            <label>{{'ASSIGNED_TO'|translate}}:</label> 
+                                            <div class="timeline-value text-capitalize"><p ng-bind="(detail.clinic.clinic_name) ? detail.clinic.clinic_name : '- '"> </p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label translate='GROUP_TO'>Group to:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p>{{detail.group?detail.group.group_name:'-'}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry" ng-if="user.user_role === 'scheduler' && detail.insurance">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label translate='SUBSCRIBER_ID'></label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p>{{(detail.insurance[0].subscriber_id)?detail.insurance[0].subscriber_id:'-'}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry" ng-if="user.user_role === 'admin'">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label translate="MRNO">MR No.:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="(detail.cc_emr_mr_no) ? detail.cc_emr_mr_no : '- '"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry" ng-if="user.user_role === 'admin' || user.user_role === 'clinic'">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label translate="SPONSOR">Sponsor:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p> {{(detail.sponsor !== '') ? (detail.sponsor) ? ('YES' | translate) : ('NO' | translate) : '-'}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry" ng-if="user.user_role === 'admin'">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label translate="ACTIVATION_DATE">Activation Date:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="(detail.user.activation_date) ? dateFormate(detail.user.activation_date) : '- '"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry" ng-if="user.user_role === 'admin'">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"> </div>
+                                        <div class="timeline-label">
+                                            <label translate="DEACTIVATION_DATE">Deactivation Date:</label>
+                                            <div class="timeline-value text-capitalize">
+                                                <p ng-bind="(detail.user.termination_date) ? dateFormate(detail.user.termination_date) : '- '"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                        <div class="common_section contact-detail">                  
+                            <h2 class="heading"> <img alt="contact-icon" src="assets/images/contact-icon.png" alt="contact-icon"> {{'CONTACT_DETAILS'|translate}} </h2>
+                            <div class="timeline-centered">
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"></div>
+                                        <div class="timeline-label">
+                                            <label>{{'PHONE_NUMBER'|translate}}:</label> 
+                                            <!--                                            <div class="timeline-value"><p ng-bind="(detail.user.phone_number) ? detail.user.phone_number : '- '"> </p> </div>-->
+                                            <!-- <div class="timeline-value"><p>+{{(detail.user.phone_number) ? ( detail.user.country_code + detail.user.phone_number | phoneformat): '- '}}</p> </div> -->
+                                            <div class="timeline-value phoneNumber"><p>{{(detail.user.phone_number) ? ("+" + detail.user.country_code + detail.user.phone_number) : '- '}}</p> </div>
+
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"></div>
+                                        <div class="timeline-label">
+                                            <label>{{'ALTERNATE_NUMBER'|translate}}:</label> 
+                                            <!--                                            <div class="timeline-value"><p ng-bind="(detail.user.alternate_number) ? detail.user.alternate_number : '- '"> </p> </div>-->
+                                            <!-- <div class="timeline-value"><p>{{(detail.user.alternate_number) ? (detail.user.alternate_number | phoneformat): '- '}}</p> </div> -->
+                                            <div class="timeline-value phoneNumber"><p>{{(detail.user.alternate_number) ? ("+" + detail.user.alt_country_code + detail.user.alternate_number) : '- '}}</p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+
+
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"></div>
+                                        <div class="timeline-label">
+                                            <label>{{'FAX_NUMBER'|translate}}:</label> 
+                                            <!--                                            <div class="timeline-value"><p ng-bind="(detail.user.fax_number) ? detail.user.fax_number : '- '"> </p> </div>-->
+                                            <div class="timeline-value"><p>{{(detail.user.fax_number) ? ("+" + detail.user.fax_country_code + detail.user.fax_number) : '- '}} </p></div>
+                                        </div>
+                                    </div>
+                                </article>  
+
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"></div>
+                                        <div class="timeline-label">
+                                            <label>{{'LANGUAGE'|translate}}:</label>
+                                            <!--<div class="timeline-value text-capitalize"><p ng-bind="(viewLanguage) ? viewLanguage : '- '"> </p> </div>-->
+                                            <div class="timeline-value text-capitalize"><p ng-bind="(detail.user.language) ? detail.user.language : '- '"> </p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success"></div>
+                                        <div class="timeline-label">
+                                            <label>{{'STREET'|translate}}:</label> 
+                                            <div class="timeline-value text-capitalize"><p ng-bind="(detail.address[0]['street']) ? detail.address[0]['street'] : '- '"> </p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <label>{{'COUNTRY'|translate}}:</label> 
+                                            <div class="timeline-value text-capitalize"><p ng-bind="(detail.address.length) ? detail.address[0]['country_id']['country_name'] : '- '"> </p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <label> {{'STATE'|translate}}:    </label> 
+                                            <div class="timeline-value text-capitalize"><p ng-bind="(detail.address.length) ? detail.address[0]['state_id']['state_name'] : '- '"> </p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+
+
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <label>{{'CITY'|translate}}:</label> 
+                                            <div class="timeline-value text-capitalize"><p ng-bind="(detail.address[0]['city']) ? detail.address[0]['city'] : '- '"> </p> </div>
+                                        </div>
+                                    </div>
+                                </article> 
+
+
+
+                                <article class="timeline-entry">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <label>{{'ZIP_CODE'|translate}}:</label> 
+                                            <div class="timeline-value"><p ng-bind="(detail.address[0]['zipcode']) ? detail.address[0]['zipcode'] : '- '"> </p> </div>
+                                        </div>
+                                    </div>
+                                </article>  
+                                <article class="timeline-entry" ng-show="detail.insurance.length">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <label>{{'INSURANCE_COMPANY_NAME'|translate}}:</label> 
+                                            <div class="timeline-value text-capitalize"><p ng-bind="(detail.insurance.length) ? detail.insurance[0].company_name : '- '"></p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry" ng-show="detail.insurance.length">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <label>{{'INSURANCE_POLICY_SUBSCRIBER_ID'|translate}}:</label> 
+                                            <div class="timeline-value"><p ng-bind="(detail.insurance.length) ? detail.insurance[0].subscriber_id : '- '"></p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="timeline-entry" ng-show="detail.insurance.length">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <label>{{'SUBSCRIBER_RELATIONSHIP'|translate}}:</label> 
+                                            <div class="timeline-value"><p ng-bind="(detail.insurance.length) ? detail.insurance[0].subscriber_relationship : '- '"></p> </div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <!-- <article class="timeline-entry" ng-show="detail.insurance.length">
+                                    <div class="timeline-entry-inner">
+                                        <div class="timeline-icon bg-success">  </div>
+                                        <div class="timeline-label">
+                                            <label>{{'SOCIAL_SECURITY_NUMBER'|translate}}:</label> 
+                                            <div class="timeline-value"><p ng-bind="(detail.insurance.length) ? detail.insurance[0].social_security_number : '- '"></p> </div>
+                                        </div>
+                                    </div>
+                                </article> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div role="tabpanel" class="tab-pane survey-tab" id="survey">
+                <h2 translate='SURVEY'>Survey</h2>
+                <section class="inner_section">
+                    <div class="text-center mb-10" ng-show="listLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>                 
+                    <ul class="list-unstyled">
+                        <li ng-repeat="(qIndex, quesAnsData) in surveyFeedBackList"> 
+                            <div class="question"><span >{{qIndex + 1}}.</span> {{quesAnsData.question_answer.name}}</div>
+                            <div class="ans"> <span>Ans.</span> {{quesAnsData.question_answer.answer.name}}</div>
+                        </li>
+                    </ul>                    
+                    <div ng-show="noRecordFound" class="alert alert-danger text-center" translate='NO_SURVEY_FOUND'> No Survey Found !</div>                
+                </section>
+            </div>
+            <div role="tabpanel" class="tab-pane questionnaire-tab" id="questionnaire">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3><img src="assets/images/questionnair-heading.png" translate='QUESTIONNAIRE' alt="questionnair"> {{'QUESTIONNAIRE'| translate }} </h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="alert alert-danger text-center mt-15 m-lr-15" ng-show="noQuestionnaireFound" translate='NO_QUESTIONNAIRE_FOUND'> No Questionnaire Found !</div>            
+                        <div class="text-center mt-15" ng-show="questionnaireLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>            
+                        <div class="firstrow">
+                            <div class="innerbox">
+                                <div class="row">
+                                    <div ng-repeat="(rowOneIndex, rowOneData) in questionnaireAns.questionRowOne">
+                                        <div class="col" ng-if="rowOneData.question.id === 1 && rowOneData.answer.status != ''">
+                                            <div class="form-group">
+                                                <label ng-bind="rowOneData.question.name"></label>
+                                                <p ng-bind="(rowOneData.answer.status!='') ? rowOneData.answer.status : '- '"></p>
+                                            </div>
+                                        </div>
+                                        <div class="col" ng-if="rowOneData.question.id === 2 && (rowOneData.answer.referring != '')">
+                                            <div class="form-group">
+                                                <label ng-bind="rowOneData.question.name"></label>
+                                                <p ng-bind="(rowOneData.answer.referring) ? rowOneData.answer.referring : '- '"></p>
+                                            </div>
+                                        </div>
+                                        <div class="col" ng-if="rowOneData.question.id === 3 && (rowOneData.answer.date_of_physical_exam)">
+                                            <div class="form-group">
+                                                <label ng-bind="rowOneData.question.name"></label>
+                                                <p ng-if="!rowOneData.answer.date_of_physical_exam">-</p>                                  
+                                                <p ng-if="rowOneData.answer.date_of_physical_exam">{{rowOneData.answer.date_of_physical_exam| listdatefilter}}</p>                                  
+                                            </div>
+                                        </div>
+                                    </div>    
+                                </div>
+                            </div>
+                        </div> 
+                        <!-- end firstrow -->
+                        <div class="secondrow" ng-if="questionnaireAns.questionRowTwo.length"> 
+                            <div class="subheading">
+                                <h2>PERSONAL HEALTH HISTORY </h2>
+                            </div>
+                            <div class="innerbox">
+                                <div ng-repeat="(rowTwoIndex, rowTwoData) in questionnaireAns.questionRowTwo">
+
+                                    <div class="one" ng-if="rowTwoData.question.id === 4 && (rowTwoData.answer.measles == true || rowTwoData.answer.mumps == true || rowTwoData.answer.rubella == true || rowTwoData.answer.chickenpox == true || rowTwoData.answer.rheumatic_fever == true || rowTwoData.answer.polio == true)">    
+                                        <p class="innerheading" ng-bind="rowOneData.question.name"></p>                                        
+                                        <div class="new_custom_checkbox">
+                                            <div class="checkbox-inline" ng-if="rowTwoData.answer.measles">
+                                                <label class="i-checks i-checks-sm">
+                                                    <input type="checkbox" value="Measles"  name="Select" disabled="" ng-checked="(rowTwoData.answer.measles) ? true : false"><em></em> Measles
+                                                </label>
+                                            </div>
+                                            <div class="checkbox-inline" ng-if="rowTwoData.answer.mumps">
+                                                <label class="i-checks i-checks-sm">
+                                                    <input type="checkbox" value="Mumps" name="Select" disabled="" ng-checked="(rowTwoData.answer.mumps) ? true : false"><em></em> Mumps
+                                                </label>
+                                            </div>
+                                            <div class="checkbox-inline" ng-if="rowTwoData.answer.rubella">
+                                                <label class="i-checks i-checks-sm">
+                                                    <input type="checkbox" value="Rubella" name="Select" disabled="" ng-checked="(rowTwoData.answer.rubella) ? true : false"><em></em> Rubella
+                                                </label>
+                                            </div>
+                                            <div class="checkbox-inline" ng-if="rowTwoData.answer.chickenpox">
+                                                <label class="i-checks i-checks-sm">
+                                                    <input type="checkbox" value="Chickenpox" name="Select" disabled="" ng-checked="(rowTwoData.answer.chickenpox) ? true : false"><em></em> Chickenpox
+                                                </label>
+                                            </div>
+                                            <div class="checkbox-inline" ng-if="rowTwoData.answer.rheumatic_fever">
+                                                <label class="i-checks i-checks-sm">
+                                                    <input type="checkbox" value="Rheumatic Fever" name="Select" disabled="" ng-checked="(rowTwoData.answer.rheumatic_fever) ? true : false"><em></em> Rheumatic Fever
+                                                </label>
+                                            </div>
+                                            <div class="checkbox-inline" ng-if="rowTwoData.answer.polio">
+                                                <label class="i-checks i-checks-sm">
+                                                    <input type="checkbox" value="Polio" name="Select" disabled="" ng-checked="(rowTwoData.answer.polio) ? true : false"><em></em> Polio
+                                                </label>
+                                            </div>
+                                        </div>                            
+                                    </div>
+                                    <!----------------------  Question ID 5 ----------------------------->          
+                                    <div class="two" ng-if="rowTwoData.question.id === 5 && rowTwoData.answer[0].tetanus || rowTwoData.answer[1].pneumonia || rowTwoData.answer[1].hepatitis || rowTwoData.answer[2].influenza || rowTwoData.answer[3].chickenpox || rowTwoData.answer[4].mmr">
+                                        <p class="innerheading" ng-bind="rowTwoData.question.name"></p>                                        
+                                        <div class="new_custom_checkbox">
+                                            <div class="row">
+                                                <div class="col-f" ng-repeat="quesFiveAns in rowTwoData.answer"> 
+                                                    <!--<div class="form-group" ng-if="quesFiveAns.tetanus === true || quesFiveAns.tetanus === false">-->
+                                                    <div class="form-group" ng-if="quesFiveAns.tetanus === true">
+                                                        <div class="checkbox">
+                                                            <label class="i-checks i-checks-sm">
+                                                                <input type="checkbox" value="Tetanus"  name="Select" disabled="" ng-checked="(quesFiveAns.tetanus) ? true : false"><em></em> Tetanus
+                                                            </label>
+                                                        </div>
+                                                        <p ng-if="quesFiveAns.date">{{quesFiveAns.date| listdatefilter}}</p>
+                                                        <p ng-if="!quesFiveAns.date">-</p>
+                                                    </div>
+
+                                                    <!--                                                    <div class="form-group" ng-if="quesFiveAns.pneumonia === true || quesFiveAns.pneumonia === false">-->
+                                                    <div class="form-group" ng-if="quesFiveAns.pneumonia === true">
+                                                        <div class="checkbox">
+                                                            <label class="i-checks i-checks-sm">
+                                                                <input type="checkbox" value="Tetanus"  name="Select" disabled="" ng-checked="(quesFiveAns.pneumonia) ? true : false"><em></em> Pneumonia
+                                                            </label>
+                                                        </div>
+                                                        <p ng-if="quesFiveAns.date">{{quesFiveAns.date| listdatefilter}}</p>
+                                                        <p ng-if="!quesFiveAns.date">-</p>
+                                                    </div>
+
+                                                    <!--                                                    <div class="form-group" ng-if="quesFiveAns.hepatitis === true || quesFiveAns.hepatitis === false">-->
+                                                    <div class="form-group" ng-if="quesFiveAns.hepatitis === true">
+                                                        <div class="checkbox">
+                                                            <label class="i-checks i-checks-sm">
+                                                                <input type="checkbox" value="Hepatitis"  name="Select" disabled="" ng-checked="(quesFiveAns.hepatitis) ? true : false"><em></em> Hepatitis
+                                                            </label>
+                                                        </div>
+                                                        <p ng-if="quesFiveAns.date">{{quesFiveAns.date| listdatefilter}}</p>
+                                                        <p ng-if="!quesFiveAns.date">-</p>
+                                                    </div>
+
+                                                    <!--                                                    <div class="form-group" ng-if="quesFiveAns.influenza === true || quesFiveAns.influenza === false">-->
+                                                    <div class="form-group" ng-if="quesFiveAns.influenza === true">
+                                                        <div class="checkbox">
+                                                            <label class="i-checks i-checks-sm">
+                                                                <input type="checkbox" value="Influenza"  name="Select" disabled="" ng-checked="(quesFiveAns.influenza) ? true : false"><em></em> Influenza
+                                                            </label>
+                                                        </div>
+                                                        <p ng-if="quesFiveAns.date">{{quesFiveAns.date| listdatefilter}}</p>
+                                                        <p ng-if="!quesFiveAns.date">-</p>
+                                                    </div>
+
+                                                    <!--                                                    <div class="form-group" ng-if="quesFiveAns.chickenpox === true || quesFiveAns.chickenpox === false">-->
+                                                    <div class="form-group" ng-if="quesFiveAns.chickenpox === true">
+                                                        <div class="checkbox">
+                                                            <label class="i-checks i-checks-sm">
+                                                                <input type="checkbox" value="Chickenpox"  name="Select" disabled="" ng-checked="(quesFiveAns.chickenpox) ? true : false"><em></em> Chickenpox
+                                                            </label>
+                                                        </div>
+                                                        <p ng-if="quesFiveAns.date">{{quesFiveAns.date| listdatefilter}}</p>
+                                                        <p ng-if="!quesFiveAns.date">-</p>
+                                                    </div>
+
+                                                    <!--                                                    <div class="form-group" ng-if="quesFiveAns.mmr === true || quesFiveAns.mmr === false">-->
+                                                    <div class="form-group" ng-if="quesFiveAns.mmr === true">
+                                                        <div class="checkbox">
+                                                            <label class="i-checks i-checks-sm">
+                                                                <input type="checkbox" value="MMR"  name="Select" disabled="" ng-checked="(quesFiveAns.mmr) ? true : false"><em></em> MMR
+                                                            </label>
+                                                        </div>
+                                                        <p ng-if="quesFiveAns.date">{{quesFiveAns.date| listdatefilter}}</p>
+                                                        <p ng-if="!quesFiveAns.date">-</p>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>  
+                        <!--end secondrow -->
+
+                        <!----------------------  Question ID 6 ----------------------------->     
+                        <div class="thirdrow" ng-if="questionnaireAns.questionRowThree.length">
+                            <div class="innerbox" ng-repeat="(rowThreeIndex, rowThreeData)  in questionnaireAns.questionRowThree">
+                                <div ng-if="rowThreeData.question.id === 6 && (rowThreeData.answer != '')">
+                                    <p class="innerheading" ng-bind="rowThreeData.question.name"></p>                                                               
+                                    <p class="show" ng-bind="(rowThreeData.answer) ? rowThreeData.answer : '- '"></p>
+                                    <!--<p class="show" ng-bind="(rowThreeData.answer) ? rowThreeData.answer.other_problem_diagnose : '- '"></p>-->
+                                </div>
+                            </div>
+                        </div>
+                        <!--end thirdrow -->
+                        <!----------------------  Question ID 7 -----------------------------> 
+                        <div class="fourthrow" ng-repeat="(rowFourIndex, rowFourData)  in questionnaireAns.questionRowFour" ng-if="questionnaireAns.questionRowFour.length && (rowFourData.answer[0].reason != '' || rowFourData.answer[1].reason != '' || rowFourData.answer[2].reason != '')">
+                            <div class="innerbox" ng-if="rowFourData.question.id === 7">
+                                <p class="innerheading" ng-bind="rowFourData.question.name"></p>
+                                <div class="table-responsive">   
+                                    <table class="table">
+                                        <thead>
+                                        <th style="width: 200px;">Year</th>
+                                        <th>Reason</th>
+                                        <th>Hospital</th>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="(index, sevenData) in rowFourData.answer" ng-if="(rowFiveData.answer[index].year != '' && rowFourData.answer[index].reason != '' && rowFourData.answer[index].hospital != '')">
+                                                <td>  
+                                                    <p ng-bind="sevenData.year"></p>
+                                                </td>
+                                                <td>
+                                                    <p ng-bind="(sevenData.reason) ? sevenData.reason : '- '"></p>
+
+                                                </td>
+                                                <td>
+                                                    <p ng-bind="(sevenData.hospital) ? sevenData.hospital : '- '"></p>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div> 
+                        <!--end fourthrow -->
+                        <!----------------------  Question ID 8 -----------------------------> 
+                        <!--                        <div class="fifthrow" ng-if="questionnaireAns.questionRowFive.length && (questionnaireAns.questionRowFive.answer[0].reason != '' || questionnaireAns.questionRowFive.answer[1].reason != '' || questionnaireAns.questionRowFive.answer[2].reason != '')">-->
+                        <div class="fifthrow" ng-if="questionnaireAns.questionRowFive.length">
+                            <div class="innerbox" ng-repeat="(rowFiveIndex, rowFiveData)  in questionnaireAns.questionRowFive"  ng-if="rowFiveData.question.id === 8 && (rowFiveData.answer[0].reason != '' || rowFiveData.answer[1].reason != '' || rowFiveData.answer[2].reason != '' || rowFiveData.answer[3].transfusion != '')">                    
+                                <p class="innerheading" ng-bind="rowFiveData.question.name"></p>                                  
+                                <div class="table-responsive" ng-if="((rowFiveData.answer[0].reason != '' && rowFiveData.answer[0].reason !== undefined) || (rowFiveData.answer[1].reason != '' && rowFiveData.answer[1].reason !== undefined) || (rowFiveData.answer[2].reason != '' && rowFiveData.answer[2].reason !== undefined))">  
+                                    <table class="table">
+                                        <thead>
+                                        <th style="width: 200px;">Year</th>
+                                        <th>Reason</th>
+                                        <th>Hospital</th>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="(index, eightQuesData) in rowFiveData.answer" ng-if="(rowFiveData.answer[index].year != '' && rowFiveData.answer[index].reason != '' && rowFiveData.answer[index].hospital != '')">
+                                                <td ng-if="index < 3">  
+                                                    <p ng-bind="eightQuesData.year"></p>
+                                                </td>
+                                                <td ng-if="index < 3">
+                                                    <p ng-bind="(eightQuesData.reason) ? eightQuesData.reason : '- '"></p>
+                                                </td>
+                                                <td ng-if="index < 3">
+                                                    <p ng-bind="(eightQuesData.hospital) ? eightQuesData.hospital : '- '"></p>
+                                                </td>
+                                            </tr>                                       
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div ng-repeat="(index, eightQuesDataAns) in rowFiveData.answer" ng-if="eightQuesDataAns.transfusion">
+                                    <!--<label ng-if="(eightQuesData.transfusion=='yes' || eightQuesData.transfusion=='no')"> Have you ever had a blood transfusion? </label>--> 
+                                    <label> Have you ever had a blood transfusion? </label> 
+                                    <div class="commoncheck-wrap">
+                                        <div class="common-chk">
+                                            <!--<input type="radio" id="fr1" value="yes" name="yes" ng-checked="(eightQuesData.transfusion=='yes') ? true : false" disabled> <label for="fr1" >Yes</label>-->
+                                            <input type="radio" id="fr1" value="yes" name="yes" ng-checked="(eightQuesDataAns.transfusion == 'yes') ? true : false" disabled> <label for="fr1" >Yes</label>
+                                        </div>
+                                        <div class="common-chk">
+                                            <!--<input type="radio" id="fr2" value="no" name="no" ng-checked="(eightQuesData.transfusion=='no') ? true : false" disabled> <label for="fr2">No</label>-->
+                                            <input type="radio" id="fr2" value="no" name="no" ng-checked="(eightQuesDataAns.transfusion == 'no') ? true : false" disabled> <label for="fr2">No</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <!-- end fifthrow -->
+                        <!----------------------  Question ID 9 -----------------------------> 
+                        <!--                        <div class="sixthrow" ng-if="questionnaireAns.questionRowSix.length && (questionnaireAns.questionRowSix.answer[0].drug != '' || questionnaireAns.questionRowSix.answer[1].drug != '' || questionnaireAns.questionRowSix.answer[2].drug != '')">-->
+                        <div class="sixthrow" ng-if="questionnaireAns.questionRowSix.length">
+                            <div class="innerbox" ng-repeat="(rowSixIndex, rowSixData)  in questionnaireAns.questionRowSix"  ng-if="rowSixData.question.id === 9 && (rowSixData.answer[0].drug != '' || rowSixData.answer[1].drug != '' || rowSixData.answer[2].drug != '')">                    
+                                <p class="innerheading" ng-bind="rowSixData.question.name"></p>                                
+                                <div class="table-responsive">  
+                                    <table class="table">
+                                        <thead>
+                                        <th>Name the Drug</th>
+                                        <th style="width: 200px;">Strength</th>
+                                        <th style="width: 200px;">Frequency Taken</th>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="(index, ninthQuesData) in rowSixData.answer" ng-if="(rowSixData.answer[index].drug != '')">
+                                                <td> 
+                                                    <p ng-bind="(ninthQuesData.drug) ? ninthQuesData.drug : '- '"></p>
+                                                </td>
+                                                <td>
+                                                    <p ng-bind="(ninthQuesData.strength) ? ninthQuesData.strength : '- '"></p>                                   
+                                                </td>
+                                                <td> 
+                                                    <p ng-bind="(ninthQuesData.frequency) ? ninthQuesData.frequency : '- '"></p>
+                                                </td>
+                                            </tr>                                            
+                                        </tbody>
+                                    </table>
+                                </div>                   
+                            </div>
+                        </div>
+                        <!-- end sixthrow --> 
+
+                        <!--                        <div class="seventhrow" ng-if="questionnaireAns.questionRowSeven.length &&(questionnaireAns.questionRowSeven.answer[0].drug !='' || questionnaireAns.questionRowSeven.answer[1].drug !='')">-->
+                        <div class="seventhrow" ng-if="questionnaireAns.questionRowSeven.length">
+                            <div class="innerbox" ng-repeat="(rowSevenIndex, rowSevenData)  in questionnaireAns.questionRowSeven"  ng-if="rowSevenData.question.id === 10 && (rowSevenData.answer[0].drug != '' || rowSevenData.answer[1].drug != '')">                    
+                                <p class="innerheading" ng-bind="rowSevenData.question.name"></p>                                
+                                <div class="table-responsive">  
+                                    <table class="table">
+                                        <thead>
+                                        <th style="width: 200px;">Name the Drug</th>
+                                        <th>Reaction You Had</th>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="(index, tenthQuesData) in rowSevenData.answer" ng-if="(rowSevenData.answer[index].drug != '')">
+                                                <td> 
+                                                    <p ng-bind="(tenthQuesData.drug) ? tenthQuesData.drug : '- '"></p>
+                                                </td>
+                                                <td>
+                                                    <p ng-bind="(tenthQuesData.reaction) ? tenthQuesData.reaction : '- '"></p>                                 
+                                                </td>                               
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>           
+                        <!-- end seventhrow -->
+                        <div class="eightrow" ng-if="questionnaireAns.questionRowEight.length">
+                            <div class="innerbox"  ng-repeat="(rowEightIndex, rowEightData)  in questionnaireAns.questionRowEight"  ng-if="rowEightData.question.id === 11">    
+                                <div class="subheading">
+                                    <h2 ng-bind="rowEightData.question.name"></h2>                                     
+                                    <p class="innerheading">All questions contained in this questionnaire are optional and will be kept strictly confidential.</p>
+                                </div>     
+                                <div class="common-boxes exercise">
+                                    <div class="yesno_choose">
+                                        <label>Exercise</label>
+                                        <div class="commoncheck-wrap"> 
+                                            <div class="common-chk">
+                                                <input type="radio" id="fr3" value="yes" name="exercise" ng-checked="(rowEightData.answer.exercise === 'yes') ? true : false" disabled> <label for="fr3" >Yes</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" id="fr4" value="no" name="exercise" ng-checked="(rowEightData.answer.exercise === 'no') ? true : false" disabled> <label for="fr4">No</label>
+                                            </div>
+                                        </div>
+                                    </div>                        
+                                </div>
+
+                                <div class="common-boxes" ng-if="rowEightData.answer.none == true || rowEightData.answer.coffee == true || rowEightData.answer.tea == true || rowEightData.answer.cola == true">                           
+                                    <p class="innerheading">Caffeine</p>
+                                    <div class="new_custom_checkbox">
+                                        <div class="checkbox-inline">
+                                            <label class="i-checks i-checks-sm">
+                                                <input type="checkbox" name="Select"  value="none" ng-checked="(rowEightData.answer.none == true) ? true : false" disabled><em></em> None
+                                            </label>
+                                        </div>
+                                        <div class="checkbox-inline">
+                                            <label class="i-checks i-checks-sm">
+                                                <input type="checkbox" name="Select"  value="coffee" ng-checked="(rowEightData.answer.coffee == true) ? true : false" disabled><em></em> Coffee
+                                            </label>
+                                        </div>
+                                        <div class="checkbox-inline">
+                                            <label class="i-checks i-checks-sm">
+                                                <input type="checkbox" name="Select"  value="tea" ng-checked="(rowEightData.answer.tea == true) ? true : false" disabled><em></em> Tea
+                                            </label>
+                                        </div>
+                                        <div class="checkbox-inline">
+                                            <label class="i-checks i-checks-sm">
+                                                <input type="checkbox" name="Select"  value="cola" ng-checked="(rowEightData.answer.cola == true) ? true : false" disabled><em></em> Cola
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="common-boxes alcohol-box" ng-if="(rowEightData.answer.alcohol == 'yes' || rowEightData.answer.alcohol == 'no')">
+                                    <p class="innerheading">Alcohol</p>
+                                    <div class="yesno_choose">
+                                        <label>Do you drink alcohol?</label>
+                                        <div class="commoncheck-wrap">
+                                            <div class="common-chk">
+                                                <input type="radio" name="alcohol" id="fr5" value="yes"  ng-checked="(rowEightData.answer.alcohol == 'yes') ? true : false" disabled> <label for="fr5">Yes</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" name="alcohol" id="fr6"  value="no" ng-checked="(rowEightData.answer.alcohol == 'no') ? true : false" disabled> <label for="fr6">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix">
+                                        <div class="col">
+                                            <div class="form-group">
+                                                <label> No of years </label>
+                                                <p ng-bind="(rowEightData.answer.no_of_years) ? rowEightData.answer.no_of_years : '- '"></p>  
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="form-group">
+                                                <label>Year quit  </label> 
+                                                <p ng-bind="(rowEightData.answer.year_quit) ? rowEightData.answer.year_quit : '- '"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="common-boxes alcohol-box" ng-if="(rowEightData.answer.drugs == 'yes' || rowEightData.answer.drugs == 'no')">
+                                    <p class="innerheading">Drugs</p>
+                                    <div class="yesno_choose">
+                                        <label>Do you currently use recreational or street drugs?</label>
+                                        <div class="commoncheck-wrap">
+                                            <div class="common-chk">
+                                                <input type="radio" name="drugs" id="fr7" value="yes" ng-checked="(rowEightData.answer.drugs == 'yes') ? true : false" disabled> <label for="fr7">Yes</label>
+                                            </div>
+                                            <div class="common-chk">
+                                                <input type="radio" name="drugs" id="fr8" value="no" ng-checked="(rowEightData.answer.drugs == 'no') ? true : false" disabled> <label for="fr8">No</label>
+                                            </div>
+                                        </div>
+                                    </div>                        
+                                </div>                    
+                                <div class="common-boxes" ng-if="(rowEightData.answer.father_age != '' || rowEightData.answer.father_health_problems != '')">
+                                    <p class="innerheading">Father</p>
+                                    <div class="row">
+                                        <div class="col-age">
+                                            <label> Age </label>
+                                            <p ng-bind="(rowEightData.answer.father_age) ? rowEightData.answer.father_age : '- '"></p>
+                                        </div>
+                                        <div class="col-health">
+                                            <label>Significant Health Problems</label>
+                                            <p ng-bind="(rowEightData.answer.father_health_problems) ? rowEightData.answer.father_health_problems : '- '"></p>
+                                        </div> 
+                                    </div>
+                                </div>
+                                <div class="common-boxes" ng-if="(rowEightData.answer.mother_age != '' || rowEightData.answer.mother_health_problems != '')">
+                                    <p class="innerheading">Mother</p>
+                                    <div class="row">
+                                        <div class="col-age">
+                                            <label> Age </label>
+                                            <p ng-bind="(rowEightData.answer.mother_age) ? rowEightData.answer.mother_age : '- '"></p>
+                                        </div>
+                                        <div class="col-health">
+                                            <label>Significant Health Problems</label>
+                                            <p  ng-bind="(rowEightData.answer.mother_health_problems) ? rowEightData.answer.mother_health_problems : '- '"></p>
+                                        </div> 
+                                    </div>
+                                </div>
+                                <div class="common-boxes sibling">
+                                    <p class="innerheading">Sibling</p>
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 120px;">Gender</th>
+                                                    <th>Significant Health Problems</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <div class="commoncheck-wrap">
+                                                            <div class="common-chk">
+                                                                <input type="radio" value="male"  id="fr9" name="father_gender" ng-checked="(rowEightData.answer.father_gender == 'male') ? true : false" disabled> <label for="fr9">Male</label>
+                                                            </div>
+                                                            <div class="common-chk">
+                                                                <input type="radio" value="female"  id="fr10" name="father_gender" ng-checked="(rowEightData.answer.father_gender == 'female') ? true : false" disabled> <label for="fr10">Female</label>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <p ng-bind="(rowEightData.answer.father_gender_text) ? rowEightData.answer.father_gender_text : '- '"></p>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="commoncheck-wrap">
+                                                            <div class="common-chk">
+                                                                <input type="radio" value="male"  id="fr11" name="mother_gender" ng-checked="(rowEightData.answer.mother_gender == 'male') ? true : false" disabled> <label for="fr9">Male</label>
+                                                            </div>
+                                                            <div class="common-chk">
+                                                                <input type="radio" value="female"  id="fr12" name="mother_gender" ng-checked="(rowEightData.answer.mother_gender == 'female') ? true : false" disabled> <label for="fr10">Female</label>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <p ng-bind="(rowEightData.answer.mother_gender_text) ? rowEightData.answer.mother_gender_text : '- '"></p>
+                                                    </td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table> 
+                                    </div>
+                                </div>                    
+                            </div>
+                        </div>  
+                        <!-- end eightrow -->
+                        <div class="ninthrow border-bottom" ng-if="questionnaireAns.questionRowNine.length">
+                            <div ng-repeat="(rowNineIndex, rowNineData)  in questionnaireAns.questionRowNine"  ng-if="rowNineData.question.id === 12 && (rowNineData.answer[0].skin == true || rowNineData.answer[1].chest_heart == true || rowNineData.answer[2].recent_changes_in == true || rowNineData.answer[3].head_neck == true || rowNineData.answer[4].back == true || rowNineData.answer[5].weight == true || rowNineData.answer[6].ears == true || rowNineData.answer[7].intestinal == true || rowNineData.answer[8].energy_level == true || rowNineData.answer[9].nose == true || rowNineData.answer[10].bladder == true || rowNineData.answer[11].ability_to_sleep == true || rowNineData.answer[12].throat == true || rowNineData.answer[13].bowel == true || rowNineData.answer[14].other_pain_discomfort == true || rowNineData.answer[15].lungs == true || rowNineData.answer[16].circulation == true)">
+                                <div class="subheading">
+                                    <h2 ng-bind="rowNineData.question.name" class="innerheading"></h2>                                    
+                                    <!--                                    <p class="innerheading">Check if you have, or have had, any symptoms in the following areas to a significant degree and briefly explain.</p>-->
+                                </div>
+                                <div class="innerbox">                                                     
+                                    <p class="innerheading">List your prescribed drugs and over-the-counter drugs, such as vitamins and inhalers?</p>
+                                    <div class="row">
+                                        <div class="col-f" ng-repeat="twelthQuesData in rowNineData.answer"> 
+                                            <!--                                        <div class="form-group" ng-if="twelthQuesData.skin == true || twelthQuesData.skin == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.skin == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.skin) ? true : false" disabled> <em></em> Skin
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.skin_text) ? twelthQuesData.skin_text : '- '"></p>
+                                            </div>
+
+                                            <!--                                        <div class="form-group" ng-if="twelthQuesData.chest_heart == true || twelthQuesData.chest_heart == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.chest_heart == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.chest_heart) ? true : false" disabled> <em></em> Chest/Heart 
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.chest_heart_text) ? twelthQuesData.chest_heart_text : '- '"></p>
+                                            </div>
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.recent_changes_in == true || twelthQuesData.recent_changes_in == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.recent_changes_in == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.recent_changes_in) ? true : false" disabled> <em></em> Recent changes in 
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.recent_changes_in_text) ? twelthQuesData.recent_changes_in_text : '- '"></p>
+                                            </div>
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.head_neck == true || twelthQuesData.head_neck == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.head_neck == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.head_neck) ? true : false" disabled> <em></em> Head/Neck 
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.head_neck_text) ? twelthQuesData.head_neck_text : '- '"></p>
+                                            </div> 
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.back == true || twelthQuesData.back == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.back == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.back) ? true : false" disabled> <em></em> Back
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.back_text) ? twelthQuesData.back_text : '- '"></p>
+                                            </div> 
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.weight == true || twelthQuesData.weight == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.weight == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.weight) ? true : false" disabled> <em></em> Weight
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.weight_text) ? twelthQuesData.weight_text : '- '"></p>
+                                            </div> 
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.ears == true || twelthQuesData.ears == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.ears == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.ears) ? true : false" disabled> <em></em> Weight
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.ears_text) ? twelthQuesData.ears_text : '- '"></p>
+                                            </div> 
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.intestinal == true || twelthQuesData.intestinal == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.intestinal == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.intestinal) ? true : false" disabled> <em></em> Intestinal 
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.intestinal_text) ? twelthQuesData.intestinal_text : '- '"></p>
+                                            </div>
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.energy_level == true || twelthQuesData.energy_level == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.energy_level == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.energy_level) ? true : false" disabled> <em></em> Energy level 
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.energy_level_text) ? twelthQuesData.energy_level_text : '- '"></p>
+                                            </div>
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.nose == true || twelthQuesData.nose == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.nose == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.nose) ? true : false" disabled> <em></em> Nose  
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.nose_text) ? twelthQuesData.nose_text : '- '"></p>
+                                            </div>
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.bladder == true || twelthQuesData.bladder == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.bladder == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.bladder) ? true : false" disabled> <em></em> Bladder   
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.bladder_text) ? twelthQuesData.bladder_text : '- '"></p>
+                                            </div>
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.ability_to_sleep == true || twelthQuesData.ability_to_sleep == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.ability_to_sleep == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.ability_to_sleep) ? true : false" disabled> <em></em> Ability to sleep    
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.ability_to_sleep_text) ? twelthQuesData.ability_to_sleep_text : '- '"></p>
+                                            </div>
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.throat == true || twelthQuesData.throat == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.throat == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.throat) ? true : false" disabled> <em></em> Throat     
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.throat_text) ? twelthQuesData.throat_text : '- '"></p>
+                                            </div>
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.bowel == true || twelthQuesData.bowel == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.bowel == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.bowel) ? true : false" disabled> <em></em> Bowel      
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.bowel_text) ? twelthQuesData.bowel_text : '- '"></p>
+                                            </div>
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.other_pain_discomfort == true || twelthQuesData.other_pain_discomfort == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.other_pain_discomfort == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.other_pain_discomfort) ? true : false" disabled> <em></em> Other pain/discomfort       
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.other_pain_discomfort_text) ? twelthQuesData.other_pain_discomfort_text : '- '"></p>
+                                            </div>
+
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.lungs == true || twelthQuesData.lungs == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.lungs == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.lungs) ? true : false" disabled> <em></em> Lungs        
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.lungs_text) ? twelthQuesData.lungs_text : '- '"></p>
+                                            </div>
+
+                                            <!--                                            <div class="form-group" ng-if="twelthQuesData.circulation == true || twelthQuesData.circulation == false">-->
+                                            <div class="form-group" ng-if="twelthQuesData.circulation == true">
+                                                <div class="checkbox">
+                                                    <label class="i-checks i-checks-sm">
+                                                        <input type="checkbox" name="Select" ng-checked="(twelthQuesData.circulation) ? true : false" disabled> <em></em> Circulation         
+                                                    </label>                                        
+                                                </div>
+                                                <p ng-bind="(twelthQuesData.circulation_text) ? twelthQuesData.circulation_text : '- '"></p>
+                                            </div>
+                                        </div>                                   
+
+                                    </div>                           
+                                </div>                    
+                            </div>
+                        </div>
+                        <!-- end ninthrow -->
+                        <div class="tenthrow border-bottom" ng-if="questionnaireAns.questionRowTen.length">
+                            <div ng-repeat="(rowTenIndex, rowTenData)  in questionnaireAns.questionRowTen"  ng-if="rowTenData.question.id === 13">
+                                <div class="subheading">
+                                    <h2 class="font-md">Are you one of Millions of Men who suffer from symptoms of Low Testosterone (Low T)?</h2> 
+                                    <p class="innerheading">The low T quiz can help you determine if you might be suffering from low testosterone. Testosterone is the main male hormone that controls all aspects of a man's physical and emotional well-being. Although
+                                        Testosterone naturally declines with age, there is no specific age at which this decline can occur. Low T can easily be diagnosed and treated by an experienced and knowledgeable health care professional.
+                                    </p>
+                                </div>
+                                <div class="innerbox">
+                                    <div class="row">
+                                        <div class="col-sm-6" ng-repeat="(rowTenAnsIndex, rowTenAns)  in rowTenData.answer">
+                                            <div class="questdiv">
+                                                <span class="counter">{{rowTenAnsIndex + 1}}</span>
+                                                <label class="quest">{{rowTenAns.label}}</label>
+                                                <div class="commoncheck-wrap">
+                                                    <div class="common-chk">
+                                                        <input type="radio" name="question-testosterone-opt1_{{rowTenAnsIndex}}" id="question-testosterone-opt1_{{rowTenAnsIndex}}" value="yes" disabled ng-checked="(rowTenAns.option!=='' && rowTenAns.option=='yes') ? true:false "> <label for="question-testosterone-opt1_{{rowTenAnsIndex}}">YES</label>
+                                                    </div>
+                                                    <div class="common-chk">
+                                                        <input type="radio" name="question-testosterone-opt1_{{rowTenAnsIndex}}"  id="question-testosterone-opt2_{{rowTenAnsIndex}}"  value="no" disabled ng-checked="(rowTenAns.option!=='' && rowTenAns.option=='no') ? true:false "> <label for="question-testosterone-opt2_{{rowTenAnsIndex}}">NO</label>
+                                                    </div>
+                                                </div>                        
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end tenth -->
+                        <div class="eleventhrow border-bottom" ng-if="questionnaireAns.questionRowEleven.length"> 
+                            <div ng-repeat="(rowElevenIndex, rowElevenData)  in questionnaireAns.questionRowEleven"  ng-if="rowElevenData.question.id === 14">
+                                <div class="innerbox">
+                                    <p class="innerheading">Do you experience any of the following symptoms in your legs?</p>
+                                    <div class="table-responsive">  
+                                        <table class="table">
+                                            <thead>
+                                            <th width="5%" class="text-nowrap">Sr. no</th>
+                                            <th width="20%">Question</th>
+                                            <th width="25%"></th>
+                                            <th width="50%" ng-show="questionNumFourteenComment">Comment</th>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat="(rowElevenAnsIndex, rowElevenAns)  in rowElevenData.answer">
+                                                    <td>{{rowElevenAnsIndex + 1}}.</td>
+                                                    <td>{{rowElevenAns.label}}</td>
+                                                    <td>
+                                                        <div class="onediv">
+                                                            <div class="commoncheck-wrap">
+                                                                <div class="common-chk">
+                                                                    <input type="radio" name="question-opt1_{{rowElevenAnsIndex}}" id="question-opt1_{{rowElevenAnsIndex}}" value="yes" ng-checked="(rowElevenAns.option!=='' && rowElevenAns.option=='yes') ? true : false " disabled> <label for="question-opt1_{{rowElevenAnsIndex}}">YES</label>
+                                                                </div>
+                                                                <div class="common-chk">
+                                                                    <input type="radio" name="question-opt1_{{rowElevenAnsIndex}}" id="question-opt2_{{rowElevenAnsIndex}}"  value="no" ng-checked="(rowElevenAns.option!=='' && rowElevenAns.option=='no') ? true : false " disabled> <label for="question-opt2_{{rowElevenAnsIndex}}">NO</label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="new_custom_checkbox" ng-show="(rowElevenAns.option!=='' && rowElevenAns.option=='yes') ? true : false ">
+                                                                <div class="checkbox-inline">
+                                                                    <label class="i-checks i-checks-sm">
+                                                                        <input type="checkbox" value="s" id="01" name="Select" disabled ng-checked="(rowElevenAns.left!=='') ? true : false "><em></em> Left
+                                                                    </label>
+                                                                </div>
+                                                                <div class="checkbox-inline">
+                                                                    <label class="i-checks i-checks-sm">
+                                                                        <input type="checkbox" value="s" id="02" name="Select" disabled ng-checked="(rowElevenAns.right!=='') ? true : false "><em></em> Right
+                                                                    </label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </td>                                    
+                                                    <td>
+                                                        <p ng-show="(rowElevenAns.option!=='' && rowElevenAns.option=='yes') ? true : false " ng-bind="(rowElevenAns.comment!=='' && rowElevenAns.option=='yes')? rowElevenAns.comment:'- '"></p>
+                                                    </td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <!-- end 11th -->
+                        <div class="twelvethrow border-bottom" ng-if="questionnaireAns.questionRowTwelve.length">    
+                            <div ng-repeat="(rowTwelveIndex, rowTwelveData)  in questionnaireAns.questionRowTwelve"  ng-if="rowTwelveData.question.id === 15">                            
+                                <div class="innerbox">
+                                    <p class="innerheading">Have you ever had any of the following?</p>
+                                    <div class="table-responsive">  
+                                        <table class="table">
+                                            <thead>
+                                            <th width="5%"  class="text-nowrap">Sr. no</th>
+                                            <th width="15%">Question</th>
+                                            <th width="25%"></th>
+                                            <th width="10%" ng-show="questionNumFifteenDate">Date</th>
+                                            <th width="35%" ng-show="questionNumFifteenComment">Comment</th>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat="(rowTwelveAnsIndex, rowTwelveAnsData)  in rowTwelveData.answer">
+                                                    <td>{{rowTwelveAnsIndex + 1}}.</td>
+                                                    <td>{{rowTwelveAnsData.label}}</td>
+                                                    <td>
+                                                        <div class="onediv">
+                                                            <div class="commoncheck-wrap">
+                                                                <div class="common-chk">
+                                                                    <input type="radio"  name="question-Twelve-opt1_{{rowTwelveAnsIndex}}" id="question-Twelve-opt1_{{rowTwelveAnsIndex}}" value="yes" disabled ng-checked="(rowTwelveAnsData.option!=='' && rowTwelveAnsData.option=='yes') ? true : false "> <label for="question-Twelve-opt1_{{rowTwelveAnsIndex}}">YES</label>
+                                                                </div>
+                                                                <div class="common-chk">
+                                                                    <input type="radio" name="question-Twelve-opt1_{{rowTwelveAnsIndex}}" id="question-Twelve-opt2_{{rowTwelveAnsIndex}}"  value="no" disabled ng-checked="(rowTwelveAnsData.option!=='' && rowTwelveAnsData.option=='no') ? true : false "> <label for="question-Twelve-opt2_{{rowTwelveAnsIndex}}">NO</label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="new_custom_checkbox" ng-show="(rowTwelveAnsData.option!=='' && rowTwelveAnsData.option=='yes') ? true : false ">
+                                                                <div class="checkbox-inline">
+                                                                    <label class="i-checks i-checks-sm">
+                                                                        <input type="checkbox" value="s" id="01" name="Select" disabled ng-checked="(rowTwelveAnsData.left!=='') ? true : false "><em></em> Left
+                                                                    </label>
+                                                                </div>
+                                                                <div class="checkbox-inline">
+                                                                    <label class="i-checks i-checks-sm">
+                                                                        <input type="checkbox" value="s" id="02" name="Select" disabled ng-checked="(rowTwelveAnsData.right!=='') ? true : false "><em></em> Right
+                                                                    </label>
+                                                                </div>
+                                                            </div>
+                                                        </div>  
+                                                    </td>                                    
+                                                    <td ng-show="(rowTwelveAnsData.option!=='' && rowTwelveAnsData.option=='yes') ? true : false ">
+                                                        <p ng-if="rowTwelveAnsData.date">{{rowTwelveAnsData.date| listdatefilter}}</p>
+                                                        <p ng-if="!rowTwelveAnsData.date">-</p>
+                                                    </td>
+                                                    <td ng-show="(rowTwelveAnsData.option!=='' && rowTwelveAnsData.option=='yes') ? true : false ">
+                                                        <p>{{(rowTwelveAnsData.comment) ? rowTwelveAnsData.comment:'-'}}</p>
+                                                    </td>
+                                                </tr> 
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end 12th -->
+                        <div class="thirteenrow border-bottom"  ng-if="questionnaireAns.questionRowThirteen.length">
+                            <div ng-repeat="(rowThirteenIndex, rowThirteenData)  in questionnaireAns.questionRowThirteen"  ng-if="rowThirteenData.question.id === 16">                            
+                                <div class="innerbox">
+                                    <p class="innerheading">Other generic questions regarding pain in legs:-</p>
+                                    <div class="table-responsive">  
+                                        <table class="table">
+                                            <thead>
+                                            <th width="5%" class="text-nowrap">Sr. no</th>
+                                            <th width="30%">Question</th>
+                                            <th width="14%"></th>                           
+                                            <th width="35%"></th>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat="(rowThirteenAnsIndex, rowThirteenAnsData)  in rowThirteenData.answer">
+                                                    <td>{{rowThirteenAnsIndex + 1}}.</td>
+                                                    <td>{{rowThirteenAnsData.label}}</td>
+                                                    <td>
+                                                        <div class="commoncheck-wrap">
+                                                            <div class="common-chk">
+                                                                <input type="radio" name="question-Thirteen-opt1_{{rowThirteenAnsIndex}}" id="question-Thirteen-opt1_{{rowThirteenAnsIndex}}" value="yes" disabled ng-checked="(rowThirteenAnsData.option!=='' && rowThirteenAnsData.option=='yes') ? true : false "> <label for="question-Thirteen-opt1_{{rowThirteenAnsIndex}}">YES</label>
+                                                            </div>
+                                                            <div class="common-chk">
+                                                                <input type="radio" name="question-Thirteen-opt1_{{rowThirteenAnsIndex}}" id="question-Thirteen-opt2_{{rowThirteenAnsIndex}}"  value="no" disabled ng-checked="(rowThirteenAnsData.option!=='' && rowThirteenAnsData.option=='no') ? true : false "> <label for="question-Thirteen-opt2_{{rowThirteenAnsIndex}}">NO</label>
+                                                            </div>
+                                                        </div>                                        
+                                                    </td>
+                                                    <td>
+                                                        <div class="input-group inputnew" ng-if="rowThirteenAnsData.option == 'yes' && rowThirteenAnsData.comment !== ''">
+                                                            <span class="input-group-addon" ng-if="rowThirteenAnsIndex == 0">Who?</span>
+                                                            <span class="input-group-addon" ng-if="rowThirteenAnsIndex == 3 || rowThirteenAnsIndex == 5">How long?</span>
+                                                            <span class="input-group-addon" ng-if="rowThirteenAnsIndex == 4">How often?</span>
+                                                            <p>{{(rowThirteenAnsData.comment) ? rowThirteenAnsData.comment : ''}}</p>
+                                                        </div>
+                                                    </td>
+                                                </tr>  
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="secondrow" ng-if="questionnaireAns.questionRowFourteen.length">      
+                            <div class="innerbox">
+                                <p class="innerheading">What is the pain level in your legs?</p>
+                                <div ng-repeat="(rowFourteenIndex, rowFourteenData)  in questionnaireAns.questionRowFourteen"  ng-if="rowFourteenData.question.id === 17">
+
+                                    <div class="one">    
+                                        <div class="yesno_choose">
+                                            <label ></label>
+                                            <div class="commoncheck-wrap">
+                                                <div class="common-chk">
+                                                    <input type="radio" id="pain_lavel0" value="0" name="pain_lavel" ng-checked="(rowFourteenData.answer.pain_level==0) ? true : false " disabled> <label for="pain_lavel1">0 - No Pain</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" id="pain_lavel1" value="1" name="pain_lavel" ng-checked="(rowFourteenData.answer.pain_level==1) ? true : false " disabled> <label for="pain_lavel2" >1</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" id="pain_lavel2" value="2" name="pain_lavel" ng-checked="(rowFourteenData.answer.pain_level==2) ? true : false " disabled> <label for="pain_lavel2">2</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" id="pain_lavel3" value="3" name="pain_lavel" ng-checked="(rowFourteenData.answer.pain_level==3) ? true : false " disabled> <label for="pain_lavel3" >3</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" id="pain_lavel4" value="4" name="pain_lavel" ng-checked="(rowFourteenData.answer.pain_level==4) ? true : false " disabled> <label for="pain_lavel4">4</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" id="pain_lavel5" value="5" name="pain_lavel" ng-checked="(rowFourteenData.answer.pain_level==5) ? true : false " disabled> <label for="pain_lavel5" >5 - Moderate Pain</label>
+
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" id="pain_lavel6" value="6" name="pain_lavel" ng-checked="(rowFourteenData.answer.pain_level==6) ? true : false " disabled> <label for="pain_lavel6">6</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" id="pain_lavel7" value="7" name="pain_lavel" ng-checked="(rowFourteenData.answer.pain_level==7) ? true : false " disabled> <label for="pain_lavel7" >7</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" id="pain_lavel8" value="8" name="pain_lavel" ng-checked="(rowFourteenData.answer.pain_level==8) ? true : false " disabled> <label for="pain_lavel8">8</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" id="pain_lavel9" value="9" name="pain_lavel" ng-checked="(rowFourteenData.answer.pain_level==9) ? true : false " disabled> <label for="pain_lavel9" >9</label>
+                                                </div>
+                                                <div class="common-chk">
+                                                    <input type="radio" id="pain_lavel10" value="10" name="pain_lavel" ng-checked="(rowFourteenData.answer.pain_level==10) ? true : false " disabled> <label for="pain_lavel10" >10 - Worst Pain</label>
+
+                                                </div>
+                                            </div>
+                                        </div>                         
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>                             
+            </div>
+            <div role="tabpanel" class="tab-pane patientportal-tab" id="patientportal">
+                <div class="patientportal-view"></div>
+            </div>
+            <div role="tabpanel" class="tab-pane fileupload-tab" id="fileupload">
+                <div ng-controller="PatientProfileController">
+                    <!-- <div id="drop_zone" ng-show="false"></div> -->
+                    <div class="file-upload file-upload-section text-center">
+                        <label> {{'UPLOAD_ONLY'|translate}}</label>
+                        <div id="drop_zone">
+                            <div class="overlay text-center" ng-show="uploadFileLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                            <span class="drag-text">{{'DRAG_FILE_HERE'|translate}} <strong>{{'BROWSE'|translate}}</strong> {{'FOR_A_FILE_TO_UPLOAD'|translate}} <em class="fa fa-cloud-upload color-blue"></em></span>  <input type="file" id ="browseFile" onchange="angular.element(this).scope().uploadPatientFile(this, 'browse')" ng-model="patientFile" name="Browse" onClick="this.value = null">
+
+                            <output id="list"></output>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive common_table">
+                        <table class="table table-bordered" ts-wrapper>
+                            <thead>
+                                <tr>
+                                    <!--                                    <th>Sr.No</th>-->
+                                    <th class="text-left"><div class="thdiv sortby" ts-criteria="original_name|lowercase" ts-default> {{'UPLOADED_FILE'|translate}}</div></th>
+                            <th><div class="thdiv sortby" ts-criteria="filetype|lowercase">{{'FILE_TYPE'|translate}}</div></th>
+                            <th><div class="thdiv" ts-criteria="created_at">{{'DATE'|translate}}</div></th>
+                            <th><div class="thdiv">{{'ACTION'|translate}}</div></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-show="listLoader"><td colspan="5"><div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div></td></tr>
+                                <tr ng-repeat="(index, fileData) in patientFiles"  ts-repeat>
+                                    <!--                                    <td>{{(index < 9) ? '0' + (index + 1) : index + 1}}</td>-->
+                                    <td ng-if="fileData.filetype === 'IMAGE'"> 
+                                        <div class="image">
+                                            <img class="image-file" src="{{fileData.file_path}}" alt="file-icon" />{{(fileData.original_name) ? fileData.original_name : fileData.filename}}
+                                        </div>
+                                    </td>
+                                    <td ng-if="fileData.filetype === 'TEXT'"> 
+                                        <div class="image">
+                                            <img src="assets/images/txt.png" alt="text-icon" />{{(fileData.original_name) ? fileData.original_name : fileData.filename}}
+                                        </div>
+                                    </td>
+                                    <td ng-if="fileData.filetype === 'DOC'"> 
+                                        <div class="image">
+                                            <img src="assets/images/doc.png" alt="doc-icon" />{{(fileData.original_name) ? fileData.original_name : fileData.filename}}
+                                        </div>
+                                    </td>
+                                    <td ng-if="fileData.filetype === 'PDF'"> 
+                                        <div class="image">
+                                            <img src="assets/images/pdf01.png" alt="pdf-icon" />{{(fileData.original_name) ? fileData.original_name : fileData.filename}}
+                                        </div>
+                                    </td>
+                                    <td>{{fileData.filetype}} </td>
+                                    <td> {{fileData.created_at| listdatetimefilter}}</td>
+                                    <td>
+                                        <ul class="list-inline">
+                                            <li><a href="javascript:void(0);" ng-click="download(fileData)" download="{{fileData.file_path}}"> <em class="fa fa-cloud-download"></em> </a></li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr ng-show="noRecordFound"><td colspan="5"> <div class="alert alert-danger text-center mb-0" translate='NO_FILE_FOUND'>No File Found !</div></td></tr> 
+                            </tbody>
+                        </table>
+                    </div>
+                    <nav class="com_pagination clearfix" ng-if="pagination.pageCount > 1">
+                        <div class="pull-left count">
+                            {{'PAGE'|translate}} {{currentPage}} - {{pagination.pageCount}} 
+                        </div>
+                        <div class="pull-right" >
+                            <ul uib-pagination total-items="pagination.totalItems" ng-model="currentPage" ng-click="getFiles(currentPage)" max-size="pagination.maxSize"  boundary-links="true" num-pages="pagination.numPerPage"></ul>
+                        </div>
+                    </nav>
+                </div>
+            </div>        
+            <div role="tabpanel" class="tab-pane radiology-tab" id="DoctorRadiology" style="height: 700px;">
+                <div class="radiology-view" style="height: 100%;"><div class="text-center mb-10" ng-show="listLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div><iframe title="radiology" style="width: 100%;height: 100%;border: none;" ng-src="{{radiologyUrl}}"></iframe></div>
+            </div>
+            <div role="tabpanel" ng-if="userRole == 'scheduler' || userRole == 'doctor'"  class="tab-pane preferredpharmacy-tab" id="preferredpharmacy" ng-controller="PreferredPharmacyController">
+                <div class="innerbox">
+                    <div class="head">                        
+                        <div class="searchbox">
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="{{'TYPE_ADDRESS_OR_ZIPCODE'| translate}}" data-ng-model="searchPKey" ng-keypress="($event.which === 13) ? getPreferredPharmacy() : 0">
+                                <span class="input-group-btn">
+                                    <button class="btn btn-info" type="button" ng-click="getPreferredPharmacy()"><span aria-hidden="true" class="glyphicon glyphicon-search"></span></button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="btn-toolbar" ng-if="userRole == 'scheduler'">
+                            <div class="btn-group">
+                                <button type="submit" ng-disabled="listPLoader" class="btn btn-success text-capitalize" ng-click="openAddPharmacyForm()">{{'ADD_PHARMACY'| translate}} </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive front-table">
+                        <table class="table table-bordered mb-0" ts-wrapper>
+                            <thead>
+                                <tr>
+                                    <th class="text-left">
+                            <div class="thdiv text-capitalize">{{'PHARMACY_NAME'| translate}}</div>
+                            </th>
+                            <th class="text-left">
+                            <div class="thdiv text-capitalize">{{'ADDRESS'| translate}}</div>
+                            </th>
+                            <th class="text-left">
+                            <div class="thdiv text-capitalize" >{{'PHONE_NO'| translate}}</div>
+                            </th>                                    
+                            <th class="text-center" ng-if="userRole == 'scheduler'">
+                            <div class="thdiv text-capitalize" >{{'ACTION'| translate}}</div>
+                            </th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-show="listPLoader">
+                                    <td colspan="4">
+                                        <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                                    </td>
+                                </tr>
+                                <tr ng-repeat="pharmacy in patientPharmacyList">
+                                    <td>
+                                        {{pharmacy.pharmacy_details.name}}
+                                    </td>
+                                    <td>
+                                        {{pharmacy.pharmacy_details.address.address1}} {{pharmacy.pharmacy_details.address.city}}, {{pharmacy.pharmacy_details.address.state}}, {{pharmacy.pharmacy_details.address.country}} ({{pharmacy.pharmacy_details.address.zip}})
+                                    </td>
+                                    <td>
+                                        {{pharmacy.pharmacy_details.phoneNumber}}
+                                    </td>                                    
+                                    <td class="text-center" ng-if="userRole == 'scheduler'">
+                                        <ul class="list-inline">
+                                            <li><a href="javascript:void(0);" ng-click="removePharmacy(pharmacy.pharmacy_id)"><img src="assets/images/icon-remove.png" alt="icon-remove" /></a></li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+
+                                <tr ng-show="noPRecordFound">
+                                    <td colspan="4">
+                                        <div class="alert alert-danger text-center mb-0"> {{'NO_PHARMACY_FOUND'| translate}}</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <nav class="com_pagination clearfix" ng-if="pPagination.pageCount > 1">
+                        <div class="pull-left count">
+                            {{'PAGE'|translate}} {{currentPage}} - {{pPagination.pageCount}}
+                        </div>
+                        <div class="pull-right">
+                            <ul uib-pagination total-items="pPagination.totalItems" ng-model="currentPPage" ng-click="getPreferredPharmacy(currentPPage)" max-size="pPagination.maxSize" boundary-links="true" num-pages="pPagination.numPerPage" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                        </div>
+                    </nav>
+                </div>
+
+                <div class="modal fade" id="addPharmacyModal" data-backdrop="static" data-keyboard="false">
+                    <div class="modal-dialog common-modal add-pharmacy-modal">
+                        <div class="modal-content">
+                            <div class="modal-header modal-header-sm">
+                                <button type="button" class="close" ng-click="closeAddPmodal()" aria-label="Close"><img class="img-resoonsive" src="assets/images/icon-cross.png" alt="icon-cross" /></button>
+                                <h4 class="modal-title text-capitalize">{{'ADD_PHARMACY'| translate}}</h4>               
+                            </div>
+                            <div class="modal-body">
+                                <!-- <div class="form-group">
+                                    <div class="radio m-0">
+                                        <div class="radio-inline">
+                                            <label class="i-checks mb-0">
+                                                <input type="radio" name="pharmacy" value="nearby" id="role01" checked><em></em> <span>Nearby Pharmacies</span> 
+                                            </label>
+                                        </div>
+                                        <div class="radio-inline">
+                                            <label class="i-checks mb-0">
+                                                <input type="radio" name="pharmacy" value="all" id="role02"><em></em> <span> All Pharmacies</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div> -->
+                                <div class="form-group clearfix">
+                                    <div class="input-group input-group-lg">
+                                        <input type="text" class="form-control no-radius" placeholder="{{'TYPE_ADDRESS_OR_ZIPCODE'| translate}}" data-ng-model="searchPpKey" ng-keypress="($event.which === 13) ? getPharmacy() : 0">
+                                        <span class="input-group-btn">
+                                            <button class="btn no-radius" type="button" ng-click="getPharmacy()"><em class="fa fa-map-marker"></em></button>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div id="CntHeight">
+                                    <div class="innerdiv">
+                                        <div class="transparent_loader color-fff" ng-if="addPpLoader || removePpLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                                        <div class="table-responsive front-table">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="file"><div class="thdiv text-capitalize">{{'PHARMACY_NAME'| translate}} </div></th>
+                                                <th class="file address"><div class="thdiv text-capitalize">{{'ADDRESS'| translate}}</div></th>
+                                                <th class="text-center"><div class="thdiv text-capitalize">{{'ACTION'| translate}}</div></th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr ng-show="listPpLoader">
+                                                        <td colspan="3">
+                                                            <div class="text-center"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+                                                        </td>
+                                                    </tr>                            
+                                                    <tr ng-repeat="pharmacy in pharmacyList" id="add-phr-tr-{{pharmacy.id}}">
+                                                        <td>{{pharmacy.name}}</td>
+                                                        <td>
+                                                            {{pharmacy.address.address1}} {{pharmacy.address.city}}, {{pharmacy.address.state}}, {{pharmacy.address.country}} ({{pharmacy.address.zip}})
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <button ng-if="!pharmacy.is_added" class="btn btn-success btn-sm add-phr-btn" id="add-phr-btn-{{pharmacy.id}}" ng-click="addPharmacy(pharmacy.id, this)" ng-disabled="addPpLoader"><span class="ti-plus"></span> </button>
+
+                                                            <button ng-if="pharmacy.is_added" class="btn btn-info btn-sm add-phr-btn" id="add-phr-btn-{{pharmacy.id}}" ng-click="removePharmacy(pharmacy.id)" ng-disabled="addPpLoader"><span class="ti-minus"></span> </button>
+
+                                                        </td>
+                                                    </tr>
+                                                    <tr ng-show="noPpRecordFound"><td colspan="3"> <div class="alert alert-danger text-center mb-0" > {{'NO_PHARMACY_FOUND'| translate}}</div></td></tr> 
+                                                </tbody>
+                                            </table>         
+                                        </div>                                    
+                                    </div>
+                                    <nav class="com_pagination clearfix" ng-if="pPpagination.pageCount > 1">
+                                        <div class="pull-left count">
+                                            {{'PAGE'|translate}} {{currentPpPage}} - {{pPpagination.pageCount}}
+                                        </div>
+                                        <div class="pull-right">
+                                            <ul uib-pagination total-items="pPpagination.totalItems" ng-model="currentPpPage" ng-click="getPharmacy(currentPpPage)" max-size="pPpagination.maxSize" boundary-links="true" num-pages="pPpagination.numPerPage" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                                        </div>
+                                    </nav>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>  
+        </div>
+</main>

@@ -1,0 +1,46 @@
+<main class="main-content create_profile_page">
+    <div class="text-center mb-10" ng-show="ssoLoader"><em class="fa fa-spinner fa-2x fa-spin"></em></div>
+    <div class="container-fluid" >
+        <form name="form" novalidate> 
+            <div class="panel panel-default">
+                <div class="panel-heading"><h3>{{'SSO_DETAILS'|translate}} </h3></div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-lg-6 col-sm-6">
+                            <div class="form-group">
+                                <label >{{'KEY'|translate}} <span class="red" ng-if="payment_gatway == 'stripe'">* </span></label>
+                                <span style="background-color: yellow" ng-if="clinicSsoKeys.id">
+                                    {{clinicSsoKeys.key}}
+                                </span>
+                                <div ng-if="!ssoLoader && !clinicSsoKeys.id">
+                                    <input type="text" placeholder="Enter a Key" ng-model="ssoForm.key" name="key" class="form-control" required translate-attr="{placeholder: 'ENTER_A_KEY'}" minlength="6" maxlength="32" ng-pattern="/.{6,32}/" >
+                                    <div ng-show="form.$submitted || form.key.$touched">
+                                        <span class="text-danger" ng-show="form.key.$error.required" translate="">
+                                            {{'KEY_IS_REQUIRED'| translate}}
+                                        </span>
+                                        <span class="text-danger" ng-show="form.key.$error.pattern && !form.key.$error.required" >
+                                            {{'CHARACTOR_LENTH_CAN_BE_6_TO_32'| translate}}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-sm-6" ng-if="clinicSsoKeys.id">
+                            <div class="form-group" >
+                                <label >{{'SECRET'|translate}} <span class="red" ng-if="payment_gatway == 'stripe'">* </span></label>
+                                <span style="background-color: yellow" >
+                                    {{clinicSsoKeys.secret}}                 
+                                </span>
+                            </div>
+                        </div>            
+                    </div>
+                </div>
+            </div>
+            <div class="step-button btn-toolbar">
+                <div class="btn-group">
+                    <button ng-if="!ssoLoader && !clinicSsoKeys.id" type="submit" ng-click="saveSsoKeys()" class="btn  btn-success" ng-disabled="false">{{'SAVE'|translate}} <em class="fa fa-spinner fa-1 fa-spin" ng-show="btnSaveSso"></em></button>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>

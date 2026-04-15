@@ -1,0 +1,504 @@
+&.step-second{
+    padding:0px;
+    .text-danger{
+        font-size:14px;
+    }
+    .firstrow{
+        .subheading{
+            padding:15px 20px;border-bottom:1px solid $border-color;
+            h2{
+                color:#666666;font-size: 22px;margin:0px;
+            }
+        }
+        .innerbox{
+            padding:15px 20px;
+            .col{
+                @include make-sm-column(4);@include make-lg-column(3);
+                .form-group{
+                    label{
+                        font-size:15px;color:#393939;
+                    }
+                    .form-control{
+                        height:36px;
+                        .btn-ttc{
+                            height:36px;
+                        }
+                    }
+                    .input-group{                                       
+                        .btn{
+                            height:36px;line-height:18px;padding:0 10px;    
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .secondrow{
+        .subheading{
+            padding:15px 20px;border-bottom:1px solid $border-color;border-top:1px solid $border-color;
+            h2{
+                color:#393939;font-size:18px;font-weight:bold;margin:0px;
+            }
+        }
+        .innerbox{
+            padding:15px 20px;
+            .innerheading{
+                font-size:15px;font-weight:bold;color:#393939;margin-bottom:15px;
+            }
+            .one{
+                margin-top:20px;
+                .new_custom_checkbox{
+                    label{
+                        font-size: 12px;color:#666666;
+                    }
+                }
+            }
+            .two{                                
+                .new_custom_checkbox{
+                    .col-f{
+                        @include make-sm-column(4);@include make-md-column(3);
+                        .form-group{
+                            .checkbox{
+                                margin-bottom:3px; 
+                                label{
+                                    font-size: 12px;color:#666666;
+                                }
+                            }
+                            .form-control{
+                                height:36px;
+                                .btn-ttc{
+                                    height:36px;
+                                }
+                            }
+                            .input-group{                                               
+                                .btn{
+                                    height:36px;line-height:18px;padding:0 10px;    
+                                }
+                            }
+                        }
+                    }                                    
+                }
+            }
+
+        }
+    }
+    .thirdrow{
+        border-bottom:1px solid $border-color;border-top:1px solid $border-color;
+        .innerbox{
+            padding:15px 20px;
+            .innerheading{
+                font-size:15px;font-weight:bold;color:#393939;margin-bottom:15px;
+            }
+            .form-control{
+                height:36px;
+                .btn-ttc{
+                    height:36px;
+                }
+            }
+        }
+    }
+    .fourthrow{
+        border-bottom:1px solid $border-color;
+        .innerbox{
+            padding:15px 20px;
+            .innerheading{
+                font-size:15px;font-weight:bold;color:#393939;margin-bottom:15px;
+            }
+            .table-responsive{
+                .table{
+                    thead{
+                        th{
+                            border:none;color: #666666;font-size: 12px;
+                        }
+                    }
+                    tbody{
+                        td{
+                            border:none; 
+                        }
+                    }
+                }
+                @media(min-width:1200px){
+                    overflow:visible;
+                }
+            }
+            .form-control{
+                height:36px;
+                .btn-ttc{
+                    height:36px;
+                }
+            }
+        }
+    }
+    .fifthrow{
+        border-bottom:1px solid $border-color;
+        .innerbox{
+            padding:15px 20px;
+            .innerheading{
+                font-size:15px;color:#393939;margin-bottom:15px;
+            }
+            .table-responsive{
+                .table{
+                    thead{
+                        th{
+                            border:none;color: #666666;font-size: 12px;
+                        }
+                    }
+                    tbody{
+                        td{
+                            border:none; 
+                        }
+                    }
+                }
+                @media(min-width:1200px){
+                    overflow:visible;
+                }
+            }
+            .form-control{
+                height:36px;
+                .btn-ttc{
+                    height:36px;
+                }
+            }
+            label{
+                color:#666666;font-size:12px;font-size:13px;
+            } 
+            .commoncheck-wrap {
+                display:inline-block; width:180px; vertical-align: middle; margin-left:10px;
+                .common-chk{
+                    display: block; width: 50%; float:left; margin-left: -1px;     
+                    input[type=radio] {display: none;}
+                    label{
+                        border:solid 1px $border-color; width:100%; padding:8px 12px; background:#FFF; color:#666666;font-size: 11px;text-align: center; cursor:pointer;
+                        &:before { content:"";display: inline-block; position:  absolute;left: 0; background-color:#FFF;}                 
+                    }
+                    input[type=radio]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;}                
+                    input[type=checkbox] {display: none;}                
+                    input[type=checkbox]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;} 
+                }
+            }
+        }
+    }
+    .sixthrow{
+        border-bottom:1px solid $border-color;
+        .innerbox{
+            padding:15px 20px;
+            .innerheading{
+                font-size:15px;font-weight:bold;color:#393939;margin-bottom:15px;
+            }
+            .table-responsive{
+                .table{
+                    thead{
+                        th{
+                            border:none;color: #666666;font-size: 12px;
+                        }
+                    }
+                    tbody{
+                        td{
+                            border:none; 
+                        }
+                    }
+                }
+            }
+            .form-control{
+                height:36px;
+                .btn-ttc{
+                    height:36px;
+                }
+            }
+        }
+    }
+    .seventhrow{
+        border-bottom:1px solid $border-color;
+        .innerbox{
+            padding:15px 20px;
+            .innerheading{
+                font-size:15px;font-weight:bold;color:#393939;margin-bottom:15px;
+            }
+            .table-responsive{
+                .table{
+                    thead{
+                        th{
+                            border:none;color: #666666;font-size: 12px;
+                        }
+                    }
+                    tbody{
+                        td{
+                            border:none; 
+                        }
+                    }
+                }
+            }
+            .form-control{
+                height:36px;
+                .btn-ttc{
+                    height:36px;
+                }
+            }
+        }
+    }
+    .eightrow{
+        border-bottom:1px solid $border-color;
+        .innerbox{
+            .subheading{
+                padding:15px 20px;
+                h2{
+                    color:#393939;font-size:20px;margin-top:0px;margin-bottom:5px;
+                }
+                .innerheading{
+                    font-size:16px;color:#666666;margin-bottom:15px;margin-bottom:0px;
+                }
+            }
+            .common-boxes{
+                border-top:1px solid $border-color;
+                padding:15px 20px;
+                .innerheading{
+                    font-size:14px;font-weight:bold;color:#393939;margin-bottom:15px;
+                }
+                .form-control{
+                    height:36px;
+                }
+                .new_custom_checkbox{
+                    label{
+                        font-size: 12px;
+                    }
+                    &.alcohol-box{
+                        .yesno_choose{
+                            margin-bottom:15px;
+                            label{
+                                color:#666666;font-size:12px;font-size:13px;
+                            }
+                        }
+                        .col{
+                            margin-right: 10px;width:190px;display:inline-block;vertical-align:top;
+                            label{
+                                color:#666666;font-size:12px; font-size:13px;
+                            }
+                        }
+                    }
+                }
+                .col-age{
+                    @include make-sm-column(2);
+                    label{
+                        color:#666666;font-size:12px;font-size:13px;
+                    }
+                }
+                .col-health{
+                    @include make-sm-column(10);
+                    label{
+                        color:#666666;font-size:12px;font-size:13px;
+                    }
+                } 
+                .table-responsive{
+                    .table{
+                        thead{
+                            th{
+                                border:none;color: #666666;font-size:12px;
+                            }
+                        }
+                        tbody{
+                            td{
+                                border:none; 
+                            }
+                        }
+                    }
+                }
+                &.exercise{
+                    .yesno_choose{
+                        margin-bottom:15px;
+                        label{
+                            color:#393939;font-size:12px;font-size:13px;
+                        }
+                    }
+                }
+                &.sibling{
+                    .commoncheck-wrap{
+                        margin-left:0px;
+                    }
+                }
+
+                .commoncheck-wrap {
+                    display:inline-block; width:180px; vertical-align: middle; margin-left:10px;
+                    .common-chk{
+                        display: block; width: 50%; float:left; margin-left: -1px;     
+                        input[type=radio] {display: none;}
+                        label{
+                            border:solid 1px $border-color; width:100%; padding:8px 12px; background:#FFF; color:#666666;font-size: 11px;text-align: center; cursor:pointer;
+                            &:before { content:"";display: inline-block; position:  absolute;left: 0; background-color:#FFF;}                 
+                        }
+                        input[type=radio]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;}                
+                        input[type=checkbox] {display: none;}                
+                        input[type=checkbox]:checked + label{ background:#E9E9E9;  border: solid 1px $border-color; color:#666666;} 
+                    }
+                }
+            } 
+        }
+    }
+
+
+    .ninthrow{
+        .subheading{
+            padding:15px 20px;border-bottom:1px solid $border-color;
+            h2{
+                color:#393939;font-size:20px;font-weight:bold;margin-top:0px;margin-bottom:5px;
+            }
+            .innerheading{
+                font-size:16px;font-weight:bold;color:#666666;margin-bottom:15px;margin-bottom:0px;
+            }
+        }
+        .innerbox{
+            padding:15px 20px;
+            .innerheading{
+                font-size:16px;color:#393939;margin-bottom:15px;
+            }
+            .col-f{
+                @include make-sm-column(4);
+                .form-group{
+                    .checkbox{
+                        margin-bottom:3px; 
+                        label{
+                            font-size: 12px;color:#666666;
+                        }
+                    }
+                    .form-control{
+                        height:36px;
+                        .btn-ttc{
+                            height:36px;
+                        }
+                    }                                            
+                }
+            }
+        }
+    }
+    @import "../../../patient/component/book-an-appointment-steps/thirdstep/_tenthrow.scss";
+    @import "../../../patient/component/book-an-appointment-steps/thirdstep/_eleventhrow.scss";
+    @import "../../../patient/component/book-an-appointment-steps/thirdstep/_twelvethrow.scss";
+    @import "../../../patient/component/book-an-appointment-steps/thirdstep/_thirteenrow.scss";
+    @media(min-width:$screen-sm-min)and(max-width:$screen-sm-max){
+        .firstrow .innerbox .col .form-group label{
+            font-size: 14px;
+        }
+        .ninthrow{
+            .subheading{
+                h2{
+                    font-size: 16px;line-height:24px;
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .firstrow{
+            .subheading{
+                padding:15px;
+                h2{
+                    font-size: 16px;
+                }
+            }
+            .innerbox{
+                padding:15px 15px 0;  
+                .col .form-group label{
+                    font-size: 14px;
+                }
+            } 
+        }
+        .secondrow{
+            .subheading{
+                padding:15px;
+                h2{
+                    font-size:15px;
+                }
+            }
+            .innerbox{
+                padding:15px 15px;
+                .innerheading{
+                    font-size:14px;
+                }
+                .one{
+                    margin-top:10px;
+                    .new_custom_checkbox{
+                        .checkbox-inline+.checkbox-inline{
+                            margin-left:0px;margin-right:10px
+                        }
+                    }
+                }
+            }
+        }
+        .thirdrow{
+            .innerbox{
+                padding:15px;
+                .innerheading{
+                    font-size:14px;
+                }
+            }
+        }
+        .fourthrow {
+            .innerbox{
+                padding:15px;
+            }
+        }
+        .fifthrow {
+            .innerbox{
+                padding:15px;
+                .commoncheck-wrap{
+                    margin-left:0px;
+                }
+            } 
+        }
+        .sixthrow{
+            .innerbox{
+                padding:15px;
+            }
+        }
+        .seventhrow{
+            .innerbox{
+                padding:15px;
+            }
+        }
+        .eightrow{
+            .innerbox{                                
+                .subheading{
+                    padding:15px;
+                    h2{
+                        font-size:15px;line-height:21px;
+                    }
+                    .innerheading{
+                        font-size:13px;
+                    }
+                }
+                .common-boxes{
+                    padding:15px;
+                    &.exercise{
+                        .yesno_choose{
+                            margin-bottom:0px;
+                        }
+                    }
+                    .new_custom_checkbox{
+                        .checkbox-inline+.checkbox-inline{
+                            margin-left:0px;
+                        }
+                    }
+                    &.alcohol-box{
+                        .yesno_choose{
+                            .commoncheck-wrap{
+                                margin-left:0px;width:100%;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .ninthrow{
+            .subheading{
+                padding:15px;
+                h2{
+                    font-size:14px;line-height:24px;
+                }
+            }
+            .innerbox{
+                padding:15px;
+                .innerheading{
+                    font-size:14px;
+                }
+            }
+        }
+    }
+}

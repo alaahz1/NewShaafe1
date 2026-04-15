@@ -1,0 +1,72 @@
+.signup{
+    padding-bottom:30px;
+    @media(min-width:1200px) and (max-width:1400px){
+        .container{
+            max-width:1000px;
+        }
+    }
+    .sign-upcontent{
+        &.doctorSignup{
+            .form-group{
+                .input-group{
+                    .input-group-btn{
+                        .btn{
+                            border-radius: 5px 0 0 5px;
+                        }
+                    }
+                    .input-group{
+                        .input-group-btn{
+                            .btn{
+                                border-radius:0;
+                            }
+                        }
+                    }
+                }
+                .check-wrap{ display: flex;
+                    .common-chk{
+                        &:first-child{
+                            label{
+                                border-radius: 0 5px 5px 0;
+                            }
+                        }
+                        &:last-child{
+                            label{
+                                border-radius: 5px 0 0 5px;
+                            }
+                        }
+                    }
+                }
+            }
+            .input-group{
+                .bootstrap-select{
+                    .btn{border-radius:0 5px 5px 0 !important;}
+                }
+                .form-control{border-radius:5px 0 0 5px;
+                     &.datePicker{border-radius:0 5px 5px 0;}
+                }
+            }
+            .moreField{
+                .tags {
+                    padding-left:30px;padding-right: 0;
+                    a{ left: 0;right: auto;}
+                }
+            }
+        }
+    }
+    .signupRow{
+        @media(min-width:$screen-xs-max){
+            .row{@include flexbox();}
+        }
+    }
+
+    .lastRow{display:flex;
+        .remember{order: 1;}
+        .forgot-link{order:2; text-align: left;}
+        @media(max-width:$screen-xs-max){
+            .remember{padding-left: 0; padding-right: 15px;}
+            .forgot-link{padding-right: 0; padding-left: 15px;}
+        }
+    }
+    .infotooltip{left: 0; right: auto;}
+}
+

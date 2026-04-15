@@ -1,0 +1,195 @@
+.faqPage{
+    .head{@include flexbox(); @include flex-direction(row); justify-content: space-between; align-items:center; margin-bottom: 20px;
+    h3{margin: 0;}
+    }
+    &__wrapper{background:$color-white; padding: 20px;
+        .accordion{
+            .card{
+                @include box-shadow(0,0,10px,rgba(#000,0.06));background-color:#fff;margin-bottom:20px;border:none;
+                .card-header{
+                    background-color:#fff;border:0;box-shadow: 0 6px 15px rgba(0,0,0,0.05);padding:15px 30px;
+                    @include flexbox(); justify-content:space-between;align-items:center;
+                    h2{margin: 0;}
+                    button{
+                        color:#000;padding:0 !important;padding-right: 50px;border:0;border-radius:0;position: relative;
+                        width: 100%;text-align: left;border-bottom:1px solid transparent;white-space:normal;font-family: font(md);font-size: 16px;
+                        padding-left: 25px !important;@include transition (all, 0.3s);text-transform: inherit;
+                        &:hover{color: color(600);text-decoration: none;}
+                        &:focus{text-decoration: none;}
+                        .indicator{
+                            width:14px;height:14px;position: absolute;left: 0;top:50%;right:30px;border: none;
+                            &:after,&:before{
+                                content:'';display: block;position: absolute;background-color:#ababab;transition:all 0.5s;
+                            }
+                            &:after{
+                                width:100%;height:2px;
+                            }
+                            &:before{
+                                width:2px;height:100%;top: -6px;left: 6px;transform: rotate(0deg);
+                            }
+                        }
+                        &[aria-expanded="true"]{
+                            color: $color-green;
+                            .indicator{
+                                &:before{transform: rotate(-90deg);}
+                            }
+                        }
+                    }
+                    .action-btn{
+                        ul{
+                            margin-left: 20px;
+                            li{
+                                &:not(:last-child){
+                                    margin-right: 15px;
+                                }
+                                a{
+                                    color: #7E8794;font-size: 14px;
+                                    &:hover{
+                                        color: color(550);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    @media (max-width:1660px){
+                        padding: 15px;
+                    }
+                }
+
+                .card-body{
+                    padding:30px;
+                    .special-points{
+                        
+                        ul{
+                            margin-bottom: 0;
+                            li{
+                                &:not(:last-child){
+                                    margin-bottom: 10px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            &--arabic{
+                .card{
+                    .card-header{
+                        button{
+                            padding-left: 50px !important;padding-right: 25px !important;
+                            .indicator{
+                               right: 0; left: auto;
+                            }
+                        }
+                        .action-btn{
+                            ul{
+                                margin-right: 20px; margin-left: 0; padding: 0;
+                            }
+                        }
+                    }
+
+                }  
+            }
+            @media(max-width:1440px){
+                .card{
+                    .card-header{
+                        padding: 10px 15px;
+                    }
+                    .card-body{padding: 15px;}
+                }
+            }
+            @media(max-width:$screen-md-max) {
+                .card{
+                    margin-bottom:25px;
+                    .card-header{
+                     button{
+                         padding:12px 20px;padding-right:40px;
+                         .indicator{
+                            width:12px;height:12px;right:20px;
+                            &:before{left:5px;top:-5px;}
+                         }
+                     }
+                    }
+                    .card-body{
+                        padding:20px 15px;
+                        .special-points{
+                            ul{
+                                li{
+                                    padding:12px 0;
+                                }
+                            }
+                        } 
+                    }
+                    &--arabic{
+                        .card{
+                            .card-header{
+                                button{
+                                    padding-left: 40px !important;padding-right: 20px !important;
+                                }
+                            }
+                        }  
+                    }
+                }
+            }
+            @media(max-width:$screen-xs-max){
+                .card{
+                    margin-bottom:15px;
+                    .card-header{
+                     button{
+                         padding:10px 15px;padding-right:25px;font-size: 14px;
+                         &:before{height:3px;width:30px;}
+                         .indicator{
+                             width:10px;height:10px;right:15px;
+                             &:before{left:4px;top:-4px;}
+                         }
+                     }
+                    }
+                    .card-body{
+                        .special-points{
+                            ul{
+                                li{
+                                    padding:10px 0;
+                                }
+                            }
+                        } 
+                    }
+                }
+                &--arabic{
+                    .card{
+                        .card-header{
+                            button{
+                                padding-right: 25px !important;padding-left: 15px !important; text-align: right;
+                                .indicator{
+                                    left:auto; right: 0;
+                                 }
+                            }
+                            .action-btn{ margin: 0 !important; padding: 0 !important;
+                                ul{
+                                    margin-right:0;
+                                }
+                            }
+                        }
+
+                    }  
+                }
+            }
+            @media(max-width:576px){ 
+                .card{
+                    .card-header{
+                        .action-btn{
+                            margin-top: 10px;padding-left: 25px;
+                            ul{margin-left: 0;}
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media(max-width:$screen-xs-max){
+        .head{margin-bottom: 15px;
+            h3{font-size:20px;}
+        }
+        &__wrapper{
+            padding: 15px;
+        }
+    }
+}

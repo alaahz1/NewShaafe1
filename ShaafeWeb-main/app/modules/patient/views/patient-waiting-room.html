@@ -1,0 +1,119 @@
+<main class="main-content patientwaitingroom-page" id="patientWaitingRoom" ng-class="(state === 'patient.waitingRoom') ? 'open-doctorchat-sidebar' : '' || (state === 'patient.cartWaitingRoom') ? 'cartwaitingroom-page' : ''">    
+    <div class="container-fluid">
+        <div class="head">
+            <h3 class="font-md" translate='WAITING_ROOM'>Waiting Room </h3> <a ui-sref="patient.appointment" class="btn btn-info pull-right" translate='BACK'>Back</a> 
+        </div>
+        <uib-accordion  FirstOpen="true">
+            <uib-accordion-group is-open="status.isFirstOpen">
+                <uib-accordion-heading>
+                    {{'VIDEOS'|translate}} <span class="collapse-icons"></span>
+                </uib-accordion-heading>
+                <div class="main-video" ng-show="showYoutubePlayer || showVedioPlayer">
+                    <div class="inner">
+                        <iframe ng-show="showYoutubePlayer" id="showYoutubeVideoIframe" frameborder="0" width="100%" class="youtube" allowfullscreen="1" title="YouTube video player" src=""></iframe>
+                        <vjs-video-container vjs-ratio="4:3" ng-show="showVedioPlayer">
+                            <video class="video-js vjs-default-skin localvideo" autoplay="autoplay" id="showVedios" controls preload="auto" poster="poster.jpg" width="100%">
+                            </video>
+                        </vjs-video-container>
+                    </div>
+                </div>
+                <div class="video-box">
+                    <div class="col" ng-repeat="video in wrVideoList">
+                        <figure ng-if="video.file_type === 'Embed Url'">
+                            <a href="javascript:void(0);" ng-click="playVideo('embed_url', video)"> <img  ng-src="http://img.youtube.com/vi/{{video.file_embeded_name}}/0.jpg" class="img-responsive" alt="video-image"> </a>
+                        </figure>
+                        <figure ng-if="video.file_type === 'mp4' || video.file_type === 'avi'">
+                            <a href="javascript:void(0);" ng-click="playVideo('normal_video', video)"><img src="{{video.file_thumb_path}}" class="img-responsive" alt="video-image" /> </a>
+                        </figure>
+                    </div>
+                </div>                        
+                <div class="alert alert-danger text-center mb-0" ng-show="!wrVideoList.length" translate='NO_VIDEO_FOUND'>No video found.</div>
+            </uib-accordion-group>
+            <uib-accordion-group>
+                <uib-accordion-heading>
+                    {{'AUDIOS'|translate}} <span class="collapse-icons"></span>
+                </uib-accordion-heading>
+                <div class="audio-box" ng-repeat="song in wrAudioList"> 
+                    <audio ng-src="{{song.file_path | trusted}}" controls></audio>
+                </div>                       
+                <div class="alert alert-danger text-center mb-0" ng-show="!wrAudioList.length" translate='NO_AUDIO_FOUND'> No audio found.</div>
+            </uib-accordion-group>
+            <uib-accordion-group>
+                <uib-accordion-heading>
+                    {{'PDF'|translate}} <span class="collapse-icons"></span>
+                </uib-accordion-heading>
+                <div class="pdf-box">
+                    <div class="col" ng-repeat=" pdfs in wrPdfList">
+                        <figure>
+                            <a href="{{pdfs.file_path}}" target="_blank"> <img src="assets/images/pdf.png" class="img-responsive center-block" alt="pdf-icon">
+                                <span>
+                                    {{(pdfs.original_name) ? pdfs.original_name : pdfs.file_name}}
+                                </span>                                    
+                            </a>
+                        </figure>                                
+                    </div>                                                
+                </div>
+                <div class="alert alert-danger text-center mb-0" ng-show="!wrPdfList.length" translate='NO_PDF_FOUND'>No pdf's found.</div>
+            </uib-accordion-group>
+            <uib-accordion-group>
+                <uib-accordion-heading>
+                    {{'DOCS'|translate}} <span class="collapse-icons"></span>
+                </uib-accordion-heading>
+                <div class="doc-box">
+                    <div class="col" ng-repeat=" docs in wrDocsList">
+                        <figure>
+                            <a href="javascript:void(0);" ng-click="download(docs)"> <img src="assets/images/docs.png" class="img-responsive center-block" alt="doc-icon">
+                                <span>{{(docs.original_name) ? docs.original_name : docs.file_name}}</span>
+                            </a>
+                        </figure>
+                    </div>                            
+
+                </div>
+                <div class="alert alert-danger text-center mb-0" ng-show="!wrDocsList.length" translate='NO_DOCS_FOUND'>No Docs found.</div>
+            </uib-accordion-group>  
+        </uib-accordion>
+    </div>    
+</main>
+
+<aside class="doctor-chatsidebar" id="doctorChatsidebar" doctor-chatsidebar ng-if="(state === 'patient.waitingRoom')">
+        <header class="topheading">
+            <a href="javascript:void(0);" class="arrow" ng-click="closedoctorChat()"><em class="fa fa-angle-right"></em></a><div class="name font-md text-capitalize">{{currentChatUser.username}}</div>
+        </header>        
+        <div class="chatingmain_box">        
+            <div ng-show="chatLoader" class="loader text-center mt-10"><em class="fa fa-spin fa-2x fa-spinner"></em></div>
+            <div ng-show="loadMoreShow" class="loadmore mt-10 text-center">        
+                <a  ng-click="openChating(roomMembers[0].user, roomMembers[0].details.room, currentChatPage)" href="javascript:void(0);">{{'LOAD_MESSAGE' | translate}}</a>
+            </div>
+            <div class="message-listing" id="doctorsChatList">            
+                <div id="chat" ng-repeat="chat in currentChat.slice().reverse()">
+                    <div ng-if="chat.messageType == 'recieve'" class="media recieve_msg">
+                        <div class="media-left">
+                            <img class="media-object img-circle img-responsive" check-profile-image src="{{currentChatUser.profile_picture}}"  alt="profile-image" />
+                        </div>
+                        <div class="media-body">
+                            <p>{{chat.message}}</p>
+                        </div>
+                        <p class="text-right time"><em class="fa fa-clock-o"></em> {{chat.time}} </p>
+                    </div>
+
+                    <div ng-if="chat.messageType == 'send'" class="media sent_msg">
+                        <div class="media-body">
+                            <p>{{chat.message}}</p>
+                        </div>
+                        <div class="media-right">
+                            <img class="media-object img-circle img-responsive" check-profile-image src="{{user.profile_picture}}" alt="user-image" />
+                        </div>
+                        <p class="text-left time"><em class="fa fa-clock-o"></em> {{chat.time}} </p>
+                    </div>
+                </div>                
+            </div>
+            <div class="sendmsg" id="commnentBox">
+                <div class="input-group">
+                    <input  my-enter="sendMessage()" type="text" ng-model="message" class="form-control" translate-attr="{placeholder: 'TYPE_SOMETHING'}" >
+                    <span class="input-group-btn">
+                        <button class="btn btn-info" ng-click="sendMessage()" type="button">{{'SEND' | translate }}</button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </aside>

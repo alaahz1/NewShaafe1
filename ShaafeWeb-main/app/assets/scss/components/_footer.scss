@@ -1,0 +1,42 @@
+.footer{
+     background-color: #EEEEF2; padding:15px 0; text-align: center;
+     ul{ padding: 0px; margin:0px;
+         li{
+             font-size: 14px;
+             a{
+                 color: #333333;
+                  &:hover, &:focus, &:active { color:#38b7ea}
+             }
+         }
+     }
+     .copyright{
+          font-size: 12px; color: #999999;
+     }
+     .sociallinks{
+         li{ height: 27px; width: 27px; border-radius:50%;
+             a{
+                 font-size: 18px; text-align: center; color: $color-white; display: block;
+                 i{
+                     font-size: 14px;
+                 }
+                
+                 
+             }
+             &:nth-child(1){
+                 background-color: #3A5898;
+             }
+              &:nth-child(2){
+                 background-color: #55ACEE;
+             }
+              &:nth-child(3){
+                 background-color: #DB402C;
+             }
+              &:nth-child(4){
+                 background-color: #CB2027;
+             }
+         }
+     }
+     @media(max-width:$screen-xs-max){
+         padding:8px 0px;
+     }
+}  
